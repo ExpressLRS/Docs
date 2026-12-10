@@ -41,6 +41,12 @@ jobs:
           PYTHONPATH: overrides/hooks  # zensical.toml loads git_info from here
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # git_info committer lookups
 
+      - name: Build translations
+        run: uv run python scripts/i18n.py build
+        env:
+          PYTHONPATH: overrides/hooks
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Generate llms.txt
         run: uv run python overrides/hooks/llms_txt.py
 

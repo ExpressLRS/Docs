@@ -10,6 +10,52 @@
 <link rel="alternate" type="application/rss+xml" title="ExpressLRS Blog" href="{{ 'feed.xml' | url }}">
 <link rel="alternate" type="application/feed+json" title="ExpressLRS Blog" href="{{ 'feed.json' | url }}">
 {% endblock %}
+
+{#- Verbatim copy of the stock base.html site_meta block, except the
+    config.extra.alternate loop is replaced by absolute, page-specific hreflang
+    links (+ x-default -> English): the stock loop points every language at the
+    language root, which conflicts with the per-page links search engines need.
+
+    origin = scheme + host of config.site_url. minijinja strings have no
+    split/find methods, so locate "://" and the start of the path with a scan
+    loop; a namespace survives the loop's scope so the indices can be read after. -#}
+{% block site_meta %}
+  {% set ns = namespace(scheme=-1, path=-1) %}
+  {% for i in range(config.site_url | length) %}
+    {% if ns.scheme < 0 and config.site_url[i:i+3] == "://" %}{% set ns.scheme = i %}{% endif %}
+    {% if ns.scheme >= 0 and ns.path < 0 and i > ns.scheme + 2 and config.site_url[i] == "/" %}{% set ns.path = i %}{% endif %}
+  {% endfor %}
+  {% set origin_end = ns.path if ns.path >= 0 else config.site_url | length %}
+  {% set origin = config.site_url[0:origin_end] if ns.scheme >= 0 else config.site_url %}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {% if page.meta and page.meta.description %}
+    <meta name="description" content="{{ page.meta.description }}">
+  {% elif config.site_description %}
+    <meta name="description" content="{{ config.site_description }}">
+  {% endif %}
+  {% if page.meta and page.meta.author %}
+    <meta name="author" content="{{ page.meta.author }}">
+  {% elif config.site_author %}
+    <meta name="author" content="{{ config.site_author }}">
+  {% endif %}
+  {% if page.canonical_url %}
+    <link rel="canonical" href="{{ page.canonical_url }}">
+  {% endif %}
+  {% if page.previous_page %}
+    <link rel="prev" href="{{ page.previous_page.url | url }}">
+  {% endif %}
+  {% if page.next_page %}
+    <link rel="next" href="{{ page.next_page.url | url }}">
+  {% endif %}
+  {% for alt in config.extra.alternate %}
+    <link rel="alternate" hreflang="{{ alt.lang }}" href="{{ origin ~ alt.link ~ page.url }}">
+  {% endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ origin ~ '/' ~ page.url }}">
+  {% set href = config.theme.favicon | d("assets/images/favicon.png") %}
+  <link rel="icon" href="{{ href | url }}">
+  <meta name="generator" content="{{ generator }}">
+{% endblock %}
 {% block announce %}
-ExpressLRS v4.1.0 is out now! Check it out on <a href="https://github.com/ExpressLRS/ExpressLRS/releases/tag/4.1.0">GitHub</a>.
+{{ config.extra.strings.announce_latest_release or 'ExpressLRS v4.1.0 is out now! Check it out on <a href="https://github.com/ExpressLRS/ExpressLRS/releases/tag/4.1.0">GitHub</a>.' }}
 {% endblock %}
