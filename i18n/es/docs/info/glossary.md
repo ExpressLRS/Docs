@@ -16,11 +16,11 @@ Abajo puedes encontrar una lista de términos sobre los que puede que no estés 
 - `FW`: Firmware
 - `LQ`: Link Quality, porcentaje de paquetes esperados recibidos. Nuestro método preferido de medir la calidad del enlace de control
 - `Lua`: Significa "Luna" en portugués. Como tal, Lua es la manera correcta de escribirlo y no todo en mayúsculas. El script Lua de ExpressLRS puede instalarse en una radio OpenTX, para alterar fácilmente parámetros del TX como Packet rate, Telemetry ratio y Output power. Pero también muestra si la radio (OpenTX) está comunicándose correctamente con el módulo. (p. ej. 0:50, 0:150, 0:200 y así sucesivamente.)
-- `MCU`: Micro Controller Unit, generalmente denota un controlador de sistema embebido en oposición a CPUs de hierro grande
+- `MCU`: Micro Controller Unit, generalmente denota un controlador de sistema embebido, en oposición a grandes CPUs (mainframes)
 - `OSD`: On Screen Display, consulta [esta página para instrucciones de configuración en BF](../quick-start/pre-1stflight.md#rssi-and-link-quality)
 - `OTA`: Actualiza tu dispositivo `Over The Air` (WiFi)
 - `OTX`: OpenTX
-- `RSSI`: Received Signal Strength Indicator, versión "arbitraria" escalada de `RSSI dBm` o LQ. [Señal Salud: LQI y RSSI Explicados](../info/signal-health.md)
+- `RSSI`: Received Signal Strength Indicator, versión "arbitraria" escalada de `RSSI dBm` o LQ. [Salud de la señal: LQI y RSSI explicados](../info/signal-health.md)
 - `RSSI dBm`: Medida de nivel de potencia medida en dBm. Básicamente, qué tan fuerte es la señal que se está recibiendo
 - `S.Port`: SmartPort, a veces referido como `sport`. Protocolo de "telemetría" de FrSky. El `S.Port` también se usa para actualizar receptores FrSky.
 - `DVDA`: Deja Vu Diversity Aid, también referido como D-mode. Este modo envía el mismo paquete múltiples veces consecutivas (2 veces para D-250 y 4 para D-500). Incrementa el LQ al costo de alcance y latencia. 

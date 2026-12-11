@@ -11,11 +11,11 @@ ExpressLRS ahora soporta salida PWM directa desde los receptores. Esta documenta
 El mapeo de canales predeterminado es directo: CH1 del TX va a PWM Output 1, CH2 a Output 2, etc. Para cambiar esto en receptores basados en ESP, permite que el receptor entre en modo WiFi y luego usa el WebUI para configurar el mapeo. Cualquier canal de entrada puede mapearse a cualquier canal de salida, y la misma entrada puede usarse para tantas salidas como se desee. AUX1/CH5 es siempre de 1-bit, así que probablemente querrás cambiar este mapeo a un canal con más resolución.
 
 <figure markdown>
-![default PWM Output webui](../assets/images/web-pwmoutput.png)
-<figcaption>WebUI de PWM Output</figcaption>
+![webui de PWM Output por defecto](../assets/images/web-pwmoutput.png)
+<figcaption>PWM Output en la WebUI</figcaption>
 </figure>
 
-Los valores de failsafe también se establecen usando esta UI con valores que pueden oscilar de 988us a 2012us. Se entra en failsafe si el receptor está conectado y la Calidad de Enlace (LQ) cae a 0, o si ha pasado 1 segundo sin que se reciba un paquete de canales válido, lo que ocurra primero. Al inicio, no se generan pulsos hasta que un transmisor se conecta, permitiendo la calibración de throttle del ESC con el método estándar "sube el throttle antes de conectar". El valor de failsafe predeterminado es 1500us para todos los canales excepto Output 3, que se predetermina a 988us.
+Los valores de failsafe también se establecen usando esta UI con valores que pueden oscilar de 988us a 2012us. El failsafe se activa si el receptor está conectado y la Calidad de Enlace (LQ) cae a 0, o si pasa 1 segundo sin recibir un paquete de canales válido, lo que ocurra primero. Al inicio, no se generan pulsos hasta que un transmisor se conecta, permitiendo la calibración de throttle del ESC con el método estándar "sube el throttle antes de conectar". El valor de failsafe predeterminado es 1500us para todos los canales excepto Output 3, que se predetermina a 988us.
 
 ## Resolución de canal {#channel-resolution}
 La salida PWM sigue sujeta a la resolución del protocolo ELRS, lo que significa que por defecto todavía solo hay 4x canales de resolución completa (CH1-CH4 de 10-bit) y 8x canales de switch (CH5-CH12). Para la mejor resolución en los canales de switch, usa `Switch Mode: Wide` y un `TLM Ratio` de `1:8` a `1:256` para resolución de canal de switch de 7-bit (128 pos). Ratios TLM más altos (1:2 y 1:4) se reducen a resolución de 6-bit (64 pos). Recuerda que los canales de switch se envían uno por paquete en modo Wide, tomando 8 paquetes para enviar los 7 canales (p. ej. modo 150Hz 1:64 = 18.657Hz de actualizaciones a CH6-CH12). AUX1/CH5 se envía en cada paquete en todos los modos de switch pero es solo de 1-bit (2-pos). Consulta [Switch Configs](https://www.expresslrs.org/software/switch-config/) para más información.
@@ -37,7 +37,7 @@ Además de esto, las salidas también pueden establecerse en:
 
 
 ## Salida serie {#serial-output}
-Los receptores PWM también pueden emitir cualquier [protocolo serie](https://www.expresslrs.org/software/serial-protocols/) soportado, como CRSF o SBUS. [Selecciona el protocolo de salida deseado](https://www.expresslrs.org/software/serial-protocols/#receiver-protocol-selection) usando el lua de ELRS, o en la pestaña Model en el WebUI del receptor. 
+Los receptores PWM también pueden emitir cualquier [protocolo serie](https://www.expresslrs.org/software/serial-protocols/) soportado, como CRSF o SBUS. [Selecciona el protocolo de salida deseado](https://www.expresslrs.org/software/serial-protocols/#receiver-protocol-selection) usando el script Lua de ELRS, o en la pestaña Model en el WebUI del receptor. 
 Los pines predeterminados usados para la salida serie varían por receptor. Si tu receptor tiene un puerto serie dedicado (p. ej. RadioMaster ER6, ER8, ER8G(V)), la salida serie será sobre este puerto. De lo contrario, [consulta la pestaña Model](https://www.expresslrs.org/software/serial-protocols/#pwm-receiver-serial-pin-selection) en el WebUI del receptor para ver qué pines pueden mapearse a Serial TX y RX (usualmente Ch2 y Ch3). 
 
 <figure markdown>

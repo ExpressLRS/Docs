@@ -108,7 +108,7 @@ description: La Web UI de ExpressLRS es una parte esencial del ecosistema Expres
     4. Busca el punto de acceso `ExpressLRS RX`.
         ![Punto de acceso WiFi](../assets/images/WifiHotspot.png){ align=right }
 
-        - Si tu receptor se flasheó previamente con el SSID y la contraseña de tu WiFi de casa, y puede conectarse a esa red WiFi, el punto de acceso no aparecerá.
+        - Si tu receptor se flasheó previamente con el SSID y la contraseña de tu red WiFi doméstica, y puede conectarse a esa red, el punto de acceso no aparecerá.
         - `expresslrs` es la contraseña de este punto de acceso.
 
         <br clear="right" />
@@ -124,7 +124,7 @@ description: La Web UI de ExpressLRS es una parte esencial del ecosistema Expres
             !!! Note
                 En algunos dispositivos puede aparecer un aviso de inicio de sesión de red. Al hacer clic normalmente se muestra una versión incompleta de la Web UI que no se comporta como se espera. Accede manualmente a http://10.0.0.1/ en tu navegador.
 
-        - http://elrs_rx.local - Si estableciste previamente el SSID y la contraseña de tu WiFi de casa en el receptor al flashearlo.
+        - http://elrs_rx.local - Si estableciste previamente el SSID y la contraseña de tu red WiFi doméstica en el receptor al flashearlo.
 
             !!! Note
                 Si tu navegador no puede resolver esta dirección, lo más probable es que MDNS no esté configurado o no funcione en tu ordenador o red.
@@ -177,14 +177,14 @@ description: La Web UI de ExpressLRS es una parte esencial del ecosistema Expres
 
         === "External Module detached from Radio"
 
-            1. Con el módulo TX desconectado del compartimento de módulos de tu radio, aliméntalo bien mediante una fuente de alimentación externa (2S) o conectando un cable USB a su puerto USB.
+            1. Con el módulo TX desconectado de la bahía de módulos de tu radio, aliméntalo bien mediante una fuente de alimentación externa (2S) o conectando un cable USB a su puerto USB.
             2. Déjalo 60 s y el LED RGB pasará a un patrón de respiración verde, indicando que ya está en modo WiFi.
                 - Los módulos TX con pantalla OLED también mostrarán un mensaje sobre el modo WiFi.
 
     2. Busca el punto de acceso `ExpressLRS TX`.
         ![Punto de acceso WiFi](../assets/images/WifiHotspotTX.png){ align=right }
 
-        - Si tu módulo TX se flasheó previamente con el SSID y la contraseña de tu WiFi de casa, y puede conectarse a esa red WiFi, el punto de acceso no aparecerá.
+        - Si tu módulo TX se flasheó previamente con el SSID y la contraseña de tu red WiFi doméstica, y puede conectarse a esa red, el punto de acceso no aparecerá.
         - `expresslrs` es la contraseña de este punto de acceso.
 
         <br clear="right" />
@@ -200,7 +200,7 @@ description: La Web UI de ExpressLRS es una parte esencial del ecosistema Expres
             !!! Note
                 En algunos dispositivos puede aparecer un aviso de inicio de sesión de red. Al hacer clic normalmente se muestra una versión incompleta de la Web UI que no se comporta como se espera. Accede manualmente a http://10.0.0.1/ en tu navegador.
 
-        - http://elrs_tx.local - Si estableciste previamente el SSID y la contraseña de tu WiFi de casa en tu módulo TX al flashearlo.
+        - http://elrs_tx.local - Si estableciste previamente el SSID y la contraseña de tu red WiFi doméstica en tu módulo TX al flashearlo.
 
             !!! Note
                 Si tu navegador no puede resolver esta dirección, lo más probable es que MDNS no esté configurado o no funcione en tu ordenador o red.
@@ -333,7 +333,7 @@ ExpressLRS 4.0 mejora esto con un nuevo diseño que permite mostrar más seccion
     Esta pestaña es solo para usuarios avanzados. Contiene las asignaciones de pines del hardware, las instrucciones de gestión de alimentación y las definiciones de capacidades del hardware. No edites ninguno de los ajustes aquí a menos que sepas lo que haces o se te haya indicado.
 
     !!! warning ADVERTENCIA
-        NO edites los ajustes aquí si no sabes para qué son o qué implicaciones tienen para tu hardware. Poner el nivel de Max Power en 2W no hará que tu receptor sin PA funcione a 2W. Puede parecer que está a 2W, pero no funcionará a 2W.
+        NO edites los ajustes aquí si no sabes para qué son o qué implicaciones tienen para tu hardware. Ajustar el nivel de Max Power a 2W no hará que tu receptor sin PA funcione a 2W. Puede que parezca que está a 2W, pero no funcionará a 2W.
 
     <figure markdown>
     ![Pestaña Hardware Layout](../assets/images/webui/hardware.png)
@@ -412,7 +412,7 @@ ExpressLRS 4.0 mejora esto con un nuevo diseño que permite mostrar más seccion
 
         - TLM Report Interval: este ajuste controla cada cuánto se envían paquetes de telemetría de vuelta a la radio. 240LU es el ajuste predeterminado y ya es rápido para EdgeTX u OpenTX.
 
-        - UART Inverted: mantén esto activado o marcado si usas tu módulo TX en una radio OpenTX o EdgeTX. Los pines S.Port en los compartimentos de módulos externos son pines bidireccionales invertidos.
+        - UART Inverted: mantén esto activado o marcado si usas tu módulo TX en una radio OpenTX o EdgeTX. Los pines S.Port en los bahías de módulos externas son pines bidireccionales invertidos.
 
         - Fan Runtime (en segundos): este ajuste controla cuánto tiempo seguirá girando el ventilador del módulo TX incluso después de que la Transmit Power actual del módulo ya sea Inferior al ajuste Fan Threshold del script Lua.
 

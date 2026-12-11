@@ -1,14 +1,14 @@
 ---
 template: main.html
-description: Referencia de debug técnico para códigos de estado de LUA y defines de logging de debug.
+description: Referencia de debug técnico para códigos de estado de Lua y defines de logging de debug.
 ---
 
 ![Banner de info](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/information.png)
 
-Esta página explica el lado más técnico para depurar las cosas tú mismo.
+Esta página cubre los aspectos más técnicos para depurar por tu cuenta.
 
-## Estado de LUA {#lua-status}
-En estado normal, la esquina superior derecha del LUA mostrará `-` o `C` para el estado de conexión del RX. En Aviso o Aviso Crítico, la esquina superior derecha del LUA mostrará un número para debug. Ya que el título del LUA solo mostrará el aviso más crítico actual solamente.
+## Estado de Lua {#lua-status}
+En estado normal, la esquina superior derecha del Lua mostrará `-` o `C` para el estado de conexión del RX. En Aviso o Aviso Crítico, la esquina superior derecha del Lua mostrará un número para debug. Ya que el título del Lua solo mostrará el aviso más crítico actual solamente.
 
 Convirtiendo el número en la esquina superior derecha a bits, puedes decodificar los avisos en curso.
 
@@ -17,7 +17,7 @@ Convirtiendo el número en la esquina superior derecha a bits, puedes decodifica
 0 | Estado de conexión del RX | conecta un RX con TLM ratio distinto de ``Off`` |
 1 | Reserved Status ||
 2 | Aviso de Model Mismatch | establece ModelMatch en Off o Selecciona/Establece el Model ID correcto |
-3 | Estado Armed | El LUA debería estar cerrado para maximizar el Stick Command enviado |
+3 | Estado Armed | El Lua debería estar cerrado para maximizar el Stick Command enviado |
 4 | Reserved Warning | |
 5 | "Not While Connected" | No cambies este parámetro cuando estés conectado a un RX |
 6 | Aviso crítico reservado | |

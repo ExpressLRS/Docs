@@ -44,21 +44,21 @@ A continuación están los diferentes procedimientos de vinculación para Expres
 Puedes seleccionar una Binding Phrase corta y sencilla para tus dispositivos antes de flashear o actualizar usando el campo del [ExpressLRS Configurator](installing-configurator.md).
 
 <figure markdown>
-![Binding Phrase Field](../assets/images/bindingphrase-textfield.png)
+![Campo de la Binding Phrase](../assets/images/bindingphrase-textfield.png)
 <figcaption>Campo de la Binding Phrase</figcaption>
 </figure>
 
-Alternativamente, también puedes cambiar la Binding Phrase vía la WebUI si tu dispositivo tiene capacidades WiFi y ya está actualizado a ExpressLRS 3.0 o posterior. Consulta esta [página](webui.md) para la guía de usuario de la WebUI.
+Como alternativa, también puedes cambiar la Binding Phrase vía la WebUI si tu dispositivo tiene Wi-Fi y ya está actualizado a ExpressLRS 3.0 o posterior. Consulta esta [página](webui.md) para la guía de usuario de la WebUI.
 
 <figure markdown>
-![Binding Phrase Field WebUI](../assets/images/bindingphrase-webui.png)
+![Campo de la Binding Phrase en la WebUI](../assets/images/bindingphrase-webui.png)
 <figcaption>Campo de la Binding Phrase en la WebUI</figcaption>
 </figure>
 
 Recomendamos usar una phrase **única** con al menos 8 caracteres alfanuméricos. El mejor candidato es tu Pilot Handle. Esta phrase no tiene por qué ser complicada ni súper secreta, ya que no es una contraseña ni una clave de cifrado. 
 
 ??? info "¿Es mi binding phrase un secreto? (haz clic/toca para expandir)"
-    No, igual que el canal en el que está tu VTX no es un secreto. La binding phrase no es para la seguridad, es para la anti-colisión. Si todo el mundo mantuviera su canal de VTX en secreto, las probabilidades de que mandes a alguien al suelo accidentalmente son bastante altas. Para tener la mejor oportunidad de no interferir con otros pilotos y de que ellos no interfieran contigo, asegúrate de no estar usando la misma bind phrase tonta que otra persona. Expresa tu estilo y algo de creatividad con una bind phrase hilarante o atrevida.
+    No. Al igual que el canal de tu VTX, esto no es un secreto. La binding phrase no es para la seguridad, sino para evitar colisiones. Si todo el mundo mantuviera su canal de VTX en secreto, las probabilidades de que derribes a alguien por accidente serían bastante altas. Para tener la mejor oportunidad de no interferir con otros pilotos y de que ellos no interfieran contigo, asegúrate de no estar usando la misma bind phrase tonta que otra persona. Expresa tu estilo y algo de creatividad con una bind phrase hilarante o atrevida.
 
 ## Vinculación tradicional {#traditional-binding}
 
@@ -88,7 +88,7 @@ El LED del receptor también debería estar parpadeando al encenderlo.
 
     3. Desconecta los cables RX y TX del receptor del controlador de vuelo. Vuelve a conectar la alimentación del dron o aeronave. Observa el LED del receptor una vez más.
         - Si empieza a parpadear lentamente (patrón de parpadeo de 500ms), tendrás que mover el cableado del receptor a un UART diferente.
-        - Si el otro UART está ocupado por otro periférico, desconéctalo e intercambiarlo de sitio con el receptor.
+        - Si el otro UART está ocupado por otro periférico, desconéctalo e intercámbialo de sitio con el receptor.
         - Si no hay otro UART completo, puedes probar a cablear una resistencia de pull-up: conecta una resistencia (valor de 300 ohmios a 1k ohmios; un valor más bajo es más efectivo) entre el pad RX de este UART y un pad de 5v o 3.3v como se muestra abajo:
 
         <figure markdown>
@@ -118,7 +118,7 @@ El procedimiento es el siguiente:
 4. Enciende tu transmisor/radio y usa el botón ++"[BIND]"++ del script Lua de ExpressLRS, que envía un pulso de vinculación. El mensaje emergente aparecerá brevemente y luego desaparecerá.
 
     <figure markdown>
-    ![Bind Mode](../assets/images/lua/bind-bw.png)
+    ![Modo Bind](../assets/images/lua/bind-bw.png)
     </figure>
 
 5. ¡Si el LED del receptor se convirtió en una luz fija, está vinculado!

@@ -17,7 +17,7 @@ En el modo GemX de banda doble (p. ej. X150 o X100 Full Res), un módulo TX tran
 
 Se usa un receptor de verdadera diversidad para recibir ambos paquetes simultáneamente.
 
-Transmitir en 2 frecuencias separadas proporciona mejor evitación y/o mitigación de interferencias, de manera similar a como DVDA lo hace enviando paquetes de repetición secuencialmente en diferentes frecuencias. Esto significa que el receptor tiene una mayor probabilidad de recibir el paquete. Esto resulta en un LQ mucho más alto y estable.
+Transmitir en 2 frecuencias separadas proporciona mejor evitación y/o mitigación de interferencias, de forma similar a DVDA, que envía paquetes de repetición secuencialmente en diferentes frecuencias. Esto significa que el receptor tiene una mayor probabilidad de recibir el paquete. Esto resulta en un LQ mucho más alto y estable.
 
 ## Configuración {#setup}
 
@@ -26,7 +26,7 @@ Transmitir en 2 frecuencias separadas proporciona mejor evitación y/o mitigaci�
 Usa [Model Config Matching](model-config-match.md) para establecer el modo de antena correcto basado en el modelo activo en la radio.
 p. ej. usa el Modelo 5 para receptores de antena única, el Modelo 6 para receptores capaces de Gemini.
 
-## Video introductorio y pruebas {#introductory-video-and-testing}
+## Vídeo introductorio y pruebas {#introductory-video-and-testing}
 
 <figure markdown>
 <iframe width="640" height="390" src="https://www.youtube.com/embed/VcC50cX3a7E?si=qao7AO_M5Ykbn2jI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
@@ -46,7 +46,7 @@ Al usar D250, que envía 4 paquetes de repetición a través de 3 frecuencias. C
 
 ### Pilotos de carrera {#racers}
 
-Volar en eventos con 6 a 8 pilotos en pista, más quién sabe cuántos mandos dejados encendidos en los pits, puede hacer que tu preciado enlace reciba un golpe. Gemini es una elección obvia para estos entornos cuando cada paquete cuenta.
+Volar en eventos con 6 a 8 pilotos en pista, más quién sabe cuántas radios dejadas encendidas en los pits, puede hacer que tu preciado enlace reciba un golpe. Gemini es una elección obvia para estos entornos cuando cada paquete cuenta.
 
 ### Amantes de la telemetría {#lovers-of-telemetry}
 
@@ -86,6 +86,6 @@ En ExpressLRS 4.0, esto es gestionado automáticamente por el módulo TX, cambia
 
 Como arriba, con las antenas del receptor consiguiendo sincronización solo de un TX. Recomendamos establecer el TX en modos no-Gemini.
 
-## ¿Cómo se comporta un RX Gemini cuando se empareja con un TX no-Gemini? {#how-does-a-gemini-rx-behave-when-paired-with-a-non-gemini-tx}
+## ¿Cómo se comporta un RX Gemini cuando se usa con un TX no-Gemini? {#how-does-a-gemini-rx-behave-when-paired-with-a-non-gemini-tx}
 
 El receptor seguirá escuchando en ambas antenas, pero solo conseguirá sincronización en una. Ambos RX enviarán telemetría, pero solo una de ellas será usada.

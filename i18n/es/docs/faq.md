@@ -44,7 +44,7 @@ hide:
 ??? faq "¿Qué se requiere para lograr una tasa de paquetes de 1000 Hz en 2.4 GHz?"
     Con el fin de lograr la tasa de paquetes más rápida, tu radio debe estar ejecutando un [firmware](quick-start/transmitters/tx-prep.md#radio-operating-system) soportado, establecido en una [tasa de baud](quick-start/transmitters/tx-prep.md#serial-baud-rate) de hardware mínima de 921000, y estar conectado a un receptor ELRS serie (los receptores SPI no soportan los modos FLRC requeridos). Además asegúrate absolutamente de que el [filtro ADC](quick-start/transmitters/tx-prep.md#adc-filter) está deshabilitado en tu radio, y de que has aplicado el [Preset](https://betaflight.com/docs/wiki/configurator/presets-tab) de RC Link apropiado en Betaflight. 
 
-    Puedes usar el lua de ELRS para comprobar tu tasa de paquetes actual y asegurar que el mixer sync de la radio está funcionando correctamente. Consulta [Usar el script Lua](quick-start/transmitters/lua-howto.md) para más detalles.
+    Puedes usar el script Lua de ELRS para comprobar tu tasa de paquetes actual y asegurar que el mixer sync de la radio está funcionando correctamente. Consulta [Usar el script Lua](quick-start/transmitters/lua-howto.md) para más detalles.
 
 ## <span class="custom-heading" data-id="8">¿Cuántos canales soporta ELRS?</span> {#how-many-channels-does-elrs-support}
 
@@ -63,7 +63,7 @@ hide:
 ## <span class="custom-heading" data-id="9">¿Mi binding phrase es un secreto?</span> {#is-my-binding-phrase-a-secret}
 
 ??? faq "¿Es mi binding phrase un secreto?"
-    No, igual que en qué canal está tu VTX no es un secreto. Si todos mantuvieran su canal de VTX en secreto, las posibilidades de que le explotes a alguien del cielo accidentalmente son altas. La binding phrase *no* se usa para seguridad, se usa para prevenir colisiones. Específicamente, la binding phrase es hasheada y usada para semillar el generador de números aleatorios que determina el patrón de salto de frecuencia. Así, cada binding phrase resulta en un patrón de salto único, minimizando la probabilidad de colisiones con otros usuarios.  Para proporcionar la mejor posibilidad de no interferir con otros pilotos y que ellos no interfieran contigo, asegúrate de no estar usando la misma binding phrase tonta que alguien más. Expresa tu estilo con una binding phrase hilarante o atrevida.
+    No. Al igual que el canal de tu VTX, esto no es un secreto. Si todos mantuvieran su canal de VTX en secreto, las posibilidades de que derribes a alguien por accidente son altas. La binding phrase *no* se usa para seguridad, se usa para prevenir colisiones. Específicamente, la binding phrase es hasheada y usada para semillar el generador de números aleatorios que determina el patrón de salto de frecuencia. Así, cada binding phrase resulta en un patrón de salto único, minimizando la probabilidad de colisiones con otros usuarios.  Para proporcionar la mejor posibilidad de no interferir con otros pilotos y que ellos no interfieran contigo, asegúrate de no estar usando la misma binding phrase tonta que alguien más. Expresa tu estilo con una binding phrase hilarante o atrevida.
 
 ## <span class="custom-heading" data-id="10">¿Qué significan RQly, TQLY, RSSI x2, SNR x2?</span> {#what-does-rqly-tqly-rssi-x2-snr-x2-mean}
 

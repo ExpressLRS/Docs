@@ -21,7 +21,7 @@ ExpressLRS proporciona soporte completo bidireccional de [MAVLink](https://mavli
 
 - **Enlace de radio y UART único** para control RC y telemetría (no se necesita una radio de telemetría separada), y solo se necesita un UART en el controlador de vuelo tanto para RC como para telemetría
 - **Mejor alcance** que las radios de telemetría tradicionales gracias a los modos LoRa
-- **Stubborn sender** ELRS usa su sistema de remitente obstinado de telemetría para los mensajes MAVLink - este sistema reintenta los paquetes que no se entregaron, manteniendo alta la calidad del enlace MAVLink en distancias más largas y/o con interferencias. Esto asegura la entrega fiable de los mensajes MAVLink, incluso en situaciones donde hay pérdida significativa de paquetes
+- **Stubborn sender** ELRS usa su sistema de envío de telemetría «stubborn» para los mensajes MAVLink - este sistema reintenta los paquetes que no se entregaron, manteniendo alta la calidad del enlace MAVLink en distancias más largas y/o con interferencias. Esto asegura la entrega fiable de los mensajes MAVLink, incluso en situaciones donde hay pérdida significativa de paquetes
 - **Edición completa de parámetros** y soporte de planificación de misiones
 - **Compatible con todo el software GCS principal** (Mission Planner, QGroundControl, etc.)
 
@@ -99,11 +99,11 @@ Las versiones mínimas para usar esta función son:
     1. En la pestaña Receiver, establece el tipo de receptor en `Serial (via UART)` y el `Serial Receiver Provider` en `MAVLINK`.
     1. Guarda y reinicia el controlador de vuelo.
 
-## Configuración del mando {#handset-setup}
+## Configuración de la radio {#handset-setup}
 
-Una vez que tu controlador de vuelo y el hardware ExpressLRS están configurados para MAVLink, deberías tener control RC de tu aeronave desde tu mando. Configura tus canales RC y de switch como de costumbre en las pantallas del modelo de EdgeTX.
+Una vez que tu controlador de vuelo y el hardware ExpressLRS están configurados para MAVLink, deberías tener control RC de tu aeronave desde tu radio. Configura tus canales RC y de switch como de costumbre en las pantallas del modelo de EdgeTX.
 
-### Telemetría del mando {#handset-telemetry}
+### Telemetría de la radio {#handset-telemetry}
 
 ELRS convierte la telemetría MAVLink al formato CRSF estándar que es entendido por EdgeTX. En la página Telemetry de EdgeTX, haz clic en "Discover new" para ver GPS, estadísticas de batería, modo de vuelo, etc.
 
@@ -190,7 +190,7 @@ Si estás en Windows, QGroundControl requiere una daily build reciente para sopo
 
 ## Conectividad WiFi {#wifi-connectivity}
 
-Para los módulos TX que tienen una Backpack a bordo, los datos MAVLink pueden ser enviados / recibidos vía WiFi a un PC o tablet, etc. que esté ejecutando el software GCS. Esto proporciona una solución sin cables en tu mando, ya que elimina la necesidad de un cable USB entre el TX y el dispositivo GCS.
+Para los módulos TX con una Backpack integrada, los datos MAVLink pueden enviarse / recibirse vía WiFi a un PC o tablet, etc. que ejecute el software GCS. Esto proporciona una solución sin cables para tu radio, ya que elimina la necesidad de un cable USB entre el TX y el dispositivo GCS.
 
 ### Una nota sobre los modos de red WiFi {#a-note-on-wifi-network-modes}
 
@@ -228,7 +228,7 @@ La Backpack soporta dos modos WiFi:
     - Contraseña WiFi: `expresslrs`
     - La Backpack usará la IP `10.0.0.1` en modo AP
     
-    Alternativamente, si SÍ estás usando Home WiFi en la Backpack, la Backpack iniciará WiFi automáticamente y se conectará a tu router.
+    Como alternativa, si SÍ estás usando Home WiFi en la Backpack, la Backpack iniciará WiFi automáticamente y se conectará a tu router.
 
 1. Conecta tu PC o tablet a la red WiFi de la Backpack (o a la misma red doméstica)
 
@@ -287,7 +287,7 @@ Ajustes sugeridos:
 
 Las tablas de abajo dan la capacidad de datos MAVLink estimada para cada tasa de paquetes, usando los nombres de tasa de paquetes tal como aparecen en el script Lua de ELRS. Las tasas más altas y los modos *Full* (que usan el paquete sobre el aire más grande de 13 bytes) llevan más datos MAVLink.
 
-La columna **Uplink (TX→RX)** asume que también se están enviando canales RC (el caso normal), donde MAVLink comparte el enlace ascendente con los paquetes RC. La columna **Uplink (no RC)** es la tasa más alta disponible al ejecutar en modo independiente sin mando/RC, de modo que el enlace ascendente completo está disponible para MAVLink.
+La columna **Uplink (TX→RX)** asume que también se están enviando canales RC (el caso normal), donde MAVLink comparte el enlace ascendente con los paquetes RC. La columna **Uplink (no RC)** es la tasa más alta disponible al ejecutar en modo independiente sin radio/RC, de modo que el enlace ascendente completo está disponible para MAVLink.
 
 #### 2.4GHz {#24ghz}
 
@@ -378,7 +378,7 @@ El receptor ahora usará estos IDs para toda la comunicación MAVLink, asegurand
 
 ### Modo de radio de telemetría independiente {#standalone-telemetry-radio-mode}
 
-Los módulos TX ExpressLRS pueden usarse como radios de telemetría independientes, similares a las radios SiK tradicionales, **sin requerir una conexión a un mando**. Este modo es útil para:
+Los módulos TX ExpressLRS pueden usarse como radios de telemetría independientes, similares a las radios SiK tradicionales, **sin requerir una conexión a una radio**. Este modo es útil para:
 
 - Vuelos de largo alcance con ala fija donde solo necesitas telemetría (control RC separado)
 - Pruebas y configuración en banco
@@ -386,12 +386,12 @@ Los módulos TX ExpressLRS pueden usarse como radios de telemetría independient
 
 ### Cómo usar el modo independiente {#how-to-use-standalone-mode}
 
-1. Antes de usar el módulo TX de forma independiente, necesitarás configurar la tasa de paquetes, potencia RF, etc. usando un mando y el script Lua de ELRS. También puedes establecer la opción `Link Mode` en `MAVLink` si quieres, aunque esto no es estrictamente necesario ya que el TX detectará MAVLink y cambiará este ajuste automáticamente.
+1. Antes de usar el módulo TX de forma independiente, necesitarás configurar la tasa de paquetes, potencia RF, etc. usando una radio y el script Lua de ELRS. También puedes establecer la opción `Link Mode` en `MAVLink` si quieres, aunque esto no es estrictamente necesario ya que el TX detectará MAVLink y cambiará este ajuste automáticamente.
 
     !!! danger "¡IMPORTANTE!"
-        Asegúrate de estar usando el Model ID 0 en EdgeTX cuando hagas esta configuración. ELRS usa los ajustes que están asociados con el Model ID 0 cuando no hay ningún mando conectado.
+        Asegúrate de estar usando el Model ID 0 en EdgeTX cuando hagas esta configuración. ELRS usa los ajustes que están asociados con el Model ID 0 cuando no hay ninguna radio conectada.
 
-1. Conecta el módulo TX a tu ordenador vía USB (no se necesita mando)
+1. Conecta el módulo TX a tu ordenador vía USB (no se necesita una radio)
 
 1. Enciende tu aeronave con el receptor
 

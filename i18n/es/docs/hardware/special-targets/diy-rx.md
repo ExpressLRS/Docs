@@ -6,7 +6,7 @@ description: Construir receptores ExpressLRS personalizados basados en ESP para 
 
 ## Hardware personalizado {#custom-hardware}
 
-Posiblemente uno de los mayores beneficios de usar `ExpressLRS` es ¡el hardware personalizado!
+Posiblemente uno de los mayores beneficios de usar `ExpressLRS` es el hardware personalizado!
 
 - 📶 [RX ESP personalizado de 2.4 GHz](#custom-esp-24-ghz-rx)
 - 📡 [RX ESP personalizado de 900 MHz](#custom-esp-900-mhz-rx)
@@ -33,7 +33,7 @@ Posiblemente uno de los mayores beneficios de usar `ExpressLRS` es ¡el hardware
 <figure markdown>
 ![900 Mini](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/PCB/900MHz/RX_Mini_v0.1/img/front.jpg){ width=25% }
 ![20x20 900 RX](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/PCB/900MHz/RX_20x20_0805_SMD/img/populated_side_1.jpg){ width=25% }
-![esp01F 900 RX](https://images-na.ssl-images-amazon.com/images/I/51BwxcbSjoL._AC_SL1440_.jpg?raw=true){ width=25% }
+![ESP01F RX 900](https://images-na.ssl-images-amazon.com/images/I/51BwxcbSjoL._AC_SL1440_.jpg?raw=true){ width=25% }
 </figure>
 
 * Usa el `ESP-01F` para WiFi y un `RFM95` para nuestro asunto 🕴️
@@ -44,7 +44,7 @@ Posiblemente uno de los mayores beneficios de usar `ExpressLRS` es ¡el hardware
         * Target DIY_900_RX_ESP8285_SX127x_via_UART
     * [`20x20 RX 0805`](https://github.com/ExpressLRS/ExpressLRS-Hardware/tree/master/PCB/900MHz/RX_20x20_0805_SMD) - más fácil de construir debido a las partes SMD más grandes. Antena PCB para Wifi y conector `u.fl` para RF
     * [`Mini RX`](https://github.com/ExpressLRS/ExpressLRS-Hardware/tree/master/PCB/900MHz/RX_Mini_v1.1) - el factor de forma más pequeño, el peso más ligero y el menor costo por PCB
-* Si necesitas ayuda soldando, por favor consulta [este video](https://www.youtube.com/watch?v=fqHleZjTaH8)
+* Si necesitas ayuda soldando, por favor consulta [este vídeo](https://www.youtube.com/watch?v=fqHleZjTaH8)
 
 ### Flasheo del RX personalizado {#flashing-custom-rx}
 

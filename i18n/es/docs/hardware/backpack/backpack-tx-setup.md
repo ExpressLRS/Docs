@@ -12,7 +12,7 @@ description: Cómo configurar, flashear y actualizar tu Transmitter Backpack de 
 <figcaption>Backpack Configurator</figcaption>
 </figure>
 
-La mayoría de los módulos ExpressLRS basados en ESP vienen con la TX Backpack. Una "TX Backpack" se refiere a un microcontrolador adicional capable de WiFi dentro del módulo TX, que puede comunicarse inalámbridicamente con "receptores Backpack". Esto permite al TX comunicarse con otros dispositivos como tus Goggles (para cambiar el canal del VRX), cronómetros de carrera, antenna trackers, estaciones de control terrestre, etc.
+La mayoría de los módulos ExpressLRS basados en ESP vienen con la TX Backpack. Una "TX Backpack" se refiere a un microcontrolador adicional con WiFi dentro del módulo TX, que puede comunicarse sin cables con "receptores Backpack". Esto permite al TX comunicarse con otros dispositivos como tus Goggles (para cambiar el canal del VRX), cronómetros de carrera, trackers de antena, estaciones de control terrestre, etc.
 
 ### Configuración {#setup}
 
@@ -40,7 +40,7 @@ Para los módulos TX Happymodel, conéctate a tu computadora vía USB. Como se i
 **Baile de botones:** Se necesitan presionar unos cuantos botones en el mientras el firmware se está compilando. Mantén pulsado el botón `GPI0` y luego el botón `RST` (GPIO sigue presionado) y luego suelta el botón `RST` y luego el botón `GPIO`.
 
 <figure markdown>
-![Module Buttons](../../assets/images/backpackbuttons.jpg)
+![Botones del módulo](../../assets/images/backpackbuttons.jpg)
 <figcaption>Botones del módulo</figcaption>
 </figure>
 
@@ -64,7 +64,7 @@ Se aplica a: Módulos TX más nuevos que NO tienen DIP switches / jumper pins, p
 Se aplica a: Todos los módulos TX que tienen una Backpack (este método asume que el firmware de la Backpack ha sido flasheado en el pasado y es funcional).
 
 - Usando el script Lua de ExpressLRS, navega a `WiFi Connectivity` y selecciona `Enable Backpack WiFi`.
-- El script LUA mostrará brevemente `Sending`, y luego volverá al menú WiFi.
+- El script Lua mostrará brevemente `Sending`, y luego volverá al menú WiFi.
 - El Access Point WiFi de la Backpack (o Home WiFi, si lo habilitaste) se activará.
 
 !!! info "Home WiFi"
@@ -76,7 +76,7 @@ Se aplica a: Todos los módulos TX que tienen una Backpack (este método asume q
 - Asegúrate de haber completado los pasos en la sección de Configuración de arriba, luego haz clic en `Flash` en el ExpressLRS Configurator.
 - Espera a que el proceso se complete y deberías ver la notificación verde de `Success`.
 
-- Alternativamente, puedes construir el archivo de firmware, y luego arrastrarlo al WebUI. Para hacer esto, asegúrate de haber completado los pasos en la sección de Configuración de arriba, y luego haz clic en `Build` en el ExpressLRS Configurator.
+- Como alternativa, puedes compilar el archivo de firmware, y luego arrastrarlo al WebUI. Para hacer esto, asegúrate de haber completado los pasos en la sección de Configuración de arriba, y luego haz clic en `Build` en el ExpressLRS Configurator.
 - Coge el `firmware.bin.gz` construido (NO lo extraigas) y arrástralo y suéltalo en la sección File Upload de la página web. Si estás usando una Backpack basada en ESP32, el nombre de archivo puede ser `firmware.bin`. Arrástralo y suéltalo en la sección File Upload de la página web.
 - Haz clic en `Update`. Espera un poco (~10s) por el "Update Success! Rebooting...". El AP debería desaparecer y desconectarse automáticamente.
 
@@ -91,7 +91,7 @@ Para los módulos TX NamimnoRC de Primera Generación (sin OLED), tendrás que p
 
 <figure markdown>
 ![Wifi Backpack](../../assets/images/backpackwifi.png)
-<figcaption>Wifi Backpack</figcaption>
+<figcaption>Backpack WiFi</figcaption>
 </figure>
 
 Espera un poco (~10s) después de que el mensaje "Update Success! Rebooting..." aparezca antes de reiniciar el módulo. Tu TX Backpack debería estar ahora lista.
@@ -103,7 +103,7 @@ Se aplica a: Módulos TX ExpressLRS internos, p. ej. `RadioMaster Zorro TX Backp
 !!! info Información
     Este método es el resultado del esfuerzo colaborativo entre EdgeTX, RadioMaster, y ExpressLRS.
 
-- Con tu mando encendido, conecta un cable de datos USB al puerto de datos USB de la radio.
+- Con la radio encendida, conecta un cable de datos USB al puerto de datos USB de la radio.
 - Selecciona `USB Serial(Debug)` o `USB Serial(VCP)` en la ventana de opciones que aparece.
 
 <figure markdown>
@@ -117,7 +117,7 @@ Se aplica a: Módulos TX ExpressLRS internos, p. ej. `RadioMaster Zorro TX Backp
 - En el Configurator, selecciona la opción `EdgeTXPassthrough` bajo `Flashing Method`.
 - Asegúrate de haber completado los pasos en la sección de Configuración de arriba, luego haz clic en `Flash` en el ExpressLRS Configurator.
 - Espera a que el proceso se complete y deberías ver la notificación verde de `Success`.
-- Desenchufa el USB del mando y ¡estás listo!
+- Desenchufa el USB y ¡listo!
 
 ## ¿Cómo comprobar que has actualizado el firmware de la TX Backpack? {#how-to-check-you-have-updated-the-tx-backpack-firmware}
 

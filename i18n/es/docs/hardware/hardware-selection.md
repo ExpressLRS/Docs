@@ -5,7 +5,7 @@ description: ¿Qué hardware ExpressLRS (ELRS) comprar? ¿Cuál es la diferencia
 
 ![Banner de hardware](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/hardware.png)
 
-ExpressLRS está #bendecido con la ventaja de que hay muchas opciones de transmisores y receptores disponibles de una variedad de fabricantes. Esto suscita la pregunta "¿cuál es el mejor?". No hay una opción óptima de hardware, solo una que tiene las funciones que quieres por el precio que quieres pagar en el tamaño que lo quieres. ExpressLRS no recomienda una marca o modelo específico, pero proporciona la información para ayudarte a seleccionar el hardware ELRS adecuado para tus necesidades. La siguiente página enumerará fabricantes y funciones a tener en cuenta en su hardware.
+ExpressLRS tiene la suerte de contar con muchas opciones de transmisores y receptores disponibles de una gran variedad de fabricantes. Esto plantea la pregunta «¿cuál es el mejor?». No existe el hardware perfecto, solo el que reúne las funciones que quieres, al precio que quieres pagar y en el tamaño que necesitas. ExpressLRS no recomienda una marca o modelo específico, pero proporciona la información para ayudarte a seleccionar el hardware ELRS adecuado para tus necesidades. La siguiente página enumerará fabricantes y funciones a tener en cuenta en su hardware.
 
 !!! note Hardware soportado
     El equipo de ExpressLRS (ELRS) trabaja estrechamente con los fabricantes de hardware para revisar y probar dispositivos. Un target específico se añade al ELRS Configurator solo después de que este proceso de validación esté completo.
@@ -17,12 +17,12 @@ ExpressLRS está #bendecido con la ventaja de que hay muchas opciones de transmi
 ## Selección de receptores {#receiver-selection}
 Esta sección existe para enumerar algunas funciones comunes de los receptores y dará algunos ejemplos de receptores con estas funciones.
 
-Cada build es diferente, pero estas son las cosas recomendadas a buscar al seleccionar un receptor:
+Cada receptor es diferente, pero estas son las cosas recomendadas a buscar al seleccionar uno:
 
   * **Whoops / Toothpicks / Aeronaves ligeras:** El tamaño es probablemente la función más importante, siendo un receptor ligero y pequeño y una antena a bordo la mejor elección.
   * **Quads de carreras:** El tamaño es de nuevo lo más importante. Las antenas cerámicas podrían dañarse menos fácilmente, y el alcance reducido de esconderlas dentro del cuadro está bien debido al corto alcance de vuelo. Un dipolo externo de antena de 2.4GHz todavía es bastante fácil de montar y puede esconderse para una pequeña mejora sobre la cerámica, pero viene con una posibilidad de Choppage.
   * **Quads de freestyle:** El tamaño mínimo ya no es un problema, así que los receptores de tamaño Nano son la mejor apuesta aquí. Un LNA te va a dar mejor recepción detrás de obstáculos. Las antenas externas son una ventaja también, pero necesitas ponderar lo despejado que estará la antena versus que te la corten. La diversidad puede ser de gran beneficio en escenarios de alcance medio para evitar que los nulos de antena apunten hacia los transmisores y el carbono o el concreto bloqueen una antena.
-  * **Largo alcance:** Por seguro que necesitas un LNA, una antena externa, y un PA para extender el alcance de la telemetría. Esto no dice que estos sean requeridos para largo alcance; 5km es alcanzable en un receptor con antena cerámica sin LNA/PA a 250Hz/100mW con línea de visión despejada. La diversidad puede ser útil para quads de mayor alcance, para evitar que el carbono bloquee antenas o que los nulos de antena apunten hacia el transmisor en ciertas orientaciones de vuelo. Para aviones sin controlador de vuelo, los receptores PWM funcionarán genial. Para el alcance máximo absoluto, 900MHz puede hacer más, pero 2.4GHz todavía puede hacer 50+km.
+  * **Largo alcance:** Seguramente querrás un LNA, una antena externa y un PA para extender el alcance de la telemetría. Esto no significa que sean obligatorios para largo alcance; 5km es alcanzable en un receptor con antena cerámica sin LNA/PA a 250Hz/100mW con línea de visión despejada. La diversidad puede ser útil para quads de mayor alcance, para evitar que el carbono bloquee antenas o que los nulos de antena apunten hacia el transmisor en ciertas orientaciones de vuelo. Para aviones sin controlador de vuelo, los receptores PWM funcionarán genial. Para el alcance máximo absoluto, 900MHz puede hacer más, pero 2.4GHz todavía puede hacer 50+km.
 
 ??? info "Frecuencia"
 
@@ -45,7 +45,7 @@ Cada build es diferente, pero estas son las cosas recomendadas a buscar al selec
     Las antenas son por donde las ondas de radio van y vienen desde el receptor. ExpressLRS ofrece muchos tipos diferentes de antenas, siendo los dipolos y las antenas cerámicas (consulta [Antenas SMD](../hardware/smd-antenna.md)) los tipos más comunes de antenas de receptor. En términos de alcance: Antena cerámica < Mini Dipolo (estilo "Minimortal-T") < Dipolo con manga < Dipolo de media onda. Un diagrama de las antenas y sus tamaños para la banda de 2.4GHz se muestra abajo:
 
     <figure markdown>
-      ![antenna type](../assets/images/hw-selection/antennas.png)
+      ![tipo de antena](../assets/images/hw-selection/antennas.png)
     </figure>
 
     A menos que se indique lo contrario, la mayoría de los receptores tendrán un conector U.FL/IPEX que soporta antenas externas. Algunos receptores con antenas cerámicas son:
@@ -59,7 +59,7 @@ Cada build es diferente, pero estas son las cosas recomendadas a buscar al selec
     La diversidad mejora la recepción comparada con receptores estándar usando múltiples antenas. Un receptor estándar tiene una única antena, mientras que la diversidad de antenas usa dos antenas y un switch para enrutar la señal desde una u otra. La verdadera diversidad va un paso más allá usando dos chips de radio, cada uno conectado a una antena diferente, y eligiendo la de recepción más fuerte en cualquier momento dado. Esto proporciona un nivel de redundancia que es particularmente beneficioso para el vuelo donde los nulos de antena pueden apuntar hacia el piloto (p. ej. vuelo freestyle)
 
     <figure>
-      ![diversity](../assets/images/hw-selection/diversity.png)
+      ![diversidad](../assets/images/hw-selection/diversity.png)
     </figure>
 
     Algunos receptores con diversidad de antenas incluyen:
@@ -85,7 +85,7 @@ Cada build es diferente, pero estas son las cosas recomendadas a buscar al selec
 
 ??? info "PA/LNA"
 
-    Un Amplificador de Bajo Ruido (LNA) añade directamente a tu RSSI entrante. Las ganancias típicas están en el ballpark de +12dBm, lo que se observará en el RSSI como 12dBm más alto de lo que habría sido sin el LNA. Esto es porque el LNA amplifica la señal entrante que viene de la antena antes de ir al chip RF, lo cual aumenta la sensibilidad del receptor impulsando la señal entrante. Un LNA también incrementa el ruido la misma cantidad, así que el límite de sensibilidad probablemente será menor que el valor citado por el Lua.
+    Un Amplificador de Bajo Ruido (LNA) añade directamente a tu RSSI entrante. Las ganancias típicas rondan los +12dBm, que se reflejan en el RSSI como 12dBm más de lo que sería sin el LNA. Esto se debe a que el LNA amplifica la señal que llega de la antena antes de alcanzar el chip RF, lo que aumenta la sensibilidad del receptor. Un LNA también incrementa el ruido la misma cantidad, así que el límite de sensibilidad probablemente será menor que el valor citado por el Lua.
 
     Un Amplificador de Potencia (PA) incrementa la intensidad de la señal saliente y extiende el alcance de la telemetría de vuelta al TX. Sin un PA, la salida de potencia está limitada por la potencia máxima de salida del chip RF en sí (alrededor de +13dBm 20mW). Funciona de la misma manera que subir la potencia de salida en el módulo transmisor, sin embargo no es ajustable. La salida del receptor puede ejecutarse en niveles de potencia ajustables dados los necesita de alcance. La mayoría de los PAs son de 20dBm/100mW, lo que significa que la potencia de transmisión de la telemetría puede ajustarse a 10, 25, 50 o 100mW.
 
@@ -100,10 +100,10 @@ Cada build es diferente, pero estas son las cosas recomendadas a buscar al selec
 
 ??? info "Tamaño"
 
-    El mundo FPV se sacudió cuando ELRS lanzó receptores que eran la mitad del tamaño de los receptores de tamaño "nano", incluyendo la antena a bordo, y aún tenían kilómetros de alcance a 250Hz/100mW. Un receptor pequeño puede caber en lugares estrechos, pero recuerda que esconder la antena cerámica de un receptor diminuto profundamente dentro de un stack detrás del carbono reduce su rendimiento, que ya estaba comprometido por la eliminación de amplificadores para hacerlo tan pequeño. Los receptores ELRS más grandes recuperan estos amplificadores ofreciendo mejor recepción y alcance de telemetría al costo de tamaño y peso. Las clases de tamaño comunes se muestran abajo, pero hay otros receptores con tamaños ligeramente diferentes:
+    El mundo FPV se quedó boquiabierto cuando ELRS lanzó receptores de la mitad del tamaño de los «nano», con la antena incluida, que aún así lograban kilómetros de alcance a 250Hz/100mW. Un receptor pequeño puede caber en lugares estrechos, pero recuerda que esconder la antena cerámica de un receptor diminuto profundamente dentro de un stack detrás del carbono reduce su rendimiento, que ya estaba comprometido por la eliminación de amplificadores para hacerlo tan pequeño. Los receptores ELRS más grandes recuperan estos amplificadores ofreciendo mejor recepción y alcance de telemetría al costo de tamaño y peso. Las clases de tamaño comunes se muestran abajo, pero hay otros receptores con tamaños ligeramente diferentes:
 
     <figure>
-      ![receiver size](../assets/images/hw-selection/sizes.png)
+      ![tamaño del receptor](../assets/images/hw-selection/sizes.png)
     </figure>
 
     Receptores de tamaño PP (los más pequeños absolutos, alcance más bajo independientemente de las antenas):
@@ -115,7 +115,7 @@ Cada build es diferente, pero estas son las cosas recomendadas a buscar al selec
     Receptores de tamaño Nano (tamaño medio, pueden tener PA/LNA pero tienden a carecer de algunas funciones):
 
       * BetaFPV Nano
-      * iFlight RXes
+      * iFlight RX
       * Namimno Flash Diversity RX
       * Axisflying Thor RX
       * Namimno Flash RX
@@ -133,9 +133,9 @@ Todos tienen necesidades diferentes para un transmisor, pero las necesidades pri
 
 ??? info "Built-In Transmitters"
 
-    Ciertos fabricantes han hecho mandos con módulos ELRS integrados, lo cual ofrece una integración más estrecha con ELRS. Estos pueden actualizarse a través del mando así como generalmente sobre WiFi como es estándar.
+    Algunos fabricantes han hecho radios con módulos ELRS integrados, lo cual ofrece una integración más estrecha con ELRS. Estos pueden actualizarse a través de la radio así como generalmente sobre WiFi como es estándar.
 
-    Algunos mandos con ELRS integrado incluyen:
+    Algunas radios con ELRS integrado incluyen:
 
       * RadioMaster TX16S ELRS
       * RadioMaster Zorro ELRS
@@ -143,7 +143,7 @@ Todos tienen necesidades diferentes para un transmisor, pero las necesidades pri
       * Jumper T-Pro
       * Jumper T-Lite v2
 
-    Una excepción notable a esta lista es el iFlight Commando, el cual, incluyendo un TX construido dentro del mando, simplemente está cableado como un módulo externo, y colocado dentro de la carcasa. Sí soporta un módulo externo y notablemente tiene disponibles ambas opciones de 868/915MHz y 2.4GHz
+    Una excepción notable es el iFlight Commando: aunque lleva un TX construido dentro de la radio, simplemente está cableado como un módulo externo colocado dentro de la carcasa. Admite un módulo externo y, notablemente, ofrece ambas opciones de 868/915MHz y 2.4GHz
 
 ??? info "Frecuencia"
 
@@ -187,7 +187,7 @@ Todos tienen necesidades diferentes para un transmisor, pero las necesidades pri
 
 ??? info "Potencia"
 
-    La mayoría de los transmisores ELRS tienen un límite de potencia de 250mW o 500mW, pero si necesitas ir un poco más lejos, existen unos pocos módulos selectos de 1W (consulta la [ley del cuadrado inverso](https://en.wikipedia.org/wiki/Inverse-square_law) para información sobre por qué 1W no duplica el alcance sobre 500mW), Empacando ese golpe necesario para ir aún más lejos. Estos transmisores incluyen grandes disipadores de calor, ventiladores y a veces detección de temperatura para enfriar los componentes RF. Algunos de estos transmisores de 1W son:
+    La mayoría de los transmisores ELRS tienen un límite de potencia de 250mW o 500mW, pero si necesitas ir un poco más lejos, existen unos pocos módulos selectos de 1W (consulta la [ley del cuadrado inverso](https://en.wikipedia.org/wiki/Inverse-square_law) para información sobre por qué 1W no duplica el alcance sobre 500mW), Con esa fuerza extra para llegar aún más lejos. Estos transmisores incluyen grandes disipadores de calor, ventiladores y a veces detección de temperatura para enfriar los componentes RF. Algunos de estos transmisores de 1W son:
 
       * HappyModel ES24TX Pro
       * RadioMaster Ranger (Full Size, Micro and Nano all are 1W)
@@ -199,10 +199,10 @@ Todos tienen necesidades diferentes para un transmisor, pero las necesidades pri
 
 ??? info "Pantallas"
 
-    Algunos transmisores incluyen una pequeña pantalla que muestra información útil y se empareja con un pequeño joystick para cambiar ajustes rápidamente sobre la marcha. Esto puede ser útil cuando se empareja con mandos que ejecutan firmware que no soporta scripts lua. Los dos tipos principales de pantallas son TFT y OLED:
+    Algunos transmisores incluyen una pequeña pantalla que muestra información útil y se combina con un pequeño joystick para cambiar ajustes rápidamente sobre la marcha. Esto puede ser útil con radios que ejecutan un firmware que no admite scripts Lua. Los dos tipos principales de pantallas son TFT y OLED:
 
     <figure>
-      ![tx screens](../assets/images/hw-selection//screens.png)
+      ![pantallas TX](../assets/images/hw-selection//screens.png)
     </figure>
 
     El único transmisor con pantalla TFT en el mercado por el momento es el Axisflying Thor TX.
@@ -227,7 +227,7 @@ Todos tienen necesidades diferentes para un transmisor, pero las necesidades pri
 
 ??? info "Antenas"
 
-    Además de los transmisores integrados en el mando, todos los módulos TX ELRS soportan muchas antenas, así que esto sirve como guía de tipos de antenas y conectores.
+    Además de los transmisores integrados en la radio, todos los módulos TX ELRS soportan muchas antenas, así que esto sirve como guía de tipos de antenas y conectores.
 
     Los módulos TX ELRS tienen dos conectores, que son visualmente similares - SMA y RP-SMA
     <figure>
@@ -236,19 +236,19 @@ Todos tienen necesidades diferentes para un transmisor, pero las necesidades pri
 
     Estos conectores montan muchos tipos de antenas que tienen diferentes tipos de patrones de radiación. La primera figura representa los tipos de antenas comúnmente vendidos con transmisores:
     <figure>
-      ![TX antenna](../assets/images/hw-selection/antenna-tx.png)
+      ![Antena TX](../assets/images/hw-selection/antenna-tx.png)
     </figure>
 
     Las antenas más comúnmente vendidas además de dipolos simples son moxones y dipolos plegados, que visualmente se parecen, lo cual ayuda a distinguir los dos:
     <figure>
-      ![TX moxon vs dipole](../assets/images/hw-selection/mox-v-dipole-pcb.png)
+      ![Moxon TX vs dipolo](../assets/images/hw-selection/mox-v-dipole-pcb.png)
     </figure>
 
     Los patrones de radiación de un moxon y un dipolo plegado se representan abajo en vista isotrópica, lateral y superior
     <figure>
-      ![rad pattern folded dipole](../assets/images/hw-selection/mox-folded-radiation.png)
-      ![rad pattern folded lateral](../assets/images/hw-selection/mox-folded-lateral.png)
-      ![rad pattern folded top](../assets/images/hw-selection/mox-folded-top.png)
+      ![patrón de radiación dipolo plegado](../assets/images/hw-selection/mox-folded-radiation.png)
+      ![patrón de radiación lateral plegado](../assets/images/hw-selection/mox-folded-lateral.png)
+      ![patrón de radiación superior plegado](../assets/images/hw-selection/mox-folded-top.png)
     </figure>   
 
 

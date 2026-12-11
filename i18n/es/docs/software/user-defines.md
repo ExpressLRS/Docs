@@ -5,11 +5,11 @@ description: Los User Defines son flags de firmware similares a las Firmware Opt
 
 ![Banner de software](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
-Con más funciones siendo añadidas consistentemente, [`./src/user_defines.txt`](https://github.com/ExpressLRS/ExpressLRS/blob/master/src/user_defines.txt) se ha vuelto complicado 🤷‍♂️. ¡Así que lo vamos a desglosar! 🔨
+A medida que se añaden funciones de forma constante, [`./src/user_defines.txt`](https://github.com/ExpressLRS/ExpressLRS/blob/master/src/user_defines.txt) se ha vuelto complicado 🤷‍♂️. ¡Así que lo vamos a desglosar! 🔨
 
 !!! info
 
-    Esta es la lista completa de los User Defines actualmente soportados y te ayudará si pretendes compilar el firmware usando la [Toolchain](toolchain-install.md) o el modo manual en el ExpressLRS Configurator.
+    Esta es la lista completa de los User Defines soportados, y te servirá si planeas compilar el firmware usando la [Toolchain](toolchain-install.md) o el modo manual en el ExpressLRS Configurator.
 
 ## Introducción a los Defines {#defines-101}
 
@@ -24,7 +24,7 @@ MY_BINDING_PHRASE="default ExpressLRS binding phrase"
 !!! Important
     Este paso es simple pero **importante**. Tanto el TX como el RX NECESITAN tener la misma binding phrase o **ExpressLRS NO FUNCIONARÁ**. Cualquier persona que use la misma binding phrase que tú podrá controlar tu modelo, así que sé único. Establece algo memorable, y limítate a frases alfanuméricas conformes al alfabeto latino<sup>*</sup>.
 
-Los receptores flasheados con builds de firmware que no tienen binding phrases activadas admitirán y requerirán el método de vinculación tradicional. 📜 Para hardware ESP/ESP32, este valor también puede cambiarse a través del WebUI.
+Los receptores flasheados con compilaciones de firmware que no tienen Binding Phrases activadas requerirán el método de vinculación tradicional. 📜 Para hardware ESP/ESP32, este valor también puede cambiarse desde el WebUI.
 
 Esta función puede, pero no debe, usarse como función de model match (para bloquear un transmisor específico único a un receptor específico único). Para ese uso, la [opción Model Match](model-config-match.md#model-match).
 
@@ -45,14 +45,14 @@ Este es relativamente simple - activa el dominio regulatorio en el que te encuen
 ```
 TLM_REPORT_INTERVAL_MS=240LU
 ```
-El módulo TX envía la telemetría LinkStats a OpenTX con frecuencia para hacer saber al mando que la conexión sigue activa y reducir los avisos de "Telemetry Lost". Reducir este valor puede reducir avisos causados por errores del mando a tasas de baud más altas. Esto solo afecta la conexión del módulo TX al mando y no hace nada con la conexión de telemetría desde el receptor. El valor predeterminado es **240LU**. Al cambiar este valor, añade el sufijo **LU** a tu valor de milisegundos. Por ejemplo, para especificar una tasa de actualización de LinkStats de 100ms, tienes que introducirlo así: **100LU**.
+El módulo TX envía la telemetría LinkStats a OpenTX con frecuencia para que la radio sepa que la conexión sigue activa y reducir los avisos de "Telemetry Lost". Reducir este valor puede reducir los avisos causados por errores de la radio a tasas de baud más altas. Esto solo afecta la conexión del módulo TX a la radio y no tiene efecto en la conexión de telemetría desde el receptor. El valor predeterminado es **240LU**. Al cambiar este valor, añade el sufijo **LU** a tu valor de milisegundos. Por ejemplo, para especificar una tasa de actualización de LinkStats de 100ms, tienes que introducirlo así: **100LU**.
 
 ## Límite de potencia de salida {#output-power-limit}
 
 ````
 UNLOCK_HIGHER_POWER
 ````
-Por defecto, la potencia máxima del hardware está limitada a lo que puede emitir de forma segura sin enfriamiento extra. Algunos hardware soportan aumentar la potencia activando la opción siguiente. Consulta la página de [hardware soportado](../hardware/hardware-selection.md) para ver si esto está disponible y qué modificaciones de enfriamiento se pueden hacer. Al activar esto, estás arriesgando daños permanentes a tu hardware, a veces incluso cuando añades enfriamiento extra. Por ejemplo, los módulos R9M se quemarán sin enfriamiento.
+Por defecto, la potencia máxima del hardware está limitada a lo que puede emitir de forma segura sin enfriamiento extra. Algunos tipos de hardware permiten aumentar la potencia activando la opción siguiente. Consulta la página de [hardware soportado](../hardware/hardware-selection.md) para ver si esto está disponible y qué modificaciones de enfriamiento se pueden hacer. Al activar esto, estás arriesgando daños permanentes a tu hardware, a veces incluso cuando añades enfriamiento extra. Por ejemplo, los módulos R9M se quemarán sin enfriamiento.
 
 ## Opciones de rendimiento {#performance-options}
 
@@ -73,12 +73,12 @@ Para dispositivos TX con ventiladores, FAN_MIN_RUNTIME mantiene el ventilador fu
 ```
 UART_INVERTED
 ```
-Esto **solo funciona** con TXes basados en `ESP32` (no funcionará con módulos sin inversión/no-inversión integrada), pero habilita la compatibilidad con radios que emiten CRSF invertido, como la FrSky QX7, TBS Tango 2, RadioMaster TX16S. Querrás mantener esto activado en la mayoría de los casos. Si tu radio es una T8SG V2 o usas firmware Deviation, apaga esta configuración.
+Esto **solo funciona** con TX basados en `ESP32` (no funcionará con módulos sin inversión/no-inversión integrada), pero habilita la compatibilidad con radios que emiten CRSF invertido, como la FrSky QX7, TBS Tango 2, RadioMaster TX16S. Querrás mantener esto activado en la mayoría de los casos. Si tu radio es una T8SG V2 o usas firmware Deviation, apaga esta configuración.
 
 ```
 RCVR_INVERT_TX
 ```
-Esto **solo funciona** con RXes basados en `ESP8266/ESP8285`. Invierte el pin TX en el código del receptor para permitir que se use un pin RX invertido en el controlador de vuelo (usualmente etiquetado como entrada SBUS o RXI). Salida CRSF invertida. El pin RX (telemetría) no se ve afectado. Update via_BetaflightPassthrough no funcionará, solo via_Wifi. Ten en cuenta que solo porque esta descripción incluye la palabra SBUS, no significa que el RX emitirá SBUS. Sigue siendo protocolo CRSF, solo invertido, así que CRSF debería seguir siendo el protocolo de receptor seleccionado en el software del controlador de vuelo.
+Esto **solo funciona** con RX basados en `ESP8266/ESP8285`. Invierte el pin TX en el código del receptor para permitir que se use un pin RX invertido en el controlador de vuelo (usualmente etiquetado como entrada SBUS o RXI). Salida CRSF invertida. El pin RX (telemetría) no se ve afectado. Update via_BetaflightPassthrough no funcionará, solo via_Wifi. Ten en cuenta que solo porque esta descripción incluye la palabra SBUS, no significa que el RX emitirá SBUS. Sigue siendo protocolo CRSF, solo invertido, así que CRSF debería seguir siendo el protocolo de receptor seleccionado en el software del controlador de vuelo.
 
 ```
 RCVR_UART_BAUD=420000
@@ -113,13 +113,13 @@ JUST_BEEP_ONCE
 MY_STARTUP_MELODY="<music string>|<bpm>|<semitone offset>" -or-
 MY_STARTUP_MELODY="<rtttl string>"
 ```
-Para TXes como el R9M, esto establece si el TX solo pita una vez **versus** reproducir una canción de inicio. Actualmente, está configurado para reproducir la canción de inicio 🎼, pero si no lo prefieres, descomenta esto para apagarlo. ✖️
+Para TX como el R9M, esto establece si el TX pita una sola vez **en lugar de** reproducir una canción de inicio. Actualmente, está configurado para reproducir la canción de inicio 🎼, pero si no lo prefieres, descomenta esto para apagarlo. ✖️
 
 Para todas tus necesidades de personalización, usa `DMY_STARTUP_MELODY` para definir tu propia canción de inicio usando la sintaxis BLHeli32 o RTTTL. Para BLHeli32, los parámetros `music string` y `bpm` son requeridos, mientras que `semitone offset` es opcional para transponer toda la melodía arriba o abajo por la cantidad de semitonos definida.
 
 Por ejemplo, las melodías BLHeli32 están disponibles en [el canal de youtube de Rox Wolf](https://www.youtube.com/playlist?list=PL_O0XT_1mZinetucKyuBUvkju8P7DEg-v), aunque puede que se requiera algo de experimentación. :musical_note: Para escribir tu propia melodía, **[esto (Sheet Music 101)](https://github.com/nseidle/AxelF_DoorBell/wiki/How-to-convert-sheet-music-into-an-Arduino-Sketch)** y **[esto (BLHeli Piano)](https://dra6n.github.io/blhelikeyboard.github.io/)** son recursos útiles.
 
-El proceso de compilación también admite cadenas de timbre formateadas RTTTL. Las melodías RTTTL están delimitadas por dos puntos `:` y empiezan con una descripción, versus el estilo BLHeli con tuberías `|`. p. ej. `Mario:d=4,o=5,b=100:32p,16e6,16e6,16p,16e6,16p,16c6,16e6,16p,16g6,8p,16p,16g`
+El proceso de compilación también admite cadenas de timbre formateadas RTTTL. Las melodías RTTTL están delimitadas por dos puntos `:` y empiezan con una descripción, a diferencia del estilo BLHeli que usa `|`. p. ej. `Mario:d=4,o=5,b=100:32p,16e6,16e6,16p,16e6,16p,16c6,16e6,16p,16g6,8p,16p,16g`
 
 ```
 DISABLE_STARTUP_BEEP
@@ -134,7 +134,7 @@ Desactiva todos los pitidos del zumbador del TX en cualquier estado
 ```
 USE_TX_BACKPACK
 ```
-Habilita el código para hablar con una [backpack ESP8266](https://github.com/ExpressLRS/Backpack) conectada en el módulo TX, y los parámetros Lua asociados. El target del dispositivo debería habilitar esto automáticamente para dispositivos que vienen con esto integrado, pero se puede añadir a cualquier dispositivo. La backpack TX permite la integración inalámbrica con módulos VRX y el espejado de telemetría planificado sobre WiFi.
+Habilita el código para comunicarse con una [backpack ESP8266](https://github.com/ExpressLRS/Backpack) conectada al módulo TX, y los parámetros Lua asociados. El target del dispositivo debería habilitar esto automáticamente para dispositivos que vienen con esto integrado, pero se puede añadir a cualquier dispositivo. La backpack TX permite la integración inalámbrica con módulos VRX y el espejado de telemetría planificado sobre WiFi.
 
 ## Opciones de debug {#debug-options}
 

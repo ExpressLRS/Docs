@@ -8,7 +8,7 @@ description: Asignación de ancho de banda del modo de ráfaga de telemetría a 
 
 Telemetry Burst describe la asignación de paquetes de telemetría en ExpressLRS añadida en [#472](https://github.com/ExpressLRS/ExpressLRS/pull/472). Hay dos tipos de paquetes, LINK y DATA. LINK son las estadísticas de enlace estándar y está siempre disponible, y DATA es "Advanced Telemetry" que es la telemetría que viene del flight controller y comparte ancho de banda con las transferencias MSP. El modo burst intenta mantener una tasa mínima de paquetes LINK y usar el resto de los slots de telemetría disponibles para DATA.
 
-La tasa LINK elegida fue una cada 512ms, aproximadamente 2 por segundo pero ligeramente más alta para permitir que más tasas tengan un paquete burst adicional en ratios más bajos.
+El ratio LINK elegido daba un paquete cada 512ms, unos 2 por segundo, pero ligeramente más frecuente para permitir que más tasas tengan un paquete burst adicional en los ratios inferiores.
 
 | Air Rate | Telem Ratio | Telem Interval (ms) | Paquetes/segundo | Conteo de burst | Ancho de banda (sin burst) | Ancho de banda (burst)
 |---|---|---|---|--|---|---|

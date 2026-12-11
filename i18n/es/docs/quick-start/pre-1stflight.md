@@ -5,13 +5,13 @@ description: ¿Qué es el Bench Test? ¿Cómo configurar Aux1 para el Arming? ¿
 
 ![Banner de configuración](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/quick-start.png)
 
-Antes de tu primer vuelo con ExpressLRS, puede que quieras hacer algunos ajustes en tu configuración para asegurarte una experiencia ExpressLRS divertida y sin problemas.
+Antes de tu primer vuelo con ExpressLRS, puede que quieras hacer algunos ajustes en tu configuración para disfrutar de una experiencia ExpressLRS agradable y sin contratiempos.
 
 ## Modos {#modes}
 
 De forma predeterminada, ExpressLRS usa bits limitados para los switches AUX (1 bit para AUX1, y 3-4 bits para los otros canales AUX), lo que da como resultado resoluciones muy gruesas de hasta 8 o 16 posiciones para Betaflight/INAV en los canales AUX. En la mayoría de los casos, es suficiente (especialmente en un multirrotor), pero si necesitas una resolución más fina, activar la opción de Switch Mode **Wide** expande la resolución de AUX2-AUX8 hasta 128 posiciones. Para más información, lee la [página de modos de switch](../software/switch-config.md).
 
-Una cosa importante tener en cuenta es que Aux1 debería usarse como tu switch de Arming, con LOW (~1000us) como `disarmed` y HIGH (~2000us) como `armed`. AUX1 es el switch de baja latencia, enviado con cada paquete, y solo admite funcionamiento encendido/apagado (2 posiciones). ExpressLRS usa AUX1 para determinar si tu modelo está armado, y esta es la manera más fiable de poder decirle a tu modelo que se desarma. Si tu switch de arm está en otro canal aux, pueden pasar varios paquetes antes de que ese switch se transmita, y no hay garantía de que el receptor reciba ese paquete.
+Una cosa importante que tener en cuenta es que Aux1 debería usarse como tu switch de Arming, con LOW (~1000us) como `disarmed` y HIGH (~2000us) como `armed`. AUX1 es el switch de baja latencia, enviado con cada paquete, y solo admite funcionamiento encendido/apagado (2 posiciones). ExpressLRS usa AUX1 para determinar si tu modelo está armado, y esta es la manera más fiable de poder decirle a tu modelo que se desarma. Si tu switch de arm está en otro canal aux, pueden pasar varios paquetes antes de que ese switch se transmita, y no hay garantía de que el receptor reciba ese paquete.
 
 !!! warning "ADVERTENCIA" 
     Asegúrate de que tu **modo ARM está en el canal AUX1, y el estado armado está establecido en ~2000.**
@@ -25,11 +25,11 @@ Una cosa importante tener en cuenta es que Aux1 debería usarse como tu switch d
 Para que RSSI y Link Quality se muestren en el OSD, establece **RSSI Channel** y **RSSI_ADC** ambos en {==Disabled==}. Ambas configuraciones se encuentran en la pestaña Receiver.
 
 <figure markdown>
-![Conf Tab](../assets/images/ConfigurationTab.png)
+![Pestaña Conf](../assets/images/ConfigurationTab.png)
 </figure>
 
 <figure markdown>
-![INAV Config](../assets/images/FC-rxconfig-INAV.png)
+![Configuración de INAV](../assets/images/FC-rxconfig-INAV.png)
 </figure>
 
 En la pestaña OSD, usa los elementos **Link Quality** y **RSSI dBm value** (no "RSSI Value"). INAV lo ha puesto en la sección `CRSF RX Statistics`.
@@ -51,8 +51,8 @@ Más información sobre las métricas de señal se puede encontrar en este gran 
 ## Prueba de banco {#bench-test}
 
 <figure markdown>
-![ExpressLRS Bench Test](../assets/images/BenchTest.jpg)
-<figcaption>Bench Test de ExpressLRS</figcaption>
+![Prueba en mesa de ExpressLRS](../assets/images/BenchTest.jpg)
+<figcaption>Prueba en mesa de ExpressLRS</figcaption>
 </figure>
 
 Arriba se muestra un Bench Test para determinar si estás recibiendo una buena señal de tu radio. Esto pretende darte información sobre si deberías revisar tus antenas (particularmente el Super 8 del R9) o si tienes buen hardware en general. 
@@ -63,24 +63,24 @@ Arriba se muestra un Bench Test para determinar si estás recibiendo una buena s
 
 En el hardware de 900MHz, un valor de -20dBm o algo así es una buena indicación de que tu hardware funciona correctamente. En el hardware de 2.4GHz, alrededor de -40dBm hasta -25dBm debería estar bien. Si estás recibiendo números más bajos que estos (más cerca de 0 es más alto y mejor), esto son algunas cosas que podrías revisar:
 
-- La antena del módulo ExpressLRS podría estar suelta. En algunas carcasas de módulo impresas en 3D, la impresión puede ser demasiado gruesa en la parte donde se conectaría el extremo RP-SMA/SMA del pigtail; si es así, aprieta la tuerca del RP-SMA/SMA para dar a la antena algo más de espacio para apretarse.
+- La antena del módulo ExpressLRS podría estar suelta. En algunas carcasas de módulo impresas en 3D, la impresión puede ser demasiado gruesa en la parte donde se conectaría el extremo RP-SMA/SMA del pigtail; si es así, aprieta la tuerca del RP-SMA/SMA para dejar a la antena algo más de espacio.
 - El pigtail de la antena puede estar dañado o no estar conectado correctamente a la placa base del módulo.
 - En receptores que usan antenas SMD, espera valores más bajos que los equipados con antenas de cable. Si el receptor con la antena SMD tiene termorretráctil, está encerrado en una cubierta de whoop, rodeado de piezas de carbono o enterrado dentro de un avión/ala fija, espera algo más de atenuación de la señal.
-- La antena Super 8 de FrSky, con la que venían la mayoría de los R9M, es famosa por ser defectuosa o degradarse con solo unas semanas de uso. Reemplázala o, como solución temporal, suelda alrededor de toda la unión donde se encuentran el apantallamiento del coax y el RP-SMA. Otro punto de fallo es la conexión del coax a los elementos activos en sí. Parecería estar bien, pero debido al torsionado de la antena, la conexión podría cortarse.
+- La antena Super 8 de FrSky, con la que venían la mayoría de los R9M, es famosa por ser defectuosa o degradarse con solo unas semanas de uso. Reemplázala o, como solución temporal, suelda alrededor de toda la unión donde la malla del coax se encuentra con el RP-SMA. Otro punto de fallo es la conexión del coax a los elementos activos en sí. Parecería estar bien, pero debido al torsionado de la antena, la conexión podría cortarse.
 
 <figure markdown>
-![NotSuper8](../assets/images/super8notsuper.jpg)
+![No es Super8](../assets/images/super8notsuper.jpg)
 </figure>
 
 <figure markdown>
-![NotSuper8 for sure](../assets/images/super8notsuper2.jpg)
+![No es Super8, en serio](../assets/images/super8notsuper2.jpg)
 <figcaption>Puntos de fallo comunes de la antena Super8</figcaption>
 </figure>
 
 - Comprueba que no falten componentes en tus receptores, como el filtro RF (se puede encontrar cerca de la antena o del UFL). Comprueba también que la antena SMD no esté rota o dañada y que esté soldada correctamente.
 
 <figure markdown>
-![missing filter](../assets/images/missingfilter.png)
+![filtro faltante](../assets/images/missingfilter.png)
 </figure>
 
 - La mayoría de los módulos DIY requieren mover la resistencia de 0 ohmios del E28 desde el lado de la antena PCB hacia el lado del UFL. Un puente de soldadura también funcionará perfectamente, pero asegúrate de que está en los pads correctos.
@@ -153,29 +153,29 @@ Los primeros valores (incluyendo RSSI y link quality) deberían actualizarse sie
 Debería verse así (y si no se ve así, hay algo mal en tu configuración):
 
 <figure markdown>
-![Link data update speed](https://github.com/ExpressLRS/ExpressLRS-Hardware/raw/master/img/wiki-from-discord/link.gif)
+![Velocidad de actualización de datos de enlace](https://github.com/ExpressLRS/ExpressLRS-Hardware/raw/master/img/wiki-from-discord/link.gif)
 </figure>
 
 Los valores restantes se actualizan a una tasa diferente (dependiendo de la tasa de refresco y el ratio de telemetría). Así que si usas 50 Hz y 1:64 ocurrirá lentamente, y la actualización toma varios segundos para cada sensor:
 
 <figure markdown>
-![Slow update rate](https://github.com/ExpressLRS/ExpressLRS-Hardware/raw/master/img/wiki-from-discord/slow.gif)
+![Tasa de actualización lenta](https://github.com/ExpressLRS/ExpressLRS-Hardware/raw/master/img/wiki-from-discord/slow.gif)
 </figure>
 
 Si usas 200Hz y ratio Tlm 1:2, los asteriscos ni siquiera parpadearán porque la actualización ocurre tan rápido:
 
 <figure markdown>
-![Fast update rate](https://github.com/ExpressLRS/ExpressLRS-Hardware/raw/master/img/wiki-from-discord/fast.gif)
+![Tasa de actualización rápida](https://github.com/ExpressLRS/ExpressLRS-Hardware/raw/master/img/wiki-from-discord/fast.gif)
 </figure>
 
 ## MSP {#msp}
 
-Para configurar Betaflight desde tu transmisor es posible usar los scripts lua de Betaflight. Si tienes problemas, asegúrate de estar ejecutando el [Betaflight nightly lua](https://github.com/betaflight/betaflight-tx-lua-scripts-nightlies/releases) más reciente. 
-Esto requiere que la función de telemetría esté activada para el RX+TX. Si la página de telemetría de tu radio no muestra actualizaciones regulares de todos los sensores, el script LUA no funcionará.
+Para configurar Betaflight desde tu transmisor es posible usar los scripts Lua de Betaflight. Si tienes problemas, asegúrate de estar ejecutando el [Betaflight nightly lua](https://github.com/betaflight/betaflight-tx-lua-scripts-nightlies/releases) más reciente. 
+Esto requiere que la función de telemetría esté activada para el RX+TX. Si la página de telemetría de tu radio no muestra actualizaciones regulares de todos los sensores, el script Lua no funcionará.
 
 Para obtener una UI receptiva, configura ExpressLRS para una transferencia de datos rápida. Usa algo como `200Hz/500Hz` con ratio Tlm `1:2` y un baud rate serie de al menos `400000`. La descarga inicial de las tablas de VTX sí toma algo de tiempo, pero después se almacena en caché. 
 
-Si recibes un mensaje "retrying" al guardar cambios, significa que el script Lua no recibió una respuesta lo suficientemente rápido. Pero el cambio normalmente aun se aplica, así que intenta recargar la página para comprobar si el cambio se guardó. Con los ajustes recomendados esto no ocurre, pero con ajustes más lentos, podría ocurrir.
+Si recibes un mensaje "retrying" al guardar cambios, significa que el script Lua no recibió una respuesta lo suficientemente rápida. Pero el cambio normalmente aún se aplica, así que intenta recargar la página para comprobar si se guardó. Con los ajustes recomendados esto no ocurre, pero con ajustes más lentos, podría ocurrir.
 
 ## MAVLINK {#mavlink}
 

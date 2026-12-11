@@ -24,7 +24,7 @@ Aun así, se recomienda actualizar tu equipo a la última versión de firmware p
                 - Si tienes que conectar una LiPo para encender tu receptor:
 
                     - asegúrate de haber comprobado ya el cableado del paso anterior.
-                    - asegúrate de tener algo de flujo de aire soplando sobre tu Video Transmitter (VTX). También puedes desconectarlo temporalmente del controlador de vuelo.
+                    - asegúrate de que circule aire sobre tu VTX (emisor de vídeo). También puedes desconectarlo temporalmente del controlador de vuelo.
 
                 - Si ya está alimentado y conectado, o sincronizado con un módulo TX, apaga primero la radio y el módulo TX y luego reinicia el receptor (apágalo y vuelve a encenderlo).
 
@@ -69,7 +69,7 @@ Aun así, se recomienda actualizar tu equipo a la última versión de firmware p
     2. Busca el punto de acceso `ExpressLRS RX`.
         ![WiFi Hotspot]{ align=right }
 
-        - Si tu receptor se flasheó previamente con el SSID y la contraseña de tu WiFi de casa, y puede conectarse a esa red WiFi, el punto de acceso no aparecerá.
+        - Si tu receptor se flasheó previamente con el SSID y la contraseña de tu red WiFi doméstica, y puede conectarse a esa red, el punto de acceso no aparecerá.
         - `expresslrs` es la contraseña de este punto de acceso.
 
         ??? question "¿Dónde está el punto de acceso? (haz clic/toca para expandir)"
@@ -87,7 +87,7 @@ Aun así, se recomienda actualizar tu equipo a la última versión de firmware p
 
                 Recomendamos desconectarte de la red primero o probar con otro dispositivo, p. ej. un smartphone o una tablet.
         
-        - http://elrs_rx.local - Si estableciste previamente el SSID y la contraseña de tu WiFi de casa en el receptor al flashearlo.
+        - http://elrs_rx.local - Si estableciste previamente el SSID y la contraseña de tu red WiFi doméstica en el receptor al flashearlo.
 
             !!! Note
                 Si tu navegador no puede resolver esta dirección, lo más probable es que MDNS no esté configurado o no funcione en tu ordenador o red.

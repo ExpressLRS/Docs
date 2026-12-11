@@ -33,7 +33,7 @@ Esta es relativamente simple: activa el dominio regulatorio en el que te encuent
 
 ## Binding Phrase {#binding-phrase}
 
-Introducir una binding phrase te permite saltarte el paso de binding con tus receptores: querrás tenerlo configurado. Cualquier transmisor que use la misma binding phrase se conectará a cualquier receptor con la misma binding phrase, así que sé original. Limítate a frases alfanuméricas conforme al alfabeto latino. Los receptores flasheados con compilaciones de firmware que no tengan la binding phrase activada requerirán binding con el [método de binding](binding.md) tradicional.
+Introducir una binding phrase te permite saltarte el paso de binding con tus receptores: querrás tenerla bien configurada. Cualquier transmisor que use la misma binding phrase se conectará a cualquier receptor con la misma binding phrase, así que sé original. Limítate a frases alfanuméricas conforme al alfabeto latino. Los receptores flasheados con compilaciones de firmware que no tengan la binding phrase activada requerirán binding con el [método de binding](binding.md) tradicional.
 
 ## Opciones de red {#network-options}
 
@@ -48,7 +48,7 @@ Configúralas para que el modo «WiFi Update» intente conectarse a una red WiFi
 ```
 UNLOCK_HIGHER_POWER 
 ```
-Permite una potencia de salida superior en dispositivos que la admiten, aunque puede fundirse intentándola dar. No la actives sin actualizar antes tu sistema de refrigeración o sin verificar que el dispositivo no se sobrecalienta al funcionar con la potencia elegida.
+Permite una potencia de salida superior en dispositivos que la admiten, aunque podría fundirse por intentarlo. No la actives sin actualizar antes tu sistema de refrigeración o sin verificar que el dispositivo no se sobrecalienta al funcionar con la potencia elegida.
 
 ```
 UART_INVERTED

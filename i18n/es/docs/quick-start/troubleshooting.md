@@ -67,13 +67,13 @@ description: ¿Atascado con tu configuración de ExpressLRS? ¡Déjanos ayudarte
 ### <span class="custom-heading" data-id="7">Estoy recibiendo Telemetry Lost/Recovered y está siendo molesto</span> {#i-am-getting-telemetry-lostrecovered-and-is-getting-annoying}
 
 ??? Note "Estoy recibiendo Telemetry Lost/Recovered y está siendo molesto"
-    Hay un puñado de razones por las que esto está ocurriendo, y si tienes una radio más nueva, no debería ocurrir en absoluto a menos que estés volando muy lejos usando un receptor sin amplificador para su señal de telemetría (p. ej. los receptores EP).
+    Hay varias razones por las que esto puede ocurrir, y si tienes una radio más nueva, no debería ocurrir en absoluto a menos que estés volando muy lejos usando un receptor sin amplificador para su señal de telemetría (p. ej. los receptores EP).
 
     - Estás en una X9D(+) o una QX7 con chips inversores deficientes. Consulta [esta página](../hardware/x9d-troubleshooting.md) sobre cómo solventarlo.
     - Estás en una versión inicial del Happymodel Slim Pro. Consulta [esta publicación de FB](https://www.facebook.com/groups/636441730280366/permalink/835603713697499/) para la solución del fabricante.
     - Estás usando un R9M ACCST de 2018, mientras también usas una radio con Baud rate de 400k o superior. Tendrás que bajar el Baud rate de tu radio a 115200 (QX7) o hacer el mod de la resistencia en el módulo como se describe [aquí](../hardware/inverter-mod.md).
     - Tu módulo se está aflojando dentro de su carcasa, más común en los primeros lotes del Happymodel ES24TX (carcasa impresa en 3D blanca; aunque la negra es solo marginalmente mejor al tener 4 puntos de tornillo en lugar de 2). O tienes que imprimir tu carcasa (busca "expresslrs" en Thingiverse) o encontrar una manera de apretar o ajustar la carcasa con la placa del módulo.
-    - Comprueba el pin y la conexión S.Port en tu módulo y en el compartimento del módulo, y asegúrate de que tienen una conexión física sólida. En los módulos DIY, particularmente el módulo de tamaño completo, el agujero/vía redondo para el pin plano del conector Molex podría no estar consiguiendo una buena conexión debido a una soldadura fría, o solder insuficiente.
+    - Comprueba el pin y la conexión S.Port en tu módulo y en la bahía del módulo, y asegúrate de que tienen una conexión física sólida. En los módulos DIY, particularmente el módulo de tamaño completo, el agujero/vía redondo para el pin plano del conector Molex podría no estar consiguiendo una buena conexión debido a una soldadura fría, o solder insuficiente.
 
 
 ### <span class="custom-heading" data-id="8">Necesito enchufar mi FC una segunda/tercera vez antes de conseguir una vinculación. El LED del receptor está pálido cuando lo enciendo</span> {#i-need-to-plug-my-fc-a-secondthird-time-before-i-get-a-bind-the-led-on-the-receiver-is-dim-when-i-power-it-up}
@@ -162,7 +162,7 @@ description: ¿Atascado con tu configuración de ExpressLRS? ¡Déjanos ayudarte
 ??? Note "No CLI Disponible"
     Este mensaje se puede ver en el log del ExpressLRS Configurator mientras usas el método Passthrough y puede ser causado por un puerto Com ocupado. Asegúrate de que cualquier otra app de Configurator esté cerrada y desenchufa y vuelve a enchufar tu FC al USB. Puede que también quieras usar un puerto USB o cable diferente.
 
-    Esto también podría significar que el FC no puede ser detectado por el script. Esto también podría deberse a que el FC está en modo DFU, lo cual, para el flasheo mediante passthrough, no es necesario.
+    Esto también podría significar que el script no detecta el FC. Otro motivo podría ser que el FC esté en modo DFU, lo cual no es necesario para el flasheo mediante passthrough.
 
     Hay algunas apps ejecutándose en segundo plano que podrían causar esto. Una de ellas es Cura Slicer. Si hay tales apps, ciérralas primero antes de intentar otro "Build and Flash". 
 
@@ -184,7 +184,7 @@ description: ¿Atascado con tu configuración de ExpressLRS? ¡Déjanos ayudarte
 ??? Note "Error al conectar con ESP8266: Se agotó el tiempo de espera esperando la cabecera del paquete."
     Esto puede deberse a varias cosas:
 
-    - El receptor está cableado incorrectamente. Comprueba si los cables RX y TX no están intercambiados y conecta RX a RX y TX a TX en el FC. Vuelve a la guía de cableado del receptor [aquí](receivers/wiring-up.md).
+    - El receptor está cableado incorrectamente. Comprueba que los cables RX y TX no estén intercambiados y conecta RX con RX y TX con TX en el FC. Vuelve a la guía de cableado del receptor [aquí](receivers/wiring-up.md).
     - Los pads "boot" del receptor no están puenteados (o el botón no se pulsó y mantuvo durante el encendido) para el flasheo mediante passthrough. Esto es requerido para el flasheo mediante Passthrough si el receptor viene recién del paquete y tiene una versión de firmware anterior a 1.0.0-RC6.
     - El UART del receptor lo está poniendo en modo Bootloader y está interfiriendo con el flasheo mediante passthrough. Muévelo a otro UART.
 
@@ -197,7 +197,7 @@ description: ¿Atascado con tu configuración de ExpressLRS? ¡Déjanos ayudarte
 ??? Note "Actualicé vía WiFi pero ahora el receptor no funciona y tiene el LED FIJO"
     Esto es una señal de que el flasheo WiFi no se completó correctamente debido a un reinicio de alimentación prematuro. Para arreglar esto, tendrás que puentear los pads de boot (consulta [aquí](receivers/wiring-up.md)) y reflashear usando el método Passthrough (opción **Telemetry** en Betaflight/iNav en `OFF`. ¡Esto es importante!) o usando un adaptador FTDI.
 
-    Este video muestra los pasos, aunque usando un entorno de desarrollo VSCode, pero el ExpressLRS Configurator funcionará perfectamente. 
+    Este vídeo muestra los pasos, aunque usando un entorno de desarrollo VSCode, pero el ExpressLRS Configurator funcionará perfectamente. 
 
     <iframe width="560" height="315" src="https://www.youtube.com/embed/SShMaLnqZr8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 

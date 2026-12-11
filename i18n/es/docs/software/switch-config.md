@@ -69,7 +69,7 @@ Esta tabla resume los modos de configuración de switch, las posiciones y resolu
 ## Descripción detallada de los modos de configuración de switch {#detailed-description-of-switch-configuration-modes}
 
 !!! note
-    El modo de configuración de switch solo se puede cambiar cuando un receptor no está conectado al transmisor y cuando el transmisor no está armado. El modo se cambia usando la Configuración LUA en EdgeTX / OpenTX o usando botones, joystick, pantalla, etc. en el propio transmisor. 
+    El modo de configuración de switch solo se puede cambiar cuando un receptor no está conectado al transmisor y cuando el transmisor no está armado. El modo se cambia mediante la configuración Lua en EdgeTX / OpenTX o con botones, joystick, pantalla, etc. del propio transmisor. 
 
 ExpressLRS tiene algunas opciones sobre cómo se transmiten los switches; Hybrid, Wide, Full Res 8ch, Full Res 16ch Rate/2, Full Res 12ch Mixed.
 
@@ -83,7 +83,7 @@ Las entradas de palanca (Chan 1-4) se envían con cada paquete a la resolución 
 ![Rango normal](../assets/images/channelrange-normal.png)
 </figure>
 
-El primer switch (Chan 5 / AUX 1) se envía con cada paquete. **PON TU ARM EN ESTE CANAL / AUX 1**. Se usa para activar salvaguardas y ajustes de rendimiento en el software y el hardware. Consulta las FAQ abajo. Este switch es de 1-bit / 2 posiciones y está mapeado a un PWM de **~1000us para desarmado y ~2000us para armado**.
+El primer switch (Chan 5 / AUX 1) se envía con cada paquete. **PON TU SWITCH DE ARMEMENT EN ESTE CANAL / AUX 1**. Se usa para activar salvaguardas y ajustes de rendimiento en el software y el hardware. Consulta las FAQ abajo. Este switch es de 1-bit / 2 posiciones y está mapeado a un PWM de **~1000us para desarmado y ~2000us para armado**.
 
 Para los 7 switches restantes (Chan 6 hasta 12 / AUX 2 hasta AUX 8), solo un switch se envía con cada paquete y se rota en cada paquete (Round Robin).
 
@@ -112,7 +112,7 @@ Si usas ArduPilot en modo **Wide**, verás que las salidas de canal no se alinea
 
 ### Modos de configuración de switch de resolución completa :new: {#full-resolution-switch-configuration-modes}
 
-Estos modos de switch vienen en tres sabores según el número de canales de salida que desees, y solo están disponibles en tasas de paquetes de 100Hz Full y 333Hz Full.
+Estos modos de switch existen en tres variantes según el número de canales de salida que desees, y solo están disponibles en tasas de paquetes de 100Hz Full y 333Hz Full.
 
 === "Version 4.0 Changes"
     1. **8ch** - Los canales 1 al 8 se envían de 10-bit, a la Tasa de Paquetes seleccionada.
@@ -142,7 +142,7 @@ Todos estos 10-bit o 1024 posiciones están mapeados a PWM de 885us a 2115us (1 
 
     **SAFETY**
 
-    Tu transmisor y receptor se comportan de forma diferente cuando están "armados" y cuando están "desarmados". Cuando está desarmado, el transmisor y el receptor son libres de ajustar su comunicación para hacer que LUA y otras operaciones de configuración sean más responsivas. Cuando está "desarmado", todo parecerá estar funcionando adecuadamente pero ninguna de las salvaguardas estará en su lugar y el rendimiento no será lo que esperas. 
+    Tu transmisor y receptor se comportan de forma diferente cuando están "armados" y cuando están "desarmados". Cuando está desarmado, el transmisor y el receptor son libres de ajustar su comunicación para hacer que Lua y otras operaciones de configuración sean más responsivas. Cuando está "desarmado", todo parecerá estar funcionando adecuadamente pero ninguna de las salvaguardas estará en su lugar y el rendimiento no será lo que esperas. 
 
     !!! warning inline end "Sin salvaguardas"
         Sin estas salvaguardas, estas acciones pueden interrumpir la transmisión OTA causando desconexiones y finalmente failsafe.
@@ -172,7 +172,7 @@ Todos estos 10-bit o 1024 posiciones están mapeados a PWM de 885us a 2115us (1 
 ??? Note "¿Por qué sigues diciendo "*pon el arm en AUX1*"?"
     Por razones de seguridad y rendimiento.
 
-    AUX1 se envía con cada paquete que sale, esta es la manera más fiable de poder decirle a tu modelo que se desarme. Si tu switch de arm está en otro canal aux, pueden pasar varios paquetes antes de que ese switch se transmita, y no hay garantía de que el RX reciba realmente ese paquete. Hay una probabilidad no trivial de que tu modelo **pueda no desarmarse nunca** si la calidad del enlace es baja y resulta que el paquete que contiene el switch de arm se pierde cada vez. Forzar el switch de arm en cada paquete en AUX1 significa que si **cualquier** paquete es recibido por ExpressLRS, desarmará tu modelo, no solo una probabilidad de menos de 1 de 7.
+    AUX1 se envía con cada paquete que sale, esta es la manera más fiable de decirle a tu modelo que se desarme. Si tu switch de arm está en otro canal aux, pueden pasar varios paquetes antes de que ese switch se transmita, y no hay garantía de que el RX reciba realmente ese paquete. Hay una probabilidad no trivial de que tu modelo **pueda no desarmarse nunca** si la calidad del enlace es baja y resulta que el paquete que contiene el switch de arm se pierde cada vez. Forzar el switch de arm en cada paquete en AUX1 significa que si **cualquier** paquete es recibido por ExpressLRS, desarmará tu modelo, no solo una probabilidad de menos de 1 de 7.
 
     También protege contra desarmes no intencionados causados por un paquete corrupto que cambia el valor del switch de arm a desarmado. Betaflight requiere que se reciban 4 comandos de "disarm" antes de desarmar para proteger contra esta posibilidad. Con el arm en AUX1, un solo paquete corrupto no puede desarmar tu modelo. Con el arm en AUX2-8, el valor de switch corrupto se enviará 6 veces antes de que el valor se actualice, pero el controlador de vuelo ya se habría desarmado para entonces.
 

@@ -21,8 +21,8 @@ description: Guía de flasheo del módulo TX NamimnoRC Voyager 900MHz basado en 
     1. Abre el [ExpressLRS Configurator](../installing-configurator.md) en tu ordenador.
         ![Configurator Release]{ align=right }
 
-        - Asegúrate de que `Official Releases` está activo en la pestaña horizontal.
-        - Asegúrate de seleccionar la versión publicada que quieres flashear en tu módulo TX.
+        - Asegúrate de que `Official Releases` está seleccionado en la pestaña horizontal.
+        - Asegúrate de seleccionar la versión que quieres flashear en tu módulo TX.
 
         <br clear="right" />
     2. Selecciona la Device Category y el Device target que correspondan a tu hardware.
@@ -98,8 +98,8 @@ description: Guía de flasheo del módulo TX NamimnoRC Voyager 900MHz basado en 
     4. Abre el [ExpressLRS Configurator](../installing-configurator.md) en tu ordenador.
         ![Configurator Release]{ align=right }
 
-        - Asegúrate de que `Official Releases` está activo en la pestaña horizontal.
-        - Asegúrate de seleccionar la versión publicada que quieres flashear en tu módulo TX.
+        - Asegúrate de que `Official Releases` está seleccionado en la pestaña horizontal.
+        - Asegúrate de seleccionar la versión que quieres flashear en tu módulo TX.
 
         <br clear="right" />
     5. Selecciona la Device Category y el Device target que correspondan a tu hardware.

@@ -26,10 +26,10 @@ Los receptores ExpressLRS pueden comunicarse usando una variedad de protocolos s
 En un receptor basado en serie o un receptor PWM con pines de salida configurados para comunicación serie (como se muestra abajo), el protocolo usado para la comunicación serie puede seleccionarse desde el WebUI del receptor en la sección `Serial Protocol`.
 
 <figure markdown>
-![pwm Serial Protocols](../assets/images/pwm-serial-protocol.png)
+![Protocolos serie PWM](../assets/images/pwm-serial-protocol.png)
 </figure>
 
-Alternativamente, en el script Lua, entra en `> Other Devices` y cambia el valor del campo `Protocol`.
+Como alternativa, en el script Lua, entra en `> Other Devices` y cambia el valor del campo `Protocol`.
 
 <figure markdown>
 ![Lua Protocol Selection](../assets/screenshots/receiver-protocol.png)
@@ -47,7 +47,7 @@ Un receptor PWM también puede configurarse para comunicarse vía serie en dos d
 Inicia el WebUI en el receptor y ve a la pestaña `Model`. Desde allí podrás seleccionar `Serial TX` o `Serial RX` en un pin de salida que soporte comunicación serie.
 
 <figure markdown>
-![webui protocol selection](../assets/images/receiver-serial.png)
+![selección de protocolo en la webui](../assets/images/receiver-serial.png)
 </figure>
 
 Una vez que hayas configurado los pines de salida para permitir comunicaciones Serial, se te presentará una nueva sección, `Serial Protocol`, debajo de la sección `PWM Output`. En esta sección puedes elegir el protocolo serie que desees usar.
@@ -58,7 +58,7 @@ Cuando estés conectado al receptor con el transmisor, entra en el script Lua de
 `> Output Mapping`. En esa pantalla selecciona el canal/pin de salida que soporte serie (ya sea Serial TX o RX) y establécelo como el modo de salida. Establecer uno activa automáticamente el pin coincidente correspondiente para comunicaciones serie.
 
 <figure markdown>
-![output mapping serial](../assets/screenshots/receiver-serial.png)
+![Mapeo de salida serie](../assets/screenshots/receiver-serial.png)
 </figure>
 
 ## Segunda interfaz serie en receptores ESP32 no PWM y PWM {#second-serial-interface-on-esp32-non-pwm-and-pwm-receivers}
@@ -74,7 +74,7 @@ La mayoría de los protocolos serie soportados son unidireccionales (solo envía
 
 ### Configuración de Serial2 en receptores ESP32 PWM {#configuring-serial2-on-esp32-pwm-receivers}
 
-Serial2 se configura mejor usando el WebUI, pero también puede configurarse usando el script LUA.
+Serial2 se configura mejor usando el WebUI, pero también puede configurarse usando el script Lua.
 
 Abre el WebUI como se describe en la sección "How to get to the Web UI" y desplázate hasta la tabla PWM Output. Cualquier PWM Output con la etiqueta azul de función Serial2 puede usarse para asignar Serial2 TX o Serial2 RX. 
 
@@ -85,7 +85,7 @@ Abre el WebUI como se describe en la sección "How to get to the Web UI" y despl
 Asigna Serial2 TX. Si es necesario para el protocolo serie que pretendes ejecutar, asigna también Serial2 RX. En este ejemplo queremos ejecutar un protocolo que solo requiere Serial2 TX (ver la sección de arriba). Elige Serial2 TX usando la lista desplegable Mode en el PWM Output deseado.
 
 <figure markdown>
-![Mode selection](../assets/images/Serial2-2.png)
+![Selección de modo](../assets/images/Serial2-2.png)
 </figure>
 
 Desplázate un poco más abajo. Una nueva línea llamada Serial2 protocol está ahora disponible para elegir el protocolo deseado.
@@ -100,10 +100,10 @@ Reinicia el receptor y conecta tu dispositivo serie al PWM Output configurado.
 
 ### Configuración de Serial2 en receptores ESP32 no PWM {#configuring-serial2-on-esp32-non-pwm-receivers}
 
-Algunos receptores no-PWM como el RadioMaster RP4TD tienen pines de repuesto expuestos. Los pines están configurados para Serial2 por defecto. Para la selección del protocolo Serial2 usa el script LUA de ELRS y sigue la sección Protocol 2 de ["Other Devices"](https://www.expresslrs.org/quick-start/transmitters/lua-howto/?h=2+protocol#other-devices).
+Algunos receptores no-PWM como el RadioMaster RP4TD tienen pines de repuesto expuestos. Los pines están configurados para Serial2 por defecto. Para la selección del protocolo Serial2 usa el script Lua de ELRS y sigue la sección Protocol 2 de ["Other Devices"](https://www.expresslrs.org/quick-start/transmitters/lua-howto/?h=2+protocol#other-devices).
 
 <figure markdown>
-![non-PWM receiver](../assets/images/Serial2-4.png)
+![receptor no-PWM](../assets/images/Serial2-4.png)
 </figure>
 
 ## Notas de SBUS {#sbus-notes}
@@ -162,7 +162,7 @@ Un caso de uso típico para un modelo de ala fija eléctrica podría hacer uso d
 Configuración de ejemplo de Telemetría HoTT - GPS/Vario y Módulo de Voltaje conectados a un receptor RadioMaster ER6:
 
 <figure markdown>
-![HoTT Telemetry example setup - GPS/Vario and Voltage Module connected to ER6](../assets/images/HoTT-TLM-P1.png)
+![Ejemplo de configuración de telemetría HoTT - GPS/Vario y módulo de voltaje conectados al ER6](../assets/images/HoTT-TLM-P1.png)
 </figure>
 
 Receptores probados:
@@ -193,7 +193,7 @@ Dispositivos de Telemetría HoTT probados (OEM y de terceros):
 - X-Vario 2
 - Telemetría de turbina VSpeak (requisito mínimo firmware ExpressLRS V4, firmware EdgeTX 2.11.0)
 
-El protocolo de Telemetría HoTT funciona en un bus de cable único half duplex capable de múltiples dispositivos y requiere un maestro de bus para orquestar la comunicación entre el maestro de bus y los dispositivos conectados. El receptor ELRS actúa como el maestro de bus comunicándose con los dispositivos. El maestro de bus recibe datos seleccionados de Telemetría HoTT para reenviarlos al enlace descendente de telemetría sobre el aire basado en el protocolo CRSF de ELRS. La lista de sensores de telemetría adicionales proporcionados muestra los sensores de telemetría disponibles para EdgeTX dependiendo de los dispositivos de Telemetría HoTT conectados al bus de Telemetría HoTT:
+El protocolo de Telemetría HoTT funciona en un bus de cable único half duplex que admite múltiples dispositivos y requiere un maestro de bus para orquestar la comunicación entre el maestro de bus y los dispositivos conectados. El receptor ELRS actúa como el maestro de bus comunicándose con los dispositivos. El maestro de bus recibe datos seleccionados de Telemetría HoTT para reenviarlos al enlace descendente de telemetría sobre el aire basado en el protocolo CRSF de ELRS. La lista de sensores de telemetría adicionales proporcionados muestra los sensores de telemetría disponibles para EdgeTX dependiendo de los dispositivos de Telemetría HoTT conectados al bus de Telemetría HoTT:
 
 - Altitud barométrica (AGL)
 - Velocidad vertical barométrica (Vario)
@@ -204,7 +204,7 @@ El protocolo de Telemetría HoTT funciona en un bus de cable único half duplex 
 - Altitud GPS (MSL)
 - Número de satélites GPS
 - Distancia GPS - posible si se añade como sensor calculado de EdgeTX
-- Distancia recorrida GPS - posible con script LUA
+- Distancia recorrida GPS - posible con script Lua
 - Voltaje de batería
 - Corriente de batería
 - Capacidad de batería
@@ -225,7 +225,7 @@ Sensores de telemetría de turbina ESC VSpeak soportados:
 
 Requisitos para usar Telemetría HoTT:
 
-- El puerto Serial debe estar activado. El puerto Serial está activado por defecto en algunos receptores, p. ej. receptores RadioMaster ER6x/ER8x. En otros receptores el puerto Serial debe activarse usando el WebUI o script LUA, ver la sección de arriba WebUI y Lua Script.
+- El puerto Serial debe estar activado. El puerto Serial está activado por defecto en algunos receptores, p. ej. receptores RadioMaster ER6x/ER8x. En otros receptores el puerto Serial debe activarse usando el WebUI o script Lua, ver la sección de arriba WebUI y Lua Script.
 - El Serial Protocol debe establecerse en HoTT Telemetry, ver la sección de arriba WebUI y Lua Script.
 - En algunos receptores se requieren cables adaptadores.
 
@@ -241,13 +241,13 @@ Receptores basados en ESP32 con Serial en el conector JST.
 
 - Los RadioMaster ER6x/ER8x necesitan un adaptador JST a JR. Puede usarse el pigtail JST que RadioMaster incluye en el paquete.
 - Advertencia: el SuperP 14ch también tiene un conector JST pero no puede usarse como puerto Serial, ver la primera categoría ESP32.
-- Alternativamente usa cualquiera de los pines PWM configurados para Serial2 (ver la sección 2 de arriba).
+- Como alternativa, usa cualquiera de los pines PWM configurados para Serial2 (ver la sección 2 de arriba).
 
 <figure markdown>
-![RM ER6 and ER8](../assets/images/HoTT-TLM-P5.png)
+![RM ER6 y ER8](../assets/images/HoTT-TLM-P5.png)
 </figure>
 <figure markdown>
-![Adapter cable no diode](../assets/images/HoTT-TLM-P7.png)
+![Cable adaptador sin diodo](../assets/images/HoTT-TLM-P7.png)
 </figure>
 
 Receptores basados en ESP8285:
@@ -255,13 +255,13 @@ Receptores basados en ESP8285:
 - Requieren un diodo Schottky entre Serial RX y Serial TX:  
 
 <figure markdown>
-![Adapter cable](../assets/images/HoTT-TLM-P2.png)
+![Cable adaptador](../assets/images/HoTT-TLM-P2.png)
 </figure>
 
 Realización de ejemplo de un cable adaptador con diodo para receptores no-PWM ESP8285 como el BetaFPV Nano RX:
 
 <figure markdown>
-![Adapter cable realization](../assets/images/HoTT-TLM-P3.png)
+![Cable adaptador montado](../assets/images/HoTT-TLM-P3.png)
 </figure>
 
 Configuración de ejemplo de cable adaptador para receptores PWM ESP8285 como el Happymodel EPW6:

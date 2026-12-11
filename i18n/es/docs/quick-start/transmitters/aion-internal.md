@@ -26,13 +26,13 @@ description: Guía de flasheo de los transmisores internos Jumper T-Pro de 2.4GH
     === "Manual Upload via AP"
 
         !!! Info "¡Atención!"
-            Esta opción solo es posible si no has flasheado ni configurado previamente tu módulo TX con el SSID y la contraseña de tu WiFi de casa, o si no puede conectarse a dicha red WiFi porque el router está apagado o no es accesible.
+            Esta opción solo es posible si no has flasheado ni configurado previamente tu módulo TX con el SSID y la contraseña de tu red WiFi doméstica, o si no logra conectarse a esa red porque el router está apagado o no es accesible.
 
         1. Abre el [ExpressLRS Configurator](../installing-configurator.md) en tu ordenador.
             ![Configurator Release]{ align=right }
 
-            - Asegúrate de que `Official Releases` está activo en la pestaña horizontal.
-            - Asegúrate de seleccionar la versión publicada que quieres flashear en tu módulo TX.
+            - Asegúrate de que `Official Releases` está seleccionado en la pestaña horizontal.
+            - Asegúrate de seleccionar la versión que quieres flashear en tu módulo TX.
 
             <br clear="right" />
 
@@ -104,7 +104,7 @@ description: Guía de flasheo de los transmisores internos Jumper T-Pro de 2.4GH
 
             ![Punto de acceso WiFi](../../assets/images/WifiHotspotTX.png){ align=right }
 
-            - Si tu módulo TX se flasheó previamente con el SSID y la contraseña de tu WiFi de casa, y puede conectarse a esa red WiFi, el punto de acceso no aparecerá.
+            - Si tu módulo TX se flasheó previamente con el SSID y la contraseña de tu red WiFi doméstica, y puede conectarse a esa red, el punto de acceso no aparecerá.
             - `expresslrs` es la contraseña de este punto de acceso.
 
             ??? question "¿Dónde está el punto de acceso? (haz clic/toca para expandir)"
@@ -118,7 +118,7 @@ description: Guía de flasheo de los transmisores internos Jumper T-Pro de 2.4GH
         15. Activa la pestaña `Update`.
 
             <figure markdown>
-            ![TX update tab]
+            ![Pestaña de actualización TX][TX update tab]
             </figure>
 
             - Si tu módulo TX todavía tiene una versión de firmware anterior, no habrá pestaña Update y en su lugar tendrás que desplazarte hacia abajo para encontrar la sección Firmware Update.
@@ -142,13 +142,13 @@ description: Guía de flasheo de los transmisores internos Jumper T-Pro de 2.4GH
     === "Manual Upload via Local WiFi"
 
         !!! Info "¡Atención!"
-            Esta opción solo es posible si has flasheado o configurado previamente tu módulo TX con el SSID y la contraseña de tu WiFi de casa, y el módulo puede conectarse a dicha red WiFi.
+            Esta opción solo es posible si has flasheado o configurado previamente tu módulo TX con el SSID y la contraseña de tu red WiFi doméstica, y el módulo puede conectarse a esa red.
 
         1. Abre el [ExpressLRS Configurator](../installing-configurator.md) en tu ordenador.
             ![Configurator Release]{ align=right }
 
-            - Asegúrate de que `Official Releases` está activo en la pestaña horizontal.
-            - Asegúrate de seleccionar la versión publicada que quieres flashear en tu módulo TX.
+            - Asegúrate de que `Official Releases` está seleccionado en la pestaña horizontal.
+            - Asegúrate de seleccionar la versión que quieres flashear en tu módulo TX.
 
             <br clear="right" />
         2. Selecciona la Device Category y el Device Target que correspondan a tu hardware.
@@ -232,7 +232,7 @@ description: Guía de flasheo de los transmisores internos Jumper T-Pro de 2.4GH
         14. Activa la pestaña `Update`.
 
             <figure markdown>
-            ![TX update tab]
+            ![Pestaña de actualización TX][TX update tab]
             </figure>
 
             - Si tu módulo TX todavía tiene una versión de firmware anterior, no habrá pestaña Update y en su lugar tendrás que desplazarte hacia abajo para encontrar la sección Firmware Update.
@@ -256,7 +256,7 @@ description: Guía de flasheo de los transmisores internos Jumper T-Pro de 2.4GH
     === "Auto Upload"
 
         !!! Info "¡Atención!"
-            Esta opción solo es posible si has flasheado o configurado previamente tu módulo TX con el SSID y la contraseña de tu WiFi de casa, y el módulo puede conectarse a dicha red WiFi.
+            Esta opción solo es posible si has flasheado o configurado previamente tu módulo TX con el SSID y la contraseña de tu red WiFi doméstica, y el módulo puede conectarse a esa red.
             
             MDNS también debe funcionar para que tu navegador pueda resolver la dirección http://elrs_tx.local y cargar la Web UI de ExpressLRS desde dicha dirección.
 
@@ -291,8 +291,8 @@ description: Guía de flasheo de los transmisores internos Jumper T-Pro de 2.4GH
         7. Abre el [ExpressLRS Configurator](../installing-configurator.md) en tu ordenador.
             ![Configurator Release]{ align=right }
 
-            - Asegúrate de que `Official Releases` está activo en la pestaña horizontal.
-            - Asegúrate de seleccionar la versión publicada que quieres flashear en tu módulo TX.
+            - Asegúrate de que `Official Releases` está seleccionado en la pestaña horizontal.
+            - Asegúrate de seleccionar la versión que quieres flashear en tu módulo TX.
 
             <br clear="right" />
         8. Selecciona la Device Category y el Device Target que correspondan a tu hardware.
@@ -427,8 +427,8 @@ description: Guía de flasheo de los transmisores internos Jumper T-Pro de 2.4GH
     4. Abre el [ExpressLRS Configurator](../installing-configurator.md) en tu ordenador.
         ![Configurator Release]{ align=right }
 
-        - Asegúrate de que `Official Releases` está activo en la pestaña horizontal.
-        - Asegúrate de seleccionar la versión publicada que quieres flashear en tu módulo TX.
+        - Asegúrate de que `Official Releases` está seleccionado en la pestaña horizontal.
+        - Asegúrate de seleccionar la versión que quieres flashear en tu módulo TX.
 
         <br clear="right" />
     5. Selecciona la Device Category y el Device Target que correspondan a tu hardware.
@@ -518,8 +518,8 @@ description: Guía de flasheo de los transmisores internos Jumper T-Pro de 2.4GH
     5. Abre el [ExpressLRS Configurator](../installing-configurator.md) en tu ordenador.
         ![Configurator Release]{ align=right }
 
-        - Asegúrate de que `Official Releases` está activo en la pestaña horizontal.
-        - Asegúrate de seleccionar la versión publicada que quieres flashear en tu módulo TX.
+        - Asegúrate de que `Official Releases` está seleccionado en la pestaña horizontal.
+        - Asegúrate de seleccionar la versión que quieres flashear en tu módulo TX.
 
         <br clear="right" />
     6. Selecciona la Device Category y el Device Target que correspondan a tu hardware.

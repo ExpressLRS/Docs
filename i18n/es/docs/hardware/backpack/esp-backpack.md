@@ -10,13 +10,13 @@ description: La Backpack de ExpressLRS abre nuevas posibilidades, como el ajuste
 Una Backpack es un dispositivo adicional que facilita la comunicación inalámbrica entre un módulo ExpressLRS y otro dispositivo (p. ej. un Receptor de Video en tus goggles) usando el protocolo ESPnow.
 
 <figure markdown>
-![Backpack Comms](https://github.com/ExpressLRS/Backpack/raw/master/img/flow-diagram-backpack.jpg)
+![Comunicaciones del Backpack](https://github.com/ExpressLRS/Backpack/raw/master/img/flow-diagram-backpack.jpg)
 <figcaption>Comunicación entre un módulo ExpressLRS y un Receptor de Video</figcaption>
 </figure>
 
 ## Escenario de uso {#usage-scenario}
 
-Te estás preparando para volar con otros, y tu canal de video favorito ya está en uso. Te piden que uses R2 ya que es el que está libre. Usando el [script Lua de ExpressLRS](../../quick-start/transmitters/lua-howto.md#vtx-administrator), cambias el ajuste a R2 (esto mientras tu aeronave aún no está alimentada). Enciendes tus goggles equipados con una VRX Backpack. Luego enchufa tu aeronave. Al establecerse la conexión, el VTX y el VRX se establecen automáticamente en R2. Ahora estás listo para volar. Sin liar con canales en el OSD o en tus goggles.
+Te estás preparando para volar con otros, y tu canal de vídeo favorito ya está en uso. Te piden que uses R2 ya que es el que está libre. Usando el [script Lua de ExpressLRS](../../quick-start/transmitters/lua-howto.md#vtx-administrator), cambias el ajuste a R2 (esto mientras tu aeronave aún no está alimentada). Enciendes tus goggles equipados con una VRX Backpack. Luego enchufa tu aeronave. Al establecerse la conexión, el VTX y el VRX se establecen automáticamente en R2. Ahora estás listo para volar. Sin liar con canales en el OSD o en tus goggles.
 
 ## Vale, estoy convencido. ¿Qué necesito para que esto funcione? {#okay-im-sold-what-do-i-need-to-get-this-working}
 
@@ -92,7 +92,7 @@ Consulta las tablas abajo para una lista parcial de dispositivos soportados:
 | QuadKopters Nano | ✔️ Compatible | No |
 | SIYI FR Mini | ❌ No compatible | N/A |
 
-### Los receptores de video actualmente soportados incluyen: {#video-receivers-currently-supported-include}
+### Los receptores de vídeo actualmente soportados incluyen: {#video-receivers-currently-supported-include}
 
 | Módulo VRX    | Soporte |
 | ---------------------- | ---------------- |

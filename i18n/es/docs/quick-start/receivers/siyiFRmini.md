@@ -43,8 +43,8 @@ description: Guía de flasheo del receptor SIYI FR Mini basado en STM32 mediante
     3. Abre el [ExpressLRS Configurator](../installing-configurator.md) en tu ordenador.
         ![Configurator Release]{ align=right }
 
-        - Asegúrate de que `Official Releases` está activo en la pestaña horizontal.
-        - Asegúrate de seleccionar la versión publicada que quieres flashear en tu receptor.
+        - Asegúrate de que `Official Releases` está seleccionado en la pestaña horizontal.
+        - Asegúrate de seleccionar la versión que quieres flashear en tu receptor.
 
         <br clear="right" />
     4. Selecciona la Device Category y el Device target que correspondan a tu hardware.
@@ -110,7 +110,7 @@ description: Guía de flasheo del receptor SIYI FR Mini basado en STM32 mediante
     1. Asegúrate de haber hecho correctamente tu [Receiver Wiring] y de que tu controlador de vuelo está [Configured]. Asegúrate también de que los [bootloaders] ya están flasheados en tu receptor cuando aplique.
 
         !!! Warning "¡Paso importante!"
-            Este es un paso importante y garantiza el éxito de la actualización. Si no has hecho esto, VUELVE a esas páginas.
+            Este paso es importante y garantiza el éxito de la actualización. Si no lo has hecho, vuelve primero a esas páginas.
 
         - Desconecta y cierra la app de configuración de tu FC (Betaflight Configurator, INAV Configurator, etc.).
         - Si tu receptor se enciende solo con el USB conectado a tu controlador de vuelo, desenchúfalo. Pulsa y mantén pulsado el botón de boot del receptor (no el del FC) y luego enchufa el USB. Suelta el botón justo después de que el LED se encienda de forma fija.
@@ -119,8 +119,8 @@ description: Guía de flasheo del receptor SIYI FR Mini basado en STM32 mediante
     2. Abre el [ExpressLRS Configurator](../installing-configurator.md) en tu ordenador.
         ![Configurator Release]{ align=right }
 
-        - Asegúrate de que `Official Releases` está activo en la pestaña horizontal.
-        - Asegúrate de seleccionar la versión publicada que quieres flashear en tu receptor.
+        - Asegúrate de que `Official Releases` está seleccionado en la pestaña horizontal.
+        - Asegúrate de seleccionar la versión que quieres flashear en tu receptor.
 
         <br clear="right" />
     3. Selecciona la Device Category y el Device target que correspondan a tu hardware.

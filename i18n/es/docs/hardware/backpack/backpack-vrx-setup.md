@@ -22,7 +22,7 @@ Enciende tu dispositivo VRX Backpack seleccionado (conecta los pads 5v y GND a c
 
 Ve a la sección Assets del [Backpack Release](https://github.com/ExpressLRS/Backpack/releases) en GitHub, `Download` el binario adecuado para tu módulo VRX. Sube este binario al dispositivo VRX usando la página de Actualización Web. Espera (~30s) hasta que el LED en el dispositivo VRX se haya encendido de nuevo.
 
-Alternativamente, puedes usar el ExpressLRS Configurator para crear tus binarios por ti. **Build** tu binario, con la `binding phrase` establecida (Opcional) así como SSID y Contraseña de la red doméstica (Opcional; disponible a partir de 0.2.0). Sube el binario resultante en la página de Actualización WiFi como se describe arriba.
+Como alternativa, puedes usar el ExpressLRS Configurator para crear tus binarios por ti. **Build** tu binario, con la `binding phrase` establecida (Opcional) así como SSID y Contraseña de la red doméstica (Opcional; disponible a partir de 0.2.0). Sube el binario resultante en la página de Actualización WiFi como se describe arriba.
 
 ### Flasheo vía UART/FTDI {#flashing-via-uartftdi}
 
@@ -43,7 +43,7 @@ Con tu SSID y Contraseña de la red doméstica establecidos, cuando actives el m
 
 El ExpressLRS Configurator también detectará el dispositivo después de que haya sido conectado. Estará listado en la sección "Device List", y puedes pulsar `SELECT`, para que el target correcto sea seleccionado automáticamente para el **Build**.
 
-Alternativamente, también puedes **Build and Flash** vía el Configurator a través de WiFi sin tener que acceder a la página de Actualización Web (igual que cualquier receptor ExpressLRS basado en ESP).
+Como alternativa, también puedes **Build and Flash** vía el Configurator a través de WiFi sin tener que acceder a la página de Actualización Web (igual que cualquier receptor ExpressLRS basado en ESP).
 
 ## Configuración del módulo VRX antes de cablearlo todo {#vrx-module-setup-before-wiring-it-all-up}
 
@@ -66,17 +66,17 @@ Las VRX Backpacks se comunican con estos módulos vía SPI, y requieren 3 línea
 </figure>
 
 <figure markdown>
-![Wired](https://github.com/ExpressLRS/Backpack/raw/master/img/ep1-install-rapidfire/EP1-wired-boot0.JPG)
+![Cableado](https://github.com/ExpressLRS/Backpack/raw/master/img/ep1-install-rapidfire/EP1-wired-boot0.JPG)
 </figure>
 
 Para el módulo ESP01F, tendrás que conseguir un regulador de voltaje como un `AMS1117` (Regulador de voltaje de caída baja de 1A) que bajará el voltaje de 5V desde el módulo VRX al `3.3v` necesario.
 
 <figure markdown>
-![ESP01f Wiring](https://github.com/ExpressLRS/Backpack/raw/master/img/esp-wiring-diagram.jpg)
+![Cableado ESP01f](https://github.com/ExpressLRS/Backpack/raw/master/img/esp-wiring-diagram.jpg)
 </figure>
 
 <figure markdown>
-![All Wired Up](https://github.com/ExpressLRS/Backpack/raw/master/img/heat-shrink.jpg)
+![Todo cableado](https://github.com/ExpressLRS/Backpack/raw/master/img/heat-shrink.jpg)
 </figure>
 
 ### Conexión de la Backpack Rapidfire {#rapidfire-backpack-connection}
@@ -108,7 +108,7 @@ Necesitarás desoldar 3 pines del módulo, o cortarlos.
 Sigue el cableado mostrado en la imagen abajo:
 
 <figure markdown>
-![Steadyview Wiring](https://github.com/ExpressLRS/Backpack/wiki/SkyZone-Wiring.jpg)
+![Cableado Steadyview](https://github.com/ExpressLRS/Backpack/wiki/SkyZone-Wiring.jpg)
 </figure>
 
 * El cable azul es el pin CLK (Pin 1; conectado al pad de Boot, si usas un receptor ExpressLRS).
@@ -121,11 +121,11 @@ Los cables de alimentación están conectados de la siguiente manera:
 * El cable rojo es la alimentación de 5V y está conectado al último pin del módulo (Pin 9).
 
 <figure markdown>
-![Tidying it up](https://github.com/ExpressLRS/Backpack/wiki/SkyZone-Assembled.jpg)
+![Ordenándolo todo](https://github.com/ExpressLRS/Backpack/wiki/SkyZone-Assembled.jpg)
 </figure>
 
 <figure markdown>
-![Covered up](https://github.com/ExpressLRS/Backpack/wiki/SkyZone-Lid-On.jpg)
+![Cubierto](https://github.com/ExpressLRS/Backpack/wiki/SkyZone-Lid-On.jpg)
 </figure>
 
 ### Conexión del módulo Shark Byte RX5.1 HDZero {#shark-byte-rx51-hdzero-module-connection}

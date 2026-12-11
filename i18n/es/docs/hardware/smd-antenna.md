@@ -12,11 +12,11 @@ description: Algunos receptores ExpressLRS usan una antena "cerámica". Aquí ha
 Si es así, ¡la Antena SMD es para ti!  
 
 <figure markdown>
-![smd antenna](../assets/images/IMG_0665.jpg){ width=40% }
+![antena SMD](../assets/images/IMG_0665.jpg){ width=40% }
 <figcaption>Antena SMD</figcaption>
 </figure>
 
-Este pequeño y simpático muchacho es peor recibiendo señales que sus hermanos serpenteantes, ¡pero no dejes que eso te desanime! Debido al increíble alcance de ExpressLRS, todavía obtiene todo el alcance que un piloto de carreras podría necesitar. La Antena SMD está disponible ahora en el hardware Happymodel PP/EP y otros receptores de 2.4GHz. Echa un vistazo a los videos de abajo para ver lo que el Sr. SMD puede hacer por ti.
+La antena SMD capta señales peor que las antenas de alambre clásicas, ¡pero no dejes que eso te desanime! Gracias al increíble alcance de ExpressLRS, todavía te da todo el alcance que un piloto de carreras podría necesitar. La antena SMD ya está disponible en hardware Happymodel PP/EP y otros receptores de 2.4GHz. Mira los videos de abajo para ver lo que puede hacer.
 
 ## Pruebas de alcance {#range-tests}
 
@@ -32,11 +32,11 @@ Este pequeño y simpático muchacho es peor recibiendo señales que sus hermanos
     La antena es algo frágil y puede romperse o derretirse por un soldador vagabundo. Si esto sucede, puedes salvar tu receptor soldando un conector U.FL/IPEX1 en los pads como se muestra aquí. Solo asegúrate de que el pin central tiene continuidad con el filtro en el otro extremo de la traza, y ninguna continuidad con el ground.  
 
 <figure markdown>
-![smd maintenance](../assets/images/IMG_0456.jpg){ width=40% }
+![mantenimiento SMD](../assets/images/IMG_0456.jpg){ width=40% }
 </figure>
 
 Inversamente, la antena SMD puede soldarse a huellas U.FL regulares si eres valiente.  
 
 <figure markdown>
-![smd ufl](../assets/images/IMG_0380_1.jpg){ width=80% }
+![SMD U.FL](../assets/images/IMG_0380_1.jpg){ width=80% }
 </figure>

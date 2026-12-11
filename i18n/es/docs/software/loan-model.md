@@ -7,18 +7,18 @@ description: Presta tus modelos ExpressLRS a tus amigos sin tener que reflashear
 
 !!! note "Escenario"
     Estás volando con tus amigos y tu amigo ha estrellado todos sus modelos. Te gustaría poder prestarle uno de los tuyos pero no
-    puedes porque está usando una binding phrase, ¡así que queda relegado a ser el recuperador de modelos estrellados por el resto del día!
+    puedes porque está usando una binding phrase, ¡así que queda relegado a ser el que recupere los modelos estrellados por el resto del día!
 
-    Ya no está destinado a correr al bando y volver de nuevo a buscar quads derribados. ¡Puedes usar la función "Loan Model" y prestarle uno de tus modelos!
+    Ya no tendrá que correr ida y vuelta al lugar del accidente a recuperar quads derribados. ¡Puedes usar la función "Loan Model" y prestarle uno de tus modelos!
 
     **Esto está obsoleto y eliminado en ExpressLRS 3.4.0 a favor de los nuevos Procedimientos de vinculación. Consulta la página de [vinculación](../quick-start/binding.md) para más detalles.**
 
 ## Cómo "prestar un modelo" {#how-to-loan-model}
 
-### En el mando del prestamista {#on-the-lenders-handset}
+### En la radio del prestamista {#on-the-lenders-handset}
 
-* Conéctate al modelo que deseas prestar con tu mando
-* Entra a la pantalla LUA y selecciona "Other Devices" al final de la lista
+* Conéctate al modelo que deseas prestar con tu radio
+* Entra a la pantalla Lua y selecciona "Other Devices" al final de la lista
 
 <figure markdown>
 ![Otros dispositivos](../assets/images/loan-other-devices.png)
@@ -42,9 +42,9 @@ description: Presta tus modelos ExpressLRS a tus amigos sin tener que reflashear
 ![LEDSEQ_BINDING](../assets/images/LEDSEQ_BINDING_10_10_10_100.gif)
 </figure>
 
-### En el mando del prestatario {#on-the-borrowers-handset}
-* Desde la pantalla LUA principal de ExpressLRS selecciona `[Bind]`
-* El LED del receptor debería encenderse fijo, y el mando debería conectarse al receptor
+### En la radio del prestatario {#on-the-borrowers-handset}
+* Desde la pantalla Lua principal de ExpressLRS selecciona `[Bind]`
+* El LED del receptor debería encenderse fijo, y la radio debería conectarse al receptor
 
 <figure markdown>
 ![CONNECTED](../assets/images/LED_ON.gif)
@@ -54,10 +54,10 @@ description: Presta tus modelos ExpressLRS a tus amigos sin tener que reflashear
 
 Hay un par de maneras de devolver un modelo al dueño. 
 
-El primer método es para que el prestatario lo devuelva desde el script LUA de la siguiente manera:
+El primer método es para que el prestatario lo devuelva desde el script Lua de la siguiente manera:
 
-* En el mando del prestatario, conéctate al modelo "prestado"
-* Entra a la pantalla LUA y selecciona "Other Devices" al final de la lista
+* En la radio del prestatario, conéctate al modelo "prestado"
+* Entra a la pantalla Lua y selecciona "Other Devices" al final de la lista
 
 <figure markdown>
 ![Otros dispositivos](../assets/images/loan-other-devices.png)

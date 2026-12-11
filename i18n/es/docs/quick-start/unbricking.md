@@ -1,6 +1,6 @@
 ---
 template: main.html
-description: Guía de recuperación para receptores ExpressLRS basados en ESP soft-brickeados usando el bootloader de fábrica.
+description: Guía de recuperación para receptores ExpressLRS basados en ESP con soft-brick usando el bootloader de fábrica.
 ---
 
 ![Banner de configuración](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/quick-start.png)
@@ -9,11 +9,11 @@ description: Guía de recuperación para receptores ExpressLRS basados en ESP so
 
 Respira hondo, cálmate, relájate.
 
-TODOS los receptores basados en ESP tienen un bootloader instalado de fábrica a bordo que NO puede ser dañado ni manipulado. Puedes estropear completamente la actualización y siempre recuperarlo usando este bootloader predeterminado.
+TODOS los receptores basados en ESP tienen un bootloader instalado de fábrica que NO puede ser dañado ni manipulado. Puedes estropear completamente la actualización y siempre recuperarlo usando este bootloader predeterminado.
 
 Así que técnicamente, tu receptor no está brickeado a menos que hayas dañado el hardware en sí.
 
-Pero para argumentar, usemos la palabra "bricked" o "soft-bricked" para un receptor que no está en orden de funcionamiento y no se comporta como se esperaba.
+Pero, para efectos de esta guía, llamemos «bricked» o «soft-bricked» a un receptor que no funciona y no se comporta como se esperaba.
 
 Sigue los pasos siguientes muy de cerca para recuperar tu receptor "brickeado".
 
@@ -93,7 +93,7 @@ Sigue los pasos siguientes muy de cerca para recuperar tu receptor "brickeado".
     ![LEDSEQ_DISCONNECTED](../assets/images/LEDSEQ_DISCONNECTED_50_50.gif)
     </figure>
 
-### ¿Muro de texto? ¡Aquí hay un video! {#wall-of-text-heres-a-video}
+### ¿Muro de texto? ¡Aquí hay un vídeo! {#wall-of-text-heres-a-video}
 
 <figure markdown>
 <iframe width="640" height="390" src="https://www.youtube.com/embed/jYLwaWBkM_A" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

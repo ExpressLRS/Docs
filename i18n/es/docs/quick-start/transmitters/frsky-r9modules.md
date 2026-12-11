@@ -46,8 +46,8 @@ description: Guía de flasheo de los módulos TX de 900MHz FrSky R9M y R9M Lite 
     3. Abre el [ExpressLRS Configurator](../installing-configurator.md) en tu ordenador.
         ![Configurator Release]{ align=right }
 
-        - Asegúrate de que `Official Releases` está activo en la pestaña horizontal.
-        - Asegúrate de seleccionar la versión publicada que quieres flashear en tu módulo TX.
+        - Asegúrate de que `Official Releases` está seleccionado en la pestaña horizontal.
+        - Asegúrate de seleccionar la versión que quieres flashear en tu módulo TX.
 
         <br clear="right" />
     4. Selecciona la Device Category y el Device target que correspondan a tu hardware.
@@ -129,8 +129,8 @@ description: Guía de flasheo de los módulos TX de 900MHz FrSky R9M y R9M Lite 
     5. Abre el [ExpressLRS Configurator](../installing-configurator.md) en tu ordenador.
         ![Configurator Release]{ align=right }
 
-        - Asegúrate de que `Official Releases` está activo en la pestaña horizontal.
-        - Asegúrate de seleccionar la versión publicada que quieres flashear en tu módulo TX.
+        - Asegúrate de que `Official Releases` está seleccionado en la pestaña horizontal.
+        - Asegúrate de seleccionar la versión que quieres flashear en tu módulo TX.
 
         <br clear="right" />
     6. Selecciona la Device Category y el Device target que correspondan a tu hardware.

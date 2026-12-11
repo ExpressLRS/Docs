@@ -14,7 +14,7 @@ y acrónimos quedan en inglés (ver también las TRANSLATION RULES en `i18n/READ
 | flash (sustantivo) | flash | «post-flash» = tras el flash |
 | flash (verbo: grabar FW) | flashear | «reflashing» = reflashear |
 | update | actualizar / actualización | |
-| bind / binding | binding | término consagrado; evitar «emparejar» |
+| bind / binding (verbo) | vincular / vinculación | término consagrado en la comunidad ES; evitar «emparejar»; las etiquetas de UI («Binding Mode», «Binding Phrase») se quedan en inglés |
 | binding phrase | Binding Phrase | nombre del campo en el Configurator: mantener en inglés |
 | packet rate | Packet Rate | etiqueta de la interfaz Lua/OpenTX: mantener en inglés; en prosa «packet rate» o «tasa de paquetes» |
 | sync packet | Sync Packet | mantener en inglés |
@@ -33,7 +33,7 @@ y acrónimos quedan en inglés (ver también las TRANSLATION RULES en `i18n/READ
 | uninverted / inverted | no inversor / inversor | «uninverted RX pad» = pad RX no inversor (señal no invertida) |
 | Wi-Fi hotspot | hotspot Wi-Fi | el receptor ESP crea un hotspot |
 | Web UI | Web UI | nombre del componente; en prosa «interfaz web» |
-| Lua script | script Lua | «Lua» con las 3 primeras letras en minúsculas |
+| Lua script | script Lua | «Lua» con 3 letras (L mayúscula, ua en minúscula); nunca «LUA» |
 | Configurator | Configurator | nombre del software: ExpressLRS Configurator, nunca traducido |
 | target | target | nombre de compilación en el Configurator: mantener en inglés |
 | build | compilación / build | «Build & Flash» es una etiqueta: mantener en inglés |
@@ -85,6 +85,9 @@ y acrónimos quedan en inglés (ver también las TRANSLATION RULES en `i18n/READ
 | mission planning | planificación de misión | |
 | pilot | piloto | |
 | craft | vehículo / aeronave | según contexto |
+| module bay | bahía de módulos | «bahía del módulo» según contexto; femenino: «la bahía» |
+| battery bay | bahía de la batería | |
+| TX/RX/VT (plural) | TX / RX / VT | en español el plural de los acrónimos no lleva «-es»: nunca «TXes»/«RXes»/«VTXes» |
 
 ## Reglas de estilo
 
@@ -97,9 +100,10 @@ y acrónimos quedan en inglés (ver también las TRANSLATION RULES en `i18n/READ
   añade una traducción entre paréntesis la primera vez en la página.
 - Nombres de productos, marcas y protocolos en inglés: ExpressLRS, ELRS,
   Betaflight, INAV, EdgeTX, OpenTX, ArduPilot, RadioMaster, Happymodel, Jumper,
-  BetaFPV, CRSF, SBUS, UART, PWM, SPI, TX, RX, FC, ESP32, STM32, LNA, LUA/Lua.
+  BetaFPV, CRSF, SBUS, UART, PWM, SPI, TX, RX, FC, ESP32, STM32, LNA, Lua.
 - «firmware» siempre en inglés, nunca «microcódigo».
 - Nombres de targets de compilación en inglés (p. ej. `DIY2400TX`, `BETAFPV2400`).
-- «binding» se queda en inglés; «Binding Phrase» (nombre del campo) en inglés.
+- «Binding Phrase» (nombre del campo) y «Binding Mode» (etiqueta de UI) en inglés;
+  en prosa se usa «vinculación»/«vincular» (ver tabla).
 - Mantener números, unidades y valores sin cambiar (incluido el punto decimal,
   p. ej. 0.46g); traducir únicamente la prosa.

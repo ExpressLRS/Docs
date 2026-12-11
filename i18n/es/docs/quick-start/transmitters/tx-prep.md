@@ -7,28 +7,28 @@ description: Prepara tu radio para ExpressLRS con esta guía de configuración.
 
 ## Módulos ExpressLRS externos {#external-expresslrs-modules}
 
-Inserta o conecta tu módulo transmisor ExpressLRS externo en el compartimento de módulos de tu radio, asegurándote de que no haya pines doblados o faltantes. Los módulos ExpressLRS externos necesitan tres (3) pines para funcionar: VCC/VBAT, GND y S.Port/Data/Signal.
+Inserta o conecta tu módulo transmisor ExpressLRS externo en la bahía de módulos de tu radio, asegurándote de que no haya pines doblados o faltantes. Los módulos ExpressLRS externos necesitan tres (3) pines para funcionar: VCC/VBAT, GND y S.Port/Data/Signal.
 
 <figure markdown>
 ![Pinout del módulo externo Micro](../../assets/images/pinout-extmicro.jpg)
-<figcaption>Pinout del compartimento externo Micro</figcaption>
+<figcaption>Pinout de la bahía externa Micro</figcaption>
 </figure>
 
 <figure markdown>
 ![Pinout del módulo externo Nano](../../assets/images/pinout-extnano.jpg)
-<figcaption>Pinout del compartimento externo Nano</figcaption>
+<figcaption>Pinout de la bahía externa Nano</figcaption>
 </figure>
 
 ## Módulos ExpressLRS internos {#internal-expresslrs-modules}
 
-Asegúrate de tener un módulo ExpressLRS interno en tu flamante radio nueva. Las siguientes radios vienen en variantes ELRS (ExpressLRS) o 4-en-1; algunas con una tercera (CC2500). Solo la variante ELRS funciona con ExpressLRS. Las demás no funcionarán, ya que tienen un hardware diferente incompatible con ExpressLRS.
+Asegúrate de tener un módulo ExpressLRS interno en tu radio recién estrenada. Las siguientes radios vienen en variantes ELRS (ExpressLRS) o 4-en-1; algunas con una tercera (CC2500). Solo la variante ELRS funciona con ExpressLRS. Las demás no funcionarán, ya que tienen un hardware diferente incompatible con ExpressLRS.
 
 - RadioMaster TX16S Mark II (ELRS, 4-in-1 CC2500) - la variante ExpressLRS lleva una pegatina ELRS en la caja.
-- RadioMaster TX12 Mark II (ELRS, 4-in-1, CC2500) - la variante ExpressLRS lleva una pegatina ELRS en la caja y una pegatina ELRS azul en el compartimento de módulos JR.
+- RadioMaster TX12 Mark II (ELRS, 4-in-1, CC2500) - la variante ExpressLRS lleva una pegatina ELRS en la caja y una pegatina ELRS azul en la bahía de módulos JR.
 - RadioMaster Zorro (ELRS, 4-in-1, CC2500) - la variante ExpressLRS lleva una pegatina ELRS en la caja.
-- RadioMaster Boxer (ELRS, 4-in-1, CC2500) - la variante ExpressLRS lleva una pegatina ELRS en la caja y una pegatina ELRS azul dentro del compartimento de la batería.
+- RadioMaster Boxer (ELRS, 4-in-1, CC2500) - la variante ExpressLRS lleva una pegatina ELRS en la caja y una pegatina ELRS azul dentro de la bahía de la batería.
 - RadioMaster Pocket (ELRS, CC2500) - la variante ExpressLRS lleva una pegatina ELRS en la caja y una pegatina ELRS azul dentro de la radio.
-- RadioMaster MT12 (ELRS, 4-in-1) - la variante ExpressLRS lleva una pegatina ELRS en la caja y una pegatina ELRS azul dentro del compartimento de la batería.
+- RadioMaster MT12 (ELRS, 4-in-1) - la variante ExpressLRS lleva una pegatina ELRS en la caja y una pegatina ELRS azul dentro de la bahía de la batería.
 - Jumper T-Lite V2 (ELRS, 4-in-1, CC2500) 
 - Jumper T-Pro V1/V2 (ELRS, 4-in-1)
 - BetaFPV Lite Radio 3 Pro (ELRS, CC2500) - una pegatina con el código de barras en la parte inferior de la caja debería indicarte si es la variante ELRS o la variante CC2500.
@@ -335,7 +335,7 @@ ExpressLRS usa el protocolo serie CRSF para comunicarse entre el transmisor y el
 
 A partir de ExpressLRS v4.0.0 se introduce un método de arming adicional.
 
-!!! info "¿Qué tan importante es el arming?"
+!!! info "¿Por qué es tan importante el arming?"
     ExpressLRS comprueba la posición de un switch para determinar qué protecciones o mejoras de rendimiento estarán activas para evitar desconexiones, especialmente cuando el receptor va en una aeronave o vehículo RC en vuelo o en movimiento. Consulta [La importancia del arming](../../software/switch-config.md#whats-so-important-with-arming) para una explicación en profundidad.
 
 El método de arming tradicional, que usa el canal 5 (Aux1) controlado por el canal 5 del Mixer de EdgeTX, es el predeterminado y sigue siendo el recomendado para la mayoría de pilotos FPV que usan Betaflight, INAV o Ardupilot (y sus derivados como Emuflight, Rotorflight, etc.), aún más cuando usan modos no Full Res. Esto es porque sigue siendo necesario tener un modo para armar usando un canal Aux. Ahora se llamará **Arm using CH5** y EdgeTX (2.11 o posterior) lo establece como predeterminado.

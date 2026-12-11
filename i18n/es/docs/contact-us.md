@@ -8,16 +8,16 @@ hide:
 # Sobre ExpressLRS {#about-expresslrs}
 
 **ExpressLRS LLC** está dedicada a proporcionar soluciones de enlace de control de radio de alto rendimiento, de código abierto, para la comunidad RC.
-Nuestra misión es empoderar a aficionados, fabricantes, y entusiastas con tecnología confiable y de vanguardia.
+Nuestra misión es dar a aficionados, fabricantes y apasionados una tecnología confiable y de vanguardia.
 
-Estamos comprometidos a fomentar una comunidad próspera alrededor de nuestros productos y a apoyar a desarrolladores de hardware que quieren
+Estamos comprometidos con fomentar una comunidad próspera en torno a nuestros productos y con apoyar a los desarrolladores de hardware que quieren
 crear dispositivos compatibles con ExpressLRS.
 
 ---
 
 ## Contáctanos {#contact-us}
 
-¡Nos encantaría saber de ti! Para consultas generales, contáctanos en:
+¡Nos encantaría tener noticias tuyas! Para consultas generales, contáctanos en:
 
 **Email:** [info@expresslrs.org](mailto:info@expresslrs.org)
 
@@ -32,7 +32,7 @@ nuestro [Programa de socios](partners-program.md) y únete a nuestro ecosistema 
 
 ## Soporte de la comunidad {#community-support}
 
-Para preguntas, resolución de problemas, o simplemente para conectarte con otros entusiastas, únete a nuestra vibrante comunidad:
+Para preguntas, solución de problemas, o simplemente para ponerte en contacto con otros entusiastas, únete a nuestra comunidad activa:
 
 - [Discord](https://discord.gg/dS6ReFY)
 - [Grupo de Facebook](https://www.facebook.com/groups/636441730280366)

@@ -7,17 +7,17 @@ description: Resultados de pruebas de estrés de detección de errores de bit CR
 
 ## Resumen {#overview}
 
-Después de realizar pruebas CRC usando el CRC-13, se descubrió que el CRC incluye comprobación de paridad, así que añadir una comprobación de paridad separada era inútil. La comprobación CRC ahora ha sido actualizada a 14-bit.
+Las pruebas CRC realizadas con el CRC-13 descubrieron que el CRC ya incluye comprobación de paridad, de modo que añadir una comprobación de paridad separada era inútil. La comprobación CRC ahora se ha actualizado a 14 bits.
 
-Las pruebas siguientes fueron realizadas usando la nueva implementación de 14-bit CRC-14 con un polinomio de `0x372B`, lo cual da una distancia hamming de 6 en un rango de 57-bit. Esto significa que puede detectar hasta 5 bits aleatoriamente volteados de un mensaje que tiene 57 bits de largo.
+Las pruebas siguientes fueron realizadas usando la nueva implementación de 14-bit CRC-14 con un polinomio de `0x372B`, lo cual da una distancia de Hamming de 6 en un rango de 57 bits. Esto significa que puede detectar hasta 5 bits invertidos aleatoriamente en un mensaje de 57 bits.
 
-Tres pruebas de estrés han sido realizadas en los 50-bit de datos con CRC-14. Las pruebas crean datos aleatorios en 7 bytes (el primer byte solo tiene los 2 bits inferiores establecidos) y luego realizan volteo aleatorio de bits basado en tres estilos.
+Tres pruebas de estrés han sido realizadas en los 50-bit de datos con CRC-14. Las pruebas crean datos aleatorios en 7 bytes (el primer byte solo tiene los 2 bits inferiores establecidos) y luego realizan inversiones aleatorias de bits basadas en tres estilos.
 
-Ten en cuenta que el CRC no está en los datos y por lo tanto no está sujeto a volteo de bits.
+Ten en cuenta que el CRC no forma parte de los datos y por lo tanto no está sujeto a inversión de bits.
 
 ## Bits volteados aleatoriamente dentro del rango de 14-bit {#random-flipped-bits-within-14-bit-range}
 
-Cualquier cosa sobre 14 es bastante inútil ya que simplemente volteará los bits de vuelta.
+Cualquier cosa por encima de 14 es bastante inútil, ya que simplemente volvería a invertir los bits.
 ```
 1 : 0 out of 1000000 false positives, 0.000000%
 2 : 0 out of 1000000 false positives, 0.000000%

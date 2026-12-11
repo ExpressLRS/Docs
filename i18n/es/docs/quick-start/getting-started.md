@@ -5,10 +5,10 @@ description: ¡Empieza aquí tu experiencia con ExpressLRS! Esta es la guía má
 
 ![Banner de configuración](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/quick-start.png)
 
-!!! warning "¡Infórmate!"
+!!! warning "¡Ten en cuenta!"
     El equipo de ExpressLRS trabaja estrechamente con los fabricantes para revisar y probar el hardware. No es hasta después de las pruebas que se añade un target específico del ExpressLRS Configurator.
 
-    Si un hardware no aparece en el ExpressLRS Configurator, significa que no pasó los requisitos o que el fabricante decidió no colaborar. En ese caso, deberías contactar con el fabricante para obtener soporte técnico.
+    Si un hardware no aparece en el ExpressLRS Configurator, significa que no cumplió los requisitos o que el fabricante decidió no participar. En ese caso, ponte en contacto con el fabricante para obtener soporte técnico.
 
     Los targets genéricos están pensados para hardware de preproducción o DIY. El hardware comercial debería usar targets específicos de hardware.
 
@@ -93,8 +93,8 @@ Si tienes otras preguntas o dudas, o quizá necesitas más ayuda de la que cubre
 
 [ExpressLRS Discord :fontawesome-brands-discord:](https://discord.gg/dS6ReFY){ .md-button .md-button--primary .center-block }
 
-## ¿Dónde están las guías en video? {#where-are-the-video-guides}
+## ¿Dónde están las guías en vídeo? {#where-are-the-video-guides}
 
-Debido al actual ritmo rápido de desarrollo, las guías en video suelen quedar obsoletas más rápido del previsto. Las guías de hardware concreto a veces usan targets de firmware pre-lanzamiento o targets destinados a hardware diferente, lo que puede confundir cuando se añaden targets de firmware específicos.
+Debido al rápido ritmo de desarrollo actual, las guías en vídeo suelen quedar obsoletas antes de lo previsto. Las guías de hardware específico a veces usan targets de firmware pre-lanzamiento o targets destinados a hardware diferente, lo que puede confundir cuando se añaden targets de firmware específicos.
 
 Pronto añadiremos una sección de videos aparte, pero por ahora, hasta que encontremos guías de alta calidad, relevantes y aplicables, tienes que arreglártelas solo. Ten en cuenta la fecha de publicación de estos videos para asegurarte de que siguen siendo relevantes.

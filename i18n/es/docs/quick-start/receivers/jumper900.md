@@ -32,7 +32,7 @@ description: Guía de flasheo del receptor 900MHz Jumper R9 Mini basado en STM32
 
         Como esos pines son tan pequeños, una opción es soldar cables solo en CLK y DIO y luego alimentar el receptor con el pin 5v desde una fuente de alimentación externa. Conecta - (Gnd) tanto a la fuente de alimentación como al dongle STLink.
 
-    3. Desactiva 'Readout Protection'. Para ello descarga la [ST-LINK Utility](https://www.st.com/en/development-tools/stsw-link004.html) y sigue este rápido [video de cómo se hace](https://youtu.be/SEYQ1HpRmk0). O alternativamente, en linux puedes usar [OpenOCD](../../software/open-ocd.md).
+    3. Desactiva 'Readout Protection'. Para ello descarga la [ST-LINK Utility](https://www.st.com/en/development-tools/stsw-link004.html) y sigue este rápido [vídeo de cómo se hace](https://youtu.be/SEYQ1HpRmk0). O alternativamente, en linux puedes usar [OpenOCD](../../software/open-ocd.md).
 
         Video de cómo se hace:
 
@@ -43,8 +43,8 @@ description: Guía de flasheo del receptor 900MHz Jumper R9 Mini basado en STM32
     4. Abre el [ExpressLRS Configurator](../installing-configurator.md) en tu ordenador.
         ![Configurator Release]{ align=right }
 
-        - Asegúrate de que `Official Releases` está activo en la pestaña horizontal.
-        - Asegúrate de seleccionar la versión publicada que quieres flashear en tu receptor.
+        - Asegúrate de que `Official Releases` está seleccionado en la pestaña horizontal.
+        - Asegúrate de seleccionar la versión que quieres flashear en tu receptor.
 
         <br clear="right" />
     5. Selecciona la Device Category y el Device target que correspondan a tu hardware.
@@ -93,19 +93,19 @@ description: Guía de flasheo del receptor 900MHz Jumper R9 Mini basado en STM32
     1. Asegúrate de haber hecho correctamente tu [Receiver Wiring] y de que tu controlador de vuelo está [Configured]. Asegúrate también de que los [bootloaders] ya están flasheados en tu receptor cuando aplique.
 
         !!! Warning "¡Paso importante!"
-            Este es un paso importante y garantiza el éxito de la actualización. Si no has hecho esto, VUELVE a esas páginas.
+            Este paso es importante y garantiza el éxito de la actualización. Si no lo has hecho, vuelve primero a esas páginas.
 
         - Desconecta y cierra la app de configuración de tu FC (Betaflight Configurator, INAV Configurator, etc.).
         - Reinicia el controlador de vuelo.
             - Si conectaste una LiPo, desenchúfala.
             - Desenchufa y vuelve a enchufar el cable USB de tu controlador de vuelo o ordenador.
-            - Si tienes que conectar una LiPo para encender tu receptor, asegúrate de tener algo de flujo de aire soplando sobre tu Video Transmitter (VTX). También puedes desconectarlo temporalmente del controlador de vuelo.
+            - Si tienes que conectar una LiPo para encender tu receptor, asegúrate de que circule aire sobre tu VTX (emisor de vídeo). También puedes desconectarlo temporalmente del controlador de vuelo.
 
     2. Abre el [ExpressLRS Configurator](../installing-configurator.md) en tu ordenador.
         ![Configurator Release]{ align=right }
 
-        - Asegúrate de que `Official Releases` está activo en la pestaña horizontal.
-        - Asegúrate de seleccionar la versión publicada que quieres flashear en tu receptor.
+        - Asegúrate de que `Official Releases` está seleccionado en la pestaña horizontal.
+        - Asegúrate de seleccionar la versión que quieres flashear en tu receptor.
 
         <br clear="right" />
     3. Selecciona la Device Category y el Device target que correspondan a tu hardware.

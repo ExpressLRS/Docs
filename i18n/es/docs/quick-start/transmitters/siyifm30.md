@@ -53,7 +53,7 @@ Error during download get_status
 
 ## FR Mini RX como TX {#fr-mini-rx-as-tx}
 
-El RX tiene los mismos componentes RF que el TX, lo que lo convierte en un posible candidato para un módulo TX pequeño de ~200mW. El cableado al compartimento del módulo JR requiere solo 3 pines (los pines JR empiezan de arriba abajo)
+El RX tiene los mismos componentes RF que el TX, lo que lo convierte en un posible candidato para un módulo TX pequeño de ~200mW. El cableado al bahía del módulo JR requiere solo 3 pines (los pines JR empiezan de arriba abajo)
 
 Pin del módulo JR | Pin del FR Mini | Descripción
 |--|--|--|

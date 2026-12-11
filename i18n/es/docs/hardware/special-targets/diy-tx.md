@@ -7,7 +7,7 @@ description: Construir módulos transmisores ExpressLRS personalizados basados e
 
 ## Hardware personalizado {#custom-hardware}
 
-Posiblemente uno de los mayores beneficios de usar `ExpressLRS` es ¡el hardware personalizado!
+Posiblemente uno de los mayores beneficios de usar `ExpressLRS` es el hardware personalizado!
 
 - 📶 [TX ESP personalizado de 2.4 GHz](#custom-esp-24-ghz-tx-for-jr-module-bay)
 - 📡 [TX ESP Super Slim personalizado de 2.4 GHz](#custom-super-slim-esp-24-ghz-tx-for-lite-module-bay)
@@ -18,7 +18,7 @@ Posiblemente uno de los mayores beneficios de usar `ExpressLRS` es ¡el hardware
 Toda la información sobre este tema se puede encontrar [aquí](https://github.com/ExpressLRS/ExpressLRS-Hardware/tree/master/PCB/2400MHz/TX_SX1280)
 
 <figure markdown>
-![custom tx](../../assets/images/diytx0.jpg){ width=50% }
+![TX personalizado](../../assets/images/diytx0.jpg){ width=50% }
 </figure>
 
 ### TX ESP Super Slim personalizado de 2.4 GHz (para bahía de módulo lite) {#custom-super-slim-esp-24-ghz-tx-for-lite-module-bay}
@@ -26,7 +26,7 @@ Toda la información sobre este tema se puede encontrar [aquí](https://github.c
 El super slim es una evolución del slim. Usa el mismo hardware base que el de tamaño JR. Tiene el mismo tamaño que un R9M Lite, y encaja en todos los mandos con una bahía de módulo lite como el X-Lite, X9 Lite, y Tango 2 (con el adaptador apropiado). El resto de la información se puede encontrar [aquí](https://github.com/ExpressLRS/ExpressLRS-Hardware/tree/master/PCB/2400MHz/TX_SX1280_Super_Slim)
 
 <figure markdown>
-![custom tx slim](../../assets/images/diytx1.jpg){ width=50% }
+![TX slim personalizado](../../assets/images/diytx1.jpg){ width=50% }
 </figure>
 
 ### TX personalizado de 900 MHz (ya no se construye) {#custom-900-mhz-tx-not-built-anymore}
@@ -47,10 +47,10 @@ Para acceder a la configuración de tu target, debes añadir una nueva entrada a
 
 ![](../../assets/images/targetsFirmwareSelection.png)
 
-Selecciona el target de build coincidente desde PlatformIO:
+Selecciona el target coincidente en PlatformIO:
 
 ![](../../assets/images/platformioSetEnv.png)
 
-Después de que ejecutes un build, deberías encontrarte con un selector de configuración de hardware y tu nueva configuración!
+Después de compilar, deberías encontrar el selector de configuración de hardware y tu nueva configuración!
 
 ![](../../assets/images/UnifiedConfigurationSelector.png)

@@ -85,7 +85,7 @@ Hay tres métodos para determinar qué versión de firmware tienes actualmente e
 
         === "using Auto WiFi mode"
 
-            1. Con el módulo TX desconectado del compartimento de módulos de tu radio, aliméntalo bien mediante una fuente de alimentación externa (2S) o conectando un cable USB a su puerto USB.
+            1. Con el módulo TX desconectado de la bahía de módulos de tu radio, aliméntalo bien mediante una fuente de alimentación externa (2S) o conectando un cable USB a su puerto USB.
             2. Déjalo al menos 60 s y el LED RGB pasará a un patrón de respiración verde, indicando que ya está en modo WiFi.
                 - El ajuste Auto WiFi On Interval controla cuánto esperará el dispositivo para iniciar el modo WiFi cuando se enciende y no está recibiendo paquetes CRSF válidos.
                 - Los módulos TX con pantalla OLED también mostrarán un mensaje para indicar que están en modo WiFi.
@@ -93,7 +93,7 @@ Hay tres métodos para determinar qué versión de firmware tienes actualmente e
     2. Busca el punto de acceso `ExpressLRS TX`.
         ![WiFi Hotspot]{ align=right }
 
-        - Si tu módulo TX se flasheó previamente con el SSID y la contraseña de tu WiFi de casa, y puede conectarse a esa red WiFi, el punto de acceso no aparecerá.
+        - Si tu módulo TX se flasheó previamente con el SSID y la contraseña de tu red WiFi doméstica, y puede conectarse a esa red, el punto de acceso no aparecerá.
         - `expresslrs` es la contraseña de este punto de acceso.
 
         ??? question "¿Dónde está el punto de acceso? (haz clic/toca para expandir)"
@@ -111,7 +111,7 @@ Hay tres métodos para determinar qué versión de firmware tienes actualmente e
 
                 Recomendamos desconectarte de la red primero o probar con otro dispositivo, p. ej. un smartphone o una tablet.
         
-        - http://elrs_tx.local - Si estableciste previamente el SSID y la contraseña de tu WiFi de casa en tu módulo TX al flashearlo.
+        - http://elrs_tx.local - Si estableciste previamente el SSID y la contraseña de tu red WiFi doméstica en tu módulo TX al flashearlo.
 
             !!! Note
                 Si tu navegador no puede resolver esta dirección, lo más probable es que MDNS no esté configurado o no funcione en tu ordenador o red.

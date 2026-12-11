@@ -7,7 +7,7 @@ title: Serial VTX
 ![Banner de software](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 !!! note "NOTA"
-    SmartAudio/Tramp son protocolos con definiciones laxas con casos extremos, interpretaciones erróneas, e implementaciones clonadas deficientes. ExpressLRS *no* pretende soportar la gran mayoría de los VTX. SmartAudio fue probado en un TBS Unify Pro32 HV, y Tramp fue probado en un ImmersionRC Tramp HV, y ambos fueron probados con OpenVTX. Puede funcionar en otro hardware, pero no está garantizado y no se harán cambios para acomodar implementaciones rotas.
+    SmartAudio/Tramp son protocolos con definiciones laxas, casos límite, interpretaciones erróneas e implementaciones clonadas deficientes. ExpressLRS *no* pretende soportar la gran mayoría de los VTX. SmartAudio fue probado en un TBS Unify Pro32 HV, y Tramp fue probado en un ImmersionRC Tramp HV, y ambos fueron probados con OpenVTX. Puede funcionar con otro hardware, pero no está garantizado y no se harán cambios para adaptar implementaciones defectuosas.
 
 !!! note "NOTA"
     ESP32 es la única plataforma soportada para SmartAudio/Tramp por el momento; los RX ESP8266 carecen de la funcionalidad UART necesaria para hacer esto de la manera correcta, y no están soportados.
@@ -29,7 +29,7 @@ La versión mínima para usar esta función es:
 
 ## Configurar el control VTX serie (vía Lua) {#setting-up-serial-vtx-control-via-lua}
 
-1. Abre el script LUA de ExpressLRS, desplázate hasta el final y selecciona `Other Devices`, luego selecciona tu receptor.
+1. Abre el script Lua de ExpressLRS, desplázate hasta el final y selecciona `Other Devices`, luego selecciona tu receptor.
 
 1. Selecciona `Output Map`, y asigna un `Output Ch` disponible como `Serial2 TX`.
 

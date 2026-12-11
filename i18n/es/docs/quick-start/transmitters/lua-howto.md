@@ -81,9 +81,9 @@ El mensaje `Model Mismatch` también aparecerá para indicar que estás conectad
 ![Model Mismatch de Lua](../../assets/images/lua/lua-mismatch.jpg)
 </figure>
 
-El mensaje `Armed` aparecerá si tienes el switch de arming activo (High, ~2000us). Esto pretende advertir a los usuarios de que cambiar parámetros podría resultar en un desincronismo o desconexión con un receptor, dando lugar a un FAILSAFE.
+El mensaje `Armed` aparecerá si tienes el switch de arming activo (High, ~2000us). Esto sirve para advertir a los usuarios de que cambiar parámetros puede provocar un desincronismo o una desconexión del receptor, con un FAILSAFE como resultado.
 
-Si no pretendías tener tu sistema Armed y listo para volar, asegúrate de poner este switch en la posición Disarmed (Low, ~1000us). Actualiza tus ajustes de CH5 en la radio para que la salida de este switch sea correcta (Low = desarmado; High = armado). Consulta [Switch Configs](../../software/switch-config.md).
+Si no tenías previsto tener el sistema Armed y listo para volar, asegúrate de poner este switch en la posición Disarmed (Low, ~1000us). Actualiza tus ajustes de CH5 en la radio para que la salida de este switch sea correcta (Low = desarmado; High = armado). Consulta [Switch Configs](../../software/switch-config.md).
 
 <figure markdown>
 ![Lua Armado](../../assets/images/lua/lua-armed.jpg)
@@ -415,7 +415,7 @@ El ajuste `Protocol` controla la salida del receptor conectado. Las siguientes o
 * `SBUS` - Permite al receptor emitir señal SBUS para usar con dispositivos que no admiten el protocolo CRSF, como estabilizadores, controladores de helicóptero, etc.
 * `Inverted SBUS` - Como el anterior, pero invertido.
 * `SUMD` - Permite al receptor emitir señal Graupner HoTT SUMD para usar con dispositivos que no admiten el protocolo CRSF, como estabilizadores, controladores de helicóptero, etc.
-* `DJI RS2 Pro` - Usado principalmente para los mandos RS2 Pro
+* `DJI RS2 Pro` - Usado principalmente para los gimbals RS2 Pro
 * `DisplayPort` - Para controlar (principalmente) unidades DJI Air para sacarlas del modo de bajo consumo. Nuevo en ExpressLRS 4.0.
 * `HoTT Telemetry` - Permite usar sensores de telemetría compatibles con Graupner HoTT (Graupner y de terceros)
 * `MAVLINK` - Introducido en ExpressLRS 3.5.0, permite al receptor emitir MAVLink nativo a un controlador de vuelo. Consulta la página [MAVLink](../../software/mavlink.md) para más detalles.

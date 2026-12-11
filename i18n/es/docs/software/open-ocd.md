@@ -16,5 +16,5 @@ Si estás usando Linux, entonces no puedes usar la utilidad ST-LINK de st.com. P
 
     b. Para Ghost Atto/Zepto `openocd -f interface/stlink-v2.cfg -f target/stm32f3x.cfg -c 'init; reset halt; stm32f3x unlock 0; flash protect 0 0 last off; reset halt; exit'`
 
-3. Reinicia tu dispositivo para que la protección de lectura desactivada pueda surtir efecto.
+3. Reinicia tu dispositivo para que surta efecto la desactivación de la protección de lectura.
 4. Ahora puedes continuar con el flasheo de tu receptor. Esto puede funcionar en otros dispositivos o puede que no.

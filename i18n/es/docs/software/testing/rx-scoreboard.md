@@ -9,7 +9,7 @@ description: Usar la función de debug RX Scoreboard para visualizar la recepci�
 
 El RX Scoreboard es una función de desarrollo/resolución de problemas que muestra el resultado de cada ciclo de paquetes del receptor con un solo carácter. Actívalo con `-DPRINT_RX_SCOREBOARD` al compilar cualquier entorno RX y conéctate a la UART serie de debug, usualmente la misma que la UART de salida CRSF para la mayoría de los entornos. 
 
-⚠️ Por esa razón, no debería activarse durante operaciones normales de control RC, ya que se mezclará con los datos CRSF reales enviados al FC.
+⚠️ Por esa razón, no debería activarse durante operaciones normales de control RC, ya que se mezclaría con los datos CRSF reales enviados al FC.
 
 ## Ejemplo de scoreboard 500Hz 1:32 {#example-500hz-132-scoreboard}
 

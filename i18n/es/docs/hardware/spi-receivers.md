@@ -12,7 +12,7 @@ description: Se lanzaron Flight Controllers todo-en-uno con receptores ExpressLR
 	
 	**Actualización** Betaflight 4.5.1 y más nuevas ahora soportan los modos FLRC (F500,F1000) para receptores SPI. F1000 *no* se recomienda para FCs con MCUs F411. 
 
-Unos pocos Flight Controllers y AIOs han sido lanzados con receptores ExpressLRS a bordo usando SPI en lugar de una UART regular. Esto significa que puedes construir un whoop o rig nano de largo alcance más compacto y ligero sin la necesidad de un receptor externo. Más de estos flight controllers están llegando a las tiendas.
+Unos pocos controladores de vuelo y AIO se han lanzado con receptores ExpressLRS integrados que usan SPI en lugar de una UART normal. Esto significa que puedes armar un whoop o un rig nano de largo alcance más compacto y ligero, sin necesidad de un receptor externo. Más de estos flight controllers están llegando a las tiendas.
 
 Debido a que el código ExpressLRS está "horneado" en el firmware del flight controller en lugar de usar un segundo microcontrolador, estos no pueden actualizarse de la misma manera que los receptores externos basados en UART se actualizan. 
 
@@ -64,11 +64,11 @@ Pon el receptor en modo bind usando cualquiera de estos procedimientos:
 - Pulsa el botón de bind en el flight controller.
 - Usando la CLI, escribe `set expresslrs_uid = 0`, pulsa enter una vez, y luego guarda y reinicia
 
-Una vez que el receptor SPI está en Modo Bind (indicado por dos parpadeos inmediatos seguidos de una corta pausa), ejecuta el [script Lua de ExpressLRS](../quick-start/transmitters/lua-howto.md) en tu mando y pulsa la opción `Bind`. El RX y el TX deberían estar ahora vinculados (indicado por un LED FIJO en el Flight Controller).
+Una vez que el receptor SPI está en Modo Bind (indicado por dos parpadeos inmediatos seguidos de una corta pausa), ejecuta el [script Lua de ExpressLRS](../quick-start/transmitters/lua-howto.md) en tu radio y pulsa la opción `Bind`. El RX y el TX deberían estar ahora vinculados (indicado por un LED FIJO en el Flight Controller).
 
 **Por favor ten en cuenta el orden, RX primero, TX segundo.**
 
-Tutorial en video (gracias a @JyeSmith):
+Tutorial en vídeo (gracias a @JyeSmith):
 
 <figure markdown>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/U2sxqx2oT4k" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -83,7 +83,7 @@ Los bytes UID se introducen en la CLI de Betaflight para la vinculación. Por fa
     Cuando construyas vía ExpressLRS Configurator o vía VS Code, toma nota de los bytes UID del log de build. También puedes usar el [generador de abajo](#uid-byte-generator) para recuperar tus bytes UID desde tu binding phrase.
 
 <figure markdown>
-![String UID](../assets/images/UIDsource.png)
+![Cadena UID](../assets/images/UIDsource.png)
 </figure>
 
 #### Generador de bytes UID {#uid-byte-generator}

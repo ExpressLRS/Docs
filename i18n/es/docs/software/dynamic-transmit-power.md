@@ -7,10 +7,10 @@ description: ExpressLRS puede limitar su potencia de transmisión al nivel que n
 
 ## Descripción {#description}
 
-Dynamic Power permite al módulo TX bajar su potencia de salida desde el nivel de potencia configurado usando información de señal del RX. El TX bajará la potencia si el nivel de señal está por encima de un umbral (ver abajo) y subirá la potencia si no lo está, tiene un LQ bajo, o tiene una caída súbita de LQ. Debido a que Dynamic Power depende de la telemetría, la telemetría debe estar activada. Es decir, "Telem Ratio" debe establecerse en cualquier cosa excepto "Off" o "Race".
+Dynamic Power permite al módulo TX reducir su potencia de salida por debajo del nivel configurado, usando la información de señal del RX. El TX bajará la potencia si el nivel de señal está por encima de un umbral (ver abajo) y subirá la potencia si no lo está, tiene un LQ bajo, o tiene una caída súbita de LQ. Debido a que Dynamic Power depende de la telemetría, la telemetría debe estar activada. Es decir, "Telem Ratio" debe establecerse en cualquier cosa excepto "Off" o "Race".
 
 !!! warning ADVERTENCIA
-    Dynamic Power depende de la telemetría. Si no se recibe telemetría mientras está armado, entonces el nivel de potencia se impulsará al nivel de potencia máximo configurado.
+    Dynamic Power depende de la telemetría. Si no se recibe telemetría mientras está armado, entonces la potencia saltará al nivel máximo configurado.
 
 ### Cómo configurar Dynamic Power {#how-to-configure-dynamic-power}
 
@@ -83,11 +83,11 @@ Al inicio, la potencia de salida se establecerá en el valor más bajo posible. 
 
 ### Visualización de potencia en el OSD {#osd-power-display}
 
-Para ver la potencia de salida actual en tu OSD FPV, activa el elemento OSD `TX Uplink Power` y establece `Switch Mode` en `Wide` en el lua de ELRS. `TX Uplink Power` no está disponible si `Switch Mode` está establecido en `Hybrid`, o en versiones antiguas de Betaflight (<4.3.0) e iNav (<2.6.0). 
+Para ver la potencia de salida actual en tu OSD FPV, activa el elemento OSD `TX Uplink Power` y establece `Switch Mode` en `Wide` en el script Lua de ELRS. `TX Uplink Power` no está disponible si `Switch Mode` está establecido en `Hybrid`, o en versiones antiguas de Betaflight (<4.3.0) e iNav (<2.6.0). 
 
 ### Lectura de potencia en EdgeTX / OpenTX {#edgetx-opentx-power-readout}
 
-Alternativamente, se puede usar una función especial del mando para generar una notificación de audio cuando el nivel de potencia del TX cambia.
+Como alternativa, puedes usar una función especial de la radio para generar una notificación de audio cuando el nivel de potencia del TX cambia.
 
 * Establece un logical switch a `|Δ|>x` / `TPWR` / `1mW` como se muestra en L04 abajo. El logical switch se activa cuando la potencia cambia en al menos 1mW.
 

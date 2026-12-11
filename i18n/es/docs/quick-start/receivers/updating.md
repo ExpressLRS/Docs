@@ -13,22 +13,22 @@ description: Directrices generales para la actualización del firmware del recep
     ![mediante Passthrough](../../assets/images/Method_RX_Passthrough.png)
     </figure>
 
-    1. Asegúrate de haber hecho correctamente el [Receiver Wiring] y de que tu controlador de vuelo está [Configured].
+    1. Asegúrate de que el [Receiver Wiring] está bien hecho y de que tu controlador de vuelo está [Configured].
 
         !!! Warning "¡Paso importante!"
-            Este es un paso importante y garantiza el éxito de la actualización. Si no has hecho esto, VUELVE a esas páginas.
+            Este paso es importante y garantiza el éxito de la actualización. Si no lo has hecho, vuelve primero a esas páginas.
 
         - Desconecta y cierra la app de configuración de tu FC (Betaflight Configurator, INAV Configurator, etc.).
         - Reinicia el controlador de vuelo.
             - Si conectaste una LiPo, desenchúfala.
             - Desenchufa y vuelve a enchufar el cable USB de tu controlador de vuelo o ordenador.
-            - Conecta una LiPo si tu receptor **no** se enciende solo con el USB conectado al controlador de vuelo. Asegúrate de tener algo de flujo de aire soplando sobre tu Video Transmitter (VTX) para mantenerlo fresco. También puedes desconectar temporalmente el VTX del controlador de vuelo.
+            - Conecta una LiPo si tu receptor **no** se enciende solo con el USB conectado al controlador de vuelo. Asegúrate de que circule aire sobre tu VTX (emisor de vídeo) para mantenerlo fresco. También puedes desconectar temporalmente el VTX del controlador de vuelo.
 
     2. Abre el [ExpressLRS Configurator](../installing-configurator.md) en tu ordenador.
         ![Configurator Release]{ align=right }
 
-        - Asegúrate de que `Official Releases` está activo en la pestaña horizontal.
-        - Asegúrate de seleccionar la versión publicada que quieres flashear en tu receptor.
+        - Asegúrate de que `Official Releases` está seleccionado en la pestaña horizontal.
+        - Asegúrate de seleccionar la versión que quieres flashear en tu receptor.
 
         <br clear="right" />
     3. Selecciona la Device Category y el Device target que correspondan a tu hardware.
@@ -93,8 +93,8 @@ description: Directrices generales para la actualización del firmware del recep
     5. Abre el [ExpressLRS Configurator](../installing-configurator.md) en tu ordenador.
         ![Configurator Release]{ align=right }
 
-        - Asegúrate de que `Official Releases` está activo en la pestaña horizontal.
-        - Asegúrate de seleccionar la versión publicada que quieres flashear en tu receptor.
+        - Asegúrate de que `Official Releases` está seleccionado en la pestaña horizontal.
+        - Asegúrate de seleccionar la versión que quieres flashear en tu receptor.
 
         <br clear="right" />
     6. Selecciona la Device Category y el Device target que correspondan a tu hardware.
@@ -135,13 +135,13 @@ description: Directrices generales para la actualización del firmware del recep
     === "Manual Upload via AP"
 
         !!! Info "¡Atención!"
-            Esta opción solo es posible si no has flasheado ni configurado previamente tu receptor con el SSID y la contraseña de tu WiFi de casa, o si no puede conectarse a dicha red WiFi porque el router está apagado o no es accesible.
+            Esta opción solo es posible si no has flasheado ni configurado previamente tu receptor con el SSID y la contraseña de tu red WiFi doméstica, o si no logra conectarse a esa red porque el router está apagado o no es accesible.
 
         1. Abre el [ExpressLRS Configurator](../installing-configurator.md) en tu ordenador.
             ![Configurator Release]{ align=right }
 
-            - Asegúrate de que `Official Releases` está activo en la pestaña horizontal.
-            - Asegúrate de seleccionar la versión publicada que quieres flashear en tu receptor.
+            - Asegúrate de que `Official Releases` está seleccionado en la pestaña horizontal.
+            - Asegúrate de seleccionar la versión que quieres flashear en tu receptor.
 
             <br clear="right" />
 
@@ -182,7 +182,7 @@ description: Directrices generales para la actualización del firmware del recep
                     - Si tienes que conectar una LiPo para encender tu receptor:
 
                         - asegúrate de haber comprobado ya el cableado del paso [Receiver Wiring].
-                        - asegúrate de tener algo de flujo de aire soplando sobre tu Video Transmitter (VTX). También puedes desconectarlo temporalmente del controlador de vuelo.
+                        - asegúrate de que circule aire sobre tu VTX (emisor de vídeo). También puedes desconectarlo temporalmente del controlador de vuelo.
 
                     - Si ya está alimentado y conectado, o sincronizado con un módulo TX, apaga primero la radio y el módulo TX y luego reinicia el receptor (apágalo y vuelve a encenderlo).
 
@@ -233,7 +233,7 @@ description: Directrices generales para la actualización del firmware del recep
 
             ![Punto de acceso WiFi](../../assets/images/WifiHotspot.png){ align=right }
 
-            - Si tu receptor está flasheado o configurado con el SSID y la contraseña de tu WiFi de casa, y puede conectarse a esa red WiFi, el punto de acceso no aparecerá.
+            - Si tu receptor está flasheado o configurado con el SSID y la contraseña de tu red WiFi doméstica, y puede conectarse a esa red, el punto de acceso no aparecerá.
             - `expresslrs` es la contraseña de este punto de acceso.
 
             ??? question "¿Dónde está el punto de acceso? (haz clic/toca para expandir)"
@@ -247,7 +247,7 @@ description: Directrices generales para la actualización del firmware del recep
         10. Activa la pestaña `Update`.
 
             <figure markdown>
-            ![Web UI Banner]
+            ![Banner de la Web UI][Web UI Banner]
             </figure>
 
             - Si tu receptor todavía tiene una versión de firmware anterior, no habrá pestaña Update y en su lugar tendrás que desplazarte hacia abajo para encontrar la sección Firmware Update.
@@ -274,13 +274,13 @@ description: Directrices generales para la actualización del firmware del recep
     === "Manual Upload via Local WiFi"
 
         !!! Info "¡Atención!"
-            Esta opción solo es posible si has flasheado o configurado previamente tu receptor con el SSID y la contraseña de tu WiFi de casa, y el dispositivo puede conectarse a dicha red WiFi.
+            Esta opción solo es posible si has flasheado o configurado previamente tu receptor con el SSID y la contraseña de tu red WiFi doméstica, y el dispositivo puede conectarse a esa red.
 
         1. Abre el [ExpressLRS Configurator](../installing-configurator.md) en tu ordenador.
             ![Configurator Release]{ align=right }
 
-            - Asegúrate de que `Official Releases` está activo en la pestaña horizontal.
-            - Asegúrate de seleccionar la versión publicada que quieres flashear en tu receptor.
+            - Asegúrate de que `Official Releases` está seleccionado en la pestaña horizontal.
+            - Asegúrate de seleccionar la versión que quieres flashear en tu receptor.
 
             <br clear="right" />
         2. Selecciona la Device Category y el Device target que correspondan a tu hardware.
@@ -319,7 +319,7 @@ description: Directrices generales para la actualización del firmware del recep
                     - Si tienes que conectar una LiPo para encender tu receptor:
 
                         - asegúrate de haber comprobado ya el cableado del paso [Receiver Wiring].
-                        - asegúrate de tener algo de flujo de aire soplando sobre tu Video Transmitter (VTX). También puedes desconectarlo temporalmente del controlador de vuelo.
+                        - asegúrate de que circule aire sobre tu VTX (emisor de vídeo). También puedes desconectarlo temporalmente del controlador de vuelo.
 
                     - Si ya está alimentado y conectado, o sincronizado con un módulo TX, apaga primero la radio y el módulo TX y luego reinicia el receptor (apágalo y vuelve a encenderlo).
 
@@ -385,7 +385,7 @@ description: Directrices generales para la actualización del firmware del recep
         9. Activa la pestaña `Update`.
 
             <figure markdown>
-            ![Web UI Banner]
+            ![Banner de la Web UI][Web UI Banner]
             </figure>
 
             - Si tu receptor todavía tiene una versión de firmware anterior, no habrá pestaña Update y en su lugar tendrás que desplazarte hacia abajo para encontrar la sección Firmware Update.
@@ -412,7 +412,7 @@ description: Directrices generales para la actualización del firmware del recep
     === "Auto Upload"
 
         !!! Info "¡Atención!"
-            Esta opción solo es posible si has flasheado o configurado previamente tu receptor con el SSID y la contraseña de tu WiFi de casa, y el dispositivo puede conectarse a dicha red WiFi.
+            Esta opción solo es posible si has flasheado o configurado previamente tu receptor con el SSID y la contraseña de tu red WiFi doméstica, y el dispositivo puede conectarse a esa red.
             
             MDNS también debe funcionar para que tu navegador pueda resolver la dirección http://elrs_rx.local y cargar la Web UI de ExpressLRS desde dicha dirección.
 
@@ -425,7 +425,7 @@ description: Directrices generales para la actualización del firmware del recep
                     - Si tienes que conectar una LiPo para encender tu receptor:
 
                         - asegúrate de haber comprobado ya el cableado del paso [Receiver Wiring].
-                        - asegúrate de tener algo de flujo de aire soplando sobre tu Video Transmitter (VTX). También puedes desconectarlo temporalmente del controlador de vuelo.
+                        - asegúrate de que circule aire sobre tu VTX (emisor de vídeo). También puedes desconectarlo temporalmente del controlador de vuelo.
 
                     - Si ya está alimentado y conectado, o sincronizado con un módulo TX, apaga primero la radio y el módulo TX y luego reinicia el receptor (apágalo y vuelve a encenderlo).
 
@@ -475,8 +475,8 @@ description: Directrices generales para la actualización del firmware del recep
         2. Abre el [ExpressLRS Configurator](../installing-configurator.md) en tu ordenador.
             ![Configurator Release]{ align=right }
 
-            - Asegúrate de que `Official Releases` está activo en la pestaña horizontal.
-            - Asegúrate de seleccionar la versión publicada que quieres flashear en tu receptor.
+            - Asegúrate de que `Official Releases` está seleccionado en la pestaña horizontal.
+            - Asegúrate de seleccionar la versión que quieres flashear en tu receptor.
 
             <br clear="right" />
         3. Selecciona la Device Category y el Device target que correspondan a tu hardware.

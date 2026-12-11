@@ -17,7 +17,7 @@ los siguientes pasos. Trabajaremos contigo a lo largo del proceso para asegurar 
 oficial.
 
 !!! tip "Habla con nosotros temprano"
-    El mejor momento para contactar es **antes** de que finalices un diseño o te comprometas con el tooling. La colaboración temprana nos ayuda a señalar preguntas de compatibilidad y de especificación de hardware mientras los cambios todavía son baratos, te ahorra tiempo y retrabajo más adelante, y mantiene la experiencia consistente para los pilotos que volarán tu producto.
+    El mejor momento para contactarnos es **antes** de que cierres un diseño o te comprometas con el tooling. Colaborar desde el principio nos ayuda a señalar dudas de compatibilidad y de especificación de hardware mientras los cambios todavía son baratos; te ahorra tiempo y retrabajo más adelante, y mantiene una experiencia consistente para los pilotos que volarán tu producto.
 
 Construyamos algo grande juntos.
 

@@ -9,7 +9,7 @@ description: TeamRacing permite la selección entre múltiples modelos conectado
 
 Team Racing es una función del receptor que permite múltiples modelos conectados a un transmisor al mismo tiempo. Cada modelo está asignado a una posición de switch diferente y seleccionará ese modelo para controlarlo. Cualquier modelo no seleccionado está en failsafe y tendrá su telemetría desactivada.
 
-El propósito de la selección del receptor es permitir que un modelo derribado (que es físicamente inalcanzable a mitad de carrera) sea desactivado y permitir al piloto tomar el control de otro modelo usando el mismo controlador. En una configuración predeterminada, si el piloto enchufa un modelo nuevo y arma, ambos modelos responderán y se armarán, lo cual es increíblemente indeseable. Esto se usaría en un evento de Team Race como MultiGP Mayhem.
+El propósito de la selección del receptor es permitir que un modelo derribado (físicamente inalcanzable a mitad de carrera) pueda desactivarse y permitir al piloto tomar el control de otro modelo con el mismo controlador. En una configuración predeterminada, si el piloto enchufa un modelo nuevo y arma, ambos modelos responderán y se armarán, lo cual es increíblemente indeseable. Esto se usaría en un evento de Team Race como MultiGP Mayhem.
 
 ### Definición formal {#formal-definition}
 
@@ -26,7 +26,7 @@ Team Racing se define en este contexto como:
 
 * Permitir a múltiples pilotos (más de 1 transmisor activo) controlar un modelo. Solo hay una binding phrase y la regla de ExpressLRS es un transmisor activo por binding phrase.
 * Soportar tasas de paquetes / modos de switch diferentes por modelo. Todos los modelos usan los mismos parámetros de paquete.
-* Animar a los pilotos a tener múltiples modelos activos volando a la vez, p. ej. lanzar un modelo y ponerlo en autopiloto, luego cambiar a un segundo modelo para perseguirlo poniendo efectivamente en failsafe el primero vía el switch TeamRace.
+* Fomentar que los pilotos tengan varios modelos activos volando a la vez, p. ej. lanzar un modelo y ponerlo en piloto automático, y luego cambiar a un segundo modelo para perseguirlo poniendo efectivamente en failsafe el primero mediante el switch TeamRace.
 * Ajustar los ajustes de potencia del VTX al cambiar.
 
 ## Configuración {#setup}

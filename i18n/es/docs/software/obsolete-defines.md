@@ -1,6 +1,6 @@
 ---
 template: main.html
-description: Archivo de defines de firmware eliminados o sustituidos con versiones de eliminación y reemplazos.
+description: Archivo de defines de firmware eliminados o sustituidos, con su versión de eliminación y sus reemplazos.
 ---
 
 ![Banner de software](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
@@ -15,7 +15,7 @@ Los nuevos elementos deben añadirse al principio de la lista, de modo que la ú
 ```
 USE_DIVERSITY
 ```
-Activa la diversidad de conmutación de antenas para RX que la admiten. Es seguro dejarlo activado en hardware que no tiene diversidad, excepto para builds DIY en los que no se pobló el switch RF.
+Activa la diversidad de antenas conmutadas en los RX que la admiten. Es seguro dejarla activada en hardware sin diversidad, excepto en compilaciones DIY donde no se soldó el switch RF.
 
 {++**ELIMINADO** 3.0. La diversidad es ahora una opción del receptor, cambiada vía Lua para dispositivos que la admiten en hardware.++}
 
@@ -32,7 +32,7 @@ NO_SYNC_ON_ARM
 ```
 **no sync on arm** no transmite paquetes de sincronización mientras está armado. Esto es útil para carreras, ya que hay menos tiempo y paquetes desperdiciados 🗑️ enviando paquetes de sincronización (un paquete cada 5 segundos si está conectado). **SIN EMBARGO** si estás haciendo largo alcance serio ⛰️, mantén esto desactivado porque, en caso de un failsafe sostenido, el enlace no se puede recuperar mientras está armado.
 
-AUX1 es el canal que ExpressLRS usa para detectar "ARMED", y esta función asume que un **valor bajo del switch de arm es desarmado, y un valor alto es armado**. OpenTX puede invertir tu switch si prefieres que esté invertido mecánicamente. Lo mejor es no activar no sync on arm cuando estás configurando ExpressLRS por primera vez, ya que puede ser una fuente de confusión.
+AUX1 es el canal que ExpressLRS usa para detectar "ARMED", y esta función asume que un **valor bajo del switch de armado significa desarmado, y un valor alto, armado**. OpenTX puede invertir tu switch si prefieres que esté invertido mecánicamente. Lo mejor es no activar no sync on arm cuando estás configurando ExpressLRS por primera vez, ya que puede ser una fuente de confusión.
 
 {++**ELIMINADO** 3.0. Reemplazado con el modo de telemetría "Race", que también desactiva el envío de SYNC en arm.++}
 

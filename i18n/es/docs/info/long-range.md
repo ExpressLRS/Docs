@@ -3,11 +3,11 @@ template: main.html
 description: ExpressLRS presume de un gran alcance a cualquier tasa de paquete dada. Esto es lo que otros alcanzaron con sus aeronaves.
 ---
 
-![FAQ-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/community.png)
+![Banner de FAQ](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/community.png)
 
-Una de las preguntas más frecuentemente hechas por gente interesada en ELRS, pero que aún no lo ha probado, es "¿Qué tan lejos llega, y a qué nivel de potencia?"
+Una de las preguntas más frecuentes de la gente que se interesa por ELRS pero aún no lo ha probado es "¿Qué tan lejos llega, y a qué nivel de potencia?"
 
-La siguiente tabla es un leaderboard del actual poseedor del récord para cada tasa de paquetes, y la mayor distancia desde casa. Nota que no cada vuelo resultó en un failsafe al alcance máximo, así que el enlace podría ir más lejos en algunos casos. El leaderboard está separado en dos tablas diferentes: 2.4GHz, y 900MHz. Una entrada del leaderboard solo se queda si es la "mejor" para cualquier tasa de paquetes específica, ya sea por potencia, alcance, o tipo de aeronave.
+La siguiente tabla es un leaderboard del actual poseedor del récord para cada tasa de paquetes, y la mayor distancia desde casa. Ten en cuenta que no todos los vuelos terminaron en failsafe al alcance máximo, así que el enlace podría llegar más lejos en algunos casos. El leaderboard está separado en dos tablas diferentes: 2.4GHz, y 900MHz. Una entrada del leaderboard solo se queda si es la "mejor" para cualquier tasa de paquetes específica, ya sea por potencia, alcance, o tipo de aeronave.
 
 Para entrar, pulsa el lápiz en la esquina superior derecha de esta página, e introduce la información de tu récord en la tabla, ordenada por distancia, y luego haz un PR al repositorio de docs,
 

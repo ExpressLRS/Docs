@@ -1,6 +1,6 @@
 ---
 template: main.html
-description: ¡ExpressLRS se puede usar con ArduPilot! Esta guía te cubre con los parámetros correctos de ArduPilot.
+description: ¡ExpressLRS se puede usar con ArduPilot! Esta guía te muestra los parámetros correctos de ArduPilot.
 ---
 
 ![Banner de configuración](https://github.com/ExpressLRS/ExpressLRS-Hardware/raw/master/img/quick-start.png)
@@ -9,12 +9,12 @@ description: ¡ExpressLRS se puede usar con ArduPilot! Esta guía te cubre con l
 
 El firmware ArduPilot debe ser 4.1 o superior para ejecutar el protocolo CRSF.
 Igual que con cualquier receptor basado en serie, necesitas conectar los pads TX/RX a un UART de tu controlador de vuelo, y luego activar Serial RX en el UART correspondiente en ArduPilot.
-En mission planner, tendrás que ir a la ```config tab -> parameter tree```
+En Mission Planner, ve a la ```config tab -> parameter tree```
 ```
 SERIALx_PROTOCOL = 23 (RCIN)
 RSSI_TYPE = 3 (ReceiverProtocol)
 ```
-Nuestro packet rate es diferente del packet rate CRSF de ArduPilot, y ArduPilot seguirá informando del desajuste, pero recientemente tienen una opción para suprimir el informe. Actualmente ArduPilot proporciona una manera de suprimir esta notificación con el parámetro siguiente. (esto no causará ningún efecto al enlace RC ni al enlace de telemetría.)
+Nuestro packet rate es diferente del packet rate CRSF de ArduPilot, y ArduPilot seguirá informando del desajuste, pero ya existe una opción para suprimar ese informe. ArduPilot proporciona actualmente una forma de desactivar esta notificación con el parámetro siguiente. (esto no causará ningún efecto al enlace RC ni al enlace de telemetría.)
 ```
 RC_OPTIONS turn on Bit 9th which is  "Suppress CRSF mode/rate message for ELRS systems".
 ```
@@ -44,7 +44,7 @@ Para que RSSI y LQ se muestren en el OSD (en %), establece:
 RSSI_TYPE = 3 (ReceiverProtocol)
 ```
 
-y ve a tu pestaña OSD, y coloca tus elementos RSSI y LQ donde quieras que estén.
+y ve a la pestaña OSD y coloca los elementos RSSI y LQ donde quieras que estén.
 
 Si sientes algún retraso o lag en el control, comprueba la conexión del RX al controlador de vuelo.
 En algunos controladores de vuelo tienes que usar un pin de entrada con soporte DMA completo.

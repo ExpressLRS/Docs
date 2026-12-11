@@ -23,7 +23,7 @@ Este problema puede afectar tanto a las unidades de 2.4GHz como de 900MHz. Para 
  - No añadas capacitores de carga extra innecesarios. Si añades los caps extra para el ajuste fino de frecuencia, por favor **VERIFICA LA PRECISIÓN DE FRECUENCIA CON TU PRODUCTO FINAL** (por cada nuevo lote). El procedimiento detallado se describe en este documento.
 
 ### La solución definitiva -- TCXO {#the-ultimate-solution-tcxo}
-TCXO (Temperature Compensated Crystal Oscillator) es un tipo especial de oscilador de cristal, que equipa un circuito de compensación de temperatura dentro del paquete. Desafortunadamente, el TCXO no puede ser un reemplazo directo para un XO normal, ya que requiere circuitería adicional y necesita un rediseño del módulo. Por favor consulta el diseño de referencia del SX1280 (parte 15.2, Application Design "with optional TCXO") para aplicarlo.
+TCXO (Temperature Compensated Crystal Oscillator) es un tipo especial de oscilador de cristal que incluye un circuito de compensación de temperatura en su interior. Desafortunadamente, el TCXO no puede ser un reemplazo directo para un XO normal, ya que requiere circuitería adicional y necesita un rediseño del módulo. Por favor consulta el diseño de referencia del SX1280 (parte 15.2, Application Design "with optional TCXO") para aplicarlo.
 
 La ventaja del TCXO sobre un XO normal es su precisión y estabilidad de frecuencia. Usualmente, la tolerancia de frecuencia de un TCXO es <2 ppm, mientras que el error de un XO *bueno* está limitado a alrededor de 10 ppm. Mientras que un XO bueno está totalmente bien para las operaciones de ELRS (puede tolerar hasta 50 ppm de errores relativos), un TCXO podría ser la bala de plata para eliminar el problema de offset de frecuencia completamente.
 
@@ -53,7 +53,7 @@ Precaución: no uses el modo Onda Continua por períodos más largos de tiempo p
 
 Necesitarás usar el "Manual mode" en el configurador para activar un modo de debug especial. Adicionalmente a este flag de modo de debug, deberías añadir cualquier otro user define que necesites para conectar tu TX/RX (consulta la [sección de user defines](https://www.expresslrs.org/3.0/software/user-defines/)).
 
-Por ejemplo, esto podría verse como (lo cual es seguro de simplemente copiar y pegar en general):
+Por ejemplo, debería verse así (en general, puedes copiarlo y pegarlo sin problema):
 
 <figure markdown>
 ![configurator manual_mode with freq_correction](https://user-images.githubusercontent.com/12195507/186746505-208589a7-9aae-479f-99c8-014d0514cdf7.png)
@@ -71,10 +71,10 @@ Por ejemplo, esto podría verse como (lo cual es seguro de simplemente copiar y 
 
 #### Procedimiento {#procedure}
 
- - Usando el configurador y los user defines, incluye el define `-DDEBUG_FREQ_CORRECTION` para los builds **BOTH TX AND RX** de cualquier versión de ELRS pasada la v3.0.0 (p. ej. V3.0.0 RC2)
- - Después de cargar el nuevo firmware en tanto el TX como el RX, ve a la pantalla de telemetría en los ajustes de tu modelo en el lado del TX. Toma nota del valor "RSNR". Esta es la diferencia relativa entre los relojes de tu TX y RX.
+ - Usando el configurador y los user defines, incluye el define `-DDEBUG_FREQ_CORRECTION` para los builds **BOTH TX AND RX** de cualquier versión de ELRS posterior a la v3.0.0 (p. ej. V3.0.0 RC2)
+ - Después de cargar el nuevo firmware tanto en el TX como en el RX, ve a la pantalla de telemetría en los ajustes de tu modelo en el lado del TX. Toma nota del valor "RSNR". Esta es la diferencia relativa entre los relojes de tu TX y RX.
  - *¡Cuanto más cerca esté este valor de 0, mejor!*. Negativo significa que el reloj del RX es más lento que el TX, y positivo significa que es más rápido.
- - +/- 20 ticks (~30 kHz de offset) es casi perfecto. +/-60 ticks (~95 kHz) todavía probablemente estará completamente bien, aunque no ideal. +/-70 ticks y más allá es marginal y podría estar bien, pero deberías tener cuidado.
+ - +/- 20 ticks (~30 kHz de offset) es casi perfecto. +/-60 ticks (~95 kHz) probablemente seguirá funcionando sin problemas, aunque no sea lo ideal. A partir de +/-70 ticks la cosa es marginal y puede que funcione, pero conviene tener cuidado.
  - El par TX-RX puede comunicarse hasta alrededor de 110 ticks (~170 kHz). Sin embargo, porque querrás algún margen de seguridad, NO USES los engranajes con +/-90 ticks de error.
 
 #### Medición de ticks {#measuring-ticks}
@@ -110,7 +110,7 @@ Para concluir, el error de frecuencia del XO es ineludible. Sin embargo, un dise
 Solo para nota, hemos tenido algunos casos de desajuste como sigue:
 
  * Las unidades SP24S y EP24S de **JHEMCU** (que también son rebautizadas y vendidas como **Flywoo, HiYounger**) han reportado frecuentemente no poder vincularse. (Sus unidades probadas aquí también son malas)
- * Se reportaron unos pocos casos de que las unidades **Matek R24-D, R24-S**, y **Jumper Aion RX Mini** no eran capaces de vincularse con algunos TXes (p. ej., HappyModel ES24TX Pro). Remover los caps adicionales alrededor del XO de 52 MHz resolvió el problema.
+ * Se reportaron unos pocos casos de que las unidades **Matek R24-D, R24-S**, y **Jumper Aion RX Mini** no podían vincularse con algunos TX (p. ej., HappyModel ES24TX Pro). Quitar los caps adicionales alrededor del XO de 52 MHz resolvió el problema.
 
 <figure markdown>
 ![La posición de los dos caps a remover](https://user-images.githubusercontent.com/45789971/148380518-4cf323d7-7741-4081-83c8-5e438a97b62d.png)
@@ -121,9 +121,9 @@ Solo para nota, hemos tenido algunos casos de desajuste como sigue:
 <figcaption>Caps de Flywoo</figcaption>
 </figure>
 
-### Video tutorial {#how-to-video}
+### Vídeo tutorial {#how-to-video}
 
-También puedes seguir el video de abajo, que ayuda a arreglar el Error de Frecuencia del RX de ELRS removiendo caps extra.
+También puedes seguir el vídeo de abajo, que ayuda a arreglar el Error de Frecuencia del RX de ELRS removiendo caps extra.
 
 <figure markdown>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/gLLw2dC4Vt8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

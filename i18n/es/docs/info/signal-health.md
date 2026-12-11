@@ -5,7 +5,7 @@ description: Conoce lo que significan tus valores de LQ y RSSI dBm. ¡Prevén un
 
 ![Banner de info](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/information.png)
 
-El RSSI se ha convertido en cierto término genérico para qué tan bueno es una señal, y cada fabricante puede tener su propia escala, con la mayoría estando de acuerdo en que "100" es lo mejor, menos que eso es malo, y esperar tener RXLOSS en ???. Esta es una explicación de las métricas de señal proporcionadas por ExpressLRS y cómo entender sus valores.
+El RSSI se ha convertido en cierto término genérico para la calidad de una señal, y cada fabricante puede tener su propia escala; la mayoría coincide en que "100" es lo mejor, que por debajo es malo, y esperan ver RXLOSS en ???. Esta es una explicación de las métricas de señal proporcionadas por ExpressLRS y cómo entender sus valores.
 
 ## Dos tipos de salud de señal {#two-types-of-signal-health}
 
@@ -14,21 +14,21 @@ Hay dos tipos principales de información de señal disponibles de ExpressLRS: R
 * RSSI - Received Signal Strength Indicator, este valor indica qué tan **fuerte** 🎺 es la recepción. El RSSI debe estar por encima del nivel de sensibilidad para ser comprendido. Las unidades son dBm y empiezan desde 0 y bajan a medida que el volumen se hace más bajo (límite duro -130dBm).
 * LQI - Link Quality Indicator, este valor indica cuánto de la conversación está siendo comprendida y en última instancia es lo único que importa. Las unidades son porcentaje, siendo 100% que cada paquete es recibido, y 0% significa que no se están recibiendo paquetes.
 
-Considera que estás teniendo una conversación en una habitación tranquila. Tu compañero habla lo suficientemente fuerte para que lo escuches, así que el RSSI de su voz está por encima de la sensibilidad de tus oídos. Vas a comprender la conversación porque estás escuchando cada palabra. Eso es un LQI del 100%-- estás recibiendo el 100% de las palabras. Ahora imagina que alguien toca una bocina de aire justo en medio de una frase. El RSSI sigue estando al mismo nivel, todavía escuchas lo que podías distinguir al mismo volumen, perdiste una palabra así que el LQI es más bajo. Cuanto más cerca esté el volumen de la conversación del nivel de ruido ambiente en la habitación, mayor es la posibilidad de que pierdas una palabra debido a que se mezcla con el ruido ambiente y baja tu LQI. Recuerda, el LQI es lo único que importa. Tu compañero podría gritar lo fuerte que quiera pero si pudieras escuchar cada palabra de todos modos, el volumen no importa, siempre escuchaste cada palabra.
+Imagina una conversación en una habitación tranquila. Tu interlocutor habla lo bastante fuerte como para que lo escuches: el RSSI de su voz está por encima de la sensibilidad de tus oídos. Comprendes la conversación porque escuchas cada palabra. Eso es un LQI del 100 %-- recibes el 100 % de las palabras. Ahora imagina que alguien toca una bocina de aire en plena frase. El RSSI sigue al mismo nivel y todavía escuchas lo que distinguías al mismo volumen, pero perdiste una palabra: el LQI baja. Cuanto más se acerque el volumen de la conversación al ruido de fondo de la habitación, más probabilidades hay de que pierdas una palabra, porque se mezcla con el ruido y hace bajar tu LQI. Recuerda: el LQI es lo único que importa. Tu interlocutor puede gritar todo lo que quiera, pero si de todos modos escuchas cada palabra, el volumen no importa; siempre escuchaste cada palabra.
 
 ## ¿De cuál me preocupo? {#which-do-i-care-about}
 
-De ambos en realidad. El LQI es lo más importante porque no puedes volar si no estás recibiendo paquetes. El RSSI es importante porque te dice qué tan cerca estás de que el receptor de radio no pueda recibir paquetes en absoluto. Diría que si solo tienes uno, elige LQI, porque eso te dice qué porcentaje de paquetes están pasando y tú tomas la decisión si no es suficiente. Lo que no puedes saber solo con LQI es cuándo ese número se va a precipitar por un acantilado, y podría pasar *extremadamente* rápido porque alcances el límite de sensibilidad del RSSI.
+De ambos en realidad. El LQI es lo más importante porque no puedes volar si no estás recibiendo paquetes. El RSSI es importante porque te indica lo cerca que está el receptor de dejar de recibir paquetes por completo. Si solo pudieras elegir uno, yo elegiría el LQI, porque te dice qué porcentaje de paquetes pasan y tú decides si es suficiente. Lo que el LQI solo no permite saber es el momento en que ese número se va a desplomar, y puede ocurrir *extremadamente* rápido en cuanto alcances el límite de sensibilidad del RSSI.
 
 ## Límite de sensibilidad del RSSI {#rssi-sensitivity-limit}
 
-Este es el valor de RSSI teórico más bajo que puede ser distinguido por el receptor de radio. Se muestra junto a la tasa de paquetes en el script ELRS.lua, ya que diferentes tasas de paquetes y bandas de frecuencia tienen diferentes límites de sensibilidad. Las tasas más bajas son más sensibles, -123dBm para 25Hz 915MHz hasta -105dBm para 500Hz 2400MHz. Esto te da el límite que sabes que no puedes volar por debajo.
+Este es el valor de RSSI teórico más bajo que el receptor de radio puede distinguir. Se muestra junto a la tasa de paquetes en el script ELRS.lua, ya que diferentes tasas de paquetes y bandas de frecuencia tienen diferentes límites de sensibilidad. Las tasas más bajas son más sensibles, -123dBm para 25Hz 915MHz hasta -105dBm para 500Hz 2400MHz. Esto te da el límite que sabes que no puedes volar por debajo.
 
 Un valor de aviso razonable es 5-10dBm más alto que el límite de sensibilidad mostrado en los [índices de modo RF](#rf-mode-indexes-rfmd) (p. ej. 250Hz=-108dBm, así que -103dBm a -98dBm para la alarma).
 
 ## Canal RSSI {#rssi-channel}
 
-El RSSI y el LQI ya están incluidos en el protocolo usado para comunicarse con el flight controller, así que el "Canal RSSI" en la pestaña Receiver debería establecerse en Disabled. RSSI_ADC / "Analog RSSI input" en la pestaña Configuration también debería estar deshabilitado.
+El RSSI y el LQI ya están incluidos en el protocolo usado para comunicarse con el controlador de vuelo, así que el "Canal RSSI" en la pestaña Receiver debería establecerse en Disabled. RSSI_ADC / "Analog RSSI input" en la pestaña Configuration también debería estar deshabilitado.
 
 ## Campos de OSD de RSSI disponibles {#available-rssi-osd-fields}
 
@@ -38,7 +38,7 @@ El RSSI y el LQI ya están incluidos en el protocolo usado para comunicarse con 
 
 ## Campo de OSD RSSI Value {#rssi-value-osd-field}
 
-Lo que aparece en el campo RSSI Value se basa en lo que está seleccionado como el canal RSSI ya que ExpressLRS también envía LQI y RSSI como canales (AUX11/ch15 y AUX12/ch16 respectivamente). Es mejor usar los campos de OSD dBm o LQ en lugar de este si puedes. Los usuarios de DJI se ven forzados a usar este debido a que es el único campo soportado por su OSD. Los cambios en el canal RSSI en Betaflight requieren un reinicio para tener efecto.
+Lo que aparece en el campo RSSI Value se basa en lo que está seleccionado como el canal RSSI ya que ExpressLRS también envía LQI y RSSI como canales (AUX11/ch15 y AUX12/ch16 respectivamente). Si puedes, es mejor usar los campos de OSD dBm o LQ en lugar de este. Los usuarios de DJI se ven forzados a usar este debido a que es el único campo soportado por su OSD. Los cambios en el canal RSSI en Betaflight requieren un reinicio para tener efecto.
 
 * Disabled está establecido como el campo "RSSI Channel" en Betaflight - Muestra el RSSI dBm escalado como un porcentaje de -130dBm a 0dBm. No recomendado, ya que ¿qué porcentaje de 130 es el límite de sensibilidad para tu tasa seleccionada? ¡Matemáticas!
 * AUX11/ch15 está establecido como el "RSSI Channel" - Simplemente LQI aunque el valor puede estar ligeramente desviado debido al redondeo.
@@ -47,7 +47,7 @@ Lo que aparece en el campo RSSI Value se basa en lo que está seleccionado como 
 En iNav, el RSSI Value en el OSD se llama RSSI (Signal Strength), y siempre mostrará 0. Para mostrar un LQI (filtrado por iNav) en ese campo, establece rssi_source a protocol usando la CLI con `set rssi_source = PROTOCOL`.
 
 ## Índices de modo RF (RFMD) {#rf-mode-indexes-rfmd}
-Los OSDs reportan la tasa de paquetes usando un índice en lugar de la tasa real, ya sea como `RATE:LQ%` o con la tasa en el dígito de los centenas como `799` donde 7 es la RATE y 99 es el LQ%. Los mandos muestran la tasa usando el ítem de telemetría RFMD.
+Los OSDs reportan la tasa de paquetes usando un índice en lugar de la tasa real, ya sea como `RATE:LQ%` o con la tasa en el dígito de los centenas como `799` donde 7 es la RATE y 99 es el LQ%. Las radios muestran la tasa usando el ítem de telemetría RFMD.
 
 ![RFMD OSD](../assets/images/OSD_RFMD.png)
 
@@ -133,15 +133,15 @@ ExpressLRS usa un SNR promediado para controlar la potencia dinámica, con los s
 
 ExpressLRS 2.4GHz puede ir sobre 40km a 250Hz 100mW en antenas omnidireccionales con excelente LQI, o puede ir 400m con un LQI menos estelar. Con diferencia el mayor factor en determinar el alcance máximo es la línea de visión directa. Bloquear la línea de visión reduce el RSSI dBm. Unos cuantos árboles o un edificio no te van a impedir volar debido a la excelente sensibilidad de ExpressLRS incluso cuando la línea de visión no está disponible, pero el alcance se reduce un poco por cada objeto físico entre tú y el receptor. Pilotar desde una posición elevada puede eliminar algunos obstáculos del suelo y proporcionar un impulso medible en el alcance.
 
-El segundo mayor factor es la interferencia. La interferencia es el apaleamiento de nuestros paquetes por fuentes externas, como WiFi en 2.4GHz u otras transmisiones ISM en 868/915MHz, y se ve como una caída en el LQI mucho antes del límite de sensibilidad. Incrementar la potencia de salida del TX usualmente no es la solución que esperarías, donde cada duplicación en la potencia de salida solo podría añadir un 10% al alcance útil debido a la interferencia.
+El segundo mayor factor es la interferencia. La interferencia es el daño que fuentes externas causan a nuestros paquetes, como el WiFi en 2.4GHz u otras transmisiones ISM en 868/915MHz, y se manifiesta como una caída del LQI mucho antes del límite de sensibilidad. Incrementar la potencia de salida del TX usualmente no es la solución que esperarías, donde cada duplicación en la potencia de salida solo podría añadir un 10% al alcance útil debido a la interferencia.
 
 ## #Team868/#Team915 o #Team2.4 {#team868team915-or-team24}
 
-Desafortunadamente, hay un malentendido sobre el alcance de 2.4GHz gracias a otros protocolos de radio en el mercado. ExpressLRS usa LoRa, que ha tenido algunos resultados increíbles en 2.4GHz. Otra vez, 40km en 100mW 250Hz en 2.4GHz. La ventaja de 2.4GHz es que las antenas son 2.5x más pequeñas que las antenas de 915MHz, y hay más espectro para que ExpressLRS salte por él, abriendo el aire para más pilotos a la vez. 868/915MHz sí tiene penetración incrementada y es el rey definitivo del vuelo de largo alcance, pero la diferencia de penetración puede no ser tan grande como piensas. La alta sensibilidad de los receptores ExpressLRS les permite volar a lugares que no soñarías volar con receptores de 2.4GHz basados en FSK como FrSky ACCST/ACCESS, FlySky AFHDS2A, Spektrum DMX, o Redpine.
+Desafortunadamente, hay un malentendido sobre el alcance de 2.4GHz gracias a otros protocolos de radio en el mercado. ExpressLRS usa LoRa, que ha tenido algunos resultados increíbles en 2.4GHz. Otra vez, 40km en 100mW 250Hz en 2.4GHz. La ventaja del 2.4GHz es que las antenas son 2.5 veces más pequeñas que las de 915MHz, y hay más espectro en el que puede saltar ExpressLRS, abriendo el aire para más pilotos a la vez. 868/915MHz sí tiene penetración incrementada y es el rey definitivo del vuelo de largo alcance, pero la diferencia de penetración puede no ser tan grande como piensas. La alta sensibilidad de los receptores ExpressLRS les permite volar a lugares en los que ni soñarías con receptores de 2.4GHz basados en FSK como FrSky ACCST/ACCESS, FlySky AFHDS2A, Spektrum DMX, o Redpine.
 
 ## Ruido RF {#rf-noise}
 
-Todos hemos escuchado las historias de pilotos de carreras encendiendo su módulo TBS crossfire completo a 2W y causando que la gente hiciera failsafe durante una carrera. Esto pasa porque la banda de 868/915MHz tiene ancho de banda limitado. La solución para esto es usar un modo de baja potencia durante las carreras, para que no le explotes a nadie del cielo. 2.4GHz no tiene este problema. Flite Test tiene un récord mundial de tener [179 aviones RC](https://www.guinnessworldrecords.com/world-records/most-rc-model-aircraft-airborne-simultaneously#:~:text=The%20most%20RC%20model%20aircraft,USA%2C%20on%2016%20July%202016) en el cielo usando 2.4 GHz.
+Todos hemos escuchado historias de pilotos que encienden su módulo TBS Crossfire a tope, a 2W, y provocan failsafes ajenos durante una carrera. Esto pasa porque la banda de 868/915MHz tiene ancho de banda limitado. La solución es usar un modo de baja potencia durante las carreras, para no mandar a nadie al suelo de golpe. 2.4GHz no tiene este problema. Flite Test tiene un récord mundial de tener [179 aviones RC](https://www.guinnessworldrecords.com/world-records/most-rc-model-aircraft-airborne-simultaneously#:~:text=The%20most%20RC%20model%20aircraft,USA%2C%20on%2016%20July%202016) en el cielo usando 2.4 GHz.
 
 El LoRa de 2.4GHz también puede manejar el ruido WiFi muy bien. [Estudios](https://link.springer.com/article/10.1007/s11235-020-00658-w) han sido conducidos con la coexistencia de las bandas WiFi y LoRa.
 

@@ -16,13 +16,13 @@ description: Directrices generales para la actualización del firmware del módu
     === "Manual Upload via AP"
 
         !!! Info "¡Atención!"
-            Esta opción solo es posible si no has flasheado ni configurado previamente tu módulo TX con el SSID y la contraseña de tu WiFi de casa, o si no puede conectarse a dicha red WiFi porque el router está apagado o no es accesible.
+            Esta opción solo es posible si no has flasheado ni configurado previamente tu módulo TX con el SSID y la contraseña de tu red WiFi doméstica, o si no logra conectarse a esa red porque el router está apagado o no es accesible.
 
         1. Abre el [ExpressLRS Configurator](../installing-configurator.md) en tu ordenador.
             ![Configurator Release]{ align=right }
 
-            - Asegúrate de que `Official Releases` está activo en la pestaña horizontal.
-            - Asegúrate de seleccionar la versión publicada que quieres flashear en tu módulo TX.
+            - Asegúrate de que `Official Releases` está seleccionado en la pestaña horizontal.
+            - Asegúrate de seleccionar la versión que quieres flashear en tu módulo TX.
 
             <br clear="right" />
 
@@ -87,7 +87,7 @@ description: Directrices generales para la actualización del firmware del módu
 
             ![Punto de acceso WiFi](../../assets/images/WifiHotspotTX.png){ align=right }
 
-            - Si tu módulo TX se flasheó previamente con el SSID y la contraseña de tu WiFi de casa, y puede conectarse a esa red WiFi, el punto de acceso no aparecerá.
+            - Si tu módulo TX se flasheó previamente con el SSID y la contraseña de tu red WiFi doméstica, y puede conectarse a esa red, el punto de acceso no aparecerá.
             - `expresslrs` es la contraseña de este punto de acceso.
 
             ??? question "¿Dónde está el punto de acceso? (haz clic/toca para expandir)"
@@ -101,7 +101,7 @@ description: Directrices generales para la actualización del firmware del módu
         15. Activa la pestaña `Update`.
 
             <figure markdown>
-            ![TX update tab]
+            ![Pestaña de actualización TX][TX update tab]
             </figure>
 
             - Si tu módulo TX todavía tiene una versión de firmware anterior, no habrá pestaña Update y en su lugar tendrás que desplazarte hacia abajo para encontrar la sección Firmware Update.
@@ -125,13 +125,13 @@ description: Directrices generales para la actualización del firmware del módu
     === "Manual Upload via Local WiFi"
 
         !!! Info "¡Atención!"
-            Esta opción solo es posible si has flasheado o configurado previamente tu módulo TX con el SSID y la contraseña de tu WiFi de casa, y el módulo puede conectarse a dicha red WiFi.
+            Esta opción solo es posible si has flasheado o configurado previamente tu módulo TX con el SSID y la contraseña de tu red WiFi doméstica, y el módulo puede conectarse a esa red.
 
         1. Abre el [ExpressLRS Configurator](../installing-configurator.md) en tu ordenador.
             ![Configurator Release]{ align=right }
 
-            - Asegúrate de que `Official Releases` está activo en la pestaña horizontal.
-            - Asegúrate de seleccionar la versión publicada que quieres flashear en tu módulo TX.
+            - Asegúrate de que `Official Releases` está seleccionado en la pestaña horizontal.
+            - Asegúrate de seleccionar la versión que quieres flashear en tu módulo TX.
 
             <br clear="right" />
         2. Selecciona la Device Category y el Device target que correspondan a tu hardware.
@@ -208,7 +208,7 @@ description: Directrices generales para la actualización del firmware del módu
         14. Activa la pestaña `Update`.
 
             <figure markdown>
-            ![TX update tab]
+            ![Pestaña de actualización TX][TX update tab]
             </figure>
 
             - Si tu módulo TX todavía tiene una versión de firmware anterior, no habrá pestaña Update y en su lugar tendrás que desplazarte hacia abajo para encontrar la sección Firmware Update.
@@ -232,7 +232,7 @@ description: Directrices generales para la actualización del firmware del módu
     === "Auto Upload"
 
         !!! Info "¡Atención!"
-            Esta opción solo es posible si has flasheado o configurado previamente tu módulo TX con el SSID y la contraseña de tu WiFi de casa, y el módulo puede conectarse a dicha red WiFi.
+            Esta opción solo es posible si has flasheado o configurado previamente tu módulo TX con el SSID y la contraseña de tu red WiFi doméstica, y el módulo puede conectarse a esa red.
             
             MDNS también debe funcionar para que tu navegador pueda resolver la dirección http://elrs_tx.local y cargar la Web UI de ExpressLRS desde dicha dirección.
 
@@ -267,8 +267,8 @@ description: Directrices generales para la actualización del firmware del módu
         7. Abre el [ExpressLRS Configurator](../installing-configurator.md) en tu ordenador.
             ![Configurator Release]{ align=right }
 
-            - Asegúrate de que `Official Releases` está activo en la pestaña horizontal.
-            - Asegúrate de seleccionar la versión publicada que quieres flashear en tu módulo TX.
+            - Asegúrate de que `Official Releases` está seleccionado en la pestaña horizontal.
+            - Asegúrate de seleccionar la versión que quieres flashear en tu módulo TX.
 
             <br clear="right" />
         8. Selecciona la Device Category y el Device target que correspondan a tu hardware.
@@ -321,8 +321,8 @@ description: Directrices generales para la actualización del firmware del módu
     4. Abre el [ExpressLRS Configurator](../installing-configurator.md) en tu ordenador.
         ![Configurator Release]{ align=right }
 
-        - Asegúrate de que `Official Releases` está activo en la pestaña horizontal.
-        - Asegúrate de seleccionar la versión publicada que quieres flashear en tu módulo TX.
+        - Asegúrate de que `Official Releases` está seleccionado en la pestaña horizontal.
+        - Asegúrate de seleccionar la versión que quieres flashear en tu módulo TX.
 
         <br clear="right" />
     5. Selecciona la Device Category y el Device target que correspondan a tu hardware.
@@ -345,7 +345,7 @@ description: Directrices generales para la actualización del firmware del módu
         
     9. Espera a que termine el proceso. Aparecerá una barra verde de éxito en el ExpressLRS Configurator.
     10. Desenchufa tu módulo del USB. Devuelve cualquier dipswitch o bloque de jumper a su posición de "Normal Operation".
-    11. Vuelve a conectar tu módulo TX al compartimento de módulos externo de tu radio.
+    11. Vuelve a conectar tu módulo TX al bahía de módulos externa de tu radio.
     12. Usa el [ExpressLRS Lua Script] desde el menú Tools para comprobar si la versión de firmware se actualizó.
 
 === "via ETX Passthrough"
@@ -384,7 +384,7 @@ description: Directrices generales para la actualización del firmware del módu
         9. Una vez terminado el grabado, reinicia la radio.
         10. Comprueba la página Version de la radio para verificar que tienes la versión que necesitas.
 
-    Además, asegúrate de tener un módulo ELRS interno en tu radio. Los pasos siguientes solo se aplican a radios con módulos internos específicos de ExpressLRS. Hay pegatinas marcadas con "ELRS" en el embalaje o cajas de tu radio, así como en los compartimentos de módulos JR, que indican el tipo de módulo RF interno que tiene la radio.
+    Además, asegúrate de tener un módulo ELRS interno en tu radio. Los pasos siguientes solo se aplican a radios con módulos internos específicos de ExpressLRS. Hay pegatinas marcadas con "ELRS" en el embalaje o cajas de tu radio, así como en los bahías de módulos JR, que indican el tipo de módulo RF interno que tiene la radio.
 
     El modelo actual de la radio debería estar usando el [módulo ExpressLRS interno](../transmitters/tx-prep.md#rf-protocol). Compruébalo cargando el script Lua de ExpressLRS desde el menú Tools.
 
@@ -438,8 +438,8 @@ description: Directrices generales para la actualización del firmware del módu
     4. Abre el [ExpressLRS Configurator](../installing-configurator.md) en tu ordenador.
         ![Configurator Release]{ align=right }
 
-        - Asegúrate de que `Official Releases` está activo en la pestaña horizontal.
-        - Asegúrate de seleccionar la versión publicada que quieres flashear en tu módulo TX.
+        - Asegúrate de que `Official Releases` está seleccionado en la pestaña horizontal.
+        - Asegúrate de seleccionar la versión que quieres flashear en tu módulo TX.
 
         <br clear="right" />
     5. Selecciona la Device Category y el Device target que correspondan a tu hardware.

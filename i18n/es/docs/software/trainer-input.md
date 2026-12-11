@@ -7,7 +7,7 @@ description: Recibir datos de canales desde fuentes externas.
 
 ## Resumen {#overview}
 
-La backpack TX de ExpressLRS tiene la habilidad de recibir datos de canales desde fuentes/backpacks externas, p. ej. la backpack HDZero VRX.
+La backpack TX de ExpressLRS puede recibir datos de canales desde fuentes/backpacks externas, p. ej. la backpack HDZero VRX.
 Estos datos de canales pueden ser enviados de vuelta a EdgeTX como entradas de trainer, que pueden luego mezclarse en canales de salida o pueden configurarse
 para sobrescribir directamente canales antes de que sean enviados a un receptor.
 
@@ -17,9 +17,9 @@ para sobrescribir directamente canales antes de que sean enviados a un receptor.
 - TX Backpack 1.5.2 o posterior
 - EdgeTX 2.11 o posterior
 
-## Configuración del mando {#handset-setup}
+## Configuración de la radio {#handset-setup}
 
-En el script Lua de ExpressLRS, ve a seleccionar la entrada de menú "> Backpack"
+En el script Lua de ExpressLRS, selecciona la entrada de menú "> Backpack"
 
 ![Entrada de menú Backpack](../assets/screenshots/backpack-menu.png)
 
@@ -39,9 +39,9 @@ Para lograr esto, establece el "HT Start Channel" en un valor desde "Aux1" hasta
 
 ![HT Start Aux6](../assets/screenshots/ht-aux6.png)
 
-Como ejemplo, si eliges AUX6 entonces las sobrescrituras de canal serán los canales 10 hacia arriba, dependiendo
-del número de canales enviados vía la backpack. Las gafas HDZero emiten 3 canales para un head tracker
-Pan/Tilt/Roll, así que si "Aux6" está seleccionado para el "HT Start Channel", los canales 10, 11 y 12 serán sobrescritos cuando
+Como ejemplo, si eliges AUX6, los canales sobrescritos serán el 10 y siguientes, dependiendo
+del número de canales enviados vía la backpack. Las goggles HDZero proporcionan 3 canales para un head tracker
+Pan/Tilt/Roll, así que si "Aux6" está seleccionado en el "HT Start Channel", los canales 10, 11 y 12 serán sobrescritos cuando
 se envían al receptor.
 
 !!! note "NOTA"
@@ -80,7 +80,7 @@ Con todo esto configurado, el canal 1 que llega a través de la backpack deberí
 Esto aplica a las HDZero Goggle, HDZero Goggle 2 y HDZero BoxPro+ (no al BoxPro ya que no tiene la backpack)
 
 - Asegúrate de que la backpack de las gafas está actualizada con la última versión del firmware de la backpack HDZero VRX
-  ![Backpack On](../assets/screenshots/hdzero-backpack-version.png)
+  ![Backpack activado](../assets/screenshots/hdzero-backpack-version.png)
 - En el sistema de menús de las gafas, ve a la sección "ELRS" y asegúrate de que la Backpack está "On"
   ![Mixes](../assets/screenshots/hdzero-backpack-on.png)
 - En el menú "Head Tracker" asegúrate de que "Tracking" está establecido en "On"

@@ -6,7 +6,7 @@ description: Conectemos tu receptor ExpressLRS a tu controlador de vuelo.
 ![Banner de configuración](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/quick-start.png)
 
 !!! tip "Consejo"
-    Los UART de receptor sugeridos por el fabricante, o los UART asignados a receptores, suelen tener una resistencia de pull-down para ayudar con SBUS (inversión del pad RX), lo que resultará en LEDs FIJOS en los receptores ExpressLRS basados en ESP. Lo mejor es evitar esos UART a menos que conozcas tus UART.
+    Los UART sugeridos por el fabricante para receptores, o los asignados a receptores, suelen tener una resistencia de pull-down para ayudar con SBUS (inversión del pad RX), lo que provoca LEDs FIJOS en los receptores ExpressLRS basados en ESP. Lo mejor es evitar esos UART, a menos que los conozcas bien.
 
 !!! tip "¡Pista!"
     Los FC de KISS pueden etiquetar sus UART de forma diferente. Puede que tengas que cablear el pin RX en un pad RX, y el pin TX en un pad TX. Consulta siempre la guía/manual de cableado de tu FC.
@@ -21,7 +21,7 @@ Aquí tienes un pinout típico de un receptor ExpressLRS que indica a qué pads 
 ![Conexión del HM2400](../../assets/images/EPWiring.png)
 </figure>
 
-El pin TX de un receptor ExpressLRS envía o transmite las señales de control que recibe de la radio al controlador de vuelo. Mientras tanto, el pin RX de un receptor ExpressLRS acepta o recibe los datos de telemetría (como voltaje de batería, consumo de corriente, coordenadas GPS y/o actitud de la aeronave) del controlador de vuelo para enviarlos de vuelta al transmisor.
+El pin TX de un receptor ExpressLRS transmite al controlador de vuelo las señales de control que recibe de la radio. Mientras tanto, el pin RX de un receptor ExpressLRS recibe los datos de telemetría (como voltaje de batería, consumo de corriente, coordenadas GPS y/o actitud de la aeronave) del controlador de vuelo para enviarlos de vuelta al transmisor.
 
 ??? Tip "¿Qué es un UART? (haz clic/toca para expandir)"
     Un UART es un par de pads RX y TX en el controlador de vuelo. Es común referirse a él como los puertos USB de tu controlador de vuelo donde puedes conectar distintos periféricos como un GPS o un receptor. Solo un dispositivo puede ocupar un UART y solo puede hacer una función.
@@ -90,7 +90,7 @@ Si el LED de tu receptor se enciende pero es solo una luz fija, está en modo Bo
 
     3. Desconecta los cables RX y TX del receptor del controlador de vuelo. Vuelve a conectar la alimentación del dron o aeronave. Observa el LED del receptor una vez más.
         - Si empieza a parpadear lentamente (patrón de parpadeo de 500ms), tendrás que mover el cableado del receptor a un UART diferente.
-        - Si el otro UART está ocupado por otro periférico, desconéctalo e intercambiarlo de sitio con el receptor.
+        - Si el otro UART está ocupado por otro periférico, desconéctalo e intercámbialo de sitio con el receptor.
         - Si no hay otro UART completo, puedes probar a cablear una resistencia de pull-up: conecta una resistencia (valor de 300 ohmios a 1k ohmios; un valor más bajo es más efectivo) entre el pad RX de este UART y un pad de 5v o 3.3v como se muestra abajo:
 
         <figure markdown>

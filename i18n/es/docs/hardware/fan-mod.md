@@ -5,13 +5,13 @@ description: Una breve guía sobre cómo añadir un ventilador a tu módulo FrSk
 
 ![Banner de hardware](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/hardware.png)
 
-Inicialmente, este mod es traído a vida por [Niklas Voigt](https://discordapp.com/users/773143572354039828) y Seba112PL como beta tester, y aún es un trabajo en progreso.. si tienes sugerencias no dudes en contactar.
+Inicialmente, este mod fue creado por [Niklas Voigt](https://discordapp.com/users/773143572354039828) con Seba112PL como beta tester, y aún es un trabajo en progreso... Si tienes sugerencias, no dudes en contactarnos.
 
 !!! warning "AVISO"
     Los usuarios han experimentado [problemas de temperatura](https://github.com/ExpressLRS/ExpressLRS/issues/429) en el R9M que degradan la calidad del enlace. Te recomendamos que uses el ajuste de potencia más bajo requerido para tu vuelo y que actives la potencia dinámica en todo momento (ELRS v2.0+)
 
 !!! hint "Consejo"
-    Podría parecer contraintuitivo, pero usar menos potencia podría ayudar para tiempos de vuelo más largos y más alcance reduciendo el calor. ELRS no requiere mucha energía y mirando la [tabla de líderes de largo alcance](https://github.com/ExpressLRS/ExpressLRS#current-leaderboard)
+    Puede parecer contraintuitivo, pero usar menos potencia podría alargar los tiempos de vuelo y aumentar el alcance, al reducir el calor. ELRS no requiere mucha energía y, si miras la [tabla de líderes de largo alcance](https://github.com/ExpressLRS/ExpressLRS#current-leaderboard)
 
 ## Mod 1W {#1w-mod}
 !!! warning "ADVERTENCIA" 
@@ -23,7 +23,7 @@ Inicialmente, este mod es traído a vida por [Niklas Voigt](https://discordapp.c
 </figure>
 
 Necesitas un **ventilador** de **20x20mm** o **25x25mm** en versión de **5V**. 
-Ambos tamaños están soportados. Para asegurar el ventilador en la carcasa puedes usar **2x tornillos M2**, una rosca ya está en la impresión.
+Ambos tamaños están soportados. Para fijar el ventilador a la carcasa puedes usar **2x tornillos M2**; la impresión ya trae una rosca.
 Puedes soldar los pines del ventilador directamente al **puerto 5v del R9M** o usar el [**Controllable Fan Mod**](#controllable-fan-mod) que puede controlar el ventilador desde software (el ventilador sopla solo a >250mW). 
 
 La Carcasa del R9M Fan Mod está construida de cuatro piezas y un sticker:
@@ -51,7 +51,7 @@ Adicionalmente al ventilador, necesitarás un transistor NPN (p. ej. `2N4401`) o
 ![Fan Mod Controlable vía transistor NPN](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/wiki-from-discord/npn-transistor.png){ width=40% }
 </figure>
 
-### Nota de build del R9M2019 {#r9m2019-build-notice}
+### Nota de la revisión R9M2019 {#r9m2019-build-notice}
 
 La ubicación del pad PB9 en el módulo R9M2019 es un poco diferente. Por favor mira la foto.
 
@@ -73,10 +73,10 @@ Adicionalmente a la [carcasa impresa en 3D](#download) y al [**Controllable Fan 
 Las cabezas de los tornillos se cortan para reducir la altura.
 
 <figure markdown>
-![heatsink view 1](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/wiki-from-discord/heatsink.jpeg){ width=40% }
-![heatsink view 2](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/wiki-from-discord/heatsink2.jpeg){ width=40% }
-![heatsink view 3](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/wiki-from-discord/heatsink4.jpeg){ width=40% }
-![heatsink view 4](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/wiki-from-discord/heatsink5.jpeg){ width=40% }
+![vista del disipador 1](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/wiki-from-discord/heatsink.jpeg){ width=40% }
+![vista del disipador 2](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/wiki-from-discord/heatsink2.jpeg){ width=40% }
+![vista del disipador 3](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/wiki-from-discord/heatsink4.jpeg){ width=40% }
+![vista del disipador 4](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/wiki-from-discord/heatsink5.jpeg){ width=40% }
 </figure>
 
 Como puedes ver en la imagen 3, el ventilador de 5v está conectado a la fuente de alimentación del módulo, así que el ventilador se usa con algo de sobvoltaje y gira con rpm más altas... probado por un largo tiempo y no debería ser un problema para el ventilador.

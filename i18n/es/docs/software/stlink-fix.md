@@ -7,13 +7,13 @@ description: Solución a la herramienta STLink desactualizada en PlatformIO para
 
 ## Resumen {#overview}
 
-PlatformIO tiene una versión más antigua de STLink. No es capaz de comunicarse con los MCU STM32L en algunos RX.  
+PlatformIO tiene una versión más antigua de STLink. No logra comunicarse con los MCUs STM32L de algunos RX.  
 
 ### Receptores afectados {#affected-receivers}
 
 - (DIY) PP
 
-Sustituir el contenido de la carpeta STLink de PIO con el STLink actual permitirá usar el configurador con estos RX.
+Reemplazar el contenido de la carpeta STLink de PlatformIO por la versión actual de STLink permitirá usar el Configurator con estos RX.
 
 **Ve a tu carpeta STLink**
 

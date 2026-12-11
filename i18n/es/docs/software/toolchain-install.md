@@ -7,13 +7,13 @@ description: Configuración de VSCode, PlatformIO y Git para el desarrollo de fi
 
 
 !!! note Nota
-    La siguiente sección está dirigida a usuarios avanzados que pretenden trastear con el código fuente directamente.
+    La siguiente sección está dirigida a usuarios avanzados que quieren trastear directamente con el código fuente.
 
 ## Configuración de la toolchain (avanzado) {#toolchain-setup-advanced}
 
 `ExpressLRS` está escrito en C++ usando el framework Arduino.
 
- * En lugar de usar el IDE de Arduino (al que, seamos sinceros, 🗿 le falta pulido), usamos [PlatformIO](https://platformio.org/)
+ * En lugar de usar el IDE de Arduino (seamos sinceros: 🗿 es poco manejable), usamos [PlatformIO](https://platformio.org/)
  * Para facilitar el uso de `pio` recomendamos usar la [extensión ](https://platformio.org/install/ide?install=vscode) para `Visual Studio Code`
 
 ### PlatformIO {#platformio}
@@ -24,7 +24,7 @@ description: Configuración de VSCode, PlatformIO y Git para el desarrollo de fi
 
 ### Configuración de Git {#git-setup}
 
-Recomendamos usar el cliente Git integrado de VSCode, ya que requiere el menor software de terceros 🤖.
+Recomendamos usar el cliente Git integrado de VSCode, ya que necesita el menor software de terceros posible 🤖.
 
 1. 🔽 **Descarga** una copia de [git](https://git-scm.com/downloads) (esto también se necesita para `PlatformIO`)
 2. Instala `git`, haz clic en **yes** en las opciones predeterminadas (hay **MUCHAS** 💯)
@@ -33,7 +33,7 @@ Recomendamos usar el cliente Git integrado de VSCode, ya que requiere el menor s
     Asegúrate de seleccionar esta opción durante la instalación, añade git al PATH, lo cual es necesario para que VSCode clone (el paso siguiente).
 
 <figure markdown>
-![git install](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/git_path_option.png)
+![instalación de git](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/git_path_option.png)
 </figure>
 
 ### Clonar el repo {#cloning-the-repo}
@@ -41,7 +41,7 @@ Recomendamos usar el cliente Git integrado de VSCode, ya que requiere el menor s
 * Enter `Git: Clone`
 
 <figure markdown>
-![clone repo](../assets/images/gitclone.png)
+![clonar el repositorio](../assets/images/gitclone.png)
 </figure>
 
 * ¡Haz clic en eso! 👈
@@ -52,11 +52,11 @@ Recomendamos usar el cliente Git integrado de VSCode, ya que requiere el menor s
 Antes de poder compilar algo, necesitas seleccionar una release de compilación de ELRS. Por ejemplo, la release [0.1.0-RC1](https://github.com/ExpressLRS/ExpressLRS/releases/tag/0.1.0-RC1). En Visual Studio Code selecciona ese tag. La ubicación del selector se muestra abajo. 🖱️
 
 <figure markdown>
-![latest release](../assets/images/src.png)
+![última versión](../assets/images/src.png)
 </figure>
 
 <figure markdown>
-![branch selecttion](../assets/images/selector.png)
+![Selección de rama](../assets/images/selector.png)
 </figure>
 
 Haz clic en el selector, y después escribe el nombre del tag, en este caso `0.1.0-RC1`.
@@ -177,7 +177,7 @@ sus dependencias para que pip las instale automáticamente.
 pip install platformio dronecan setuptools empy==3.3.4 pexpect
 ```
 
-### Construcción de targets usando PlatformIO {#building-targets-using-platformio_1}
+### Compilación de targets usando PlatformIO {#building-targets-using-platformio_1}
 
 El paquete platformio viene con el ejecutable [pio](https://docs.platformio.org/en/latest/core/userguide/cmd_run.html).
 Es el comando de compilación de la toolchain.

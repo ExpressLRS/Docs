@@ -8,7 +8,7 @@ description: Una breve guía sobre cómo añadir una resistencia para el Inverte
 ## Resumen {#overview}
 
 - Para beneficiarse de la tasa de bits más alta de 400 kilobits por segundo usando `OpenTX`/`EdgeTX` necesitas **añadir una resistencia pull-up al inversor** del puerto serie en el R9M 2018🗻🆙
-- Fuertemente sugerido hacerse para cualquiera que busque tasas de paquetes mayores que las estándar usando `ExpressLRS` 🔮
+- Muy recomendable para cualquiera que busque tasas de paquetes superiores a las estándar con `ExpressLRS` 🔮
 
 ## Identificación {#identification}
 

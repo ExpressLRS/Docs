@@ -5,7 +5,7 @@ description: ¡Si estás teniendo problemas con tu FrSky X9D o QX7 mientras usas
 
 ![Banner de hardware](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/hardware.png)
 
-Por bastante tiempo tuvimos la impresión de que la radio X9D(+) funciona bien con las tasas de baud altas, necesarias para ExpressLRS. Sin embargo, algunos usuarios reportan que no funciona como debería con ExpressLRS. Por ejemplo:
+Durante bastante tiempo tuvimos la impresión de que la radio X9D(+) funcionaba bien con las tasas de baud altas que ExpressLRS necesita. Sin embargo, algunos usuarios reportan que no funciona como debería con ExpressLRS. Por ejemplo:
 
 - El script Lua de ExpressLRS simplemente muestra `Loading...`
 - El script Lua de ExpressLRS muestra comportamiento inestable, especialmente en las tasas de paquetes más altas, mostrando valores diferentes de `0/[SELECTED PACKET RATE]`
@@ -13,21 +13,21 @@ Por bastante tiempo tuvimos la impresión de que la radio X9D(+) funciona bien c
 
 ## Problema potencial {#potential-problem}
 
-Es posible que la radio X9D(+) también sufra de un circuito inversor lento que arruina las señales UART de 400000 baud.
+Es posible que la radio X9D(+) también padezca un circuito inversor lento que estropea las señales UART de 400000 baudios.
 
 Como sabrás, para la Taranis QX7(S) puedes hacer el [mod de inversor Crossfire](https://blog.seidel-philipp.de/fixed-inverter-mod-for-tbs-crossfire-and-frsky-qx7/) o seleccionar una tasa de baud más baja en el menú Hardware (Página 6/7) de OpenTX para arreglar el problema.
 
 ## Resolver problemas {#troubleshoot}
 
-Bueno, el veredicto final aún no está fuera, pero lo siguiente puede ayudar a resolver el problema:
+Bueno, aún no hay un veredicto definitivo, pero lo siguiente puede ayudar a resolver el problema:
 
 - Haz también un mod de hardware en tu X9D(+) ya que puedes leer todo sobre esto aquí en [PR# 59](https://github.com/EdgeTX/edgetx/pull/59) para EdgeTX. **Esto requiere cambiar la resistencia de 10k `R82` a una resistencia de 1k**.
 - Descarga un firmware OneBit_Status usando [esta versión de OpenTX](https://heatermeter.com/dl/elrs/), basada en OpenTX(2.3.12 o 2.3.14) y activa el Modo de Muestreo `ONEBIT` (Menú Sistema -> Hardware). El Modo de Muestreo One Bit también está disponible en EdgeTX.
 
 <figure markdown>
-![normal Sample Mode](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/wiki/SampleMode_Normal.jpg){ width=45% }
+![Modo de muestreo normal](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/wiki/SampleMode_Normal.jpg){ width=45% }
 <figcaption>Modo de Muestreo: Normal</figcaption>
-![One-Bit Sample Mode](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/wiki/SampleMode_OneBit.jpg){ width=45% }
+![Modo de muestreo One-Bit](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/wiki/SampleMode_OneBit.jpg){ width=45% }
 <figcaption>Modo de Muestreo: OneBit</figcaption>
 </figure>
 

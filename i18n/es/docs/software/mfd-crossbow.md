@@ -6,7 +6,7 @@ description: Integración de la Backpack de ExpressLRS con el AAT MFD Crossbow.
 ![Banner de software](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 ## Introducción {#introduction}
-ExpressLRS proporciona una integración con los antenna trackers MFD [Crossbow](https://myflydream.com/trackers-c-1/crossbow-tracker-p-1) y [mini Crossbow](https://myflydream.com/trackers-c-1/mini-crossbow-p-4), que reenvía inalámbridicamente la telemetría desde un módulo TX ELRS al Crossbow con el fin de rastrear la aeronave.
+ExpressLRS proporciona una integración con los trackers de antena MFD [Crossbow](https://myflydream.com/trackers-c-1/crossbow-tracker-p-1) y [mini Crossbow](https://myflydream.com/trackers-c-1/mini-crossbow-p-4), que reenvía la telemetría de forma inalámbrica desde un módulo TX ELRS al Crossbow con el fin de rastrear la aeronave.
 
 ![Integración Crossbow](../assets/images/crossbow-bokeh.jpg)
 
@@ -15,13 +15,13 @@ Para reenviar los datos de telemetría (que el TX está recibiendo de la aeronav
 
 Al flashear el firmware `MFD Crossbow Antenna Tracker Backpack` a un receptor, ahora escuchará paquetes de telemetría ESP-NOW, y los reenviará como MAVLink (vía UART) al Crossbow.
 
-Cuando el firmware principal de ELRS recibe la telemetría de la aeronave, la envía al dispositivo TX-Backpack a bordo, que luego la difunde vía ESP-NOW a cualquier receptor con Backpack que esté flasheado con tu bind phrase. El receptor en el Crossbow recibe estos paquetes, y es capaz de rastrear la aeronave.
+Cuando el firmware principal de ELRS recibe la telemetría de la aeronave, la envía a la unidad TX-Backpack integrada, que luego la difunde vía ESP-NOW a cualquier receptor con Backpack flasheado con tu Binding Phrase. El receptor en el Crossbow recibe estos paquetes, y es capaz de rastrear la aeronave.
 
 ## ¿Qué necesito? {#what-do-i-need}
 - Un módulo transmisor ELRS con TX-Backpack interna.
-- Un receptor capable de Backpack - esto puede ser un receptor ExpressLRS basado en ESP, o para mejor rendimiento WiFi, también puedes usar una dev board ESP32, etc.
+- Un receptor compatible con Backpack - esto puede ser un receptor ExpressLRS basado en ESP, o para mejor rendimiento WiFi, también puedes usar una dev board ESP32, etc.
 - Un tracker MFD Crossbow (mini o de tamaño completo)
-- Script LUA de ELRS instalado en tu mando
+- Script Lua de ELRS instalado en tu radio
 - Una aeronave equipada con GPS con un receptor ELRS
 
 ## ¿Qué tendré que hacer para configurarlo? {#what-will-i-need-to-do-to-set-this-up}
@@ -32,7 +32,7 @@ Para recorrer esta guía, necesitarás:
 - Flashear un receptor ELRS, o una dev board basada en ESP como receptor con Backpack
 - Cablear el receptor al Crossbow
 - Configurar el Crossbow para el protocolo MAVLink
-- Configurar ELRS vía LUA para el reenvío de telemetría en la Backpack
+- Configurar ELRS vía Lua para el reenvío de telemetría en la Backpack
 
 ## Paso 1: Flashear el firmware {#step-1-flash-firmware}
 
@@ -94,7 +94,7 @@ Usa este método si tienes un FTDI (convertidor USB a serie), o si estás usando
 - Conecta el receptor al FTDI:
 
 <figure markdown>
-![FTDIConnection](../assets/images/FTDIConn.png)
+![Conexión FTDI](../assets/images/FTDIConn.png)
 <figcaption>Cableado de FTDI a receptor</figcaption>
 </figure>
 
@@ -108,8 +108,8 @@ Usa este método si tienes un FTDI (convertidor USB a serie), o si estás usando
 Si estás flasheando un receptor ExpressLRS, puedes elegir usar WiFi para flashear el firmware de la Backpack.
 
 - Enciende el receptor (sin ningún transmisor activo), y espera a que entre en modo WiFi (LED parpadeando rápido).
-- Si NO estás usando Home WiFi, conéctate al punto de acceso WiFi `ExpressLRS RX` (la contraseña es `expresslrs`) y navega con tu navegador a http://10.0.0.1/?force=true **NOTA EL ?force=true EXTRA EN LA url**
-- Si SÍ estás usando Home WiFi, navega con tu navegador a http://elrs_rx.local/?force=true **NOTA EL ?force=true EXTRA EN LA url**
+- Si NO estás usando Home WiFi, conéctate al punto de acceso WiFi `ExpressLRS RX` (la contraseña es `expresslrs`) y navega con tu navegador a http://10.0.0.1/?force=true **NOTA EL ?force=true EXTRA EN LA URL**
+- Si SÍ estás usando Home WiFi, navega con tu navegador a http://elrs_rx.local/?force=true **NOTA EL ?force=true EXTRA EN LA URL**
 - En el Configurator, selecciona la opción `WIFI` bajo `Flashing Method`.
 - Asegúrate de haber completado los pasos en la sección "Flash the Backpack Receiver" de arriba, luego haz clic en `Build` en el ExpressLRS Configurator.
 - Coge el `firmware.bin.gz` compilado (NO lo extraigas) y arrástralo y suéltalo en la sección File Upload de la página web. Si estás usando un dispositivo basado en ESP32, el nombre de archivo puede ser `firmware.bin`. Arrástralo y suéltalo en la sección File Upload de la página web.
@@ -125,21 +125,21 @@ El receptor se comunica vía UART con el Crossbow, usando el protocolo MAVLink a
 Necesitamos cablear el pad `tx` en el receptor a uno de los pines `rx` en el Crossbow:
 
 <figure markdown>
-![CrossbowWiringDiagram](../assets/images/rx-to-crossbow-wiring-diagram-v2.png)
+![Diagrama de cableado Crossbow](../assets/images/rx-to-crossbow-wiring-diagram-v2.png)
 <figcaption>Diagrama de cableado del Crossbow</figcaption>
 </figure>
 
 El Crossbow mini puede comunicarse vía MAVLink en `RX3` o `RX1`, dependiendo del puerto que quieras usar:
 
 <figure markdown>
-![CrossbowPorts](../assets/images/crossbow-mini-plug.png)
+![Puertos Crossbow](../assets/images/crossbow-mini-plug.png)
 <figcaption>Puertos del Crossbow</figcaption>
 </figure>
 
 Si usas el L-Port en el mini, también obtienes una fuente de +5V y GND para el receptor:
 
 <figure markdown>
-![CrossbowRXWiring](../assets/images/rx-to-crossbow-wiring.jpg)
+![Cableado RX Crossbow](../assets/images/rx-to-crossbow-wiring.jpg)
 <figcaption>Ejemplo de cableado RX del Crossbow</figcaption>
 </figure>
 
@@ -157,12 +157,12 @@ Por ejemplo, en el Crossbow mini, asumiendo que estás usando el L-Port:
 - Pulsa brevemente el botón izquierdo hasta que `Exit` esté resaltado, y pulsa brevemente el botón derecho para salir. Haz lo mismo de nuevo para salir del menú principal.
 
 ## Paso 4: Habilitar la telemetría del Backpack en el script Lua de ELRS {#step-4-enable-backpack-telemetry-in-elrs-lua-script}
-1. **Acceder al script LUA:**
+1. **Acceder al script Lua:**
       - Enciende tu transmisor y navega al menú System.
-      - Ejecuta el script LUA de ELRS.
+      - Ejecuta el script Lua de ELRS.
 
 2. **Navegar a la sección Backpack:**
-      - Desplázate para encontrar la sección "Backpack" dentro del script LUA.
+      - Desplázate para encontrar la sección "Backpack" dentro del script Lua.
       - Selecciona la opción "Telemetry".
 
 3. **Activar Backpack Telemetry:**
@@ -174,8 +174,8 @@ Por ejemplo, en el Crossbow mini, asumiendo que estás usando el L-Port:
       
       Para desactivar Backpack Telemetry (haz esto solo si NO estás usando la integración con el Crossbow):
 
-      - Ejecuta el script LUA de ELRS.
-      - Desplázate para encontrar la sección `Backpack` dentro del script LUA.
+      - Ejecuta el script Lua de ELRS.
+      - Desplázate para encontrar la sección `Backpack` dentro del script Lua.
       - Selecciona la opción "Telemetry".
       - Establece la opción "Telemetry" en `Off`.
       - Sal del script.
@@ -190,21 +190,21 @@ La recomendación es usar un ratio de telemetría de:
 
 Para cambiar el ratio de telemetría:
 
-- Ejecuta el script LUA de ELRS.
+- Ejecuta el script Lua de ELRS.
 - Desplázate para encontrar la opción `Telem Ratio`.
 - Selecciona el ratio como arriba.
 - Sal del script.
 
 ## Confirmando el funcionamiento {#confirming-operation}
 Una vez configurado, enciende tu aeronave equipada con GPS y establece el enlace entre tu Transmisor y Receptor ELRS.
-Asegúrate de que la telemetría GPS se está recibiendo en tu mando (ve al menú `Model` en EdgeTX, e inspecciona la página Telemetry para asegurarte de que estás recibiendo coordenadas GPS).
+Asegúrate de que la telemetría GPS se está recibiendo en tu radio (ve al menú `Model` en EdgeTX, e inspecciona la página Telemetry para asegurarte de que estás recibiendo coordenadas GPS).
 
 La pantalla de estado del Crossbow ahora debería estar mostrando `DLink:100%` y `GPS:` debería reflejar el número de satélites adquiridos. Una vez que `GPS:` sea mayor que 6, pulsa el botón derecho para establecer home, según el manual de usuario.
 
 ## Solución de problemas {#troubleshooting}
 Si encuentras problemas:
 
-- **Sin datos de telemetría / DLink:0%:** Asegúrate de que la opción "Telemetry" está establecida en `ESPNOW` en la sección Backpack del script LUA y de que el firmware está al día. Además comprueba que tu Telemetry Ratio está establecido en un valor capaz de proporcionar paquetes de telemetría frecuentes. Como regla general, un ratio en algún lugar entre 1:2 y aproximadamente 1:16 (dependiendo de tu tasa de paquetes) será suficiente. Como paso de resolución de problemas, prueba 1:2 para garantizar que el tracker está recibiendo actualizaciones regulares. Para más información, consulta ["Packet Rate and Telemetry Ratio"](https://www.expresslrs.org/quick-start/transmitters/lua-howto/#packet-rate-and-telemetry-ratio) y [Telemetry](https://www.expresslrs.org/quick-start/pre-1stflight/#telemetry)
+- **Sin datos de telemetría / DLink:0%:** Asegúrate de que la opción "Telemetry" está establecida en `ESPNOW` en la sección Backpack del script Lua y de que el firmware está al día. Además comprueba que tu Telemetry Ratio está establecido en un valor capaz de proporcionar paquetes de telemetría frecuentes. Como regla general, un ratio en algún lugar entre 1:2 y aproximadamente 1:16 (dependiendo de tu tasa de paquetes) será suficiente. Como paso de resolución de problemas, prueba 1:2 para garantizar que el tracker está recibiendo actualizaciones regulares. Para más información, consulta ["Packet Rate and Telemetry Ratio"](https://www.expresslrs.org/quick-start/transmitters/lua-howto/#packet-rate-and-telemetry-ratio) y [Telemetry](https://www.expresslrs.org/quick-start/pre-1stflight/#telemetry)
 
 - **Problemas de vinculación:** Verifica que la bind phrase está correctamente establecida y coincide entre la Backpack en tu transmisor y el receptor con Backpack. Esto también debería coincidir con la bind phrase que usas para los receptores ELRS regulares.
 
