@@ -3,9 +3,9 @@ template: main.html
 description: Se você está tendo problemas com o seu FrSky X9D ou QX7 enquanto usa o ExpressLRS, dê uma olhada nesta página!
 ---
 
-![Hardware-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/hardware.png)
+![Banner de hardware](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/hardware.png)
 
-Por um bom tempo nós tivemos a impressão de que o rádio X9D(+) funciona bem com as taxas de baud altas, necessárias para o ExpressLRS. Porém, alguns usuários reportam que não está funcionando como deveria com o ExpressLRS. Por exemplo:
+Por um bom tempo tivemos a impressão de que o rádio X9D(+) funcionava bem com as taxas de baud altas que o ExpressLRS necesita. Porém, alguns usuários reportam que não está funcionando como deveria com o ExpressLRS. Por exemplo:
 
 - O script Lua do ExpressLRS só mostra `Loading...`
 - O script Lua do ExpressLRS mostra comportamento instável, especialmente nas packet rates mais altas, mostrando valores diferentes de `0/[SELECTED PACKET RATE]`
@@ -13,7 +13,7 @@ Por um bom tempo nós tivemos a impressão de que o rádio X9D(+) funciona bem c
 
 ## Problema Potencial {#potential-problem}
 
-É possível que o rádio X9D(+) também sofra de um circuito de inversor lento que bagunça os sinais de UART de 400000 baud.
+É possível que o rádio X9D(+) também sofra de um circuito inversor lento que atrapalha os sinais de UART de 400000 baud.
 
 Como você pode saber, para o Taranis QX7(S) você pode fazer o [Crossfire inverter mod](https://blog.seidel-philipp.de/fixed-inverter-mod-for-tbs-crossfire-and-frsky-qx7/) ou selecionar uma taxa de baud mais baixa no menu Hardware (Página 6/7) do OpenTX para corrigir o problema.
 
@@ -25,10 +25,10 @@ Bem, o veredito final ainda não saiu, mas o seguinte pode ajudar a resolver o p
 - Baixe um firmware OneBit_Status usando [esta versão do OpenTX](https://heatermeter.com/dl/elrs/), baseado em OpenTX(2.3.12 ou 2.3.14) e habilite o Sample Mode `ONEBIT` (System Menu -> Hardware). O One Bit Sample Mode também está disponível no EdgeTX.
 
 <figure markdown>
-![Sample Mode normal](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/wiki/SampleMode_Normal.jpg){ width=45% }
-<figcaption>Sample Mode: Normal</figcaption>
-![One-Bit Sample Mode](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/wiki/SampleMode_OneBit.jpg){ width=45% }
-<figcaption>Sample Mode: OneBit</figcaption>
+![Modo de amostragem normal](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/wiki/SampleMode_Normal.jpg){ width=45% }
+<figcaption>Modo de amostragem: Normal</figcaption>
+![Modo de amostragem One-Bit](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/wiki/SampleMode_OneBit.jpg){ width=45% }
+<figcaption>Modo de amostragem: OneBit</figcaption>
 </figure>
 
 * Selecione `115200 baud` usando a versão do OpenTX acima. (O ExpressLRS vai trancar você fora da packet rate de 500Hz com 2.4GHz, mas qualquer packet rate abaixo disso deve estar estável agora.)

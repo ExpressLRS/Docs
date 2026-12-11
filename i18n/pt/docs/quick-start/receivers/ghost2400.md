@@ -69,7 +69,7 @@ description: Guia de flashing para os receptores STM32 ImmersionRC Ghost Atto e 
         ![LEDSEQ_DISCONNECTED](../../assets/images/LEDSEQ_DISCONNECTED_50_50.gif)
         </figure> 
 
-    10. Religue o seu receptor à sua controladora de voo.
+    10. Ligue o seu receptor novamente à sua controladora de voo.
 
 === "via Passthrough"
 

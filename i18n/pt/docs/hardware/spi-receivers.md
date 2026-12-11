@@ -3,7 +3,7 @@ template: main.html
 description: Controladoras de voo All-in-one foram lançadas com receptores ExpressLRS usando conexão SPI.
 ---
 
-![HW Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/hardware.png)
+![Banner de hardware](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/hardware.png)
 
 !!! note "Modos de RF Suportados"
     Receptores SPI **NÃO** suportam os Modos D(D250, D500), F(F500, F1000) e Full Res(100Hz Full Res, 333Hz Full Res) (Packet Rates) e portanto não farão bind ou sync com um Módulo TX em nenhum destes modos.
@@ -12,7 +12,7 @@ description: Controladoras de voo All-in-one foram lançadas com receptores Expr
 	
 	**Atualização** Betaflight 4.5.1 e mais novos agora suportam os modos FLRC (F500,F1000) para receptores SPI. F1000 *não* é recomendado para FCs com MCUs F411.  
 
-Alguns controladores de voo e AIOs foram lançados com receptores ExpressLRS embarcados usando SPI em vez de uma UART regular. Isto significa que você pode construir um whoop ou rig de long range nano mais compacto e leve sem a necessidade de um receptor externo. Mais destas controladoras de voo estão chegando às lojas.
+Alguns tipos de controladoras de voo e AIOs foram lançados com receptores ExpressLRS embarcados usando SPI em vez de uma UART regular. Isto significa que você pode construir um whoop ou rig de long range nano mais compacto e leve sem a necessidade de um receptor externo. Mais destas controladoras de voo estão chegando às lojas.
 
 Porque o código ExpressLRS é "embutido" no firmware da controladora de voo em vez de usar um segundo microcontrolador, estas não podem ser atualizadas da mesma forma que receptores externos baseados em UART são atualizados.  
 
@@ -44,7 +44,7 @@ Se você estiver usando Windows e o flashear falhar em iniciar, você pode preci
 
 Depois de flasheado, você vai precisar conectar e restaurar as configurações do `diff all` que você salvou. Vá até a aba CLI do Betaflight Configurator e pressione o botão Load From File. Selecione o arquivo `diff all` que você fez previamente e pressione execute. Se houve algum erro, você vai precisar digitar manualmente o comando `save` e pressionar enter. O Betaflight Configurator deve desconectar. Depois de reconectar, revise as suas configurações do Betaflight (por exemplo o Receiver Type e Protocol na aba Receiver; ele deve estar definido como `SPI Receiver`, com Provider como `ExpressLRS`).
 
-A partir do Betaflight 4.4 (com versão 10.9.0 do Betaflight Configurator ou mais nova), a sua Frase de Bind do ExpressLRS pode ser definida diretamente na aba do receptor no Betaflight Configurator.
+A partir do Betaflight 4.4 (com versão 10.9.0 do Betaflight Configurator ou mais nova), a sua frase de bind do ExpressLRS pode ser definida diretamente na aba do receptor no Betaflight Configurator.
 
 <figure markdown>
 ![configurações BF](../assets/images/SPIReceiverSetupBF4.4.png)
@@ -74,7 +74,7 @@ Tutorial em Vídeo (obrigado a @JyeSmith):
 <iframe width="560" height="315" src="https://www.youtube.com/embed/U2sxqx2oT4k" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </figure>
 
-### Frase de Bind via CLI {#binding-phrase-via-cli}
+### Frase de bind via CLI {#binding-phrase-via-cli}
 
 A frase de bind é hasheada em 6 bytes representados como números. Estes 6 bytes são referidos como os bytes de UID.  
 Os bytes de UID são digitados no CLI do Betaflight para binding. Por favor, [veja abaixo](#setting-binding-phrase) para instruções.  
@@ -88,7 +88,7 @@ Os bytes de UID são digitados no CLI do Betaflight para binding. Por favor, [ve
 
 #### Gerador de Bytes de UID {#uid-byte-generator}
 
-Frase de Bind:
+Frase de bind:
 
 <div class="bp-wrapper">
   <input class="md-input bp-input" type="text" placeholder="expresslrs" />
@@ -107,7 +107,7 @@ A fim de definir ou recuperar o Model ID atual através do Betaflight você prec
 - Definir novo Model ID: `set expresslrs_model_id = N`
 - Obter Model ID atual: `get expresslrs_model_id`
 
-#### Definindo a Frase de Bind {#setting-binding-phrase}
+#### Definindo a frase de bind {#setting-binding-phrase}
 Vá até o CLI do Betaflight e digite os seguintes comandos.
 ```
 ```
@@ -119,7 +119,7 @@ Vá até o CLI do Betaflight e digite os seguintes comandos.
   });
 </script>
 
-Como mostrado acima, o Betaflight Configurator 10.9.0 também suporta digitar a Frase de Bind diretamente na aba Receiver. Ele vai gerar os bytes de UID para você. Clicar em `Save and Reboot` vai salvar a Frase de Bind na configuração da controladora de voo.
+Como mostrado acima, o Betaflight Configurator 10.9.0 também suporta digitar a frase de bind diretamente na aba Receiver. Ele vai gerar os bytes de UID para você. Clicar em `Save and Reboot` vai salvar a frase de bind na configuração da controladora de voo.
 
 !!! note "Modos de RF Suportados"
     Receptores SPI **NÃO** suportam os Modos D(D250, D500), F(F500, F1000) e Full Res(100Hz Full Res, 333Hz Full Res) (Packet Rates) e portanto não farão bind ou sync com um Módulo TX em nenhum destes modos.

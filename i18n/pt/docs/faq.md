@@ -5,7 +5,7 @@ hide:
   - navigation
 ---
 
-![FAQ-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/faq.png)
+![Banner de FAQ](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/faq.png)
 
 ## <span class="custom-heading" data-id="1">Por que ExpressLRS?</span> {#why-expresslrs}
 
@@ -25,7 +25,7 @@ hide:
 ## <span class="custom-heading" data-id="4">Como eu flasheio/atualizo meu receptor/módulo?</span> {#how-do-i-flashupdate-my-receivermodule}
 
 ??? faq "Como eu flasheio/atualizo meu receptor/módulo?"
-    Veja [Primeiros Passos](quick-start/getting-started.md) para um guia de Configuração Rápida e instruções detalhadas sobre flasheando, recursos, hardware, e solução de problemas.
+    Veja [Primeiros Passos](quick-start/getting-started.md) para um guia de Configuração Rápida e instruções detalhadas sobre flash, recursos, hardware e solução de problemas.
 
 ## <span class="custom-heading" data-id="5">O Receptor x vai funcionar com o Módulo TX y do Fabricante z?</span> {#will-x-receiver-work-with-y-tx-module-from-z-manufacturer}
 
@@ -41,7 +41,7 @@ hide:
 
 ## <span class="custom-heading" data-id="7">O que é requerido para alcançar uma taxa de atualização de 1000 Hz em 2.4 GHz?</span> {#what-is-required-to-achieve-a-1000-hz-update-rate-on-24-ghz}
 
-??? faq "O que é requerido para alcançar uma packet rate de 1000 Hz em 2.4 GHz?"
+??? faq "O que é preciso para alcançar uma packet rate de 1000 Hz em 2.4 GHz?"
     A fim de alcançar a packet rate mais rápida, o seu rádio deve estar executando um [firmware](quick-start/transmitters/tx-prep.md#radio-operating-system) suportado, definido para uma [taxa de baud de hardware](quick-start/transmitters/tx-prep.md#serial-baud-rate) mínima de 921000, e estar conectado a um receptor ELRS serial (receptores SPI não suportam os modos FLRC requeridos). Também tenha absoluta certeza de que o [filtro ADC](quick-start/transmitters/tx-prep.md#adc-filter) está desabilitado no seu rádio, e de que você aplicou o [Preset](https://betaflight.com/docs/wiki/configurator/presets-tab) de RC Link apropriado no Betaflight.  
 
     Você pode usar o lua do ELRS para verificar a sua packet rate atual e garantir que o sync de mixer do rádio está funcionando propriamente. Veja [Usando o Script Lua](quick-start/transmitters/lua-howto.md) para mais detalhes.

@@ -100,7 +100,7 @@ description: Guia de flashing para os transmissores internos Jumper T-Pro 2.4GHz
         12. A tela `WiFi Running` aparecerá. Seu módulo TX está agora no modo WiFi.
             - Não se preocupe se o script parar e mostrar um erro de sintaxe (Syntax Error). O módulo ainda está no modo WiFi. O erro de sintaxe pode ser porque você está usando um rádio mais antigo, um firmware EdgeTX/OpenTX mais antigo, ou ambos. Também pode ser porque o seu módulo TX está em uma versão de firmware anterior e você está usando um script Lua mais recente.
 
-        13. Usando um dispositivo com capacidade WiFi, como o seu smartphone ou laptop, procure pelo ponto de acesso `ExpressLRS TX`. Conecte-se a este ponto de acesso.
+        13. Usando um dispositivo com WiFi, como o seu smartphone ou laptop, procure pelo ponto de acesso `ExpressLRS TX`. Conecte-se a este ponto de acesso.
 
             ![Ponto de acesso WiFi](../../assets/images/WifiHotspotTX.png){ align=right }
 
@@ -213,7 +213,7 @@ description: Guia de flashing para os transmissores internos Jumper T-Pro 2.4GHz
         12. A tela `WiFi Running` aparecerá. Seu módulo TX está agora no modo WiFi.
             - Não se preocupe se o script parar e mostrar um erro de sintaxe (Syntax Error). O módulo ainda está no modo WiFi. O erro de sintaxe pode ser porque você está usando um rádio mais antigo, um firmware EdgeTX/OpenTX mais antigo, ou ambos. Também pode ser porque o seu módulo TX está em uma versão de firmware anterior e você está usando um script Lua mais recente.
 
-        13. Com o seu módulo agora no modo WiFi e ele tendo conseguido conectar à sua rede WiFi local, abra uma janela do navegador em qualquer dispositivo com capacidade WiFi que também esteja conectado à mesma rede WiFi local. Digite o endereço http://elrs_tx.local na barra de endereços do seu navegador. A Web UI do ExpressLRS deve ser carregada.
+        13. Com o seu módulo agora no modo WiFi e ele ter conseguido conectar à sua rede WiFi local, abra uma janela do navegador em qualquer dispositivo com WiFi que também esteja conectado à mesma rede WiFi local. Digite o endereço http://elrs_tx.local na barra de endereços do seu navegador. A Web UI do ExpressLRS deve ser carregada.
             - Se o seu navegador não conseguir resolver este endereço e não conseguir carregar a Web UI do ExpressLRS, isto significa que o MDNS não está funcionando no seu dispositivo ou rede.
 
             ??? tip "O MDNS não está funcionando! (clique/toque para expandir)"
@@ -343,7 +343,7 @@ description: Guia de flashing para os transmissores internos Jumper T-Pro 2.4GHz
 
     Para o `Jumper T-Pro`, atualize-o para pelo menos EdgeTX 2.7.1 (a55aff0) para suporte total ao EdgeTX.
 
-    !!! tip "Dica Quente"
+    !!! tip "Dica de ouro"
         Para garantir o sucesso da atualização com este método, atualize o firmware EdgeTX no rádio para pelo menos EdgeTX 2.7.1 (a55aff0). O firmware EdgeTX que vem com este rádio é uma versão pré-lançamento.
 
     ??? Tip "Procedimento de Atualização do EdgeTX Mais Simples (clique/toque para expandir)"
@@ -387,7 +387,7 @@ description: Guia de flashing para os transmissores internos Jumper T-Pro 2.4GHz
     Depois que você separar as duas metades do rádio, você precisará soldar um pedaço de fio no pad Boot em um dos switches momentâneos no rádio. Veja a imagem abaixo para saber onde soldar as pontas do fio.
 
     <figure markdown>
-    ![tPro janky boot](../../assets/images/tpro_bootOnSwitch.jpg)
+    ![Boot improvisado do tPro](../../assets/images/tpro_bootOnSwitch.jpg)
     </figure>
 
     Depois que o fio for soldado adequadamente, remonte o rádio. Aperte os dez(10) parafusos para fixar as duas metades do rádio. 
@@ -402,7 +402,7 @@ description: Guia de flashing para os transmissores internos Jumper T-Pro 2.4GHz
     2. No seu rádio, role para baixo e selecione `USB Serial(VCP)` e depois pressione a tecla ++enter++. Deixe o seu rádio de lado entretanto.
 
         <figure markdown>
-        ![Debug option](../../assets/images/tx-internalSerialDebug.jpg)
+        ![Opção de debug](../../assets/images/tx-internalSerialDebug.jpg)
         </figure>
 
     3. No seu computador, verifique se o seu rádio está sendo reconhecido corretamente como um dispositivo {==STMicroelectronics Virtual COM Port==}.
@@ -458,7 +458,7 @@ description: Guia de flashing para os transmissores internos Jumper T-Pro 2.4GHz
     9. Aguarde a seção Passthrough Init ou Passthrough Done do log e pressione o switch no rádio onde você conectou o botão de boot e segure-o até que o script tenha conectado. Veja a imagem abaixo para o timing correto.
 
         <figure markdown>
-        ![tPro press it](../../assets/images/tpro_viaETXPress.png)
+        ![Apertando o botão do tPro](../../assets/images/tpro_viaETXPress.png)
         </figure>
 
     10. Aguarde o processo terminar. Uma barra verde de sucesso aparecerá no ExpressLRS Configurator.
@@ -510,7 +510,7 @@ description: Guia de flashing para os transmissores internos Jumper T-Pro 2.4GHz
     3. Conecte estes quatro fios no seu dongle FTDI ou em um adaptador USB-para-Serial: pino RX no pino TX; pino TX no pino RX; 5v no 5v, e Gnd no Gnd.
 
         <figure markdown>
-        ![tPro on Serial](../../assets/images/tproUART-USB.jpg)
+        ![tPro no Serial](../../assets/images/tproUART-USB.jpg)
         </figure>
 
     4. Antes de conectar o dongle FTDI/adaptador Serial à porta USB do seu computador, segure o botão de Boot. Mantenha o botão pressionado até você conectar o adaptador Serial à sua porta USB.  
@@ -554,7 +554,7 @@ description: Guia de flashing para os transmissores internos Jumper T-Pro 2.4GHz
     11. Desconecte o adaptador FTDI/UART e reconecte o módulo de volta à placa principal do rádio, como mostrado abaixo.
     
         <figure markdown>
-        ![tPro Connection](../../assets/images/tproUART-AllSet.jpg)
+        ![Conexão do tPro](../../assets/images/tproUART-AllSet.jpg)
         </figure>
 
     11. Remonte o rádio (mas não coloque os parafusos ainda) e verifique se você tem um módulo funcionando uma vez, executando o [ExpressLRS Lua script].

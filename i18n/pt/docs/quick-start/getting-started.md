@@ -5,12 +5,12 @@ description: Comece aqui sua experiência com o ExpressLRS! Este é o guia mais 
 
 ![Banner de configuração](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/quick-start.png)
 
-!!! warning "Fique informado!"
+!!! warning "Vale saber!"
     A equipe do ExpressLRS trabalha em estreita colaboração com os fabricantes para revisar e testar o hardware.  Somente após os testes é que um Target específico do ExpressLRS Configurator é adicionado.
 
-    Hardware não encontrado no ExpressLRS Configurator significa que o hardware não passou pelos requisitos, ou que o fabricante escolheu não colaborar.  Nesse caso, o fabricante deve ser contatado para suporte técnico.
+    Se o hardware não está no ExpressLRS Configurator, significa que ele não atendeu aos requisitos ou que o fabricante escolheu não colaborar.  Nesse caso, o fabricante deve ser contatado para suporte técnico.
 
-    Targets genéricos são destinados a hardware de pré-produção ou DIY. Hardware de prateleira deve usar targets específicos de hardware.
+    Targets genéricos são destinados a hardware de pré-produção ou DIY. Hardware comercial (off-the-shelf) deve usar targets específicos de hardware.
 
     TL;DR: Confira o Configurator antes de comprar, e apoie os fabricantes que apoiam o open source e o projeto ExpressLRS. 
 

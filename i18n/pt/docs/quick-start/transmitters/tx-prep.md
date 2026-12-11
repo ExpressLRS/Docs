@@ -338,7 +338,7 @@ A partir do ExpressLRS v4.0.0, um método de Arming adicional é introduzido.
 !!! info "O que há de tão importante no Arming?"
     O ExpressLRS verifica uma posição de switch para determinar quais salvaguardas ou melhorias de desempenho ficarão ativas para prevenir desconexões, especialmente quando o receptor está em uma aeronave/veículo RC voando/em movimento. Veja [A Importância do Arming](../../software/switch-config.md#whats-so-important-with-arming) para uma explicação detalhada.
 
-O método tradicional de Arming, usando o Canal 5 (Aux1) dirigido pelo Canal 5 do mixer do EdgeTX, é o padrão e ainda é encorajado a ser usado pela maioria dos pilotos de FPV usando Betaflight, INAV ou Ardupilot (e seus respectivos derivados como Emuflight, Rotorflight, etc.), ainda mais quando usando modos não-Full Res. Isto porque você ainda é obrigado a ter um modo para armar usando um canal Aux. Isto agora será chamado de **Arm using CH5** e é definido pelo EdgeTX (2.11 ou mais recente) como padrão.
+O método tradicional de Arming, usando o Canal 5 (Aux1) controlado pelo Canal 5 do mixer do EdgeTX, é o padrão e ainda é encorajado a ser usado pela maioria dos pilotos de FPV usando Betaflight, INAV ou Ardupilot (e seus respectivos derivados como Emuflight, Rotorflight, etc.), ainda mais quando usando modos não-Full Res. Isto porque você ainda é obrigado a ter um modo para armar usando um canal Aux. Isto agora será chamado de **Arm using CH5** e é definido pelo EdgeTX (2.11 ou mais recente) como padrão.
 
 <figure markdown>
 ![Arming colorido](../../assets/images/armingSwitch01.png)

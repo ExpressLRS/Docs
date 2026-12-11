@@ -3,11 +3,11 @@ template: main.html
 description: O ExpressLRS se orgulha de um grande alcance em qualquer packet rate dada. Aqui está o que outros alcançaram com suas aeronaves.
 ---
 
-![FAQ-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/community.png)
+![Banner de FAQ](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/community.png)
 
-Uma das perguntas mais frequentemente feitas por pessoas que estão interessadas, mas ainda não experimentaram o ELRS é "Até onde ele vai, e em qual nível de potência?"
+Uma das perguntas mais frequentes de pessoas interessadas em ELRS que ainda não o experimentaram é "Até onde ele vai, e em qual nível de potência?"
 
-A tabela a seguir é um leaderboard do atual recordista para cada packet rate, e a maior distância de casa. Note que nem todo voo resultou em um failsafe no alcance máximo, então o link pode ir mais longe em alguns casos. O leaderboard é separado em duas tabelas diferentes: 2.4GHz, e 900MHz. Uma entrada de leaderboard só permanece se ela for a "melhor" para qualquer packet rate específica, seja via potência, alcance, ou tipo de aeronave.
+A tabela a seguir é um leaderboard do atual recordista para cada packet rate, e a maior distância de casa. Tenha em mente que nem todo voo terminou em failsafe no alcance máximo, então o link pode ir mais longe em alguns casos. O leaderboard é separado em duas tabelas diferentes: 2.4GHz, e 900MHz. Uma entrada de leaderboard só permanece se ela for a "melhor" para qualquer packet rate específica, seja via potência, alcance, ou tipo de aeronave.
 
 Para entrar, pressione o lápis no canto superior direito desta página, e insira as info do seu recorde na tabela, ordenado por distância, e então envie um PR para o repositório dos docs.
 

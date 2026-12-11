@@ -18,7 +18,7 @@ description: Guia de flashing para as variantes do receptor NamimnoRC Flash 2.4G
 
 ## Verifique o seu Target {#check-your-target}
 
-Existem mais RXes baseados em `ESP8285` no mercado devido à enorme escassez de chips `STM32`. Estes suportam atualização via WiFi, e podem ser facilmente distinguidos com alguns truques. A maneira mais simples de saber é se na parte traseira do RX (o lado sem a antena U.fl/SMD) há um grande componente branco com a etiqueta **RainSun** (mostrado abaixo). Se ele não estiver lá, você tem um target baseado em STM32; se estiver, você tem um target `_ESP_`, e pode atualizar usando Wifi!
+Existem mais RX baseados em `ESP8285` no mercado devido à enorme escassez de chips `STM32`. Estes suportam atualização via WiFi, e podem ser facilmente distinguidos com alguns truques. A maneira mais simples de saber é se na parte traseira do RX (o lado sem a antena U.fl/SMD) há um grande componente branco com a etiqueta **RainSun** (mostrado abaixo). Se ele não estiver lá, você tem um target baseado em STM32; se estiver, você tem um target `_ESP_`, e pode atualizar usando Wifi!
 
 <figure markdown>
 ![RainSun Antenna](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/antenna.jpg){ width=30% }
@@ -35,13 +35,13 @@ Existem mais RXes baseados em `ESP8285` no mercado devido à enorme escassez de 
 
 <figure markdown>
 ![NamimnoRC Flash](../../assets/images/Pinout-Flash.png){ width=80% }
-<figcaption>Flash v1; ESP-based</figcaption>
+<figcaption>Flash v1; baseado em ESP</figcaption>
 ![NamimnoRC Flash V2 SMD](../../assets/images/Namimno-Flash-RX-V2_S.png){ width=80% }
-<figcaption>Flash V2 SMD; ESP-based</figcaption>
+<figcaption>Flash V2 SMD; baseado em ESP</figcaption>
 ![NamimnoRC Flash V2 T](../../assets/images/Namimno-Flash-RX-V2_T.png){ width=80% }
-<figcaption>Flash V2 T-Dipole; ESP-based</figcaption>
+<figcaption>Flash V2 T-Dipole; baseado em ESP</figcaption>
 ![NamimnoRC Flash V2 Diversity](../../assets/images/Namimno-Flash-RX-V2_D.png){ width=80% }
-<figcaption>Flash V2 Diversity; ESP-based</figcaption>
+<figcaption>Flash V2 Diversity; baseado em ESP</figcaption>
 </figure>
 
 As imagens acima mostram os pinouts do receptor e suas conexões. Como estamos lidando com uma conexão UART, o RX no receptor vai para um pad TX na FC, e o TX no receptor vai para um pad RX não invertido na FC.
@@ -129,7 +129,7 @@ Alguns dos procedimentos a seguir não funcionarão, especialmente o método via
     1. Conecte o seu Receptor ao seu Adaptador UART como mostrado na imagem abaixo.
 
         <figure markdown>
-        ![FTDI Wiring](../../assets/images/FTDIConn.png)
+        ![Ligação FTDI](../../assets/images/FTDIConn.png)
         </figure>
 
         - SIM, você precisará desconectar o seu Receptor da sua controladora de voo e conectá-lo a um Adaptador UART/FTDI.
@@ -306,7 +306,7 @@ Alguns dos procedimentos a seguir não funcionarão, especialmente o método via
                 
                 Se você tentou atualizar o seu receptor previamente, há a possibilidade de ele ter sido soft-bricked. Passe pelo procedimento [Unbricking] para recuperá-lo.
 
-        8. Usando um dispositivo com capacidade WiFi, como o seu smartphone ou laptop, procure pelo ponto de acesso `ExpressLRS RX`. Conecte-se a este ponto de acesso.
+        8. Usando um dispositivo com WiFi, como o seu smartphone ou laptop, procure pelo ponto de acesso `ExpressLRS RX`. Conecte-se a este ponto de acesso.
 
             ![WiFi Hotspot](../../assets/images/WifiHotspot.png){ align=right }
 
@@ -451,7 +451,7 @@ Alguns dos procedimentos a seguir não funcionarão, especialmente o método via
                 
                 Se você tentou atualizar o seu receptor previamente, há a possibilidade de ele ter sido soft-bricked. Passe pelo procedimento [Unbricking] para recuperá-lo.
 
-        8. Com o seu receptor agora no Modo WiFi e ele tendo conseguido conectar à sua rede WiFi local, abra uma janela do navegador em qualquer dispositivo com capacidade WiFi que também esteja conectado à mesma rede WiFi local. Digite o endereço http://elrs_rx.local na barra de endereços do seu navegador. A Web UI do ExpressLRS deve ser carregada.
+        8. Com o seu receptor agora no Modo WiFi e ele ter conseguido conectar à sua rede WiFi local, abra uma janela do navegador em qualquer dispositivo com WiFi que também esteja conectado à mesma rede WiFi local. Digite o endereço http://elrs_rx.local na barra de endereços do seu navegador. A Web UI do ExpressLRS deve ser carregada.
             - Se o seu navegador não conseguir resolver este endereço e não conseguir carregar a Web UI do ExpressLRS, isto significa que o MDNS não está funcionando no seu dispositivo ou rede.
 
             ??? tip "O MDNS não está funcionando! (clique/toque para expandir)"
@@ -715,7 +715,7 @@ Alguns dos procedimentos a seguir não funcionarão, especialmente o método via
         ![LEDSEQ_DISCONNECTED](../../assets/images/LEDSEQ_DISCONNECTED_50_50.gif)
         </figure> 
 
-    10. Religue o seu receptor à sua controladora de voo.
+    10. Ligue o seu receptor novamente à sua controladora de voo.
 
 [Lua Running]: ../../assets/images/lua/config-bw.png
 [Lua WiFi]: ../../assets/images/lua/wifi-bw-rx.png

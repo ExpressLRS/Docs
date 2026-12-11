@@ -13,7 +13,7 @@ description: Configurando VSCode, PlatformIO e Git para desenvolvimento de firmw
 
 `ExpressLRS` é escrito em C++ usando o framework Arduino.
 
- * Ao invés de usar o Arduino IDE (o que, vamos encarar, 🗿 é meio embrulhado), nós usamos o [PlatformIO](https://platformio.org/)
+ * Ao invés de usar o Arduino IDE (o que, vamos encarar, 🗿 é meio truncado), nós usamos o [PlatformIO](https://platformio.org/)
  * Para facilitar o uso do `pio`, recomendamos usar a [extensão](https://platformio.org/install/ide?install=vscode) para o `Visual Studio Code`
 
 ### PlatformIO {#platformio}
@@ -99,7 +99,7 @@ Provavelmente o **método mais fácil e menos problemático**; contudo, ele vai 
 
 ### Método 2: O Jeito Preguiçoso - Commit, Pull & Merge {#method-2-the-lazy-way-commit-pull-merge}
 
-A vantagem deste método sobre o primeiro método é que todas as suas alterações no user_defines.txt (ou em qualquer outro arquivo, aliás) serão mescladas com quaisquer novas atualizações. Há a possibilidade de que, se as alterações forem grandes demais, você possa acabar com um conflito de merge. Se isto não te agrada, fique com o primeiro método.
+A vantagem deste método sobre o primeiro método é que todas as suas alterações no user_defines.txt (ou em qualquer outro arquivo, aliás) serão mescladas com quaisquer novas atualizações. Há a possibilidade de que, se as alterações forem grandes demais, você possa acabar com um conflito de merge. Se isso não agradar você, fique com o primeiro método.
 
 1. Faça commit das suas alterações no seu repositório local
 

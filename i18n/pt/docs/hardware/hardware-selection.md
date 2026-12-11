@@ -3,9 +3,9 @@ template: main.html
 description: Qual Hardware ExpressLRS (ELRS) comprar? Qual é a diferença entre os Hardwares ExpressLRS?
 ---
 
-![HW Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/hardware.png)
+![Banner de hardware](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/hardware.png)
 
-O ExpressLRS é #abençoado com o benefício de haver muitas opções de transmissores e receptores disponíveis de uma variedade de fabricantes. Isto suscita a pergunta "qual é o melhor?" Não há uma opção melhor de hardware, apenas uma que tem os recursos que você quer pelo preço que você quer pagar no tamanho que você o quer. O ExpressLRS não recomenda uma marca ou modelo específico, mas fornece as informações para ajudá-lo a selecionar o hardware ELRS certo para as suas necessidades. A página a seguir listará fabricantes e recursos a ter em mente nos seus hardwares.
+O ExpressLRS tem a sorte de contar com muitas opções de transmissores e receptores disponíveis de uma variedade de fabricantes. Isto suscita a pergunta "qual é o melhor?" Não existe a melhor opção de hardware, apenas a que tem os recursos que você quer, pelo preço que você quer pagar, no tamanho que você precisa. O ExpressLRS não recomenda uma marca ou modelo específico, mas fornece as informações para ajudá-lo a selecionar o hardware ELRS certo para as suas necessidades. A página a seguir lista fabricantes e recursos a ter em mente na sua escolha de hardware.
 
 !!! note Hardware Suportado
     A equipe ExpressLRS (ELRS) trabalha de perto com fabricantes de hardware para revisar e testar dispositivos. Um target específico é adicionado ao ELRS Configurator somente após este processo de validação estar completo.
@@ -17,7 +17,7 @@ O ExpressLRS é #abençoado com o benefício de haver muitas opções de transmi
 ## Seleção de Receptor {#receiver-selection}
 Esta seção existe para listar algumas funcionalidades comuns de receptores e vai dar alguns exemplos de receptores com estas funcionalidades.
 
-Cada build é diferente, mas estas são coisas recomendadas a procurar ao selecionar um receptor:
+Cada receptor é diferente, mas estas são as coisas recomendadas para procurar ao escolher um:
 
   * **Whoops / Toothpicks / Aeronaves leves:** O tamanho é provavelmente a funcionalidade mais importante, com um receptor leve e pequeno e uma antena embarcada sendo a melhor escolha.
   * **Quads de Corrida:** O tamanho é novamente o mais importante. Antenas cerâmicas podem ser menos facilmente danificadas, e o alcance reduzido de escondê-las dentro do frame é aceitável devido ao curto alcance de voo. Uma dipolo externa 2.4GHz ainda é bem fácil de encaixar e pode ser escondida para uma pequena melhoria sobre a cerâmica, mas vem com uma chance de Choppage.
@@ -115,7 +115,7 @@ Cada build é diferente, mas estas são coisas recomendadas a procurar ao seleci
     Receptores de Tamanho Nano (tamanho médio, podem ter PA/LNA mas tendem a carecer de alguns recursos):
 
       * BetaFPV Nano
-      * iFlight RXes
+      * iFlight RX
       * Namimno Flash Diversity RX
       * Axisflying Thor RX
       * Namimno Flash RX
@@ -187,7 +187,7 @@ Todos têm necessidades diferentes para um transmissor, mas as necessidades prin
 
 ??? info "Potência"
 
-    A maioria dos Transmissores ELRS tem um teto de potência de 250mW ou 500mW, mas se você precisar ir um pouco mais longe, alguns poucos módulos de 1W existem (veja a [lei do inverso do quadrado](https://en.wikipedia.org/wiki/Inverse-square_law) para info sobre por que 1W não dobra o alcance sobre 500mW), empacotando aquele soco necessário para ir ainda mais longe. Estes transmissores incluem grandes dissipadores de calor, ventoinhas e às vezes detecção de temperatura para resfriar os componentes de RF. Alguns destes transmissores de 1W são:
+    A maioria dos Transmissores ELRS tem um teto de potência de 250mW ou 500mW, mas se você precisar ir um pouco mais longe, alguns poucos módulos de 1W existem (veja a [lei do inverso do quadrado](https://en.wikipedia.org/wiki/Inverse-square_law) para info sobre por que 1W não dobra o alcance sobre 500mW), empacotando aquele soco necessário para ir ainda mais longe. Estes transmissores incluem grandes dissipadores de calor, ventiladores e às vezes detecção de temperatura para resfriar os componentes de RF. Alguns destes transmissores de 1W são:
 
       * HappyModel ES24TX Pro
       * RadioMaster Ranger (Tamanho Completo, Micro e Nano todos são 1W)
@@ -256,8 +256,8 @@ Todos têm necessidades diferentes para um transmissor, mas as necessidades prin
 
     Certos transmissores têm "recursos bling" que são menos importantes do que as outras funcionalidades listadas. Alguns destes incluem LEDS RGB, Sensores de Temperatura e Sensores G.
 
-    [LEDS RGB](../quick-start/led-status.md) são incluídos em muitos TXes modernos, e também servem como um indicador de estado útil.
+    [LEDS RGB](../quick-start/led-status.md) são incluídos em muitos TX modernos, e também servem como um indicador de estado útil.
 
-    Sensores de temperatura são úteis para transmissores de potência mais alta, para ligar a ventoinha somente quando necessário em vez de executar constantemente enquanto transmite, o que reduz ruído. Atualmente o único transmissor com este recurso é o Axisflying Thor.
+    Sensores de temperatura são úteis para transmissores de potência mais alta, para ligar o ventilador somente quando necessário em vez de executar constantemente enquanto transmite, o que reduz ruído. Atualmente o único transmissor com este recurso é o Axisflying Thor.
 
     Sensores G/Sensores de Movimento usam um acelerômetro linear de 3 eixos para detectar a orientação do transmissor e também podem usar bump para handoff de [empréstimo de modelo](../software/loan-model.md). Os transmissores que vêm com este recurso são o Axisflying Thor & RadioMaster Ranger

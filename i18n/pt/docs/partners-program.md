@@ -16,7 +16,7 @@ Assim que recebermos a sua consulta, a nossa equipe vai estabelecer uma linha di
 os próximos passos. Nós trabalharemos com você ao longo do processo para garantir um caminho suave para a compatibilidade e suporte
 oficial.
 
-!!! tip "Fale conosco cedo"
+!!! tip "Entre em contato cedo"
     O melhor momento para entrar em contato é **antes** de você finalizar um design ou se comprometer com ferramental. A colaboração inicial nos ajuda a sinalizar perguntas de compatibilidade e especificação de hardware enquanto as mudanças ainda são baratas, economiza o seu tempo e retrabalho adiante, e mantém a experiência consistente para os pilotos que vão voar o seu produto.
 
 Vamos construir algo grande juntos.

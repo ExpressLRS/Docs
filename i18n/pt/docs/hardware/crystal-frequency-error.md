@@ -3,7 +3,7 @@ template: main.html
 description: Um guia curto para controlar o erro de frequência do Oscilador de Cristal dentro da quantidade tolerável.
 ---
 
-![Hardware-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/hardware.png)
+![Banner de hardware](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/hardware.png)
 
 ## Princípio {#principle}
 
@@ -19,11 +19,11 @@ Este problema pode afetar tanto unidades de 2.4GHz quanto 900MHz. Para compensar
 
 ### Recomendação aos Fabricantes de Hardware ELRS {#recommendation-to-elrs-hardware-manufacturers}
 
- - Para SX1280/1281, **USE XO DE 52 MHZ CLASSIFICADO COM TOLERÂNCIA DE 10 PPM, CAPACITÂNCIA DE CARGA DE 10 PF.**
+ - Para SX1280/1281, **USE UM XO DE 52 MHZ COM TOLERÂNCIA DE 10 PPM E CAPACITÂNCIA DE CARGA DE 10 PF.**
  - Não adicione capacitores de carga extras desnecessários. Se você adicionar os caps extras para o ajuste fino de frequência, por favor **VERIFIQUE A PRECISÃO DE FREQUÊNCIA COM SEU PRODUTO FINAL** (para cada novo lote). O procedimento detalhado é descrito neste documento.
 
 ### A Solução Ultimate -- TCXO {#the-ultimate-solution-tcxo}
-TCXO (Temperature Compensated Crystal Oscillator) é um tipo especial de oscilador de cristal, que equipa um circuito de compensação de temperatura dentro do pacote. Infelizmente, o TCXO não pode ser uma substituição drop-in para um XO normal, pois requer circuitaria adicional e precisa de um redesign do módulo. Por favor, referencie o design de referência do SX1280 (parte 15.2, Application Design with optional TCXO) para aplicar.
+TCXO (Temperature Compensated Crystal Oscillator) é um tipo especial de oscilador de cristal que inclui um circuito de compensação de temperatura em seu interior. Infelizmente, o TCXO não pode ser uma substituição drop-in para um XO normal, pois requer circuitaria adicional e precisa de um redesign do módulo. Por favor, referencie o design de referência do SX1280 (parte 15.2, Application Design with optional TCXO) para aplicar.
 
 A vantagem do TCXO sobre um XO normal é sua precisão e estabilidade de frequência. Normalmente, a tolerância de frequência de um TCXO é <2 ppm, enquanto o erro de um XO *bom* é limitado a cerca de 10 ppm. Embora um XO bom seja totalmente bom para operações ELRS (ele pode tolerar até 50 ppm de erros relativos), um TCXO pode ser uma bala de prata para eliminar o problema de offset de frequência completamente.
 
@@ -110,7 +110,7 @@ Para concluir, o erro de frequência do XO é ineliminável. Porém, um design d
 Só para notar, nós tivemos alguns casos de incompatibilidade como segue:
 
  * As unidades SP24S e EP24S da **JHEMCU** (que são rebadgeadas e vendidas como **Flywoo, HiYounger** também) têm reportado frequentemente não conseguir fazer bind. (Suas unidades testadas aqui também são ruins)
- * Alguns casos foram reportados de unidades **Matek R24-D, R24-S**, e **Jumper Aion RX Mini** que não conseguiam fazer bind com alguns TXes (ex., HappyModel ES24TX Pro). Remover os caps adicionais ao redor do XO de 52 MHz resolveu o problema.
+ * Alguns casos foram reportados de unidades **Matek R24-D, R24-S**, e **Jumper Aion RX Mini** que não conseguiam fazer bind com alguns TX (ex., HappyModel ES24TX Pro). Remover os caps adicionais ao redor do XO de 52 MHz resolveu o problema.
 
 <figure markdown>
 ![A posição de dois caps a serem removidos](https://user-images.githubusercontent.com/45789971/148380518-4cf323d7-7741-4081-83c8-5e438a97b62d.png)

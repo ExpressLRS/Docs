@@ -3,9 +3,9 @@ template: main.html
 description: Saiba o que seus valores de LQ e RSSI dBm significam. Previna um failsafe sabendo quando voltar!
 ---
 
-![Info Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/information.png)
+![Banner de info](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/information.png)
 
-RSSI se tornou um termo em parte genérico para quão bom um sinal está, e cada fabricante pode ter sua própria escala, com a maioria concordando que "100" é o melhor, menos que isso é ruim, e esperando ter RXLOSS em ???. Esta é uma explicação das métricas de sinal fornecidas pelo ExpressLRS e como entender seus valores.
+RSSI se tornou um termo em parte genérico para quão bom é um sinal, e cada fabricante pode ter sua própria escala, com a maioria concordando que "100" é o melhor, menos que isso é ruim, e esperando ter RXLOSS em ???. Esta é uma explicação das métricas de sinal fornecidas pelo ExpressLRS e como entender seus valores.
 
 ## Dois Tipos de Saúde de Sinal {#two-types-of-signal-health}
 
@@ -14,7 +14,7 @@ Há dois tipos principais de informação de sinal disponíveis do ExpressLRS: R
 * RSSI - Received Signal Strength Indicator, este valor indica quão **alto** 🎺 a recepção está. O RSSI deve estar acima do nível de sensibilidade para ser compreendido. As unidades são dBm e começam em 0 e descem à medida que o volume fica mais baixo (limite rígido de -130dBm).
 * LQI - Link Quality Indicator, este valor indica quanta da conversa está sendo compreendida e em última análise tudo o que importa. As unidades são porcentagem, com 100% sendo cada pacote sendo recebido, e 0% significa que nenhum pacote está sendo recebido.
 
-Considere que você está tendo uma conversa em um quarto silencioso. Seu parceiro fala alto o suficiente para você ouvir, então o RSSI da voz dele está acima da sensibilidade dos seus ouvidos. Você vai compreender a conversa porque está ouvindo cada palavra. Isto é um LQI de 100%-- você está recebendo 100% das palavras. Agora imagine que alguém sopra uma buzina de ar bem no meio de uma frase. O RSSI ainda está no mesmo nível, você ainda ouve o que conseguiu distinguir no mesmo volume, você perdeu uma palavra então o LQI está mais baixo. Quanto mais perto o volume da conversa estiver do nível de ruído de fundo no quarto, maior a chance de você perder uma palavra devido a ela se misturar com o ruído de fundo e baixar o seu LQI. Lembre-se, o LQI é tudo o que importa. Seu parceiro pode gritar o quanto quiser mas se você pode ouvir cada palavra de qualquer forma, o volume não importa, você sempre ouviu cada palavra.
+Considere que você está tendo uma conversa em um quarto silencioso. Seu interlocutor fala alto o suficiente para você ouvir, então o RSSI da voz dele está acima da sensibilidade dos seus ouvidos. Você vai compreender a conversa porque está ouvindo cada palavra. Isto é um LQI de 100%-- você está recebendo 100% das palavras. Agora imagine que alguém sopra uma buzina de ar bem no meio de uma frase. O RSSI ainda está no mesmo nível, você ainda ouve o que conseguiu distinguir no mesmo volume, você perdeu uma palavra então o LQI está mais baixo. Quanto mais perto o volume da conversa estiver do nível de ruído de fundo no quarto, maior a chance de você perder uma palavra devido a ela se misturar com o ruído de fundo e baixar o seu LQI. Lembre-se, o LQI é tudo o que importa. Seu parceiro pode gritar o quanto quiser mas se você pode ouvir cada palavra de qualquer forma, o volume não importa, você sempre ouviu cada palavra.
 
 ## De Qual Eu Cuido? {#which-do-i-care-about}
 
@@ -131,7 +131,7 @@ O ExpressLRS usa um SNR médio para controlar a potência dinâmica, com os segu
 
 Muito longe? Esta pergunta é geralmente usada no lugar da pergunta real "Eu vou obter um bom sinal onde eu voo?" que é impossível de responder.
 
-O ExpressLRS 2.4GHz pode ir mais de 40km a 250Hz 100mW em antenas omnidirecionais com LQI excelente, ou ele pode ir 400m com um LQI menos estelar. De longe o maior fator em determinar o alcance máximo é a linha de visão direta. Bloquear a linha de visão reduz o RSSI dBm. Algumas árvores ou um prédio não vão te impedir de voar devido à excelente sensibilidade do ExpressLRS mesmo quando a linha de visão não está disponível, mas o alcance é reduzido um pouco para cada objeto físico entre você e o receptor. Pilotar a partir de uma posição elevada pode eliminar alguns obstáculos do solo e fornecer um impulso mensurável no alcance.
+O ExpressLRS 2.4GHz pode ir mais de 40km a 250Hz 100mW em antenas omnidirecionais com LQI excelente, ou ele pode ir 400m com um LQI menos estelar. De longe o maior fator em determinar o alcance máximo é a linha de visão direta. Bloquear a linha de visão reduz o RSSI dBm. Algumas árvores ou um prédio não vão impedir você de voar devido à excelente sensibilidade do ExpressLRS mesmo quando a linha de visão não está disponível, mas o alcance é reduzido um pouco para cada objeto físico entre você e o receptor. Pilotar a partir de uma posição elevada pode eliminar alguns obstáculos do solo e fornecer um impulso mensurável no alcance.
 
 O segundo maior fator é a interferência. A interferência é o atropelamento dos nossos pacotes por fontes externas, como WiFi em 2.4GHz ou outras transmissões ISM em 868/915MHz, e é vista como uma queda no LQI muito antes do limite de sensibilidade. Aumentar o output de potência do TX geralmente não é a solução que você esperaria, onde cada duplicação no output de potência pode somente adicionar 10% ao alcance utilizável devido à interferência.
 

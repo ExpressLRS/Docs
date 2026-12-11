@@ -1,15 +1,15 @@
 ---
 template: main.html
-description: Empreste os seus modelos ExpressLRS aos seus amigos sem ter que reflashear a Frase de Bind toda vez.
+description: Empreste os seus modelos ExpressLRS aos seus amigos sem ter que reflashear a frase de bind toda vez.
 ---
 
 ![Software Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 !!! note "Cenário"
     Você está voando com os seus amigos e o seu amigo quebrou todos os seus modelos. Você gostaria de poder emprestar um dos seus para ele, mas você
-    não pode porque ele está usando uma frase de bind, então ele está relegado a ser o buscador de modelos quebrados pelo resto do dia!
+    não pode porque ele está usando uma frase de bind, então ele fica relegado a ser quem recupera os modelos caídos pelo resto do dia!
 
-    Ele não está mais destinado a correr até o bando e de volta buscando os quads caídos. Você pode usar o recurso "Loan Model" e emprestar um dos seus modelos para ele!
+    Ele não precisará mais correr ida e volta até o local do acidente buscando os quads caídos. Você pode usar o recurso "Loan Model" e emprestar um dos seus modelos para ele!
 
     **Isto está obsoleto e foi removido no ExpressLRS 3.4.0 em favor dos novos Procedimentos de Binding. Veja a página de [binding](../quick-start/binding.md) para detalhes.**
 
@@ -18,7 +18,7 @@ description: Empreste os seus modelos ExpressLRS aos seus amigos sem ter que ref
 ### No handset de quem empresta {#on-the-lenders-handset}
 
 * Conecte-se ao modelo que você deseja emprestar com o seu handset
-* Entre na tela LUA e selecione "Other Devices" na parte de baixo da lista
+* Entre na tela Lua e selecione "Other Devices" na parte de baixo da lista
 
 <figure markdown>
 ![Outros Dispositivos](../assets/images/loan-other-devices.png)
@@ -43,7 +43,7 @@ description: Empreste os seus modelos ExpressLRS aos seus amigos sem ter que ref
 </figure>
 
 ### No handset de quem pega emprestado {#on-the-borrowers-handset}
-* Da tela LUA principal do ExpressLRS, selecione `[Bind]`
+* Da tela Lua principal do ExpressLRS, selecione `[Bind]`
 * O LED do receptor deve acender firme, e o handset deve conectar ao receptor
 
 <figure markdown>
@@ -57,7 +57,7 @@ Há alguns jeitos de devolver um modelo ao dono.
 O primeiro método é para quem pega emprestado devolvê-lo a partir do script Lua da seguinte forma:
 
 * No handset de quem pega emprestado, conecte-se ao modelo "emprestado"
-* Entre na tela LUA e selecione "Other Devices" na parte de baixo da lista
+* Entre na tela Lua e selecione "Other Devices" na parte de baixo da lista
 
 <figure markdown>
 ![Outros Dispositivos](../assets/images/loan-other-devices.png)

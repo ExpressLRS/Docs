@@ -21,7 +21,7 @@ description: A Web UI do ExpressLRS é parte essencial do ecossistema ExpressLRS
                 </figure>
 
                 ??? warning "O LED do receptor não está piscando! (clique/toque para expandir)"
-                    Se ele tiver uma luz de LED sólida, pode estar no modo bootloader se você acabou de ligar a fiação. [Religue](../quick-start/receivers/wiring-up.md) a fiação do seu receptor para uma uart diferente. Se você já tentou atualizá-lo antes, ele pode estar soft-brickado. Siga o procedimento de [Unbricking](../quick-start/unbricking.md) para colocá-lo de volta em condição normal de funcionamento.
+                    Se ele tiver uma luz de LED sólida, pode estar no modo bootloader se você acabou de fazer a ligação. [Refaça a ligação](../quick-start/receivers/wiring-up.md) do seu receptor para uma UART diferente. Se você já tentou atualizá-lo antes, ele pode estar soft-brickado. Siga o procedimento de [Unbricking](../quick-start/unbricking.md) para colocá-lo de volta em condição normal de funcionamento.
 
             3. Aguarde cerca de 60 segundos ou até que o LED do receptor pisque rapidamente ou alterne entre verde e amarelo, indicando que ele está agora no modo WiFi.
 
@@ -414,7 +414,7 @@ O ExpressLRS 4.0 melhora isso com um novo layout que permite mostrar mais seçõ
 
         - UART Inverted: Mantenha isto ativado ou marcado se você estiver usando o seu módulo TX em um rádio OpenTX ou EdgeTX. Os pinos S.Port nos compartimentos de módulo externo são pinos bidirecionais invertidos.
 
-        - Fan Runtime (em segundos): Esta configuração controla por quanto tempo a ventoinha no módulo TX continuará girando mesmo após a potência de transmissão atual do módulo já estar menor que a configuração Fan Threshold do script Lua.
+        - Fan Runtime (em segundos): Esta configuração controla por quanto tempo o ventilador no módulo TX continuará girando mesmo após a potência de transmissão atual do módulo já estar menor que a configuração Fan Threshold do script Lua.
 
     ### A aba WiFi {#the-wifi-tab}
 

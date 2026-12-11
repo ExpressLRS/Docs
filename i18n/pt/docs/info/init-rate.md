@@ -3,7 +3,7 @@ template: main.html
 description: ExpressLRS Init Rate ou a Packet Rate que o receptor começará a verificar por um Pacote de Sync.
 ---
 
-![Info Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/information.png)
+![Banner de info](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/information.png)
 
 ### O Que Aconteceu com a Opção Init Rate do Lua? {#what-happened-to-the-lua-init-rate-option}
 
@@ -21,7 +21,7 @@ O Init Rate é armazenado quando uma conexão é estabelecida começando no Expr
 
 * Ligue tanto um receptor quanto um transmissor e aguarde-os conectarem em qualquer packet rate.
 * No transmissor, selecione a packet rate para definir o Init Rate do receptor.
-  * **NOTA** a packet rate deve realmente mudar para que a configuração seja enviada. Isto significa mudar para longe, e depois de volta à packet rate desejada se já estiver conectado na taxa desejada.
+  * **NOTA** a packet rate deve realmente mudar para que a configuração seja enviada. Isto significa mudar de taxa e depois voltar à desejada, se o receptor já estiver conectado na taxa desejada.
 * O receptor faz failsafe brevemente ao mudar modos de pacote e vai salvar a taxa alvo.
 
 O receptor agora vai inicializar na taxa selecionada na próxima inicialização.

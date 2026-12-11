@@ -3,7 +3,7 @@ template: main.html
 description: Como configurar, flashear, e atualizar a sua Backpack ExpressLRS de Óculos HDZero.
 ---
 
-![Hardware-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/hardware.png)
+![Banner de hardware](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/hardware.png)
 
 ## Flasheando a Backpack dos Óculos HDZero: {#flashing-the-hdzero-goggles-backpack}
 

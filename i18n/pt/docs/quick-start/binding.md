@@ -1,13 +1,13 @@
 ---
 template: main.html
-description: Fazer bind no ExpressLRS é fácil! Com a Frase de Bind, nenhum botão precisa ser pressionado! O Binding Manual também está disponível se pressionar botões é a sua praia.
+description: Fazer bind no ExpressLRS é fácil! Com a frase de bind, não é preciso pressionar nenhum botão! O Binding Manual também está disponível se você gosta de pressionar botões.
 ---
 
 ![Banner de configuração](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/quick-start.png)
 
 ## Verificação de Compatibilidade {#compatibility-check}
 
-O primeiro número na string de Versão deve corresponder entre um Módulo TX e um Receptor.  
+O primeiro número na string de versão deve corresponder entre um Módulo TX e um Receptor.  
     
 Exemplos:
 
@@ -31,44 +31,44 @@ Veja estas páginas sobre como verificar a versão de firmware nos seus disposit
 
 Existem **DOIS** métodos para fazer Bind/Sync de um Módulo TX ExpressLRS e um Receptor:
 
-1. [Usando uma Frase de Bind única](#unique-phrase)
+1. [Usando uma frase de bind única](#unique-phrase)
 2. [O Método de Binding Tradicional](#traditional-binding)
 
-Se você vai atualizar ou reflashear o seu firmware ExpressLRS no seu dispositivo de qualquer forma, usar uma Frase de Bind é óbvio.  
+Se você vai atualizar ou reflashear o seu firmware ExpressLRS no seu dispositivo de qualquer forma, usar uma frase de bind é a escolha óbvia.  
 
-Com o lançamento do ExpressLRS v3.0, atualizar a sua Frase de Bind via WebUI é um motivo ainda mais convincente para usar uma Frase de Bind.
+Com o lançamento do ExpressLRS v3.0, atualizar a sua frase de bind via WebUI é um motivo ainda mais convincente para usar uma frase de bind.
 
 Abaixo estão os diferentes Procedimentos de Binding para o ExpressLRS.
 
 ## Frase Única {#unique-phrase}
-Você pode selecionar uma Frase de Bind curta e simples para os seus dispositivos antes de flashear ou atualizar usando o campo no [ExpressLRS Configurator](installing-configurator.md).
+Você pode selecionar uma frase de bind curta e simples para os seus dispositivos antes de flashear ou atualizar usando o campo no [ExpressLRS Configurator](installing-configurator.md).
 
 <figure markdown>
-![Campo da Frase de Bind](../assets/images/bindingphrase-textfield.png)
-<figcaption>Campo da Frase de Bind</figcaption>
+![Campo da frase de bind](../assets/images/bindingphrase-textfield.png)
+<figcaption>Campo da frase de bind</figcaption>
 </figure>
 
-Alternativamente, você também pode alterar a Frase de Bind via WebUI se o seu dispositivo tem capacidades WiFi e já está atualizado para o ExpressLRS 3.0 ou mais novo. Veja esta [página](webui.md) para o Guia do Usuário da WebUI.
+Como alternativa, você também pode alterar a frase de bind via WebUI se o seu dispositivo tem WiFi e já está atualizado para o ExpressLRS 3.0 ou mais novo. Veja esta [página](webui.md) para o Guia do Usuário da WebUI.
 
 <figure markdown>
-![Campo da Frase de Bind WebUI](../assets/images/bindingphrase-webui.png)
-<figcaption>Campo da Frase de Bind na WebUI</figcaption>
+![Campo da frase de bind WebUI](../assets/images/bindingphrase-webui.png)
+<figcaption>Campo da frase de bind na WebUI</figcaption>
 </figure>
 
 Recomendamos usar uma frase **única** com pelo menos 8 caracteres alfanuméricos. O melhor candidato é o seu Handle de Piloto. Esta frase não precisa ser complicada ou super secreta, pois não é uma senha ou chave de criptografia.  
 
 ??? info "A minha frase de bind é um segredo? (clique/toque para expandir)"
-    Não, assim como em que canal o seu VTX está não é um segredo. A frase de bind não é para segurança, é para anti-colisão. Se todos mantivessem o seu canal de VTX em segredo, as chances de você derrubar alguém do céu acidentalmente são bem altas. Para proporcionar a melhor chance de não interferir em outros pilotos e de eles não interferirem em você, certifique-se de não estar usando a mesma frase de bind boba que outra pessoa. Expresse o seu estilo e alguma criatividade com uma frase de bind hilariante ou atrevida.
+    Não, assim como o canal em que o seu VTX está não é um segredo. A frase de bind não é para segurança, é para anti-colisão. Se todos mantivessem o seu canal de VTX em segredo, as chances de você derrubar alguém do céu sem querer são bem altas. Para proporcionar a melhor chance de não interferir em outros pilotos e de eles não interferirem em você, certifique-se de não estar usando a mesma frase de bind boba que outra pessoa. Expresse o seu estilo e use alguma criatividade com uma frase de bind hilariante ou ousada.
 
 ## Binding Tradicional {#traditional-binding}
 
-Para que o binding tradicional funcione, uma Frase de Bind não deve estar definida, pelo menos no Receptor.
+Para que o binding tradicional funcione, uma frase de bind não deve estar definida, pelo menos no Receptor.
 
 !!! info "Atualizado na 3.4.0"
     Qualquer Receptor flasheado com 3.4.0 ou mais novo pode ser colocado no Modo Bind, mesmo com um Binding UID definido.
 
 !!! warning "Aviso"
-    Um Receptor flasheado ou definido com uma Frase de Bind NÃO iniciará o modo de Binding Manual, não importa quantas vezes você tente o procedimento abaixo. Você deve primeiro reflashear o receptor com o campo da Frase de Bind desativado e/ou não definido. Por que você não usaria uma frase de bind se já tem que flashear o RX de qualquer forma? :grin:
+    Um Receptor flasheado ou definido com uma frase de bind NÃO iniciará o modo de Binding Manual, não importa quantas vezes você tente o procedimento abaixo. Você deve primeiro reflashear o receptor com o campo da frase de bind desativado e/ou não definido. Por que você não usaria uma frase de bind se já tem que flashear o RX de qualquer forma? :grin:
 
 O LED do Receptor também deve estar piscando quando ligado.
 
@@ -131,7 +131,7 @@ O procedimento é o seguinte:
 
 Com [PR#2542](https://github.com/ExpressLRS/ExpressLRS/pull/2542) fazendo parte da atualização 3.4.0, os usuários agora têm os seguintes métodos para fazer bind de um receptor ExpressLRS com um módulo TX:
 
-1. Frase de Bind, flasheada ou definida (via WebUI) em ambos os dispositivos.
+1. frase de bind, flasheada ou definida (via WebUI) em ambos os dispositivos.
 2. Power Cycle 3x.
 3. Botão `Bind Receiver` na aba Receiver do Betaflight Configurator 10.10 (ou mais novo) (o comando CLI `bind_rx` também funciona). Isto só funcionará se a sua controladora de voo estiver flasheada com o Betaflight 4.5.0 ou mais novo.  
 4. Pressão de Botão de 1.5s no próprio Receptor (ou curto do pad de Boot ao Terra).

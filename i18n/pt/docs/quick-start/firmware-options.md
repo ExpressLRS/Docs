@@ -1,13 +1,13 @@
 ---
 template: main.html
-description: Configure seus dispositivos ExpressLRS como julgar adequado! Personalize seus Receptores e Módulos Transmissores conforme suas necessidades com as Opções de Firmware.
+description: Configure seus dispositivos ExpressLRS como achar adequado! Personalize seus Receptores e Módulos Transmissores conforme suas necessidades com as Opções de Firmware.
 ---
 
 ![Banner de configuração](https://github.com/ExpressLRS/ExpressLRS-Hardware/raw/master/img/quick-start.png)
 
 Esta página visa explicar apenas as opções principais no ExpressLRS Configurator que você pode precisar para sua configuração inicial. Para uma descrição completa de **todas** as opções disponíveis, veja a [página de User Defines](../software/user-defines.md).
 
-Algumas dessas opções estão presentes tanto nos Targets de TX quanto de RX. É importante que essas opções correspondam tanto no módulo TX quanto no receptor para que eles façam bind. `team2400` e `team900` também compartilham algumas opções, e algumas opções são exclusivas dessa faixa de frequência. Abaixo estão as opções comuns disponíveis nos TXes `team2400` e `team900`, respectivamente.
+Algumas dessas opções estão presentes tanto nos Targets de TX quanto de RX. É importante que essas opções correspondam tanto no módulo TX quanto no receptor para que eles façam bind. `team2400` e `team900` também compartilham algumas opções, e algumas opções são exclusivas dessa faixa de frequência. Abaixo estão as opções comuns disponíveis nos TX `team2400` e `team900`, respectivamente.
 
 <figure markdown>
 ![Opções TX 2400](../assets/images/ConfigurationOptions2400tx.png)
@@ -33,7 +33,7 @@ Os domínios regulatórios da EU agora são compatíveis com LBT!
 
 ## Binding Phrase {#binding-phrase}
 
-Digitar uma binding phrase permite pular o passo de binding com seus receptores — você quer isso definido. Qualquer transmissor usando a mesma binding phrase conectará a qualquer receptor com a mesma binding phrase, então seja único. Limite a frases alfanuméricas conformes ao alfabeto latino. Receptores flasheados com builds de firmware que não têm binding phrase habilitado exigirão bind com o [método de bind tradicional](binding.md).
+Digitar uma binding phrase permite pular o passo de bind com seus receptores — vale a pena defini-la. Qualquer transmissor usando a mesma binding phrase conectará a qualquer receptor com a mesma binding phrase, então seja único. Limite a frases alfanuméricas conformes ao alfabeto latino. Receptores flasheados com builds de firmware que não têm binding phrase habilitado exigirão bind com o [método de bind tradicional](binding.md).
 
 ## Opções de Rede {#network-options}
 
@@ -48,12 +48,12 @@ Defina essas opções para fazer com que o modo "WiFi Update" tente conectar a u
 ```
 UNLOCK_HIGHER_POWER 
 ```
-Habilita potência de saída mais alta para dispositivos que a suportam, mas pode possivelmente derreter a si mesmo para entregá-la. Não habilite sem antes atualizar sua configuração de refrigeração ou verificar que o dispositivo não esteja superaquecendo quando operando na potência escolhida.
+Habilita potência de saída mais alta para dispositivos que a suportam, mas eles podem derreter para entregá-la. Não habilite sem antes atualizar sua configuração de refrigeração ou verificar que o dispositivo não esteja superaquecendo quando operando na potência escolhida.
 
 ```
 UART_INVERTED
 ```
-Isso **só funciona** com TXes baseados em ESP32. **Quase todos os handsets** exigem `UART_INVERTED` ativado, como o FrSky QX7, TBS Tango 2 e RadioMaster TX16S. Para T8SG V2 ou firmware Deviation, desative essa configuração.
+Isso **só funciona** com TX baseados em ESP32. **Quase todos os handsets** exigem `UART_INVERTED` ativado, como o FrSky QX7, TBS Tango 2 e RadioMaster TX16S. Para T8SG V2 ou firmware Deviation, desative essa configuração.
 
 ## Opções Somente para Receptores {#receiver-only-options}
 

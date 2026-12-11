@@ -1,17 +1,17 @@
 ---
 template: main.html
-description: Um guia curto sobre como adicionar uma ventoinha no seu módulo FrSky R9M flasheado com ExpressLRS.
+description: Um guia curto sobre como adicionar um ventilador no seu módulo FrSky R9M flasheado com ExpressLRS.
 ---
 
-![Hardware-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/hardware.png)
+![Banner de hardware](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/hardware.png)
 
-Inicialmente, este mod é trazido à vida por [Niklas Voigt](https://discordapp.com/users/773143572354039828) e Seba112PL como beta tester e ainda está em progresso.. se você tem sugestões não hesite em entrar em contato.
+Inicialmente, este mod foi criado por [Niklas Voigt](https://discordapp.com/users/773143572354039828) e Seba112PL como beta tester e ainda está em andamento... se você tem sugestões, não hesite em entrar em contato.
 
 !!! warning "AVISO"
     Usuários experimentaram [problemas de temperatura](https://github.com/ExpressLRS/ExpressLRS/issues/429) no R9M que degradam a qualidade de link. Recomendamos que você use a configuração de potência mais baixa requerida para o seu voo e ligue a Potência Dinâmica a todo momento (ELRS v2.0+)
 
-!!! hint "Dica Quente"
-    Pode parecer contra-intuitivo, mas usar menos potência pode ajudar para tempos de voo mais longos e mais alcance reduzindo o calor. O ELRS não requer muita energia e olhando o [placar de long-range](https://github.com/ExpressLRS/ExpressLRS#current-leaderboard)
+!!! hint "Dica de ouro"
+    Pode parecer contra-intuitivo, mas usar menos potência pode aumentar o tempo de voo e o alcance, ao reduzir o calor. O ELRS não requer muita energia e, olhando o [placar de líderes de longo alcance](https://github.com/ExpressLRS/ExpressLRS#current-leaderboard)
 
 ## Mod de 1W {#1w-mod}
 !!! warning "AVISO"  
@@ -22,9 +22,9 @@ Inicialmente, este mod é trazido à vida por [Niklas Voigt](https://discordapp.
 ![mod 1w embaixo](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/STL/R9M-Fan-Mod-Case/view-bottom.png){ width=40% }
 </figure>
 
-Você precisa de uma **ventoinha** de **20x20mm** ou **25x25mm** na versão de **5V**.  
-Ambos os tamanhos são suportados. Para fixar a ventoinha na tampa você pode usar **2x parafusos M2**, uma rosca já está na impressão.
-Você pode soldar os pinos da ventoinha diretamente à **porta 5v do R9M** ou usar o [**Controllable Fan Mod**](#controllable-fan-mod) que pode controlar a ventoinha via software (a ventoinha só sopra a >250mW).  
+Você precisa de uma **ventilador** de **20x20mm** ou **25x25mm** na versão de **5V**.  
+Ambos os tamanhos são suportados. Para fixar o ventilador na tampa você pode usar **2x parafusos M2**; a rosca já vem na impressão 3D.
+Você pode soldar os pinos do ventilador diretamente à **porta 5v do R9M** ou usar o [**Controllable Fan Mod**](#controllable-fan-mod) que pode controlar o ventilador via software (o ventilador só sopra a >250mW).  
 
 A Tampa do Mod de Ventoinha R9M é construída de quatro partes e um Adesivo:
 
@@ -44,11 +44,11 @@ ou do [Thingiverse](https://www.thingiverse.com/thing:4829360)
 
 ## Controllable Fan Mod {#controllable-fan-mod}
 
-Adicionalmente à ventoinha, você vai precisar de um Transistor NPN (ex.: `2N4401`) ou MOSFET de Canal N (ex.: `BS170` tem Diodo Schottky embutido) e um resistor (200-3k7)
+Adicionalmente à ventilador, você vai precisar de um Transistor NPN (ex.: `2N4401`) ou MOSFET de Canal N (ex.: `BS170` tem Diodo Schottky embutido) e um resistor (200-3k7)
 
 <figure markdown>
 ![Fan Mod Controllable](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/wiki-from-discord/n-channel-mosfet.png){ width=40%}'
-![Fan Mod Controllable via transistor NPN](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/wiki-from-discord/npn-transistor.png){ width=40% }
+![Fan Mod controlável via transistor NPN](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/wiki-from-discord/npn-transistor.png){ width=40% }
 </figure>
 
 ### Aviso de Build do R9M2019 {#r9m2019-build-notice}
@@ -79,7 +79,7 @@ As cabeças dos parafusos são cortadas para reduzir a altura.
 ![vista do dissipador 4](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/wiki-from-discord/heatsink5.jpeg){ width=40% }
 </figure>
 
-Como você pode ver na imagem 3, a ventoinha de 5v é conectada à fonte de energia do módulo, então a ventoinha é usada com alguma sobre-tensão e gira com rpm mais alta... testada por muito tempo e não deve ser um problema para a ventoinha.
+Como você pode ver na imagem 3, o ventilador de 5v é conectado à fonte de energia do módulo, então o ventilador é usado com alguma sobre-tensão e gira com rpm mais alta... testada por muito tempo e não deve ser um problema para o ventilador.
 Se você não sabe como permitir os 2W no firmware, não faça este mod!🤦‍♂️
 
 ## Aqui Estão Alguns Fazedores {#here-are-some-makes}

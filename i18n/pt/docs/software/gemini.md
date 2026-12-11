@@ -9,15 +9,15 @@ description: O ExpressLRS Gemini é um Sistema de Canal Duplo 2.4GHz e/ou 900MHz
 
 Gemini é um modo de transmissão de canal duplo 2.4GHz e/ou 900MHz (e potencialmente outras frequências de banda baixa) que aproveita hardware de verdadeira diversidade para maximizar o LQ.
 
-Há Gemini de banda única; que usa hardware de diversidade para transmitir em múltiplos canais dentro da mesma banda (2.4GHz ou 900MHz), e há também o Gemini Xrossband (Crossband; ou seja, banda dupla) que é capaz de transmitir nas bandas de 2.4GHz e 900MHz simultaneamente usando dois transceptores LR1121.
+Há o Gemini de banda única, que usa hardware de diversidade para transmitir em múltiplos canais dentro da mesma banda (2.4GHz ou 900MHz), e há também o Gemini Xrossband (Crossband; ou seja, banda dupla) que é capaz de transmitir nas bandas de 2.4GHz e 900MHz simultaneamente usando dois transceptores LR1121.
 
 No Modo Gemini de banda única, um Módulo TX transmite simultaneamente um pacote em duas frequências 40MHz separadas para usuários de 2.4GHz e ~10MHz separadas para usuários de 900MHz. A separação de pacote usada é metade do domínio de frequência selecionado e vai variar um pouco.
 
 No Modo GemX de banda dupla (ex.: X150 ou X100 Full Res), um Módulo TX transmite um pacote em SubGHz (900MHz) via Antena 1 e em 2.4GHz via Antena 2.  
 
-Um Recebedor de verdadeira diversidade é usado para receber ambos os pacotes simultaneamente.
+Um Receptor de verdadeira diversidade é usado para receber ambos os pacotes simultaneamente.
 
-Transmitir em 2 frequências separadas fornece melhor evitação e/ou mitigação de interferência, de forma similar à forma como o DVDA faz enviando pacotes repetidos sequencialmente em frequências diferentes. Isto significa que o Recebedor tem uma chance aumentada de receber o pacote. Isto resulta em um LQ muito mais alto e estável.
+Transmitir em 2 frequências separadas fornece melhor evitação e/ou mitigação de interferência, de forma similar à forma como o DVDA faz enviando pacotes repetidos sequencialmente em frequências diferentes. Isto significa que o Receptor tem uma chance aumentada de receber o pacote. Isto resulta em um LQ muito mais alto e estável.
 
 ## Configuração {#setup}
 
@@ -72,20 +72,20 @@ O Gemini Xrossband ou GemX é capaz de transmitir nas bandas de 2.4GHz e 900MHz 
 
 Um receptor com capacidade GemX será necessário para este modo, e qualquer receptor de banda única não vai obter um sync.
 
-## Há Comutação de Antena com o Gemini? A Antena 1 do Recebedor pode falar com a Antena 2 do TX se eles estiverem na mesma polarização durante um voo? {#is-there-antenna-switching-with-gemini-can-antenna-1-of-receiver-talk-with-antenna-2-of-tx-if-they-are-in-the-same-polarization-during-a-flight}
+## Há Comutação de Antena com o Gemini? A Antena 1 do Receptor pode falar com a Antena 2 do TX se eles estiverem na mesma polarização durante um voo? {#is-there-antenna-switching-with-gemini-can-antenna-1-of-receiver-talk-with-antenna-2-of-tx-if-they-are-in-the-same-polarization-during-a-flight}
 
 Sim, há comutação de antena.
 
-## O Que Acontece se Eu Usar um TX Gemini, no Modo Gemini, com um Recebedor de Antena Única? {#what-happens-if-i-use-a-gemini-tx-in-gemini-mode-with-a-single-antenna-receiver}
+## O Que Acontece se Eu Usar um TX Gemini, no Modo Gemini, com um Receptor de Antena Única? {#what-happens-if-i-use-a-gemini-tx-in-gemini-mode-with-a-single-antenna-receiver}
 
-O TX Gemini vai funcionar como projetado, no Modo Gemini. O Recebedor só vai obter o sinal do TX com o qual ele sincronizou. O outro TX ainda vai transmitir inutilmente na outra frequência.
+O TX Gemini vai funcionar como projetado, no Modo Gemini. O Receptor só vai obter o sinal do TX com o qual ele sincronizou. O outro TX ainda vai transmitir inutilmente na outra frequência.
 
-No ExpressLRS 4.0, isto é gerenciado automaticamente pelo Módulo TX, mudando o modo dependendo do Recebedor em sync.
+No ExpressLRS 4.0, isto é gerenciado automaticamente pelo Módulo TX, mudando o modo dependendo do Receptor em sync.
 
-## O Que Acontece se Eu Usar um TX Gemini, no Modo Gemini, com Recebedores de Diversidade sem Capacidade Gemini? {#what-happens-if-i-use-a-gemini-tx-in-gemini-mode-with-gemini-incapable-diversity-receivers}
+## O Que Acontece se Eu Usar um TX Gemini, no Modo Gemini, com Receptores de Diversidade sem Capacidade Gemini? {#what-happens-if-i-use-a-gemini-tx-in-gemini-mode-with-gemini-incapable-diversity-receivers}
 
-Como acima, com as antenas do Recebedor obtendo sync apenas de um TX. Recomendamos definir o TX para Modos não-Gemini.
+Como acima, com as antenas do Receptor obtendo sync apenas de um TX. Recomendamos definir o TX para Modos não-Gemini.
 
 ## Como um RX Gemini se Comporta quando Pareado com um TX não-Gemini? {#how-does-a-gemini-rx-behave-when-paired-with-a-non-gemini-tx}
 
-O Recebedor ainda vai escutar em ambas as Antenas, mas só vai obter sync em uma. Ambos os RX vão enviar Telemetria, mas apenas uma delas vai ser usada.
+O Receptor ainda vai escutar em ambas as Antenas, mas só vai obter sync em uma. Ambos os RX vão enviar Telemetria, mas apenas uma delas vai ser usada.

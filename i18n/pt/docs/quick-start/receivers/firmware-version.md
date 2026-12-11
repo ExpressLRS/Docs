@@ -144,7 +144,7 @@ Ainda assim, é recomendado que você atualize o seu equipamento para a versão 
         - Mostra que o Receptor Happymodel EP tem a Versão de Firmware 3.2.1 com o Git Hash 8dbbdb.
 
         <figure markdown>
-        ![ExpressLRS RX Version Info Color](../../assets/images/LuaColor-RXversion_info.jpg)
+        ![Informações de versão do RX ExpressLRS (cor)](../../assets/images/LuaColor-RXversion_info.jpg)
         <figcaption>Linha de Versão do Receptor em Rádio com Tela Colorida</figcaption>
         </figure>
 

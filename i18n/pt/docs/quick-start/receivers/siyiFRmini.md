@@ -79,7 +79,7 @@ description: Guia de flashing para o receptor SIYI FR Mini baseado em STM32 via 
         ![LEDSEQ_DISCONNECTED](../../assets/images/LEDSEQ_DISCONNECTED_50_50.gif)
         </figure> 
 
-    10. Religue o seu receptor à sua controladora de voo.
+    10. Ligue o seu receptor novamente à sua controladora de voo.
 
         | controladora de voo | Receptor FR Mini |
         |---|---|

@@ -42,7 +42,7 @@ Se você deseja habilitar o aviso de RSSI dBm, você terá que alterar o nível 
 
 Da mesma forma, se você quiser alterar o nível do Alarme de LQ, você pode usar o comando CLI `set osd_link_quality_alarm = x` com `x` como o seu nível de Alarme de LQ. `60` é um bom valor para começar.
 
-Se você estiver usando DJI Goggles V1 ou V2 (não rootadas/não modificadas), você é obrigado a usar "RSSI Value" como o elemento do OSD. Portanto, você tem que decidir entre LQ ou RSSI, selecionando seja AUX11 (LQ) ou AUX12 (RSSI) como RSSI Channel na aba Receiver (veja as imagens acima).
+Se você estiver usando DJI Goggles V1 ou V2 (não rootadas/não modificadas), você precisará usar "RSSI Value" como o elemento do OSD. Portanto, você tem que decidir entre LQ ou RSSI, selecionando seja AUX11 (LQ) ou AUX12 (RSSI) como RSSI Channel na aba Receiver (veja as imagens acima).
 
 Para sistemas de FPV digital com "Canvas Mode" ou suporte completo a OSD nativo via MSP DisplayPort (Walksnail Avatar, HDZero, DJI O3), você pode tratar a configuração como qualquer configuração de FPV analógica. Portanto, você NÃO tem que definir o RSSI Channel (deixe-o desativado).  
 
@@ -171,7 +171,7 @@ Se você usar 200Hz e proporção de Tlm 1:2 as estrelas nem vão piscar porque 
 ## MSP {#msp}
 
 Para configurar o Betaflight a partir do seu transmissor, é possível usar os scripts lua do Betaflight. Se você estiver com problemas, certifique-se de estar executando o [betaflight lua nightly](https://github.com/betaflight/betaflight-tx-lua-scripts-nightlies/releases) mais recente.  
-Isto requer o recurso de telemetria habilitado para RX+TX. Se a página de telemetria do seu rádio não mostrar atualizações regulares para todos os sensores, o script LUA não vai funcionar.
+Isto requer o recurso de telemetria habilitado para RX+TX. Se a página de telemetria do seu rádio não mostrar atualizações regulares para todos os sensores, o script Lua não vai funcionar.
 
 Para obter uma UI responsiva, configure o ExpressLRS para transferência rápida de dados. Use algo como `200Hz/500Hz` com proporção de Tlm `1:2` e uma taxa de baud serial de pelo menos `400000`. O download inicial das tabelas de VTX demora um pouco - mas é armazenado em cache depois disso.  
 

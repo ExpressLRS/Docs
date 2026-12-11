@@ -3,7 +3,7 @@ template: main.html
 description: A Backpack do ExpressLRS abre novas possibilidades, como ajuste hands-off dos seus Óculos FPV.
 ---
 
-![Hardware-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/hardware.png)
+![Banner de hardware](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/hardware.png)
 
 ## O que é uma Backpack? {#what-is-a-backpack}
 
@@ -128,11 +128,11 @@ Para a VRX Backpack, você vai precisar primeiro atualizar o firmware no disposi
 
 ### Binding {#binding}
 
-Assim como qualquer dispositivo ExpressLRS, você pode definir uma **Frase de Bind** para tanto a TX Backpack quanto a VRX Backpack para que elas façam bind automaticamente entre si durante o power up. Esta Frase de Bind pode ser a mesma que você usou nos seus outros dispositivos ExpressLRS ou pode ser completamente diferente. O conceito é o mesmo.
+Assim como qualquer dispositivo ExpressLRS, você pode definir uma **frase de bind** para tanto a TX Backpack quanto a VRX Backpack para que elas façam bind automaticamente entre si durante o power up. Esta frase de bind pode ser a mesma que você usou nos seus outros dispositivos ExpressLRS ou pode ser completamente diferente. O conceito é o mesmo.
 
 Caso você escolha fazer bind manualmente, o procedimento é o seguinte:
 
-1. Tenha certeza de que você não flasheou o firmware do VRX com uma Frase de Bind.
+1. Tenha certeza de que você não flasheou o firmware do VRX com uma frase de bind.
 2. Faça um Power Cycle na VRX Backpack 3 vezes a cada ~30s. Este intervalo dá tempo suficiente para os seus óculos e o módulo VRX ligarem e desligarem mais graciosamente. Se a sua VRX Backpack tem um botão, ele também pode ser usado para fazer power cycle do dispositivo alternando entre o Modo WiFi e o modo Normal 3x (já que o modo WiFi reinicia o dispositivo).
 3. O LED na Backpack agora deve piscar duas vezes seguido de uma breve pausa, então repete, indicando que ele está no Modo de Binding.
 4. Usando o script Lua do ExpressLRS, navegue até a opção `Bind`. Pressione-a uma vez, e o LED em ambas as Backpacks deve piscar uma vez e ficar FIRME daí em diante.

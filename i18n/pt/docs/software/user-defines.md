@@ -16,7 +16,7 @@ Com mais recursos sendo adicionados consistentemente, o [`./src/user_defines.txt
 - Se estes forem usados no Configurator Manual Mode ou user_defines.txt, o valor deve começar com `-D`. Exemplo: `NO_SYNC_ON_ARM` seria `-DNO_SYNC_ON_ARM`.
 - Uma definição de usuário que começa com `#` está "comentada", ou seja, não está ativa.
 
-## Frase de Bind {#binding-phrase}
+## Frase de bind {#binding-phrase}
 
 ```
 MY_BINDING_PHRASE="default ExpressLRS binding phrase"
@@ -52,7 +52,7 @@ O Módulo TX envia a telemetria LinkStats ao OpenTX frequentemente para deixar o
 ````
 UNLOCK_HIGHER_POWER
 ````
-Por padrão, a potência máxima do hardware é limitada ao que ele pode funcionar com segurança sem refrigeração extra. Alguns hardwares suportam aumentar a potência habilitando a opção a seguir. Verifique a página de [hardware suportado](../hardware/hardware-selection.md) para ver se isto está disponível e quais modificações de refrigeração podem ser feitas. Ao habilitar isto, você está arriscando dano permanente ao seu hardware, às vezes mesmo quando você adiciona refrigeração extra. Por exemplo, módulos R9M vão queimar sem refrigeração.
+Por padrão, a potência máxima do hardware é limitada ao que ele pode funcionar com segurança sem refrigeração extra. Alguns tipos de hardware permitem aumentar a potência habilitando a opção a seguir. Verifique a página de [hardware suportado](../hardware/hardware-selection.md) para ver se isto está disponível e quais modificações de refrigeração podem ser feitas. Ao habilitar isto, você está arriscando dano permanente ao seu hardware, às vezes mesmo quando você adiciona refrigeração extra. Por exemplo, módulos R9M vão queimar sem refrigeração.
 
 ## Opções de Desempenho {#performance-options}
 
@@ -61,24 +61,24 @@ LOCK_ON_FIRST_CONNECTION
 ```
 Travamento de Modo RF - Quando o RX está aguardando uma conexão, ele percorre todas as taxas disponíveis aguardando uma conexão em cada uma. Por padrão, o ExpressLRS voltará a este modo após uma desconexão (failsafe). Se `LOCK_ON_FIRST_CONNECTION` for usado, o ELRS não vai percorrer após uma desconexão, mas em vez disso, vai simplesmente ficar na whatever rate que a última conexão estava. Isto torna o restabelecimento da conexão rápido, porque o RX está sempre escutando na taxa correta. Isto é geralmente o que todos querem, mas há utilidade em poder alternar o TX para a taxa mais baixa para obter mais alcance para restabelecer um link com um modelo caído, o que não pode acontecer se o RX estiver travado na taxa anterior.
 
-Ao percorrer as taxas, o RX começa com a packet rate mais rápida e trabalha para baixo até a mais lenta, e depois repete. Ele espera `PACKET_INTERVAL * PACKS_PER_HOP * HOP_COUNT * 1.1` em cada taxa. Exemplo: 4ms * 4 * 80 * 1.1 = 1.408s para 250Hz. A duração é estendida 10x se um pacote válido for recebido durante esse tempo. Mesmo com `LOCK_ON_FIRST_CONNECTION`, a taxa pode ser alterada mudando a taxa do TX usando o ELRS.lua enquanto conectado, ou fazendo um power cycle no RX.
+Ao percorrer as taxas, o RX começa com a packet rate mais rápida e vai descendo até a mais lenta, e depois repete. Ele espera `PACKET_INTERVAL * PACKS_PER_HOP * HOP_COUNT * 1.1` em cada taxa. Exemplo: 4ms * 4 * 80 * 1.1 = 1.408s para 250Hz. A duração é estendida 10x se um pacote válido for recebido durante esse tempo. Mesmo com `LOCK_ON_FIRST_CONNECTION`, a taxa pode ser alterada mudando a taxa do TX usando o ELRS.lua enquanto conectado, ou fazendo um power cycle no RX.
 
 ```
 FAN_MIN_RUNTIME=30
 ```
-Para dispositivos TX com ventoinhas, FAN_MIN_RUNTIME mantém a ventoinha rodando mesmo depois que o nível de potência caiu abaixo do Fan Threshold configurado. Isto impede que a ventoinha ligue e desligue a cada poucos segundos se o nível de potência estiver constantemente mudando. O padrão é 30 segundos se não for definido; o valor pode ser 0-254. Há sempre um curto atraso antes que a ventoinha seja ativada, que não pode ser desabilitado.
+Para dispositivos TX com ventiladores, FAN_MIN_RUNTIME mantém o ventilador rodando mesmo depois que o nível de potência caiu abaixo do Fan Threshold configurado. Isto impede que o ventilador ligue e desligue a cada poucos segundos se o nível de potência estiver constantemente mudando. O padrão é 30 segundos se não for definido; o valor pode ser 0-254. Há sempre um curto atraso antes que o ventilador seja ativado, que não pode ser desabilitado.
 
 ## Opções de Compatibilidade {#compatibility-options}
 
 ```
 UART_INVERTED
 ```
-Isto **só funciona** com TXes baseados em `ESP32` (não vai funcionar com módulos sem inversão/não-inversão embutida), mas habilita compatibilidade com rádios que outputam CRSF invertido, como o FrSky QX7, TBS Tango 2, RadioMaster TX16S. Você quer manter isto habilitado na maioria dos casos. Se o seu rádio for um T8SG V2 ou você usar o firmware Deviation, desligue esta configuração.
+Isto **só funciona** com TX baseados em `ESP32` (não vai funcionar com módulos sem inversão/não-inversão embutida), mas habilita compatibilidade com rádios que enviam CRSF invertido, como o FrSky QX7, TBS Tango 2, RadioMaster TX16S. Você quer manter isto habilitado na maioria dos casos. Se o seu rádio for um T8SG V2 ou você usar o firmware Deviation, desligue esta configuração.
 
 ```
 RCVR_INVERT_TX
 ```
-Isto **só funciona** com RXes baseados em `ESP8266/ESP8285`. Inverte o pino TX no código do receptor para permitir que um pino RX invertido na controladora de voo seja usado (geralmente rotulado como entrada SBUS ou RXI). Output CRSF invertido. O pino RX (telemetria) não é afetado. A atualização via_BetaflightPassthrough não vai funcionar, apenas via_Wifi. Note que apenas porque esta descrição inclui a palavra SBUS, não significa que o RX vai outputar SBUS. Ainda é um protocolo CRSF, apenas invertido, então o CRSF ainda deve ser o protocolo de receptor selecionado no software da controladora de voo.
+Isto **só funciona** com RX baseados em `ESP8266/ESP8285`. Inverte o pino TX no código do receptor para permitir que um pino RX invertido na controladora de voo seja usado (geralmente rotulado como entrada SBUS ou RXI). Saída de CRSF invertido. O pino RX (telemetria) não é afetado. A atualização via_BetaflightPassthrough não vai funcionar, apenas via_Wifi. Note que apenas porque esta descrição inclui a palavra SBUS, não significa que o RX vai emitir SBUS. Ainda é um protocolo CRSF, apenas invertido, então o CRSF ainda deve ser o protocolo de receptor selecionado no software da controladora de voo.
 
 ```
 RCVR_UART_BAUD=420000
@@ -113,7 +113,7 @@ JUST_BEEP_ONCE
 MY_STARTUP_MELODY="<music string>|<bpm>|<semitone offset>" -or-
 MY_STARTUP_MELODY="<rtttl string>"
 ```
-Para TXes como o R9M, isto define se o TX apita somente uma vez **versus** tocar uma música de inicialização. Atualmente, está definido para tocar a música de inicialização 🎼, mas se você não preferir isso, descomente isto para desligá-la. ✖️
+Para TX como o R9M, isto define se o TX apita somente uma vez **versus** tocar uma música de inicialização. Atualmente, está definido para tocar a música de inicialização 🎼, mas se você não preferir isso, descomente isto para desligá-la. ✖️
 
 Para todas as suas necessidades de customização, use `DMY_STARTUP_MELODY` para definir a sua própria melodia de inicialização usando a sintaxe BLHeli32 ou RTTTL. Para BLHeli32, os parâmetros `music string` e `bpm` são requeridos, enquanto `semitone offset` é opcional para transpor a melodia inteira para cima ou para baixo pela quantidade definida de semitons.
 

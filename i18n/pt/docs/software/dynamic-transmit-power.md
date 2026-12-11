@@ -10,7 +10,7 @@ description: O ExpressLRS pode limitar a sua potência de transmissão ao nível
 A Potência Dinâmica permite que o Módulo TX diminua a sua potência de saída do nível de potência configurado usando informações de sinal do RX. O TX vai diminuir a potência se o nível de sinal estiver acima de um limiar (veja abaixo) e vai aumentar a potência se não estiver, tiver um LQ baixo, ou tiver uma queda súbita de LQ. Como a Potência Dinâmica depende da telemetria, a telemetria deve estar habilitada. Ou seja, "Telem Ratio" deve ser definido para qualquer coisa exceto "Off" ou "Race".
 
 !!! warning "Aviso"
-    A Potência Dinâmica depende da telemetria. Se nenhuma telemetria for recebida enquanto armado, então o nível de potência será chutado para cima até o nível de potência máximo configurado.
+    A Potência Dinâmica depende da telemetria. Se nenhuma telemetria for recebida enquanto armado, então a potência saltará para o nível máximo configurado.
 
 ### Como configurar a Potência Dinâmica {#how-to-configure-dynamic-power}
 
@@ -18,10 +18,10 @@ No script Lua do ELRS, selecione `> TX Power`. Há três elementos configurávei
 
 * `Max Power`: A potência de saída nunca excederá este nível de output de potência em nenhuma situação.
 * `Dynamic`: Três opções estão disponíveis.
-    - `Off`: Potência fixa, sempre define a potência para o output de `Max Power` configurado.
+    - `Off`: Potência fixa, sempre define a potência para o `Max Power` configurado.
     - `Dyn`: A potência dinâmica está habilitada.
     - `AUX9`-`AUX12`: A potência dinâmica está habilitada somente quando este canal AUX está `high`, e a potência é fixada no `Max Power` quando `low`. [Vídeo de Demonstração](https://www.youtube.com/watch?v=wdPWw2xu8Ig)
-* `Fan Thresh`: Limiar da ventoinha. Se o módulo tem uma ventoinha, ela será habilitada a partir deste nível de potência após um curto atraso.
+* `Fan Thresh`: Limiar do ventilador. Se o módulo tem um ventilador, ele será habilitado a partir deste nível de potência após um curto atraso.
 
 Outra configuração importante é garantir que a sua aeronave esteja **armada** em AUX1=`high` (~2000us). Veja [Switch Modes](switch-config.md) para mais informações sobre os canais AUX.
 
@@ -29,7 +29,7 @@ Outra configuração importante é garantir que a sua aeronave esteja **armada**
 
 ### Potência Inicial {#starting-power}
 
-Na ligagem do módulo com a Potência Dinâmica habilitada, a potência de transmissão é definida para a potência mínima suportada.
+Ao ligar o módulo com a Potência Dinâmica habilitada, a potência de transmissão é definida para a potência mínima suportada.
 
 ### Diminuindo a Potência {#lowering-power}
 
@@ -87,7 +87,7 @@ Para ver a potência de saída atual no seu OSD FPV, habilite o elemento OSD `TX
 
 ### Leitura de Potência no EdgeTX / OpenTX {#edgetx-opentx-power-readout}
 
-Alternativamente, uma função especial de handset pode ser usada para gerar uma notificação de áudio quando o nível de potência do TX muda.
+Como alternativa, uma função especial de handset pode ser usada para gerar uma notificação de áudio quando o nível de potência do TX muda.
 
 * Defina um switch lógico para `|Δ|>x` / `TPWR` / `1mW` como mostrado em L04 abaixo. O switch lógico dispara quando a potência muda em pelo menos 1mW.
 

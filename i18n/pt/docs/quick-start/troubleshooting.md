@@ -1,6 +1,6 @@
 ---
 template: main.html
-description: Preso na sua configuração do ExpressLRS? Deixe-nos ajudar você com isso! Aqui estão algumas dicas de solução de problemas para te desimpedir.
+description: Preso na configuração do ExpressLRS? Deixe-nos ajudar! Aqui estão algumas dicas de solução de problemas para você destravar.
 ---
 
 ![Banner de configuração](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/quick-start.png)
@@ -185,7 +185,7 @@ description: Preso na sua configuração do ExpressLRS? Deixe-nos ajudar você c
     Isto pode ser devido a várias coisas:
 
     - O Receptor está ligado incorretamente. Por favor, verifique se os fios RX e TX não estão trocados e conectados RX a RX e TX a TX na FC. Revisite o Guia de Fiação do Receptor [aqui](receivers/wiring-up.md).
-    - Os pads "boot" do receptor não estão bridged (ou o botão não foi pressionado e segurado durante a ligagem) para o flashing passthrough. Isto é requerido para o flashing Passthrough se o receptor está recém-saído do pacote e tem uma versão de firmware anterior a 1.0.0-RC6.
+    - Os pads "boot" do receptor não estão em curto (ou o botão não foi pressionado e segurado durante a inicialização) para o flashing passthrough. Isso é necessário para o flashing Passthrough se o receptor acabou de sair da caixa e tem uma versão de firmware anterior a 1.0.0-RC6.
     - A UART do receptor está colocando-o no modo Bootloader e está interferindo com o flashing passthrough. Mova-o para outra UART.
 
     Você também pode tentar a atualização via UART usando um Adaptador FTDI (ou uma Ponte USB para UART).

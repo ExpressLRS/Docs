@@ -1,6 +1,6 @@
 ---
 template: main.html
-description: Protocolo serial de receptor para receptores PWM e seriais regulares.
+description: Protocolo serial de receptor para receptores PWM e seriais convencionais.
 ---
 
 ![Software Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
@@ -20,7 +20,7 @@ Receptores ExpressLRS podem se comunicar usando uma variedade de protocolos seri
 ## Seleção de Protocolo de Receptor {#receiver-protocol-selection}
 
 !!! note "Nota"
-    Para receptores R9MM e R9-Mini, os protocolos `SBUS`, `DJI RS2 Pro` e `CRSF Inverted` serão outputados no pad SBUS (A2).
+    Para receptores R9MM e R9-Mini, os protocolos `SBUS`, `DJI RS2 Pro` e `CRSF Inverted` serão enviados no pad SBUS (A2).
     Esta é uma limitação de hardware destes receptores, pois eles não têm inversores controláveis por software.
 
 Em um receptor baseado em serial ou um receptor PWM com pinos de saída configurados para comunicação serial (como mostrado abaixo), o protocolo usado para comunicação serial pode ser selecionado na WebUI do receptor na seção `Serial Protocol`.
@@ -29,7 +29,7 @@ Em um receptor baseado em serial ou um receptor PWM com pinos de saída configur
 ![Protocolos Seriais PWM](../assets/images/pwm-serial-protocol.png)
 </figure>
 
-Alternadamente, no script Lua, entre em `> Other Devices` e mude o valor do campo `Protocol`.
+Como alternativa, no script Lua, entre em `> Other Devices` e mude o valor do campo `Protocol`.
 
 <figure markdown>
 ![Seleção de Protocolo Lua](../assets/screenshots/receiver-protocol.png)
@@ -74,7 +74,7 @@ A maioria dos protocolos seriais suportados é unidirecional (apenas enviando da
 
 ### Configurando o Serial2 em receptores PWM ESP32 {#configuring-serial2-on-esp32-pwm-receivers}
 
-O Serial2 é melhor configurado usando a WebUI, mas também pode ser configurado usando o script LUA.
+O Serial2 é melhor configurado usando a WebUI, mas também pode ser configurado usando o script Lua.
 
 Abra a WebUI como descrito na seção "How to get to the Web UI" e role para baixo até a tabela PWM Output. Qualquer PWM Output com a tag de recurso Serial2 azul pode ser usado para atribuir Serial2 TX ou Serial2 RX.  
 
@@ -100,7 +100,7 @@ Reinicie o receptor e conecte o seu dispositivo serial ao PWM Output configurado
 
 ### Configurando o Serial2 em receptores não-PWM ESP32 {#configuring-serial2-on-esp32-non-pwm-receivers}
 
-Alguns receptores não-PWM, como o RadioMaster RP4TD, têm pinos sobressalentes expostos. Os pinos são configurados para Serial2 por padrão. Para seleção de protocolo Serial2, use o script LUA do ELRS e siga a seção Protocol 2 de [Other Devices](https://www.expresslrs.org/quick-start/transmitters/lua-howto/?h=2+protocol#other-devices).
+Alguns receptores não-PWM, como o RadioMaster RP4TD, têm pinos sobressalentes expostos. Os pinos são configurados para Serial2 por padrão. Para seleção de protocolo Serial2, use o script Lua do ELRS e siga a seção Protocol 2 de [Other Devices](https://www.expresslrs.org/quick-start/transmitters/lua-howto/?h=2+protocol#other-devices).
 
 <figure markdown>
 ![Receptor não-PWM](../assets/images/Serial2-4.png)
@@ -204,7 +204,7 @@ O protocolo de Telemetria HoTT roda em um barramento half duplex de fio único c
 - Altitude GPS (MSL)
 - Número de satélites GPS
 - Distância GPS - possível se adicionada como sensor calculado do EdgeTX
-- Distância percorrida GPS - possível com script LUA
+- Distância percorrida GPS - possível com script Lua
 - Voltagem da bateria
 - Corrente da bateria
 - Capacidade da bateria
@@ -225,7 +225,7 @@ Sensores de telemetria de turbina ESC VSpeak suportados:
 
 Requisitos para usar a Telemetria HoTT:
 
-- A porta Serial deve estar habilitada. A porta Serial é habilitada por padrão em alguns receptores, ex.: receptores RadioMaster ER6x/ER8x. Em outros receptores, a porta Serial deve ser habilitada usando a WebUI ou o script LUA, veja a seção acima WebUI e Lua Script.
+- A porta Serial deve estar habilitada. A porta Serial é habilitada por padrão em alguns receptores, ex.: receptores RadioMaster ER6x/ER8x. Em outros receptores, a porta Serial deve ser habilitada usando a WebUI ou o script Lua, veja a seção acima WebUI e Lua Script.
 - O Serial Protocol deve ser definido para HoTT Telemetry, veja a seção acima WebUI e Lua Script.
 - Em alguns receptores, cabos adaptadores são necessários.
 
@@ -241,7 +241,7 @@ Receptores baseados em ESP32 com Serial no conector JST.
 
 - O RadioMaster ER6x/ER8x precisa de um adaptador JST para JR. O pigtail JST que a RadioMaster incluiu no pacote pode ser usado.
 - Caveat: o SuperP 14ch também tem um conector JST mas ele não pode ser usado como uma porta Serial; veja a primeira categoria ESP32.
-- Alternativamente, use qualquer um dos pinos PWM configurados para Serial2 (veja a seção 2 acima).
+- Como alternativa, use qualquer um dos pinos PWM configurados para Serial2 (veja a seção 2 acima).
 
 <figure markdown>
 ![RM ER6 e ER8](../assets/images/HoTT-TLM-P5.png)

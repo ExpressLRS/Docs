@@ -3,11 +3,11 @@ template: main.html
 description: Como conectar, configurar, flashear, e atualizar a sua VRX Backpack de Óculos ExpressLRS.
 ---
 
-![Hardware-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/hardware.png)
+![Banner de hardware](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/hardware.png)
 
 ## Métodos de Flasheando para o Dispositivo Backpack: {#flashing-methods-for-backpack-device}
 
-Antes de fiar a sua VRX Backpack no seu Módulo VRX, você PRIMEIRO deve flashear o firmware da VRX Backpack, seja via WiFi ou UART/FTDI.
+Antes de ligar a sua VRX Backpack ao seu Módulo VRX, você PRIMEIRO deve flashear o firmware da VRX Backpack, seja via WiFi ou UART/FTDI.
 
 Boas candidatas de VRX Backpack são os receptores EP1 ou EP2 da Happymodel pois estes têm Pads de Boot em vez de Botões de Boot. O Pad de Boot vai ser reutilizado para o sinal de SPI Clock do módulo VRX.
 
@@ -22,7 +22,7 @@ Ligue o seu dispositivo de VRX Backpack selecionado (conecte os pads 5v e GND a 
 
 Vá até a seção de Assets do [Release da Backpack](https://github.com/ExpressLRS/Backpack/releases) no GitHub, baixe o `Download` do binário adequado para o seu módulo VRX. Envie este binário no dispositivo VRX usando a página de Web Update. Aguarde (~30s) até que o LED no dispositivo VRX tenha acendido de novo.
 
-Alternativamente, você pode usar o ExpressLRS Configurator para criar os seus binários para você. **Build** o seu binário, com a `frase de bind` definida (Opcional) bem como o SSID e a Senha da Rede Doméstica (Opcional; disponível a partir da 0.2.0). Envie o binário resultante na página de Web Update WiFi conforme descrito acima.
+Como alternativa, você pode usar o ExpressLRS Configurator para criar os seus binários para você. **Build** o seu binário, com a `frase de bind` definida (Opcional) bem como o SSID e a Senha da Rede Doméstica (Opcional; disponível a partir da 0.2.0). Envie o binário resultante na página de Web Update WiFi conforme descrito acima.
 
 ### Flasheando via UART/FTDI {#flashing-via-uartftdi}
 
@@ -43,11 +43,11 @@ Com o SSID e a Senha da sua Rede Doméstica definidos, quando você ativar o mod
 
 O ExpressLRS Configurator também vai detectar o dispositivo depois que ele tiver sido conectado. Ele vai ser listado na seção "Device List", e você pode pressionar `SELECT`, para que o target correto seja automaticamente selecionado para o **Build**.
 
-Alternativamente, você também pode **Build and Flash** via o Configurator através do WiFi sem ter que acessar a página de Web Update (assim como qualquer receptor ExpressLRS baseado em ESP).
+Como alternativa, você também pode **Build and Flash** via o Configurator através do WiFi sem ter que acessar a página de Web Update (assim como qualquer receptor ExpressLRS baseado em ESP).
 
 ## Configuração do Módulo VRX Antes de Fiar Tudo {#vrx-module-setup-before-wiring-it-all-up}
 
-**IMPORTANTE:** Você vai precisar definir o seu módulo VRX para a banda e o canal mais alto que ele pode ir, geralmente Race 8 (5917MHz) antes de fiar qualquer VRX Backpack. Isto é para garantir que a VRX Backpack saiba "onde ela está" nos canais selecionáveis.
+**IMPORTANTE:** Você vai precisar definir o seu módulo VRX para a banda e o canal mais alto que ele pode ir, geralmente Race 8 (5917MHz) antes de ligar qualquer VRX Backpack. Isto é para garantir que a VRX Backpack saiba "onde ela está" nos canais selecionáveis.
 
 ## Conectando a VRX Backpack ao seu Módulo VRX {#connecting-the-vrx-backpack-to-your-vrx-module}
 

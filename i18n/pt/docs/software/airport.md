@@ -19,15 +19,15 @@ Um Módulo TX pode conectar via USB a um laptop, e módulos RX (ou aqueles flash
 ## Hardware Necessário {#required-hardware}
 
 <figure markdown>
-![Hardware Airport](../assets/images/airport-hardware.png)
-<figcaption>Hardware Airport</figcaption>
+![Hardware do AirPort](../assets/images/airport-hardware.png)
+<figcaption>Hardware do AirPort</figcaption>
 </figure>
 
 * **Módulo TX ExpressLRS**: Um Módulo TX externo dedicado é necessário para o link de dados. O TX idealmente deve ter uma porta USB externa para facilitar a conexão a um computador (assumindo que um computador seja o endpoint desejado para o link de dados). Também é favorável usar um módulo com uma tela e um botão de 5 vias, o que torna a seleção de packet rate e potência mais fácil. O TX deve usar um microcontrolador baseado em ESP (para acesso à WebUI).
 * **RX ExpressLRS**: Qualquer receptor ExpressLRS baseado em ESP é compatível com o AirPort (tecnicamente receptores baseados em STM também podem funcionar, mas será mais difícil de configurar e portanto não é coberto neste guia). Receptores com output de potência de telemetria mais alto (ou seja, 100mW de potência de telemetria) fornecerão melhores resultados.
 
 !!! tip "Banda de frequência"  
-      Se você planeja usar dois links ELRS lado a lado na aeronave (um para RC e um para telemetria), é ALTAMENTE recomendado usar frequências diferentes para cada link. Por exemplo, você verá bons resultados com RC em 2.4GHz e AirPort em 900MHz. O alcance será severamente reduzido se tanto RC quanto AirPort estiverem na mesma banda de frequência.
+      Se você planeja usar dois links ELRS simultâneos na aeronave (um para RC e um para telemetria), é ALTAMENTE recomendado usar frequências diferentes para cada link. Por exemplo, você verá bons resultados com RC em 2.4GHz e AirPort em 900MHz. O alcance será severamente reduzido se tanto RC quanto AirPort estiverem na mesma banda de frequência.
 
 ## Taxa de Dados versus Taxa de Baud {#data-rate-vs-baud-rate}
 
@@ -58,17 +58,17 @@ Uma boa baseline é:
 ## Configurando o AirPort {#configuring-airport}
 
 !!! warning "Aviso"
-    Depois que o AirPort é habilitado, não haverá maneira de acessar as configurações do RX a partir do script LUA. Antes de habilitar a opção AirPort, é recomendado que você faça bind do TX e RX normalmente, e (usando o LUA) defina o output de potência de telemetria do RX para máximo. Se você já tem o AirPort habilitado, e precisa mudar a potência do RX, você vai precisar desabilitar a caixa de seleção AirPort fazendo o reverso dos passos abaixo, mudar a potência usando o LUA, e então reabilitar o AirPort.
+    Depois que o AirPort é habilitado, não haverá maneira de acessar as configurações do RX a partir do script Lua. Antes de habilitar a opção AirPort, é recomendado que você faça bind do TX e RX normalmente, e (usando o Lua) defina o output de potência de telemetria do RX para máximo. Se você já tem o AirPort habilitado, e precisa mudar a potência do RX, você vai precisar desabilitar a caixa de seleção AirPort fazendo o reverso dos passos abaixo, mudar a potência usando o Lua, e então reabilitar o AirPort.
 
-!!! warning "Frases de Bind"
-    Use uma frase de bind que seja diferente daquela que você está usando para o seu link RC se você pretende executar RC + AirPort lado a lado de QUALQUER maneira.
+!!! warning "Frases de bind"
+    Use uma frase de bind que seja diferente daquela que você está usando para o seu link RC se você pretende executar RC + AirPort em paralelo, de QUALQUER maneira.
 
 
 === "TX Modules"
 
       1. Flashe o Módulo TX com a versão de lançamento mais recente do ELRS (o AirPort está disponível na `v3.3.0` em diante).  
 
-      2. Habilite o WiFi no módulo TX. Isto pode ser habilitado inserindo o TX em um handset, e no script LUA selecionar `WiFi Connectivity` -> `Enable WiFi`. O WiFi também pode ser habilitado via tela + 5 vias se o seu TX tiver uma (enquanto alimentado via USB).
+      2. Habilite o WiFi no módulo TX. Isto pode ser habilitado inserindo o TX em um handset, e no script Lua selecionar `WiFi Connectivity` -> `Enable WiFi`. O WiFi também pode ser habilitado via tela + 5 vias se o seu TX tiver uma (enquanto alimentado via USB).
 
       3. Usando um computador ou dispositivo móvel, conecte-se ao WiFi do TX usando o seu método preferido (hotspot ou WiFi doméstico).
 

@@ -67,9 +67,9 @@ A primeira linha, "Header", irá mostrar algumas informações sobre o seu link 
 
 **Packet Counter**
 
-:   Mostra o número de Pacotes Ruins e Bons que o Módulo TX recebe do Rádio. O segundo conjunto de números deve corresponder à sua Packet Rate selecionada. por exemplo, se você definiu sua Packet Rate como 500Hz, o Packet Counter deve mostrar 0/500, o que significa que você não está recebendo Pacotes Ruins ( 0 Pacotes Ruins ) e está recebendo apenas Bons Pacotes ( 500 Bons Pacotes ). Qualquer pequena flutuação é normal e geralmente volta a 100% Bons Pacotes, especialmente quando você muda uma configuração e ela é gravada na memória.    
+:   Mostra o número de pacotes ruins e bons que o Módulo TX recebe do Rádio. O segundo conjunto de números deve corresponder à sua Packet Rate selecionada. por exemplo, se você definiu sua Packet Rate como 500Hz, o Packet Counter deve mostrar 0/500, o que significa que você não está recebendo Pacotes Ruins ( 0 Pacotes Ruins ) e está recebendo apenas Bons Pacotes ( 500 Bons Pacotes ). Qualquer pequena flutuação é normal e geralmente volta a 100% Bons Pacotes, especialmente quando você muda uma configuração e ela é gravada na memória.    
 
-:   Caso o indicador comece a mostrar Pacotes Ruins, e os Bons Pacotes caiam, não é uma boa situação. Certifique-se de que o seu módulo não está superaquecendo e que ele ainda está tendo uma boa conexão com o rádio. Isso é mais perigoso quando você está armado e voando vários quilômetros/milhas adiante, pois isto pode significar um Failsafe súbito.
+:   Caso o indicador comece a mostrar pacotes ruins, e os pacotes bons caiam, não é uma boa situação. Certifique-se de que o seu módulo não está superaquecendo e que ele ainda está tendo uma boa conexão com o rádio. Isso é mais perigoso quando você está armado e voando vários quilômetros/milhas adiante, pois isto pode significar um Failsafe súbito.
 
 **Connection Indicator**
 
@@ -193,7 +193,7 @@ A configuração Switch Mode controla como os canais AUX1-AUX8 são enviados ao 
 
 Nos modos de resolução total, o parâmetro Switch Mode seleciona o número de canais a serem usados. [Modos de Switch de Resolução Total](../../software/switch-config.md#full-resolution-switch-configuration-modes)    
 
-!!! hint "Dica Quente"
+!!! hint "Dica de ouro"
 	O Switch Mode só pode ser mudado quando não estiver conectado a um receptor. O canto superior direito do script Lua mostrará um `-` se você não estiver conectado.
 
 ### Modo de Antena {#antenna-mode}
@@ -274,7 +274,7 @@ A pasta `TX Power` é onde você pode mudar as configurações de Potência de T
 
 O VTX Administrator permite mudar as suas configurações de VTX diretamente do seu rádio, e ter essas configurações de VTX aplicadas a qualquer receptor ao qual você se conectar. As configurações de VTX são enviadas toda vez que uma nova conexão é adquirida, ou quando `[Send VTX]` é pressionado.
 
-!!! hint "Dica Quente"
+!!! hint "Dica de ouro"
     O VTX Administrator enviará as configurações atuais de VTX para a controladora de voo toda vez que o módulo TX detectar uma conexão com o RX. Isto significa que ele as reenviará após perda/recuperação de telemetria. Então se você usou qualquer outro método para mudar o nível de potência do VTX (i.e. OSD), ele será sobrescrito se você perder/recuperar a telemetria em voo.
 
 * `Band` define a banda do VTX, as opções são `Off, A, B, E, F, R & L`, as bandas analógicas FPV padrão. `Off` significa que o VTX Administrator não ajustará nenhuma configuração de VTX.
@@ -502,7 +502,7 @@ Para mais informações, veja a página [Receptores PWM](../../hardware/pwm-rece
 
 Esta opção está disponível no ExpressLRS 3.4.0 e mais novo. Veja os detalhes [aqui](https://github.com/ExpressLRS/ExpressLRS/pull/2542).
 
-* `Returnable` - Introduzido no ExpressLRS 3.5.0. É usado para permitir que modelos sejam emprestados com segurança de uma frota se desbindados OTA. Uma Frase de Bind deve ser definida para isto funcionar corretamente. veja o [PR 2744](https://github.com/ExpressLRS/ExpressLRS/pull/2744) para detalhes.
+* `Returnable` - Introduzido no ExpressLRS 3.5.0. É usado para permitir que modelos sejam emprestados com segurança de uma frota se desbindados OTA. Uma frase de bind deve ser definida para isto funcionar corretamente. veja o [PR 2744](https://github.com/ExpressLRS/ExpressLRS/pull/2744) para detalhes.
 
 ### Comando do Modo de Bind {#enter-bind-mode-command}
 

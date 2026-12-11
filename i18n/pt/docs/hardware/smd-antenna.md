@@ -3,7 +3,7 @@ template: main.html
 description: Alguns receptores ExpressLRS usam uma antena "cerâmica". Aqui está alguma informação sobre elas.
 ---
 
-![HW Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/hardware.png)
+![Banner de hardware](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/hardware.png)
 
 ## Visão Geral {#overview}
 
@@ -16,7 +16,7 @@ Se sim, a Antena SMD é para você!
 <figcaption>Antena SMD</figcaption>
 </figure>
 
-Este pequeno e animado companheiro é pior em receber sinais do que seus irmãos serpenteantes, mas não deixe isto te desanimar! Por causa do alcance incrível do ExpressLRS, ele ainda obtém todo o alcance que um piloto de corrida jamais precisaria. A Antena SMD está disponível agora no hardware Happymodel PP/EP e outros receptores de 2.4GHz. Dê uma olhada nos vídeos abaixo para ver o que o Sr. SMD pode fazer por você.
+A antena SMD capta sinais pior do que as antenas de fio convencionais, mas não se desanime com isso! Graças ao alcance incrível do ExpressLRS, ela ainda entrega todo o alcance que um piloto de corrida jamais precisaria. A Antena SMD já está disponível no hardware Happymodel PP/EP e em outros receptores de 2.4GHz. Veja os vídeos abaixo para descobrir o que ela pode fazer por você.
 
 ## Testes de Alcance {#range-tests}
 

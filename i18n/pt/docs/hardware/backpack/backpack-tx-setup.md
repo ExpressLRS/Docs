@@ -3,7 +3,7 @@ template: main.html
 description: Como configurar, flashear, e atualizar a sua TX Backpack ExpressLRS.
 ---
 
-![Hardware-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/hardware.png)
+![Banner de hardware](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/hardware.png)
 
 ## Guia de Firmware da Transmitter Backpack {#transmitter-backpack-firmware-guide}
 
@@ -12,14 +12,14 @@ description: Como configurar, flashear, e atualizar a sua TX Backpack ExpressLRS
 <figcaption>Configurator da Backpack</figcaption>
 </figure>
 
-A maioria dos módulos ExpressLRS baseados em ESP vem com a TX Backpack. Uma "TX Backpack" se refere a um microcontrolador adicional com capacidade WiFi dentro do módulo TX, que pode se comunicar sem fio com "receptores Backpack". Isto permite que o TX se comunique com outros dispositivos como os seus Óculos (para mudar o canal do VRX), timers de corrida, antenna trackers, estações de controle de solo, etc.
+A maioria dos módulos ExpressLRS baseados em ESP vem com a TX Backpack. Uma "TX Backpack" se refere a um microcontrolador adicional com WiFi dentro do módulo TX, que pode se comunicar sem fio com "receptores Backpack". Isto permite que o TX se comunique com outros dispositivos como os seus Óculos (para mudar o canal do VRX), timers de corrida, trackers de antena, estações de controle terrestre, etc.
 
 ### Configuração {#setup}
 
 - Abra o ExpressLRS Configurator e selecione `Backpack` na barra de menu à esquerda.
 - Selecione a versão mais recente de Release da Backpack do menu suspenso `Releases`.
 - Selecione o target do seu dispositivo. Se há um target que corresponde ao seu hardware, use-o. Se você não conseguir encontrar um target que corresponda ao seu módulo TX, use os targets `Generic backpack for any TX module`.
-- Digite a sua Frase de Bind e o SSID e a Senha do seu WiFi Doméstico (Opcional).
+- Digite a sua frase de bind e o SSID e a Senha do seu WiFi Doméstico (Opcional).
 - Escolha o seu `Flashing Method` baseado no seu hardware (escolha das opções abaixo):
 
 ### Flasheando via USB/UART (para módulos TX mais antigos com switches DIP / pinos jumper) {#flashing-via-usbuart-for-older-tx-modules-with-dip-switches-jumper-pins}
@@ -64,7 +64,7 @@ Aplica-se a: Módulos TX mais novos que NÃO têm switches DIP / pinos jumper, e
 Aplica-se a: Todos os módulos TX que têm uma Backpack (este método assume que o firmware da Backpack foi flasheado no passado e está funcional).
 
 - Usando o script Lua do ExpressLRS, navegue até `WiFi Connectivity` e selecione `Enable Backpack WiFi`.
-- O script LUA vai mostrar brevemente `Sending`, então retornar ao menu WiFi.
+- O script Lua vai mostrar brevemente `Sending`, então retornar ao menu WiFi.
 - O Access Point WiFi da Backpack (ou WiFi Doméstico, se você habilitou ele) vai ativar.
 
 !!! info "WiFi Doméstico"
@@ -76,7 +76,7 @@ Aplica-se a: Todos os módulos TX que têm uma Backpack (este método assume que
 - Garanta que você completou os passos na seção de Configuração acima, então clique em `Flash` no ExpressLRS Configurator.
 - Aguarde o processo completar e você deve ver a notificação verde `Success`.
 
-- Alternativamente, você pode construir o arquivo de firmware, então arrastá-lo para a WebUI. Para fazer isto, garanta que você completou os passos na seção de Configuração acima, então clique em `Build` no ExpressLRS Configurator.
+- Como alternativa, você pode construir o arquivo de firmware, então arrastá-lo para a WebUI. Para fazer isto, garanta que você completou os passos na seção de Configuração acima, então clique em `Build` no ExpressLRS Configurator.
 - Pegue o `firmware.bin.gz` construído (NÃO o extraia) e arraste-e-solte-o na seção File Upload da página web. Se você estiver usando uma Backpack baseada em ESP32, o nome do arquivo pode ser `firmware.bin`. Arraste-e-solte-o na seção File Upload da página web.
 - Clique em `Update`. Aguarde um pouco (~10s) pelo "Update Success! Rebooting...". O AP deve desaparecer e desconectar automaticamente.
 
@@ -90,8 +90,8 @@ Aplica-se a: Todos os módulos TX que têm uma Backpack (este método assume que
 Para os Módulos TX NamimnoRC de Primeira Geração (Sem OLED), você vai ter que primeiro `Build` o firmware da Backpack. Uma vez construído, pegue o arquivo `backpack.bin` da pasta que o ExpressLRS Configurator abriu. Abra a URL http://elrs_tx.local no seu navegador e role para baixo até onde a seção **WiFi Backpack Firmware Update** está (mostrada na imagem abaixo). Se a página não estiver carregando, garanta que você seguiu o guia de Flasheando WiFi para estes módulos (veja [Guia de Flasheando](../../quick-start/transmitters/flash2400.md#via-wifi)).
 
 <figure markdown>
-![Wifi Backpack](../../assets/images/backpackwifi.png)
-<figcaption>Wifi Backpack</figcaption>
+![Backpack WiFi](../../assets/images/backpackwifi.png)
+<figcaption>Backpack WiFi</figcaption>
 </figure>
 
 Aguarde um pouco (~10s) depois que a mensagem "Update Success! Rebooting..." aparecer antes de você fazer power cycle no módulo. A sua TX Backpack agora deve estar pronta.
@@ -100,7 +100,7 @@ Aguarde um pouco (~10s) depois que a mensagem "Update Success! Rebooting..." apa
 
 Aplica-se a: Módulos TX ExpressLRS internos, ex.: `RadioMaster Zorro TX Backpack`, `RadioMaster TX16S Backpack`, etc.
 
-!!! info "FYI"
+!!! info "Para sua informação"
     Este método é o resultado do esforço colaborativo entre EdgeTX, RadioMaster, e ExpressLRS.
 
 - Com o seu handset ligado, conecte um cabo de dados USB à porta de dados USB do Rádio.

@@ -97,7 +97,7 @@ description: Guia de flashing para o módulo TX Axisflying Thor 2.4GHz via WiFi,
         12. A tela `WiFi Running` aparecerá. Seu módulo TX está agora no modo WiFi.
             - Não se preocupe se o script parar e mostrar um erro de sintaxe (Syntax Error). O módulo ainda está no modo WiFi. O erro de sintaxe pode ser porque você está usando um rádio mais antigo, um firmware EdgeTX/OpenTX mais antigo, ou ambos. Também pode ser porque o seu módulo TX está em uma versão de firmware anterior e você está usando um script Lua mais recente.
 
-        13. Usando um dispositivo com capacidade WiFi, como o seu smartphone ou laptop, procure pelo ponto de acesso `ExpressLRS TX`. Conecte-se a este ponto de acesso.
+        13. Usando um dispositivo com WiFi, como o seu smartphone ou laptop, procure pelo ponto de acesso `ExpressLRS TX`. Conecte-se a este ponto de acesso.
 
             ![Ponto de acesso WiFi](../../assets/images/WifiHotspotTX.png){ align=right }
 
@@ -210,7 +210,7 @@ description: Guia de flashing para o módulo TX Axisflying Thor 2.4GHz via WiFi,
         12. A tela `WiFi Running` aparecerá. Seu módulo TX está agora no modo WiFi.
             - Não se preocupe se o script parar e mostrar um erro de sintaxe (Syntax Error). O módulo ainda está no modo WiFi. O erro de sintaxe pode ser porque você está usando um rádio mais antigo, um firmware EdgeTX/OpenTX mais antigo, ou ambos. Também pode ser porque o seu módulo TX está em uma versão de firmware anterior e você está usando um script Lua mais recente.
 
-        13. Com o seu módulo agora no modo WiFi e ele tendo conseguido conectar à sua rede WiFi local, abra uma janela do navegador em qualquer dispositivo com capacidade WiFi que também esteja conectado à mesma rede WiFi local. Digite o endereço http://elrs_tx.local na barra de endereços do seu navegador. A Web UI do ExpressLRS deve ser carregada.
+        13. Com o seu módulo agora no modo WiFi e ele ter conseguido conectar à sua rede WiFi local, abra uma janela do navegador em qualquer dispositivo com WiFi que também esteja conectado à mesma rede WiFi local. Digite o endereço http://elrs_tx.local na barra de endereços do seu navegador. A Web UI do ExpressLRS deve ser carregada.
             - Se o seu navegador não conseguir resolver este endereço e não conseguir carregar a Web UI do ExpressLRS, isto significa que o MDNS não está funcionando no seu dispositivo ou rede.
 
             ??? tip "O MDNS não está funcionando! (clique/toque para expandir)"

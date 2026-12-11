@@ -19,9 +19,9 @@ Quando o firmware ELRS principal recebe a telemetria da aeronave, ele a envia ao
 
 ### Do que Eu Preciso? {#what-do-i-need}
 - Um módulo transmissor ELRS com TX-Backpack interna.
-- Um receptor com capacidade de Backpack - isto pode ser um receptor ExpressLRS baseado em ESP, ou para melhor desempenho de WiFi, você também pode usar uma placa dev ESP32, etc.
+- Um receptor compatível com Backpack - isto pode ser um receptor ExpressLRS baseado em ESP, ou para melhor desempenho de WiFi, você também pode usar uma placa dev ESP32, etc.
 - Um tracker MFD Crossbow (mini ou tamanho completo)
-- Script LUA ELRS instalado no seu handset
+- Script Lua ELRS instalado no seu handset
 - Uma aeronave equipada com GPS com um receptor ELRS
 
 ### O Que Eu Vou Precisar Fazer para Configurar Isto? {#what-will-i-need-to-do-to-set-this-up}
@@ -32,7 +32,7 @@ Para seguir este guia, você vai precisar:
 - Flashear um receptor ELRS, ou uma placa dev baseada em ESP como um receptor Backpack
 - Fiar o receptor ao Crossbow
 - Configurar o Crossbow para o protocolo MAVLink
-- Configurar o ELRS via LUA para encaminhamento de telemetria na Backpack
+- Configurar o ELRS via Lua para encaminhamento de telemetria na Backpack
 
 ## Passo 1: Flashear o Firmware {#step-1-flash-firmware}
 
@@ -73,7 +73,7 @@ Se você estiver usando um receptor ELRS, você pode procurar isto (para hardwar
 
 <figure markdown>
 ![Plataforma do RP1](../assets/images/find-platform.png)
-<figcaption>Platform for the RadioMaster RP1</figcaption>
+<figcaption>Plataforma para o RadioMaster RP1</figcaption>
 </figure>
 
 Se você estiver usando uma placa dev ESP32, verifique o anúncio para ver se ela é um `ESP32`, um `ESP32C3` ou um `ESP32S3`.
@@ -83,7 +83,7 @@ Se você estiver usando uma placa dev ESP32, verifique o anúncio para ver se el
 - Selecione a versão de Release da Backpack `1.5.0` ou mais nova do menu suspenso `Releases`.
 - Selecione `MFD Crossbow Antenna Tracker Backpack` embaixo de `Device category`
 - Selecione `Generic ESPxxxx Receiver` (onde "ESPxxxx" é a plataforma para o seu tipo de receptor) no menu suspenso `Device`
-- Digite a sua Frase de Bind e o SSID e a Senha do seu WiFi Doméstico (Opcional).
+- Digite a sua frase de bind e o SSID e a Senha do seu WiFi Doméstico (Opcional).
 - Escolha o seu `Flashing Method` baseado no seu hardware (escolha das opções abaixo):
 
 ### Flasheando via USB/UART {#flashing-via-usbuart}
@@ -122,7 +122,7 @@ Se você estiver flasheando um receptor ExpressLRS, você pode escolher usar WiF
 
 ## Passo 2: Fie o Receptor ao Crossbow {#step-2-wire-the-receiver-to-the-crossbow}
 O receptor se comunica via UART com o Crossbow, usando o protocolo MAVLink a 115200 baud.
-Nós precisamos fiar o pad `tx` no receptor a um dos pinos `rx` no Crossbow:
+Precisamos ligar o pad `tx` do receptor a um dos pinos `rx` do Crossbow:
 
 <figure markdown>
 ![Diagrama de Fiação do Crossbow](../assets/images/rx-to-crossbow-wiring-diagram-v2.png)
@@ -156,13 +156,13 @@ Por exemplo, no Crossbow mini, assumindo que você está usando a L-Port:
 - Pressione e segure o botão esquerdo até `L:<protocol>` estar destacado, e pressione pressionado o botão direito até ele ler `L:MAVLink`
 - Pressione e segure o botão esquerdo até `Exit` estar destacado, e pressione pressionado o botão direito para sair. Faça o mesmo de novo para sair do menu principal.
 
-## Passo 4: Habilite a Telemetria da Backpack no Script LUA do ELRS {#step-4-enable-backpack-telemetry-in-elrs-lua-script}
-1. **Acesse o Script LUA:**
+## Passo 4: Habilite a Telemetria da Backpack no Script Lua do ELRS {#step-4-enable-backpack-telemetry-in-elrs-lua-script}
+1. **Acesse o Script Lua:**
       - Ligue o seu transmissor e navegue até o menu System.
-      - Execute o script LUA do ELRS.
+      - Execute o script Lua do ELRS.
 
 2. **Navegue até a Seção Backpack:**
-      - Role para encontrar a seção "Backpack" dentro do script LUA.
+      - Role para encontrar a seção "Backpack" dentro do script Lua.
       - Selecione a opção "Telemetry".
 
 3. **Habilite a Telemetria da Backpack:**
@@ -174,8 +174,8 @@ Por exemplo, no Crossbow mini, assumindo que você está usando a L-Port:
       
       Para desabilitar a Telemetria da Backpack (faça isto somente se você NÃO estiver usando a integração com o Crossbow):
 
-      - Execute o script LUA do ELRS.
-      - Role para encontrar a seção `Backpack` dentro do script LUA.
+      - Execute o script Lua do ELRS.
+      - Role para encontrar a seção `Backpack` dentro do script Lua.
       - Selecione a opção "Telemetry".
       - Defina a opção "Telemetry" para `Off`.
       - Saia do script.
@@ -190,7 +190,7 @@ A recomendação é usar uma proporção de telemetria de:
 
 Para mudar a proporção de telemetria:
 
-- Execute o script LUA do ELRS.
+- Execute o script Lua do ELRS.
 - Role para encontrar a opção `Telem Ratio`.
 - Selecione a proporção como acima.
 - Saia do script.
@@ -204,7 +204,7 @@ A tela de status do Crossbow agora deve estar mostrando `DLink:100%` e `GPS:` de
 ## Solução de Problemas {#troubleshooting}
 Se você encontrar problemas:
 
-- **Sem Dados de Telemetria / DLink:0%:** Garanta que a opção "Telemetry" está definida como `ESPNOW` na seção Backpack do script LUA e que o firmware está atualizado. Também verifique se a sua Proporção de Telemetria está definida para um valor que seja capaz de fornecer pacotes de telemetria frequentes. Como regra geral, uma proporção em algum lugar entre 1:2 e cerca de 1:16 (dependendo da sua packet rate) vai bastar. Como um passo de solução de problemas, tente 1:2 para garantir que o tracker está obtendo atualizações regulares. Para mais info, veja [Packet Rate e Proporção de Telemetria](https://www.expresslrs.org/quick-start/transmitters/lua-howto/#packet-rate-and-telemetry-ratio) e [Telemetria](https://www.expresslrs.org/quick-start/pre-1stflight/#telemetry)
+- **Sem Dados de Telemetria / DLink:0%:** Garanta que a opção "Telemetry" está definida como `ESPNOW` na seção Backpack do script Lua e que o firmware está atualizado. Também verifique se a sua Proporção de Telemetria está definida para um valor que seja capaz de fornecer pacotes de telemetria frequentes. Como regra geral, uma proporção em algum lugar entre 1:2 e cerca de 1:16 (dependendo da sua packet rate) vai bastar. Como um passo de solução de problemas, tente 1:2 para garantir que o tracker está obtendo atualizações regulares. Para mais info, veja [Packet Rate e Proporção de Telemetria](https://www.expresslrs.org/quick-start/transmitters/lua-howto/#packet-rate-and-telemetry-ratio) e [Telemetria](https://www.expresslrs.org/quick-start/pre-1stflight/#telemetry)
 
 - **Problemas de Binding:** Verifique se a frase de bind está corretamente definida e corresponde entre a Backpack no seu transmissor e o receptor Backpack. Isto também deve corresponder à frase de bind que você usa para receptores ELRS regulares.
 

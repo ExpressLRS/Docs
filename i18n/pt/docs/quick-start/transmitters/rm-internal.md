@@ -101,7 +101,7 @@ description: Guia de flashing para os transmissores internos RadioMaster 2.4GHz 
 
         12. A tela `WiFi Running` aparecerá. Seu módulo TX está agora no modo WiFi.
 
-        13. Usando um dispositivo com capacidade WiFi, como o seu smartphone ou laptop, procure pelo ponto de acesso `ExpressLRS TX`. Conecte-se a este ponto de acesso.
+        13. Usando um dispositivo com WiFi, como o seu smartphone ou laptop, procure pelo ponto de acesso `ExpressLRS TX`. Conecte-se a este ponto de acesso.
 
             ![Ponto de acesso WiFi](../../assets/images/WifiHotspotTX.png){ align=right }
 
@@ -216,7 +216,7 @@ description: Guia de flashing para os transmissores internos RadioMaster 2.4GHz 
 
         12. A tela `WiFi Running` aparecerá. Seu módulo TX está agora no modo WiFi.
 
-        13. Com o seu módulo agora no modo WiFi e ele tendo conseguido conectar à sua rede WiFi local, abra uma janela do navegador em qualquer dispositivo com capacidade WiFi que também esteja conectado à mesma rede WiFi local. Digite o endereço http://elrs_tx.local na barra de endereços do seu navegador. A Web UI do ExpressLRS deve ser carregada.
+        13. Com o seu módulo agora no modo WiFi e ele ter conseguido conectar à sua rede WiFi local, abra uma janela do navegador em qualquer dispositivo com WiFi que também esteja conectado à mesma rede WiFi local. Digite o endereço http://elrs_tx.local na barra de endereços do seu navegador. A Web UI do ExpressLRS deve ser carregada.
             - Se o seu navegador não conseguir resolver este endereço e não conseguir carregar a Web UI do ExpressLRS, isto significa que o MDNS não está funcionando no seu dispositivo ou rede.
 
             ??? tip "O MDNS não está funcionando! (clique/toque para expandir)"
@@ -354,7 +354,7 @@ description: Guia de flashing para os transmissores internos RadioMaster 2.4GHz 
     - `Pocket`: O firmware EdgeTX de fábrica não deve precisar de uma atualização.
     - `MT12`: O firmware EdgeTX de fábrica não deve precisar de uma atualização.
 
-    !!! tip "Dica Quente"
+    !!! tip "Dica de ouro"
         Para garantir o sucesso da atualização com este método, atualize o firmware EdgeTX no rádio conforme mencionado acima.
 
     ??? Tip "Procedimento de Atualização do EdgeTX Mais Simples (clique/toque para expandir)"
@@ -376,7 +376,7 @@ description: Guia de flashing para os transmissores internos RadioMaster 2.4GHz 
 
     <figure markdown>
     ![Marcação ELRS interna](../../assets/images/ELRS-variant-Box.jpg)
-    <figcaption>Example Sticker On RadioMaster Handset/Radios</figcaption>
+    <figcaption>Exemplo de adesivo em handset/rádios RadioMaster</figcaption>
     </figure>
 
     O modelo atual no rádio deve estar usando o [módulo ExpressLRS interno](../transmitters/tx-prep.md#rf-protocol). Teste isto carregando o script Lua ExpressLRS do menu Tools.
@@ -398,13 +398,13 @@ description: Guia de flashing para os transmissores internos RadioMaster 2.4GHz 
     1. Conecte o seu rádio ligado ao seu computador via um cabo de dados USB.
 
         <figure markdown>
-        ![usb picture](../../assets/images/tx-internalUSBPlugged.jpg)
+        ![imagem USB](../../assets/images/tx-internalUSBPlugged.jpg)
         </figure>
 
     2. No seu rádio, role para baixo e selecione `USB Serial(VCP)` e depois pressione a tecla ++enter++. Deixe o seu rádio de lado entretanto.
 
         <figure markdown>
-        ![Debug option](../../assets/images/tx-internalSerialDebug.jpg)
+        ![Opção de debug](../../assets/images/tx-internalSerialDebug.jpg)
         </figure>
 
     3. No seu computador, verifique se o seu rádio está sendo reconhecido corretamente como um dispositivo {==STMicroelectronics Virtual COM Port==}.

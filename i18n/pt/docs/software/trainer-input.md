@@ -35,12 +35,12 @@ Role para baixo até "HT Enable" e defina isto como "On"
 ### Output Direto de Canal {#direct-channel-output}
 
 Como mencionado acima, o ExpressLRS pode sobrescrever canais diretamente sendo enviados ao receptor.
-Para conseguir isto, defina o "HT Start Channel" para um valor de "Aux1" a "Aux10".
+Para conseguir isto, defina o "HT Start Channel" para um valor entre "Aux1" e "Aux10".
 
 ![HT Start Aux6](../assets/screenshots/ht-aux6.png)
 
 Como exemplo, se você escolher AUX6, então as sobrescritas de canal serão os canais 10 em diante, dependendo
-do número de canais enviados via backpack. Os óculos HDZero outputam 3 canais para um rastreador de cabeça Pan/Tilt/Roll
+do número de canais enviados via backpack. Os óculos HDZero fornecem 3 canais para um head tracker Pan/Tilt/Roll
 então se "Aux6" for selecionado para o "HT Start Channel", os canais 10, 11 e 12 serão sobrescritos quando
 enviados ao receptor.
 

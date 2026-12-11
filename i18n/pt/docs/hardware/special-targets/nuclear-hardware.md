@@ -3,7 +3,7 @@ template: main.html
 description: O Nuclear RX — um receptor DIY 2.4GHz ultra-compacto com montagem 20x20.
 ---
 
-![HW Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/hardware.png)
+![Banner de hardware](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/hardware.png)
 
 ## Nuclear RX {#nuclear-rx}
 ### Visão Geral {#overview}
@@ -12,7 +12,7 @@ O Nuclear RX é projetado para ser o menor possível, usando o mesmo target de s
 
 ### Recursos {#features}
  
-- Montagem de stack 20x20 com abas de quebra para aplicações compactas    
+- Montagem de stack 20x20 com abas destacáveis (podem ser separadas conforme necessário) para aplicações compactas    
 - [Antena SMD](../smd-antenna.md)
 - [Atualização WiFi](../../software/updating/wifi-updating.md)
 - Até packet rate de 500Hz    
@@ -21,7 +21,7 @@ O Nuclear RX é projetado para ser o menor possível, usando o mesmo target de s
 ![nuke rx](../../assets/images/IMG_0665.jpg){ width=50% class="center-img" }
 </figure>
 
-Quando você recebe o seu Nuclear RX, ele provavelmente estará no firmware de lançamento mais recente. Você provavelmente vai ter que atualizá-lo para funcionar com o seu TX. Para atualizar, siga os passos na página de [Atualização WiFi](../../software/updating/wifi-updating.md). Alternativamente, você pode usar [betaflight passthrough](../../software/updating/betaflight-passthrough.md) que deve funcionar, mas o jumper de boot deve ser pontado enquanto aplica energia ao RX.
+Quando você recebe o seu Nuclear RX, ele provavelmente estará no firmware de lançamento mais recente. Você provavelmente vai ter que atualizá-lo para funcionar com o seu TX. Para atualizar, siga os passos na página de [Atualização WiFi](../../software/updating/wifi-updating.md). Como alternativa, você pode usar [betaflight passthrough](../../software/updating/betaflight-passthrough.md) que deve funcionar, mas o jumper de boot deve ser pontado enquanto aplica energia ao RX.
 
 Ao construir, use um dos targets `DIY_2400_RX_ESP8285_SX1280_via_X`. Para usar `via_wifi`, coloque o seu RX no modo de binding, conecte o seu computador ao WiFi do RX, e clique em upload.
 

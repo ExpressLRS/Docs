@@ -125,7 +125,7 @@ NB Este recurso presume que um valor baixo da chave de armamento é desarmado, e
 ```
 #-DLOCK_ON_50HZ
 ```
-`LOCK_ON_50HZ` trava o RX no modo `50Hz` a partir da ligagem. (Só recomendado para long range, e parcialmente redundante com o recurso anterior.) Mesclado no [Pull 143](https://github.com/ExpressLRS/ExpressLRS/pull/143)
+`LOCK_ON_50HZ` trava o RX no modo `50Hz` desde a inicialização. (Só recomendado para long range, e parcialmente redundante com o recurso anterior.) Mesclado no [Pull 143](https://github.com/ExpressLRS/ExpressLRS/pull/143)
 
 {++**REMOVED** 1.0.0-RC1 não sei por que isto foi removido++}
 

@@ -8,7 +8,7 @@ hide:
 # Sobre o ExpressLRS {#about-expresslrs}
 
 A **ExpressLRS LLC** é dedicada a fornecer soluções de link de controle de rádio de alto desempenho, open-source, para a comunidade
-RC. A nossa missão é capacitar hobbyistas, fabricantes, e entusiastas com tecnologia confiável de ponta.
+RC. A nossa missão é dar a hobbyistas, fabricantes e entusiastas uma tecnologia confiável e de ponta.
 
 Nós estamos comprometidos em cultivar uma comunidade próspera em torno dos nossos produtos e apoiar desenvolvedores de hardware que querem
 criar dispositivos compatíveis com ExpressLRS.
@@ -17,7 +17,7 @@ criar dispositivos compatíveis com ExpressLRS.
 
 ## Contate-Nos {#contact-us}
 
-Adoraríamos ouvir de você! Para consultas gerais, entre em contato conosco em:
+Adoraríamos saber de você! Para consultas gerais, entre em contato conosco em:
 
 **Email:** [info@expresslrs.org](mailto:info@expresslrs.org)
 

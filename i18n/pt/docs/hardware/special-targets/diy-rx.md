@@ -2,7 +2,7 @@
 template: main.html
 description: Construindo receptores ExpressLRS personalizados baseados em ESP para 2.4GHz e 900MHz.
 ---
-![Hardware-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/hardware.png)
+![Banner de hardware](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/hardware.png)
 
 ## Hardware Personalizado {#custom-hardware}
 

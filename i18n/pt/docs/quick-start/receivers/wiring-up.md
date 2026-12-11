@@ -5,7 +5,7 @@ description: Vamos conectar o seu Receptor ExpressLRS à sua controladora de voo
 
 ![Banner de configuração](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/quick-start.png)
 
-!!! tip "Dica Quente"
+!!! tip "Dica de ouro"
     As UARTs de Receptor sugeridas pelo fabricante, ou UARTs alocadas para Receptores, geralmente têm um resistor pull-down para ajudar com o SBUS (inversão do pad RX), o que resultará em LEDs FIXOS nos Receptores ExpressLRS baseados em ESP. É melhor evitar essas UARTs a menos que você conheça as suas UARTs.
 
 !!! tip "Dica!"

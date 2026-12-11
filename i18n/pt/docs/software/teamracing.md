@@ -31,7 +31,7 @@ Team Racing é definido neste contexto como:
 
 ## Configuração {#setup}
 
-Dois parâmetros de configuração estão presentes no Lua do Recebedor (ExpressLRS Lua -> Other Devices -> (selecione o item do receptor) -> Team Race). Veja o [script Lua do ExpressLRS](../quick-start/transmitters/lua-howto.md#team-race)
+Dois parâmetros de configuração estão presentes no Lua do Receptor (ExpressLRS Lua -> Other Devices -> (selecione o item do receptor) -> Team Race). Veja o [script Lua do ExpressLRS](../quick-start/transmitters/lua-howto.md#team-race)
 
 * Channel - O canal que é verificado para determinar o modelo atualmente selecionado.
 * Position - Qual posição do Canal TeamRace ativa este modelo.

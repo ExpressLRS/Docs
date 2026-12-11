@@ -18,7 +18,7 @@ Coloque o seu dispositivo no modo WiFi Updating. Para módulos TX, isto é reali
 Conecte-se ao hotspot que o dispositivo criou. Para módulos TX, este hotspot deve aparecer como **ExpressLRS TX**, enquanto para receptores, o hotspot terá um nome como **ExpressLRS RX**. Eles têm a mesma senha: `expresslrs`.  
 
 ??? Warning "Atualizando em Telefones (clique/toque para expandir)"
-    Caso o seu computador não tenha capacidades WiFi, você pode usar também um smartphone com capacidade WiFi. A maioria dos telefones mostrará uma notificação depois de uma conexão bem-sucedida. Isto é porque o telefone não reconhece uma conexão com a internet. É recomendado reconhecer esta notificação porque o telefone pode desconectar novamente.
+    Caso o seu computador não tenha WiFi, você pode usar também um smartphone com WiFi. A maioria dos telefones mostrará uma notificação depois de uma conexão bem-sucedida. Isto é porque o telefone não reconhece uma conexão com a internet. É recomendado reconhecer esta notificação porque o telefone pode desconectar novamente.
 
     No iOS, a WiFi Update Page pode abrir imediatamente. Você pode fechá-la via o botão "Cancel" no canto superior direito e escolher "Use without internet"
 

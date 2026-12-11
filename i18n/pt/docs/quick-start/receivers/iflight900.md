@@ -36,8 +36,8 @@ Veja a página [Ligação do receptor][Receiver Wiring] para um guia mais aprofu
 	Você DEVE flashear o target de firmware correto no seu receptor para que ele funcione corretamente. Observe seu receptor de perto e certifique-se de estar selecionando o target de firmware correto. Flashear o target errado resultará em alcance extremamente ruim ou falha de conexão.
 
     <figure markdown>
-    ![iFlight 900MHz Receiver Identification](../../assets/images/iflight-900ident.png)
-	<figcaption>How to identify the correct iFlight 900MHz receiver target</figcaption>
+    ![Identificação do receptor iFlight 900MHz](../../assets/images/iflight-900ident.png)
+	<figcaption>Como identificar o target correto do receptor iFlight 900MHz</figcaption>
     </figure>
 
 ## Configurando a sua controladora de voo {#configuring-your-flight-controller}
@@ -122,7 +122,7 @@ Alguns dos procedimentos a seguir não funcionarão, especialmente o método via
     1. Conecte o seu Receptor ao seu Adaptador UART como mostrado na imagem abaixo.
 
         <figure markdown>
-        ![FTDI Wiring](../../assets/images/FTDIConn.png)
+        ![Ligação FTDI](../../assets/images/FTDIConn.png)
         </figure>
 
         - SIM, você precisará desconectar o seu Receptor da sua controladora de voo e conectá-lo a um Adaptador UART/FTDI.
@@ -300,7 +300,7 @@ Alguns dos procedimentos a seguir não funcionarão, especialmente o método via
                 
                 Se você tentou atualizar o seu receptor previamente, há a possibilidade de ele ter sido soft-bricked. Passe pelo procedimento [Unbricking] para recuperá-lo.
 
-        8. Usando um dispositivo com capacidade WiFi, como o seu smartphone ou laptop, procure pelo ponto de acesso `ExpressLRS RX`. Conecte-se a este ponto de acesso.
+        8. Usando um dispositivo com WiFi, como o seu smartphone ou laptop, procure pelo ponto de acesso `ExpressLRS RX`. Conecte-se a este ponto de acesso.
 
             ![WiFi Hotspot](../../assets/images/WifiHotspot.png){ align=right }
 
@@ -447,7 +447,7 @@ Alguns dos procedimentos a seguir não funcionarão, especialmente o método via
                 
                 Se você tentou atualizar o seu receptor previamente, há a possibilidade de ele ter sido soft-bricked. Passe pelo procedimento [Unbricking] para recuperá-lo.
 
-        8. Com o seu receptor agora no Modo WiFi e ele tendo conseguido conectar à sua rede WiFi local, abra uma janela do navegador em qualquer dispositivo com capacidade WiFi que também esteja conectado à mesma rede WiFi local. Digite o endereço http://elrs_rx.local na barra de endereços do seu navegador. A Web UI do ExpressLRS deve ser carregada.
+        8. Com o seu receptor agora no Modo WiFi e ele ter conseguido conectar à sua rede WiFi local, abra uma janela do navegador em qualquer dispositivo com WiFi que também esteja conectado à mesma rede WiFi local. Digite o endereço http://elrs_rx.local na barra de endereços do seu navegador. A Web UI do ExpressLRS deve ser carregada.
             - Se o seu navegador não conseguir resolver este endereço e não conseguir carregar a Web UI do ExpressLRS, isto significa que o MDNS não está funcionando no seu dispositivo ou rede.
 
             ??? tip "O MDNS não está funcionando! (clique/toque para expandir)"
@@ -590,7 +590,7 @@ Alguns dos procedimentos a seguir não funcionarão, especialmente o método via
         7. Aguarde o carregamento terminar. Uma barra verde de sucesso aparecerá no ExpressLRS Configurator.
 
             <figure markdown>
-            ![Wifi Update Log](../../assets/images/WifiUpdateLog.png)
+            ![Log de atualização WiFi](../../assets/images/WifiUpdateLog.png)
             </figure>
 
         8. O LED no Receptor deve retornar ao padrão de LED de Piscagem Lenta depois de alguns segundos.

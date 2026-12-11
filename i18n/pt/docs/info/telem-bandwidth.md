@@ -3,7 +3,7 @@ template: main.html
 description: Alocação de largura de banda do modo de burst de telemetria através de packet rates e proporções de telemetria.
 ---
 
-![Info Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/information.png)
+![Banner de info](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/information.png)
 
 
 Telemetry Burst descreve a alocação de pacotes de telemetria no ExpressLRS adicionada em [#472](https://github.com/ExpressLRS/ExpressLRS/pull/472). Há dois tipos de pacotes, LINK e DATA. LINK são as estatísticas de link padrão e está sempre disponível, e DATA é a "Telemetria Avançada" que é telemetria vinda da controladora de voo e compartilha largura de banda com transferências MSP. O modo burst tenta manter uma taxa mínima de pacotes LINK e usar o resto dos slots de telemetria disponíveis para DATA.

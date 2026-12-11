@@ -21,7 +21,7 @@ O ExpressLRS fornece suporte completo e bi-direcional a [MAVLink](https://mavlin
 
 - **Link de rádio único e UART** para controle RC e telemetria (nenhum rádio de telemetria separado necessário), e apenas uma UART é necessária na controladora de voo para tanto RC quanto telemetria
 - **Melhor alcance** do que rádios de telemetria tradicionais graças aos modos LoRa
-- **Remetente teimoso**: ELRS usa o seu sistema de remetente de telemetria teimoso para mensagens MAVLink - este sistema repete pacotes que não foram entregues, mantendo a qualidade de link MAVLink alta em distâncias maiores e/ou com interferência. Isto garante a entrega confiável de mensagens MAVLink, mesmo em situações onde há perda significativa de pacotes
+- **Stubborn sender**: o ELRS usa o seu sistema de envio de telemetria «stubborn» para mensagens MAVLink - este sistema repete pacotes que não foram entregues, mantendo a qualidade de link MAVLink alta em distâncias maiores e/ou com interferência. Isto garante a entrega confiável de mensagens MAVLink, mesmo em situações onde há perda significativa de pacotes
 - **Edição completa de parâmetros** e suporte a planejamento de missão
 - **Compatível com todo o principal software de GCS** (Mission Planner, QGroundControl, etc.)
 
@@ -33,7 +33,7 @@ Para começar a usar o MAVLink, você só precisa de um transmissor ELRS baseado
     **Recomendação:** Use hardware 2.4GHz ou com capacidade de banda dupla (LR1121) para MAVLink sempre que possível. Se você tiver que usar o hardware 900MHz (SX127X) mais antigo, prepare-se para transferências de dados lentas.
 
 !!! note "NOTA: Módulos TX Internos"
-    Se você estiver usando um Módulo TX interno (ex.: um TX16S com ELRS interno), você vai ser obrigado a usar a TX Backpack para conectar ao seu GCS via WiFi (cabo USB entre o TX e o PC não é uma opção para módulos internos). Veja Conectividade WiFi abaixo.
+    Se você estiver usando um Módulo TX interno (ex.: um TX16S com ELRS interno), você terá que usar a TX Backpack para conectar ao seu GCS via WiFi (cabo USB entre o TX e o PC não é uma opção para módulos internos). Veja Conectividade WiFi abaixo.
 
 ## Flasheando o ELRS para MAVLink {#flashing-elrs-for-mavlink}
 
@@ -228,7 +228,7 @@ A Backpack suporta dois modos WiFi:
     - Senha WiFi: `expresslrs`
     - A Backpack vai usar o IP `10.0.0.1` no modo AP
     
-    Alternativamente, se você ESTIVER usando WiFi Doméstico na Backpack, a Backpack vai iniciar o WiFi automaticamente e conectar ao seu roteador.
+    Como alternativa, se você ESTIVER usando WiFi Doméstico na Backpack, a Backpack vai iniciar o WiFi automaticamente e conectar ao seu roteador.
 
 1. Conecte o seu PC ou tablet à rede WiFi da Backpack (ou à mesma rede doméstica)
 
@@ -280,7 +280,7 @@ Para MAVLink, packet rates mais altas fornecem melhores velocidades de dados de 
 Configurações sugeridas:
 
 - **2.4GHz**: As melhores velocidades serão alcançadas com a packet rate F1000. Recomendamos que você use F1000 ou 333Hz Full para o download inicial de parâmetros e quaisquer uploads de missão. Quando você estiver pronto para voar, mude para 333Hz Full (ou 250Hz etc.) para alcance mais longo com taxas de dados mais lentas.
-- **Banda Dupla**: As melhores velocidades serão alcançadas com a packet rate K1000. Recomendamos que você use K1000 para o download inicial de parâmetros e quaisquer uploads de missão. Quando você estiver pronto para voar, mude para 200Hz Full (se você quiser uma banda de 900MHz) para alcance mais longo com taxas de dados mais lentas. Alternativamente, mude para 333Hz Full (se você quiser uma banda de 2.4GHz).
+- **Banda Dupla**: As melhores velocidades serão alcançadas com a packet rate K1000. Recomendamos que você use K1000 para o download inicial de parâmetros e quaisquer uploads de missão. Quando você estiver pronto para voar, mude para 200Hz Full (se você quiser uma banda de 900MHz) para alcance mais longo com taxas de dados mais lentas. Como alternativa, mude para 333Hz Full (se você quiser uma banda de 2.4GHz).
 - **Banda única 900MHz**: As packet rates legacy de 900MHz NÃO são recomendadas. Se você insistir em usar estas taxas / hardware, sugerimos que você use a packet rate máxima de 200Hz.
 
 ### Throughput por Modo RF {#throughput-per-rf-mode}

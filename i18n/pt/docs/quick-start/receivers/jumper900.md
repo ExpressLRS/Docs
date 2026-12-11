@@ -79,7 +79,7 @@ description: Guia de flashing para o receptor Jumper R9 Mini baseado em STM32 90
         ![LEDSEQ_DISCONNECTED](../../assets/images/LEDSEQ_DISCONNECTED_50_50.gif)
         </figure> 
 
-    11. Religue o seu receptor à sua controladora de voo. Conecte RX2 e TX2 (você vai precisar soldar nos pinos do STM32; veja o passo 2 acima) a uma controladora de voo. Configure a sua controladora de voo conforme o [FC Configuration Guide].
+    11. Ligue o seu receptor novamente à sua controladora de voo. Conecte RX2 e TX2 (você vai precisar soldar nos pinos do STM32; veja o passo 2 acima) a uma controladora de voo. Configure a sua controladora de voo conforme o [FC Configuration Guide].
 
 === "via Passthrough"
 

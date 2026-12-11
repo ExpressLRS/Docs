@@ -3,7 +3,7 @@ template: main.html
 description: Glossário de termos, abreviações, e conceitos técnicos do ExpressLRS.
 ---
 
-![Info Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/information.png)
+![Banner de info](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/information.png)
 
 ## Palavras Técnicas com Explicações {#technical-words-with-explanations}
 
@@ -15,8 +15,8 @@ Abaixo você pode encontrar uma lista de termos dos quais você pode não ter ce
 - `FC`: Controladora de Voo
 - `FW`: Firmware
 - `LQ`: Link Quality, porcentagem de pacotes esperados recebidos. Nosso método preferido de medir a qualidade do link de controle
-- `Lua`: Significa "Lua" em português. Como tal, Lua é a maneira correta de escrever e não tudo em maiúsculas. O script Lua do ExpressLRS pode ser instalado em um rádio OpenTX, para facilmente alterar parâmetros do TX como Packet rate, Proporção de Telemetria e Potência de Output. Mas também mostra se o rádio (OpenTX) está se comunicando corretamente com o módulo. (ex.: 0:50, 0:150, 0:200 e assim por diante.)
-- `MCU`: Micro Controller Unit, geralmente denota um controlador de sistema embarcado em oposição a uma CPU de ferro grande
+- `Lua`: Em português, "lua" quer dizer "moon". Por isso, "Lua" é a forma correta de escrever — e não tudo em maiúsculas. O script Lua do ExpressLRS pode ser instalado em um rádio OpenTX, para facilmente alterar parâmetros do TX como Packet rate, Proporção de Telemetria e Potência de Output. Mas também mostra se o rádio (OpenTX) está se comunicando corretamente com o módulo. (ex.: 0:50, 0:150, 0:200 e assim por diante.)
+- `MCU`: Micro Controller Unit, geralmente denota um controlador de sistema embarcado, em oposição a grandes CPUs (mainframes)
 - `OSD`: On Screen Display, referencie [esta página para instruções de configuração no BF](../quick-start/pre-1stflight.md#rssi-and-link-quality)
 - `OTA`: Atualize o seu dispositivo `Over The Air` (WiFi)
 - `OTX`: OpenTX

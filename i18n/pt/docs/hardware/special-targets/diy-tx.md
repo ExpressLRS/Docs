@@ -3,7 +3,7 @@ template: main.html
 description: Construindo módulos transmissores ExpressLRS personalizados baseados em ESP para baias JR e lite.
 ---
 
-![Hardware-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/hardware.png)
+![Banner de hardware](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/hardware.png)
 
 ## Hardware Personalizado {#custom-hardware}
 

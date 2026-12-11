@@ -87,7 +87,7 @@ Siga os passos abaixo muito de perto para recuperar o seu Receptor "brickado".
 
 12. Remova a ponte dos pads de boot ou a conexão ao Terra, ou, se o seu Receptor tem um botão, remova a pinça de jacaré usada para pressionar o botão.
 
-13. Religue o receptor para verificar se ele voltou ao seu estado normal de funcionamento.
+13. Ligue o receptor novamente para verificar se ele voltou ao seu estado normal de funcionamento.
 
     <figure markdown>
     ![LEDSEQ_DISCONNECTED](../assets/images/LEDSEQ_DISCONNECTED_50_50.gif)

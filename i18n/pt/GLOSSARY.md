@@ -56,7 +56,7 @@ Terminologia oficial para a tradução da documentação ExpressLRS. Decisões v
 | regulatory domain | Regulatory Domain | Opção do Configurator fica em inglês; em prosa, "domínio regulatório" na primeira menção |
 | tab (UI tab) | aba | |
 | menu | menu | |
-| WiFi hotspot | hotspot Wi-Fi (ponto de acesso Wi-Fi) | Na primeira menção, explicar "ponto de acesso"; grafia com hífen: "Wi-Fi" |
+| WiFi hotspot | hotspot WiFi (ponto de acesso) | Na primeira menção, explicar "ponto de acesso"; a árvore usa "WiFi" (sem hífen) em toda parte, acompanhando os rótulos de UI (`WiFi Connectivity`, "WiFi Update") — decisão consistente com as traduções fr/es |
 | via (as in "via WiFi") | via | Manter "via Wi-Fi", "via Passthrough", "via UART" |
 
 ### Enlace e operação de link

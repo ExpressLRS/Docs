@@ -3,12 +3,12 @@ template: main.html
 description: Um guia curto sobre como adicionar um resistor para o R9M ACCST Inverter Mod.
 ---
 
-![HW Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/hardware.png)
+![Banner de hardware](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/hardware.png)
 
 ## Visão Geral {#overview}
 
-- Para beneficiar-se da taxa de bits mais alta de 400 kilobits por segundo usando `OpenTX`/`EdgeTX` você precisa **adicionar um resistor de pull-up ao inversor** da porta serial no R9M 2018🗻🆙
-- Fortemente sugerido ser feito para qualquer pessoa buscando packet rates mais altas que o padrão usando `ExpressLRS` 🔮
+- Para aproveitar a taxa de bits mais alta de 400 kilobits por segundo usando `OpenTX`/`EdgeTX` você precisa **adicionar um resistor de pull-up ao inversor** da porta serial no R9M 2018🗻🆙
+- Muito recomendado para qualquer pessoa que busque packet rates mais altas que o padrão usando `ExpressLRS` 🔮
 
 ## Identificação {#identification}
 

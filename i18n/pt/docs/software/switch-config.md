@@ -69,7 +69,7 @@ Esta tabela resume os modos de configuração de switch, posições de switch de
 ## Descrição Detalhada dos Modos de Configuração de Switch {#detailed-description-of-switch-configuration-modes}
 
 !!! note
-    O modo de configuração de switch só pode ser alterado quando um receptor não está conectado ao transmissor e quando o transmissor não está armado. O modo é alterado usando a Configuração LUA no EdgeTX / OpenTX ou usando botões, joystick, tela, etc. no próprio transmissor.  
+    O modo de configuração de switch só pode ser alterado quando um receptor não está conectado ao transmissor e quando o transmissor não está armado. O modo é alterado usando a Configuração Lua no EdgeTX / OpenTX ou usando botões, joystick, tela, etc. no próprio transmissor.  
 
 O ExpressLRS tem algumas opções de como os switches são transmitidos; Híbrido, Amplo, Full Res 8ch, Full Res 16ch Rate/2, Full Res 12ch Misto.
 
@@ -83,7 +83,7 @@ As entradas de stick (Chan 1-4) são enviadas com cada pacote na resolução de 
 ![Alcance Normal](../assets/images/channelrange-normal.png)
 </figure>
 
-O primeiro switch (Chan 5 / AUX 1) é enviado com cada pacote. **COLOQUE O SEU ARM NESTE CANAL / AUX 1**. Ele é usado para habilitar salvaguardas e configurações de desempenho no software e no hardware. Veja o FAQ abaixo. Este switch é de 1-bit / 2 posições e é mapeado para um PWM de **~1000us para desarmado e ~2000us para armado**.
+O primeiro switch (Chan 5 / AUX 1) é enviado com cada pacote. **COLOQUE O SEU SWITCH DE ARM NESTE CANAL / AUX 1**. Ele é usado para habilitar salvaguardas e configurações de desempenho no software e no hardware. Veja o FAQ abaixo. Este switch é de 1-bit / 2 posições e é mapeado para um PWM de **~1000us para desarmado e ~2000us para armado**.
 
 Para os 7 switches restantes (Chan 6 até 12 /  AUX 2 até AUX 8), apenas um switch é enviado com cada pacote e é rodado em cada pacote (Round Robin).
 
@@ -112,7 +112,7 @@ Se você estiver usando ArduPilot no modo **Amplo**, você vai ver que as saída
 
 ### Modos de Configuração de Switch de Resolução Completa :new: {#full-resolution-switch-configuration-modes}
 
-Estes modos de switch vêm em três sabores baseados no número de canais de saída que você gostaria e só estão disponíveis em packet rates de 100Hz Full e 333Hz Full.
+Estes modos de switch vêm em três variantes, baseadas no número de canais de saída que você gostaria e só estão disponíveis em packet rates de 100Hz Full e 333Hz Full.
 
 === "Version 4.0 Changes"
     1. **8ch** - Os Canais 1 a 8 são enviados de 10-bit, na Packet Rate selecionada.
@@ -142,7 +142,7 @@ Todos estes de 10-bit ou 1024 posições são mapeados para PWM de 885us a 2115u
 
     **SEGURANÇA**
 
-    O seu transmissor e receptor agem de forma diferente quando "armados" e quando "desarmados". Quando desarmados, o transmissor e o receptor são livres para ajustar a sua comunicação a fim de tornar as operações de configuração LUA e outras mais responsivas. Quando "disarmed", tudo vai parecer estar funcionando devidamente mas nenhuma das salvaguardas vai estar no lugar e o desempenho não será o que você espera.  
+    O seu transmissor e receptor agem de forma diferente quando "armados" e quando "desarmados". Quando desarmados, o transmissor e o receptor são livres para ajustar a sua comunicação a fim de tornar as operações de configuração Lua e outras mais responsivas. Quando "disarmed", tudo vai parecer estar funcionando devidamente mas nenhuma das salvaguardas vai estar no lugar e o desempenho não será o que você espera.  
 
     !!! warning inline end "Sem Salvaguardas"
         Sem estas salvaguardas, estas ações podem interromper a transmissão OTA causando desconexões e, em última instância, failsafe.
@@ -164,7 +164,7 @@ Todos estes de 10-bit ou 1024 posições são mapeados para PWM de 885us a 2115u
         - Desconexão súbita ou Failsafe vai empurrar a Potência de Transmissão para Máximo
     - O modo de telemetria de corrida desliga a telemetria
         - Todos os pacotes são então dedicados a pacotes de controle.
-    - Alguns controles de ventoinha baseados em temperatura são habilitados
+    - Alguns controles de ventilador baseados em temperatura são habilitados
         - Disponível em módulos TX selecionados
 
 ### <span class="custom-heading" data-id="2">Por que você continua dizendo "*put arm on AUX1*"?</span> {#why-do-you-keep-saying-put-arm-on-aux1}

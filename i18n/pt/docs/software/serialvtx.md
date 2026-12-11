@@ -7,10 +7,10 @@ title: Serial VTX
 ![Software Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 !!! note "NOTA"
-    SmartAudio/Tramp são protocolos vagamente definidos com casos extremos, más interpretações e implementações clone malfeitas. O ExpressLRS *não* pretende suportar a vasta maioria dos VTXes. O SmartAudio foi testado em um TBS Unify Pro32 HV, e o Tramp foi testado em um ImmersionRC Tramp HV, e ambos foram testados com o OpenVTX. Pode funcionar em outro hardware, mas não é garantido e mudanças não serão feitas para acomodar implementações quebradas.
+    SmartAudio/Tramp são protocolos vagamente definidos com casos extremos, más interpretações e implementações clone malfeitas. O ExpressLRS *não* pretende suportar a vasta maioria dos VTX. O SmartAudio foi testado em um TBS Unify Pro32 HV, e o Tramp foi testado em um ImmersionRC Tramp HV, e ambos foram testados com o OpenVTX. Pode funcionar em outro hardware, mas não é garantido e mudanças não serão feitas para acomodar implementações quebradas.
 
 !!! note "NOTA"
-    O ESP32 é a única plataforma suportada para SmartAudio/Tramp neste momento; os RXes ESP8266 carecem da funcionalidade de UART necessária para fazer isto do jeito certo, e não são suportados.
+    O ESP32 é a única plataforma suportada para SmartAudio/Tramp neste momento; os RX ESP8266 carecem da funcionalidade de UART necessária para fazer isto do jeito certo, e não são suportados.
 
 ## Descrição {#description}
 
@@ -29,13 +29,13 @@ A versão mínima para usar este recurso é:
 
 ## Configurando o controle de VTX serial (via Lua) {#setting-up-serial-vtx-control-via-lua}
 
-1. Abra o script LUA do ExpressLRS, role até o final e selecione `Other Devices`, então selecione o seu receptor.
+1. Abra o script Lua do ExpressLRS, role até o final e selecione `Other Devices`, então selecione o seu receptor.
 
 1. Selecione `Output Map`, e atribua um `Output Ch` disponível como `Serial2 TX`.
 
 1. Selecione "BACK" para retornar ao menu principal do RX
 
-1. Selecione `Protocol2` e defina-o para `SmartAudio` ou `Tramp`. Isto configura o RX para outputar SmartAudio ou Tramp no pino selecionado anteriormente.
+1. Selecione `Protocol2` e defina-o para `SmartAudio` ou `Tramp`. Isto configura o RX para enviar SmartAudio ou Tramp no pino selecionado anteriormente.
 
 1. Ligue o `Output Ch` selecionado ao pino SmartAudio ou Tramp do seu transmissor de vídeo
 
@@ -49,7 +49,7 @@ O ExpressLRS não pretende suportar controle total de VTX, e especialmente não 
 
 ### Bandas/Canais {#bandschannels}
 
-Apenas as bandas A/B/E/F/R/L e os canais 1-8 são suportados. Frequências personalizadas, e VTXes não-5.8GHz não funcionam, e não estamos interessados em fazê-los funcionar.
+Apenas as bandas A/B/E/F/R/L e os canais 1-8 são suportados. Frequências personalizadas, e VTX não-5.8GHz não funcionam, e não estamos interessados em fazê-los funcionar.
 
 ### Bidirecionalidade {#bidirectionality}
 

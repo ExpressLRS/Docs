@@ -22,7 +22,7 @@ description: Guia de flashing para o receptor Happymodel ES900RX 900MHz via WiFi
     Existem controladoras de voo que puxam os pads RX para `LOW`, o que colocará os receptores baseados em ESP no `Bootloader Mode` sem intenção. Uma luz de LED fixa nesses receptores mesmo com o módulo TX desligado é um sinal de que eles estão no Bootloader Mode. Se este for o caso, ligue o receptor novamente para uma UART diferente.
 
 <figure markdown>
-![HM2400 connection](../../assets/images/es900rx-conn.png)
+![Conexão do HM2400](../../assets/images/es900rx-conn.png)
 <figcaption>Happymodel ES900RX</figcaption>
 </figure>
 
@@ -111,7 +111,7 @@ Alguns dos procedimentos a seguir não funcionarão, especialmente o método via
     1. Conecte o seu Receptor ao seu Adaptador UART como mostrado na imagem abaixo.
 
         <figure markdown>
-        ![FTDI Wiring](../../assets/images/FTDIConn.png)
+        ![Ligação FTDI](../../assets/images/FTDIConn.png)
         </figure>
 
         - SIM, você precisará desconectar o seu Receptor da sua controladora de voo e conectá-lo a um Adaptador UART/FTDI.
@@ -291,7 +291,7 @@ Alguns dos procedimentos a seguir não funcionarão, especialmente o método via
                 
                 Se você tentou atualizar o seu receptor previamente, há a possibilidade de ele ter sido soft-bricked. Passe pelo procedimento [Unbricking] para recuperá-lo.
 
-        8. Usando um dispositivo com capacidade WiFi, como o seu smartphone ou laptop, procure pelo ponto de acesso `ExpressLRS RX`. Conecte-se a este ponto de acesso.
+        8. Usando um dispositivo com WiFi, como o seu smartphone ou laptop, procure pelo ponto de acesso `ExpressLRS RX`. Conecte-se a este ponto de acesso.
 
             ![WiFi Hotspot](../../assets/images/WifiHotspot.png){ align=right }
 
@@ -439,7 +439,7 @@ Alguns dos procedimentos a seguir não funcionarão, especialmente o método via
                 
                 Se você tentou atualizar o seu receptor previamente, há a possibilidade de ele ter sido soft-bricked. Passe pelo procedimento [Unbricking] para recuperá-lo.
 
-        8. Com o seu receptor agora no Modo WiFi e ele tendo conseguido conectar à sua rede WiFi local, abra uma janela do navegador em qualquer dispositivo com capacidade WiFi que também esteja conectado à mesma rede WiFi local. Digite o endereço http://elrs_rx.local na barra de endereços do seu navegador. A Web UI do ExpressLRS deve ser carregada.
+        8. Com o seu receptor agora no Modo WiFi e ele ter conseguido conectar à sua rede WiFi local, abra uma janela do navegador em qualquer dispositivo com WiFi que também esteja conectado à mesma rede WiFi local. Digite o endereço http://elrs_rx.local na barra de endereços do seu navegador. A Web UI do ExpressLRS deve ser carregada.
             - Se o seu navegador não conseguir resolver este endereço e não conseguir carregar a Web UI do ExpressLRS, isto significa que o MDNS não está funcionando no seu dispositivo ou rede.
 
             ??? tip "O MDNS não está funcionando! (clique/toque para expandir)"
@@ -703,7 +703,7 @@ Alguns dos procedimentos a seguir não funcionarão, especialmente o método via
         ![LEDSEQ_DISCONNECTED](../../assets/images/LEDSEQ_DISCONNECTED_50_50.gif)
         </figure> 
 
-    10. Religue o seu receptor à sua controladora de voo.
+    10. Ligue o seu receptor novamente à sua controladora de voo.
 
 [Lua Running]: ../../assets/images/lua/config-bw.png
 [Lua WiFi]: ../../assets/images/lua/wifi-bw-rx.png
