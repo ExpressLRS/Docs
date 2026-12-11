@@ -3,11 +3,11 @@ template: main.html
 description: Exécution des tests unitaires ExpressLRS avec PlatformIO et la plateforme native.
 ---
 
-![Software Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
+![Bannière logicielle](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 ## Outils {#tools}
 
-En supposant que vous avez Visual Studio Code et PlatformIO installé
+Supposons que Visual Studio Code et PlatformIO soient installés
 
 ## Prérequis Windows {#windows-prerequisite}
 

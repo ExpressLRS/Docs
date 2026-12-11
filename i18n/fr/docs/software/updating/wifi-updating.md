@@ -3,7 +3,7 @@ template: main.html
 description: Mise à jour des appareils ExpressLRS via WiFi en utilisant hotspot, réseau domicile, ou méthodes de mise à jour automatique.
 ---
 
-![Software Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
+![Bannière logicielle](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 ## Méthodes de flashage {#flashing-methods}
 
@@ -18,31 +18,31 @@ Mettez votre appareil en mode WiFi Updating. Pour les modules TX, ceci est accom
 Connectez-vous au hotspot que l'appareil a créé. Pour les modules TX, ce hotspot devrait apparaître comme **ExpressLRS TX** tandis que pour les récepteurs, le hotspot aura un nom tel que **ExpressLRS RX**. Ils ont le même mot de passe : `expresslrs`. 
 
 ??? Warning "Mise à jour sur les téléphones (cliquez/tapez pour développer)"
-    Au cas où votre ordinateur n'a pas de capacités WiFi, vous pouvez aussi utiliser un smartphone avec capacités WiFi. La plupart des téléphones afficheront une notification après une connexion réussie. Ceci est parce que le téléphone ne reconnaît pas une connexion internet. Il est recommandé d'accuser cette notification parce que le téléphone pourrait se déconnecter à nouveau.
+    Si votre ordinateur n'a pas de Wi-Fi, vous pouvez également utiliser un smartphone doté du Wi-Fi. La plupart des téléphones afficheront une notification après une connexion réussie. En effet, le téléphone ne reconnaît pas de connexion Internet. Il est recommandé de confirmer cette notification, car le téléphone pourrait sinon se déconnecter à nouveau.
 
     Sur iOS, la page WiFi Update pourrait s'ouvrir immédiatement. Vous pouvez la fermer via le bouton "Cancel" en haut à droite et choisir "Use without internet"
 
     <figure markdown>
-    ![iOS acknowledge](../../assets/images/WifiHotspotIosAcknowledge.jpg)
+    ![Confirmation iOS](../../assets/images/WifiHotspotIosAcknowledge.jpg)
     </figure>
 
     Sur Android, vous pourriez voir une notification. Cliquez la notification pour ouvrir la page WiFi Update puis appuyez sur les trois points en haut à droite et choisissez "Use this network as is".
     
     <figure markdown>
-    ![android acknowledge](../../assets/images/WifiHotspotAndroidAcknowledge.jpg)
+    ![Confirmation Android](../../assets/images/WifiHotspotAndroidAcknowledge.jpg)
     </figure>
 
     Maintenant continuez avec le guide ci-dessous.
 
 !!! Note
-    Les récepteurs, à cause de leurs tailles respectives, n'ont pas d'antennes WiFi robustes et vous aurez à les apporter plus près de l'appareil depuis lequel vous vous connectez. La fenêtre qui s'ouvre peut facilement être fermée.
+    Les récepteurs, à cause de leurs tailles respectives, n'ont pas d'antennes WiFi robustes et il faudra les rapprocher de l'appareil depuis lequel vous vous connectez. La fenêtre qui s'ouvre peut facilement être fermée.
 
 <figure markdown>
-![ExpressLRS RX Hotspot](../../assets/images/WifiHotspot.png)
+![Hotspot RX ExpressLRS](../../assets/images/WifiHotspot.png)
 </figure>
 
 <figure markdown>
-![ExpressLRS TX Hotspot](../../assets/images/WifiHotspotTX.png)
+![Hotspot TX ExpressLRS](../../assets/images/WifiHotspotTX.png)
 </figure>
 
 Naviguez votre navigateur à `http://10.0.0.1/` et la page WiFi Update devrait apparaître.
@@ -50,19 +50,19 @@ Naviguez votre navigateur à `http://10.0.0.1/` et la page WiFi Update devrait a
 En utilisant le bouton `Choose File`, naviguez au dossier où le fichier Firmware est. Vous pouvez aussi drag-and-drop le fichier depuis la fenêtre du dossier dans le champ Choose File.
 
 <figure markdown>
-![Web Firmware Update](../../assets/images/web-firmwareupdate.png)
+![Mise à jour firmware Web](../../assets/images/web-firmwareupdate.png)
 </figure>
 
 Cliquez le bouton `Update` adjacent au champ Upload, et le processus de Update devrait commencer. Une barre de progression sera montrée pour montrer le statut du Update.
 
 <figure markdown>
-![Web Update Progress](../../assets/images/web-firmwareupdateProgress.png)
+![Progression de la mise à jour Web](../../assets/images/web-firmwareupdateProgress.png)
 </figure>
 
 Une fois que le processus de Update complète, une Popup devrait montrer le résultat du Update. Normalement, ça montrera le message de Succès. Autrement, quelques infos seront montrées pour la raison ça a échoué, comme un fichier de firmware incorrect, un vieux firmware ou un format de fichier de firmware incorrect.
 
 <figure markdown>
-![Web Update Success](../../assets/images/web-firmwareupdateSuccess.png)
+![Mise à jour Web réussie](../../assets/images/web-firmwareupdateSuccess.png)
 </figure>
 
 **NE PAS** débrancher/éteindre l'appareil encore. Pour les modules TX, attendez que le script Lua revienne à son écran principal, indiquant que le module TX a redémarré. Pour les récepteurs, attendez jusqu'à ce que la LED ait recommencé à clignoter, ou vous pouvez même attendre que ça réactive le mode WiFi pour bonne mesure.
@@ -70,7 +70,7 @@ Une fois que le processus de Update complète, une Popup devrait montrer le rés
 De plus, en utilisant cette même page Wifi Update, vous pouvez aussi configurer le récepteur pour se connecter à votre réseau Wifi local, en préparation pour les autres méthodes (meilleures).
 
 <figure markdown>
-![Web Update Join](../../assets/images/web-joinnetwork.png)
+![Connexion à la mise à jour Web](../../assets/images/web-joinnetwork.png)
 </figure>
 
 ### Méthode 2 : Réseau domicile {#method-2-home-network}
@@ -86,19 +86,19 @@ En utilisant votre navigateur, naviguez à la page Wifi Update. Pour les modules
 En utilisant le bouton `Choose File`, naviguez au dossier où le fichier Firmware est. Vous pouvez aussi drag-and-drop le fichier depuis la fenêtre du dossier dans le champ Choose File.
 
 <figure markdown>
-![Web Firmware Update](../../assets/images/web-firmwareupdate.png)
+![Mise à jour firmware Web](../../assets/images/web-firmwareupdate.png)
 </figure>
 
 Cliquez le bouton `Update` adjacent au champ Upload, et le processus de Update devrait commencer. Une barre de progression sera montrée pour montrer le statut du Update.
 
 <figure markdown>
-![Web Update Progress](../../assets/images/web-firmwareupdateProgress.png)
+![Progression de la mise à jour Web](../../assets/images/web-firmwareupdateProgress.png)
 </figure>
 
 Une fois que le processus de Update complète, une Popup devrait montrer le résultat du Update. Normalement, ça montrera le message de Succès. Autrement, quelques infos seront montrées pour la raison ça a échoué, comme un fichier de firmware incorrect, un vieux firmware ou un format de fichier de firmware incorrect.
 
 <figure markdown>
-![Web Update Success](../../assets/images/web-firmwareupdateSuccess.png)
+![Mise à jour Web réussie](../../assets/images/web-firmwareupdateSuccess.png)
 </figure>
 
 **NE PAS** débrancher/éteindre l'appareil encore. Pour les modules TX, attendez que le script Lua revienne à son écran principal, indiquant que le module TX a redémarré. Pour les récepteurs, attendez jusqu'à ce que la LED ait recommencé à clignoter, ou vous pouvez même attendre que ça réactive le mode WiFi pour bonne mesure.

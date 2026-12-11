@@ -3,13 +3,13 @@ template: main.html
 description: Utilisation de la fonctionnalité de débogage RX Scoreboard pour visualiser la réception de paquets par cycle.
 ---
 
-![Software Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
+![Bannière logicielle](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 ## Aperçu {#overview}
 
 Le RX Scoreboard est une fonctionnalité de développement/dépannage qui montre l'issue de chaque cycle de paquet de récepteur avec un caractère unique. Activez-le avec `-DPRINT_RX_SCOREBOARD` quand vous compilez n'importe quel environnement RX et connectez-vous à l'UART série de débogage, généralement le même que l'UART de sortie CRSF pour la plupart des environnements. 
 
-⚠️ Pour cette raison, ceci ne devrait pas être activé pendant les opérations de contrôle RC normales puisque ça va se mélanger avec les vraies données CRSF envoyées au FC.
+⚠️ Pour cette raison, ceci ne devrait pas être activé pendant les opérations de contrôle RC normales car cela se mélangerait aux vraies données CRSF envoyées au FC.
 
 ## Exemple de scoreboard 500Hz 1:32 {#example-500hz-132-scoreboard}
 

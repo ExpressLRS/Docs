@@ -3,7 +3,7 @@ template: main.html
 description: Support MAVLink bi-directionnel ExpressLRS
 ---
 
-![Software Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
+![Bannière logicielle](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 !!! note "NOTE"
     Activer MAVLink force l'utilisation du mode de switch Hybrid ou 16ch/2. Le mode de switch Wide n'est pas supporté.
@@ -21,19 +21,19 @@ ExpressLRS fournit un support [MAVLink](https://mavlink.io/en/) bi-directionnel 
 
 - **Un seul lien radio et UART** pour le contrôle RC et la télémétrie (aucune radio de télémétrie séparée nécessaire), et seulement un UART est nécessaire sur le contrôleur de vol pour le RC et la télémétrie
 - **Meilleure portée** que les radios de télémétrie traditionnelles grâce aux modes LoRa
-- **Stubborn sender** ELRS utilise son système de_sender_télémétrie_têtu pour les messages MAVLink - ce système réessaie les paquets qui n'ont pas été livrés, gardant la qualité de lien MAVLink haute sur de plus longues distances et/ou avec des interférences. Ceci assure une livraison fiable des messages MAVLink, même dans les situations où il y a une perte de paquets significative
+- **Stubborn sender** ELRS utilise son système d'envoi de télémétrie « stubborn » pour les messages MAVLink - ce système réessaie les paquets qui n'ont pas été livrés, gardant la qualité de lien MAVLink haute sur de plus longues distances et/ou avec des interférences. Ceci assure une livraison fiable des messages MAVLink, même dans les situations où il y a une perte de paquets significative
 - **Édition complète de paramètres** et support de planification de mission
 - **Compatible avec tous les logiciels GCS majeurs** (Mission Planner, QGroundControl, etc.)
 
 ## Exigences matérielles {#hardware-requirements}
 
-Pour commencer à utiliser MAVLink, vous avez juste besoin d'un émetteur ELRS basé ESP, et d'un récepteur ELRS basé ESP. La majorité du matériel ELRS récent est basée ESP, et sera compatible avec MAVLink. Un moyen facile de vérifier est, si le RX/TX a du WiFi, alors il est basé ESP. Le matériel basé STM32 ne peut pas supporter l'exécution du mode MAVLink.
+Pour commencer à utiliser MAVLink, vous avez juste besoin d'un émetteur ELRS basé ESP, et d'un récepteur ELRS basé ESP. La majeure partie du matériel ELRS récent est basée sur ESP et sera compatible avec MAVLink. Un moyen facile de vérifier : si le RX/TX a du WiFi, il est alors basé sur ESP. Le matériel basé STM32 ne peut pas supporter l'exécution du mode MAVLink.
 
 !!! note "NOTE : Performance"
     **Recommandation :** Utilisez le matériel 2.4GHz ou double-bande compatible (LR1121) pour MAVLink quand c'est possible. Si vous devez utiliser le plus vieux matériel 900MHz (SX127X), soyez préparé pour des transferts de données lents.
 
 !!! note "NOTE : Modules TX internes"
-    Si vous utilisez un module TX interne (p. ex. un TX16S avec ELRS interne), vous serez requis d'utiliser le TX Backpack pour vous connecter à votre GCS via WiFi (le câble USB entre le TX et le PC n'est pas une option pour les modules internes). Voir Connectivité WiFi ci-dessous.
+    Si vous utilisez un module TX interne (p. ex. un TX16S avec ELRS interne), vous devrez utiliser le TX Backpack pour vous connecter à votre GCS via WiFi (le câble USB entre le TX et le PC n'est pas une option pour les modules internes). Voir Connectivité WiFi ci-dessous.
 
 ## Flasher ELRS pour MAVLink {#flashing-elrs-for-mavlink}
 
@@ -48,7 +48,7 @@ Les versions minimales pour utiliser cette fonctionnalité sont :
 
 ## Configuration du TX & RX ELRS pour MAVLink {#configuring-elrs-tx-rx-for-mavlink}
 
-1. Allumez le RX et le TX, et assurez-vous qu'ils sont binadés, connectés, et communicants. Dans le script Lua ELRS cherchez un C dans le coin supérieur droit de l'écran qui indique que le module TX et le récepteur sont connectés et communicants.
+1. Allumez le RX et le TX, et assurez-vous qu'ils sont binés, connectés, et communicants. Dans le script Lua ELRS cherchez un C dans le coin supérieur droit de l'écran qui indique que le module TX et le récepteur sont connectés et communicants.
 
 1. Définissez le protocole sur l'UART RX à MAVLink.
     - Pour ELRS v3, avec le TX et le RX toujours connectés, dans le script Lua ELRS, sélectionnez `Other Devices`, sélectionnez votre récepteur, et définissez le `serial protocol` à `MAVLink`.
@@ -56,7 +56,7 @@ Les versions minimales pour utiliser cette fonctionnalité sont :
    
 1. Éteignez votre récepteur, le mode de lien ne peut pas être changé quand connecté. Dans le menu principal sélectionnez l'option `Link Mode`. Changez-la de `Normal` à `MAVLink`. Ceci configure le module TX pour envoyer / recevoir du MAVLink.
 
-1. Configurez votre puissance habituelle, débit de paquets, etc. Le ratio de télémétrie sera préréglé à 1:2 (et ne peut pas être changé tout en étant en mode MAVLink).
+1. Configurez votre puissance habituelle, débit de paquets, etc. Le ratio de télémétrie sera préréglé à 1:2 (et ne peut pas être modifié tant que le mode MAVLink est actif).
 
 1. Allumez votre récepteur et vérifiez qu'il est connecté et communique avec l'émetteur. Comme ci-dessus cherchez le C en haut à droite.
 
@@ -128,7 +128,7 @@ La connexion Serial fournit un lien direct et fiable entre votre GCS et le modul
 
 1. **Connect Hardware**:
     - Connectez votre module TX à votre ordinateur via câble USB
-    - Assurez-vous que le module TX est allumé et binadé à votre récepteur
+    - Assurez-vous que le module TX est allumé et biné à votre récepteur
     - Allumez votre aéronef de sorte que le TX et le RX soient liés
 
 1. **Configure Connection**:

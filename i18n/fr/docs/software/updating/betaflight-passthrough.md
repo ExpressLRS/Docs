@@ -3,11 +3,11 @@ template: main.html
 description: Mise à jour des récepteurs ExpressLRS via passthrough série Betaflight.
 ---
 
-![Software Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
+![Bannière logicielle](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 ## Instructions générales {#general-instructions}
 
-Une fois que vous avez Flashé ELRS sur vos récepteurs ils peuvent être mis à jour commodément en utilisant la fonctionnalité passthrough de Betaflight (et FW de FC similaire). Ceci est un processus relativement simple.
+Une fois ELRS flashé sur vos récepteurs, ceux-ci peuvent être mis à jour facilement grâce à la fonctionnalité passthrough de Betaflight (et de tout firmware FC similaire). Ceci est un processus relativement simple.
   
 1. Ouvrez VS Code ou le configurateur et préparez-vous à compiler et uploader.  
 2. Branchez votre FC à votre ordinateur, mais ne vous connectez PAS au configurateur betaflight.  
@@ -27,7 +27,7 @@ Depuis 1.0.0, les récepteurs ESP peuvent être mis à jour via passthrough sans
 
 ## Dépannage {#troubleshooting}
 
-- Si ça échoue à flasher (peut afficher un message de succès mais a des erreurs qui apparaissent au-dessus de la sortie de succès finale), vérifiez si ça flash le COM correct. Parfois un adaptateur ethernet sur votre carte mère va peupler un port COM, ce qui va confondre le script et ça va tenter de flasher à ce COM. 
+- Si le flashage échoue (peut afficher un message de succès alors que des erreurs apparaissent au-dessus de la sortie de succès finale), vérifiez si ça flash le COM correct. Parfois un adaptateur ethernet sur votre carte mère va peupler un port COM, ce qui va confondre le script et ça va tenter de flasher à ce COM. 
    
       - La solution qui pourrait fonctionner serait d'éditer manuellement les fichiers `UARTUpload.py` et `BetaflightinitPassthrough.py` dans `src/python`.
       - Une autre solution possible pourrait être [changer le COM à un numéro plus élevé](http://www.co2meters.com/Documentation/AppNotes/AN134-Change-COM-Ports.pdf) pour les COM inutiles 
@@ -43,7 +43,7 @@ Depuis 1.0.0, les récepteurs ESP peuvent être mis à jour via passthrough sans
 - Appuyez sur le bouton “Disconnect” sur la ground station mais laissez le câble USB du PC à l'autopilote connecté.
 - Ouvrez le logiciel de configuration du capteur et connectez-vous au port COM de l'autopilote. Si tout se passe bien le logiciel de configuration devrait fonctionner comme quand le PC est directement connecté au capteur
 - Si la configuration échoue à se connecter il y a quelques choses à essayer :
-- Certain logiciels de configuration ne permettront pas de se connecter au port COM de l'autopilote par défaut mais pourraient avoir une option pour afficher tous les ports COM disponibles
+- Certains logiciels de configuration ne permettront pas de se connecter au port COM de l'autopilote par défaut mais pourraient avoir une option pour afficher tous les ports COM disponibles
 - Si aucun message série n'est reçu du PC le timeout expirera et SERIAL_PASS2 reviendra à -1
 
    Vous pouvez aussi vous référer aux [docs officielles ArduPilot](https://ardupilot.org/plane/docs/common-serial-passthrough.html) pour le passthrough série.

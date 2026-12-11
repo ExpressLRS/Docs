@@ -1,6 +1,6 @@
 ---
 template: main.html
-description: TeamRacing permet la sélection entre plusieurs modèles connectés, met en failsafe tous les modèles non sélectionnés.
+description: Team Racing permet la sélection entre plusieurs modèles connectés, met en failsafe tous les modèles non sélectionnés.
 ---
 
 <img src="https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png">
@@ -9,14 +9,14 @@ description: TeamRacing permet la sélection entre plusieurs modèles connectés
 
 Team Racing est une fonctionnalité de récepteur qui permet à plusieurs modèles d'être connectés à un seul émetteur en même temps. Chaque modèle est assigné à une position de switch différente et sélectionne ce modèle à contrôler. Tout modèle non sélectionné est mis en failsafe et aura sa télémétrie désactivée.
 
-Le but de la sélection du récepteur est de permettre qu'un modèle tombé (qui est physiquement inatteignable en plein race) soit désactivé et permettre au pilote de prendre le contrôle d'un autre modèle en utilisant le même contrôleur. Dans une configuration par défaut, si le pilote branchait un nouveau modèle et armait, les deux modèles répondraient et armeraient ce qui est incroyablement indésirable. Ceci serait utilisé dans un événement Team Race tel que MultiGP Mayhem.
+La sélection du récepteur permet de désactiver un modèle abattu (physiquement inaccessible en pleine course) et de demander au pilote de prendre le contrôle d'un autre modèle avec le même émetteur. Dans une configuration par défaut, si le pilote branchait un nouveau modèle et armait, les deux modèles répondraient et armeraient ce qui est incroyablement indésirable. Ceci serait utilisé dans un événement Team Race tel que MultiGP Mayhem.
 
 ### Définition formelle {#formal-definition}
 
 Le Team Racing est défini dans ce contexte comme :
 
 * 0 ou 1 émetteurs actifs avec une binding phrase distincte. "Un pilote opérant son émetteur"
-* Plusieurs récepteurs binadés à la binding phrase de cet émetteur, tous alimentés en même temps.
+* Plusieurs récepteurs binés à la binding phrase de cet émetteur, tous alimentés en même temps.
 * Le pilote a la capacité de diriger quel récepteur est actuellement "actif" incluant :
   * Envoyer les données de canaux et les informations LinkStats au contrôleur de vol
   * Transmettre la télémétrie au TX
@@ -42,4 +42,4 @@ Le Team Racing fonctionne en mode de switch Hybrid et Wide ainsi qu'aux modes de
 
 ## VTX Control {#vtx-control}
 
-Aucun VTX Admin / Control n'est effectué quand on désélectionne un modèle pour l'instant à cause de la variété de façons dont un utilisateur pourrait configurer son VTX pour aller en Pit Mode : ExpressLRS VTX Admin Pit Switch, switch de mode Betaflight PitMode, ou coupure d'alimentation USER1/USER2/pinio_box. L'utilisateur doit toujours configurer sa méthode pour désactiver le VTX désélectionné en utilisant le canal Team Race. Pour la sortie série en mode CRSF, ExpressLRS garantit qu'au moins un paquet avec la position de canal désélectionné appropriée sera envoyé au contrôleur de vol pour gérer ceci.
+Lorsqu'un modèle est désélectionné, aucun VTX Admin / Control n'est effectué pour l'instant, car un utilisateur peut configurer son VTX pour entrer en Pit Mode de plusieurs façons : ExpressLRS VTX Admin Pit Switch, switch de mode Betaflight PitMode, ou coupure d'alimentation USER1/USER2/pinio_box. L'utilisateur doit toujours configurer sa méthode pour désactiver le VTX désélectionné en utilisant le canal Team Race. Pour la sortie série en mode CRSF, ExpressLRS garantit qu'au moins un paquet avec la bonne position de canal désélectionné sera envoyé au contrôleur de vol pour couvrir ce cas.

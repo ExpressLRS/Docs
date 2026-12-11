@@ -22,7 +22,7 @@ description: Guide de flashage du récepteur Axisflying Thor 2.4GHz via WiFi, Pa
     Il existe des contrôleurs de vol qui tirent les pads RX vers `LOW`, ce qui mettra involontairement les récepteurs basés ESP en `Bootloader Mode`. Une LED fixe sur ces récepteurs même avec le module TX éteint est un signe qu'ils sont en Bootloader Mode. Si c'est le cas, rebranchez le récepteur sur un autre UART.
 
 <figure markdown>
-![Axis Thor RX connection](../../assets/images/rx-axis-thor.jpg)
+![Connexion RX Axis Thor](../../assets/images/rx-axis-thor.jpg)
 <figcaption>Axis Thor</figcaption>
 </figure>
 
@@ -50,22 +50,22 @@ Certaines des procédures suivantes ne fonctionneront pas, en particulier la mé
     ![via Passthrough](../../assets/images/Method_RX_Passthrough.png)
     </figure>
 
-    1. Assurez-vous d'avoir fait votre [Câblage du récepteur][Receiver Wiring] correctement et que votre contrôleur de vol est [Configuré][Configured].
+    1. Assurez-vous que le [câblage du récepteur][Receiver Wiring] est correct et que votre contrôleur de vol est [configuré][Configured].
 
         !!! Warning "Étape importante !"
-            Ceci est une étape importante qui garantit le succès de la mise à jour. Si vous ne l'avez pas fait, REVENEZ à ces pages.
+            Il s'agit d'une étape importante pour garantir le succès de la mise à jour. Si ce n'est pas fait, retournez aux pages concernées.
 
         - Déconnectez et fermez votre application Configurator de FC (Betaflight Configurator, INAV Configurator, etc.).
         - Coupez puis rétablissez l'alimentation du contrôleur de vol.
             - Si vous avez branché une LiPo, débranchez-la.
             - Débranchez/rebranchez le câble USB de votre contrôleur de vol ou de votre ordinateur.
-            - Branchez une LiPo si votre récepteur **ne s'allume pas** avec seulement l'USB connecté au contrôleur de vol. Assurez-vous d'avoir un flux d'air soufflant sur votre Video Transmitter (VTX) pour le maintenir au frais. Vous pouvez aussi débrancher temporairement le VTX du contrôleur de vol.
+            - Branchez une LiPo si votre récepteur **ne s'allume pas** avec seulement l'USB connecté au contrôleur de vol. Assurez-vous de faire circuler de l'air sur votre émetteur vidéo (VTX) pour le maintenir au frais. Vous pouvez aussi débrancher temporairement le VTX du contrôleur de vol.
 
     2. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
         ![Configurator Release]{ align=right }
 
-        - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-        - Assurez-vous de sélectionner la version Released que vous voulez flasher dans votre récepteur.
+        - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+        - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre récepteur.
 
         <br clear="right" />
     3. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.
@@ -106,10 +106,10 @@ Certaines des procédures suivantes ne fonctionneront pas, en particulier la mé
     ![via UART](../../assets/images/Method_RX_UART.png)
     </figure>
 
-    1. Connectez votre récepteur à votre adaptateur UART comme montré sur l'image ci-dessous.
+    1. Connectez votre récepteur à votre adaptateur UART comme illustré sur l.image ci-dessous.
 
         <figure markdown>
-        ![FTDI Wiring](../../assets/images/FTDIConn.png)
+        ![Câblage FTDI](../../assets/images/FTDIConn.png)
         </figure>
 
         - OUI, vous aurez besoin de déconnecter votre récepteur de votre contrôleur de vol et de le connecter à un adaptateur UART/FTDI.
@@ -135,8 +135,8 @@ Certaines des procédures suivantes ne fonctionneront pas, en particulier la mé
     5. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
         ![Configurator Release]{ align=right }
 
-        - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-        - Assurez-vous de sélectionner la version Released que vous voulez flasher dans votre récepteur.
+        - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+        - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre récepteur.
 
         <br clear="right" />
     6. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.
@@ -185,8 +185,8 @@ Certaines des procédures suivantes ne fonctionneront pas, en particulier la mé
         1. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
             ![Configurator Release]{ align=right }
 
-            - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-            - Assurez-vous de sélectionner la version Released que vous voulez flasher dans votre récepteur.
+            - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+            - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre récepteur.
 
             <br clear="right" />
 
@@ -234,7 +234,7 @@ Certaines des procédures suivantes ne fonctionneront pas, en particulier la mé
                     - Si vous devez brancher une LiPo pour allumer votre récepteur :
 
                         - assurez-vous d'avoir déjà vérifié le câblage depuis l'étape [Câblage du récepteur][Receiver Wiring].
-                        - assurez-vous d'avoir un flux d'air soufflant sur votre Video Transmitter (VTX). Vous pouvez aussi le débrancher temporairement du contrôleur de vol.
+                        - assurez-vous de faire circuler de l'air sur votre émetteur vidéo (VTX). Vous pouvez aussi le débrancher temporairement du contrôleur de vol.
 
                     - S'il est déjà alimenté et connecté ou synchronisé avec un module TX, éteignez d'abord la radiocommande et le module TX, puis faites un power-cycle (éteignez, puis rallumez) au récepteur.
 
@@ -262,7 +262,7 @@ Certaines des procédures suivantes ne fonctionneront pas, en particulier la mé
                     ![Lua Running]
                     </figure> 
 
-                    - Si le script est bloqué sur un écran "Loading...", revenez à la page [Radio Preparation](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
+                    - Si le script est bloqué sur un écran "Loading...", revenez à la page [Préparation de la radiocommande](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
                 4. Faites défiler vers le bas et sélectionnez `Wifi Connectivity` et appuyez sur ++enter++.
                 5. Sélectionnez `Enable RX WiFi` et appuyez sur ++enter++.
             
@@ -299,7 +299,7 @@ Certaines des procédures suivantes ne fonctionneront pas, en particulier la mé
         10. Activez l'onglet `Update`.
 
             <figure markdown>
-            ![Web UI Banner]
+            ![Bannière de l'interface Web][Web UI Banner]
             </figure>
 
             - Si votre récepteur est encore sur une version de firmware antérieure, il n'y a pas d'onglet Update, et vous devrez plutôt faire défiler vers le bas pour trouver la section Firmware Update.
@@ -331,8 +331,8 @@ Certaines des procédures suivantes ne fonctionneront pas, en particulier la mé
         1. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
             ![Configurator Release]{ align=right }
 
-            - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-            - Assurez-vous de sélectionner la version Released que vous voulez flasher dans votre récepteur.
+            - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+            - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre récepteur.
 
             <br clear="right" />
         2. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.
@@ -378,7 +378,7 @@ Certaines des procédures suivantes ne fonctionneront pas, en particulier la mé
                     - Si vous devez brancher une LiPo pour allumer votre récepteur :
 
                         - assurez-vous d'avoir déjà vérifié le câblage depuis l'étape [Câblage du récepteur][Receiver Wiring].
-                        - assurez-vous d'avoir un flux d'air soufflant sur votre Video Transmitter (VTX). Vous pouvez aussi le débrancher temporairement du contrôleur de vol.
+                        - assurez-vous de faire circuler de l'air sur votre émetteur vidéo (VTX). Vous pouvez aussi le débrancher temporairement du contrôleur de vol.
 
                     - S'il est déjà alimenté et connecté ou synchronisé avec un module TX, éteignez d'abord la radiocommande et le module TX, puis faites un power-cycle (éteignez, puis rallumez) au récepteur.
 
@@ -406,7 +406,7 @@ Certaines des procédures suivantes ne fonctionneront pas, en particulier la mé
                     ![Lua Running]
                     </figure> 
 
-                    - Si le script est bloqué sur un écran "Loading...", revenez à la page [Radio Preparation](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
+                    - Si le script est bloqué sur un écran "Loading...", revenez à la page [Préparation de la radiocommande](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
                 4. Faites défiler vers le bas et sélectionnez `Wifi Connectivity` et appuyez sur ++enter++.
                 5. Sélectionnez `Enable RX WiFi` et appuyez sur ++enter++.
             
@@ -444,7 +444,7 @@ Certaines des procédures suivantes ne fonctionneront pas, en particulier la mé
         9. Activez l'onglet `Update`.
 
             <figure markdown>
-            ![Web UI Banner]
+            ![Bannière de l'interface Web][Web UI Banner]
             </figure>
 
             - Si votre récepteur est encore sur une version de firmware antérieure, il n'y a pas d'onglet Update, et vous devrez plutôt faire défiler vers le bas pour trouver la section Firmware Update.
@@ -484,7 +484,7 @@ Certaines des procédures suivantes ne fonctionneront pas, en particulier la mé
                     - Si vous devez brancher une LiPo pour allumer votre récepteur :
 
                         - assurez-vous d'avoir déjà vérifié le câblage depuis l'étape [Câblage du récepteur][Receiver Wiring].
-                        - assurez-vous d'avoir un flux d'air soufflant sur votre Video Transmitter (VTX). Vous pouvez aussi le débrancher temporairement du contrôleur de vol.
+                        - assurez-vous de faire circuler de l'air sur votre émetteur vidéo (VTX). Vous pouvez aussi le débrancher temporairement du contrôleur de vol.
 
                     - S'il est déjà alimenté et connecté ou synchronisé avec un module TX, éteignez d'abord la radiocommande et le module TX, puis faites un power-cycle (éteignez, puis rallumez) au récepteur.
 
@@ -512,7 +512,7 @@ Certaines des procédures suivantes ne fonctionneront pas, en particulier la mé
                     ![Lua Running]
                     </figure> 
 
-                    - Si le script est bloqué sur un écran "Loading...", revenez à la page [Radio Preparation](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
+                    - Si le script est bloqué sur un écran "Loading...", revenez à la page [Préparation de la radiocommande](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
                 4. Faites défiler vers le bas et sélectionnez `Wifi Connectivity` et appuyez sur ++enter++.
                 5. Sélectionnez `Enable RX WiFi` et appuyez sur ++enter++.
             
@@ -534,8 +534,8 @@ Certaines des procédures suivantes ne fonctionneront pas, en particulier la mé
         2. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
             ![Configurator Release]{ align=right }
 
-            - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-            - Assurez-vous de sélectionner la version Released que vous voulez flasher dans votre récepteur.
+            - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+            - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre récepteur.
 
             <br clear="right" />
         3. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.
@@ -565,7 +565,7 @@ Certaines des procédures suivantes ne fonctionneront pas, en particulier la mé
         7. Attendez que l'upload se termine. Une barre verte de succès apparaîtra dans le ExpressLRS Configurator.
 
             <figure markdown>
-            ![Wifi Update Log](../../assets/images/WifiUpdateLog.png)
+            ![Journal de mise à jour WiFi](../../assets/images/WifiUpdateLog.png)
             </figure>
 
         8. La LED du récepteur devrait revenir au pattern de LED Slow Blinking après quelques secondes.

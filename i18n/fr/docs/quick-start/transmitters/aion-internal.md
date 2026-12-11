@@ -9,7 +9,7 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
     Pas tous les Jumper T-Pro viennent avec un émetteur ELRS interne. Certains viennent avec un « module multi-protocole JP4in1 » ou « module multi-protocole CC2500 ». Ce tutoriel ne s'applique pas à ces Jumper T-Pro. Vérifiez la page où vous l'avez acheté pour déterminer quelle unité vous avez achetée.
 
 !!! danger "Avis important"
-    Si vous flashez/mettez à jour votre module TX via WiFi pour la première fois depuis le firmware d'usine, ou depuis un firmware plus ancien, vers le firmware ExpressLRS 3.x, vous devrez d'abord le flasher en version 2.5.2, puis le flasher avec le binaire [Repartitioner](https://github.com/ExpressLRS/repartitioner) [fichier](https://github.com/ExpressLRS/repartitioner/releases/download/1.0/repartitioner.bin) (clic droit, enregistrer sous/enregistrer le fichier sous). S'il se plaint d'un Target Mismatch, cliquez simplement sur `Flash Anyway`. Ce n'est qu'ensuite que vous pourrez flasher en firmware 3.x via WiFi.
+    Si vous flashez/mettez à jour votre module TX via WiFi pour la première fois depuis le firmware d'usine, ou depuis un firmware plus ancien, vers le firmware ExpressLRS 3.x, vous devrez d'abord le flasher en version 2.5.2, puis le flasher avec le binaire [Repartitioner](https://github.com/ExpressLRS/repartitioner) [fichier](https://github.com/ExpressLRS/repartitioner/releases/download/1.0/repartitioner.bin) (clic droit, enregistrer sous/enregistrer le fichier sous). S'il affiche un Target Mismatch, cliquez simplement sur `Flash Anyway`. Ce n'est qu'ensuite que vous pourrez flasher en firmware 3.x via WiFi.
 
     Joshua Bardwell a une vidéo à ce sujet [ici](https://www.youtube.com/watch?v=2kcRi1cHejM).
 
@@ -26,13 +26,13 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
     === "Manual Upload via AP"
 
         !!! Info "Attention!"
-            Cette option n'est possible que si vous n'avez pas précédemment flashé ou configuré votre module TX avec votre SSID et mot de passe WiFi domestique, ou s'il n'est pas capable de se connecter à ce réseau WiFi parce que le routeur est éteint ou injoignable.
+            Cette option n'est possible que si vous n'avez pas précédemment flashé ou configuré votre module TX avec votre SSID et mot de passe WiFi domestique, ou s'il ne parvient pas à se connecter à ce réseau WiFi, car le routeur est éteint ou injoignable.
 
         1. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
             ![Configurator Release]{ align=right }
 
-            - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-            - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+            - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+            - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
             <br clear="right" />
 
@@ -89,7 +89,7 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
             ![Lua Running]
             </figure>
 
-            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Radio Preparation](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
+            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Préparation de la radiocommande](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
         10. Faites défiler vers le bas et sélectionnez `WiFi Connectivity` et appuyez sur ++enter++.
         11. Sélectionnez `Enable WiFi` et appuyez sur ++enter++.
 
@@ -118,7 +118,7 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
         15. Activez l'onglet `Update`.
 
             <figure markdown>
-            ![TX update tab]
+            ![onglet mise à jour TX][TX update tab]
             </figure>
 
             - Si votre module TX est toujours sur une version de firmware antérieure, alors il n'y a pas d'onglet Update, et au lieu de cela, vous devrez faire défiler vers le bas pour trouver la section Firmware Update.
@@ -147,8 +147,8 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
         1. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
             ![Configurator Release]{ align=right }
 
-            - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-            - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+            - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+            - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
             <br clear="right" />
         2. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.
@@ -202,7 +202,7 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
             ![Lua Running]
             </figure>
 
-            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Radio Preparation](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
+            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Préparation de la radiocommande](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
         10. Faites défiler vers le bas et sélectionnez `WiFi Connectivity` et appuyez sur ++enter++.
         11. Sélectionnez `Enable WiFi` et appuyez sur ++enter++.
             
@@ -232,7 +232,7 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
         14. Activez l'onglet `Update`.
 
             <figure markdown>
-            ![TX update tab]
+            ![onglet mise à jour TX][TX update tab]
             </figure>
 
             - Si votre module TX est toujours sur une version de firmware antérieure, alors il n'y a pas d'onglet Update, et au lieu de cela, vous devrez faire défiler vers le bas pour trouver la section Firmware Update.
@@ -278,7 +278,7 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
             ![Lua Running]
             </figure>
 
-            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Radio Preparation](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
+            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Préparation de la radiocommande](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
         4. Faites défiler vers le bas et sélectionnez `WiFi Connectivity` et appuyez sur ++enter++.
         5. Sélectionnez `Enable WiFi` et appuyez sur ++enter++.
             
@@ -291,8 +291,8 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
         7. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
             ![Configurator Release]{ align=right }
 
-            - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-            - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+            - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+            - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
             <br clear="right" />
         8. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.
@@ -365,7 +365,7 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
 
     Le modèle actuel sur la radio devrait utiliser le [module ExpressLRS interne](../transmitters/tx-prep.md#rf-protocol). Testez ceci en chargeant le script Lua ExpressLRS depuis le menu Outils.
 
-    Il y a un paramètre de plus que vous voulez vous assurer d'avoir défini correctement avant de procéder.
+    Veillez également à bien configurer le paramètre supplémentaire suivant avant de poursuivre.
 
     1. Appuyez sur la touche ++"SYS"++ de la radio.
         - Les radios sans touche ++"SYS"++ dédiée devront appuyer longuement sur la touche ++context-menu++ pour accéder au menu Système.
@@ -402,7 +402,7 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
     2. Sur votre radio, faites défiler vers le bas et sélectionnez `USB Serial(VCP)` puis appuyez sur la touche ++enter++. Mettez votre radio de côté entre-temps.
 
         <figure markdown>
-        ![Debug option](../../assets/images/tx-internalSerialDebug.jpg)
+        ![Option de débogage](../../assets/images/tx-internalSerialDebug.jpg)
         </figure>
 
     3. Sur votre ordinateur, vérifiez si votre radio est correctement reconnue comme périphérique {==STMicroelectronics Virtual COM Port==}.
@@ -413,7 +413,7 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
         Les utilisateurs Windows peuvent utiliser le Gestionnaire de périphériques pour vérifier si la radio est correctement reconnue.
 
         <figure markdown>
-        ![Device Manager](../../assets/images/DeviceMngr.png)
+        ![Gestionnaire de périphériques](../../assets/images/DeviceMngr.png)
         </figure>
 
         :material-alert-outline: Les triangles d'avertissement jaune dans le Gestionnaire de périphériques, ou toute mention de `<Radio Name> Serial Port` signifient que les pilotes ne sont pas installés.
@@ -427,8 +427,8 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
     4. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
         ![Configurator Release]{ align=right }
 
-        - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-        - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+        - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+        - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
         <br clear="right" />
     5. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.
@@ -518,8 +518,8 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
     5. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
         ![Configurator Release]{ align=right }
 
-        - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-        - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+        - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+        - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
         <br clear="right" />
     6. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.
@@ -551,7 +551,7 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
         !!! info "Attention"
             Des connexions incorrectes ou lâches peuvent causer l'échec de cette méthode. Si cela arrive, déconnectez l'adaptateur Serial de l'USB, assurez-vous d'avoir la connexion appropriée, et répétez le processus. Appuyez et maintenez le bouton boot avant de connecter l'adaptateur Serial à l'USB.  
 
-    11. Déconnectez l'adaptateur FTDI/UART et reconnectez le module à la carte principale de la radio, comme montré ci-dessous.
+    11. Déconnectez l'adaptateur FTDI/UART et reconnectez le module à la carte principale de la radio, comme illustré ci-dessous.
     
         <figure markdown>
         ![Connexion T-Pro](../../assets/images/tproUART-AllSet.jpg)

@@ -10,7 +10,7 @@ description: Guide de flashage du module TX NamimnoRC Flash 2.4GHz OLED.
 ## Flashage/mise à jour du firmware de Flash OLED {#flashingupdating-the-flash-oled-firmware}
 
 !!! danger Avis important
-    Si vous flashez/mettez à jour votre module TX via WiFi pour la première fois depuis le firmware d'usine, ou depuis un firmware plus ancien, vers le firmware ExpressLRS 3.x, vous devrez d'abord le flasher en version 2.5.2, puis le flasher avec le binaire [Repartitioner](https://github.com/ExpressLRS/repartitioner) [fichier](https://github.com/ExpressLRS/repartitioner/releases/download/1.0/repartitioner.bin) (clic droit, enregistrer sous/enregistrer le fichier sous). S'il se plaint d'un Target Mismatch, cliquez simplement sur `Flash Anyway`. Ce n'est qu'ensuite que vous pourrez flasher en firmware 3.x via WiFi.
+    Si vous flashez/mettez à jour votre module TX via WiFi pour la première fois depuis le firmware d'usine, ou depuis un firmware plus ancien, vers le firmware ExpressLRS 3.x, vous devrez d'abord le flasher en version 2.5.2, puis le flasher avec le binaire [Repartitioner](https://github.com/ExpressLRS/repartitioner) [fichier](https://github.com/ExpressLRS/repartitioner/releases/download/1.0/repartitioner.bin) (clic droit, enregistrer sous/enregistrer le fichier sous). S'il affiche un Target Mismatch, cliquez simplement sur `Flash Anyway`. Ce n'est qu'ensuite que vous pourrez flasher en firmware 3.x via WiFi.
 
     Joshua Bardwell a une vidéo à ce sujet [ici](https://www.youtube.com/watch?v=2kcRi1cHejM).
 
@@ -25,13 +25,13 @@ description: Guide de flashage du module TX NamimnoRC Flash 2.4GHz OLED.
     === "Manual Upload via AP"
 
         !!! Info "Attention!"
-            Cette option n'est possible que si vous n'avez pas précédemment flashé ou configuré votre module TX avec votre SSID et mot de passe WiFi domestique, ou s'il n'est pas capable de se connecter à ce réseau WiFi parce que le routeur est éteint ou injoignable.
+            Cette option n'est possible que si vous n'avez pas précédemment flashé ou configuré votre module TX avec votre SSID et mot de passe WiFi domestique, ou s'il ne parvient pas à se connecter à ce réseau WiFi, car le routeur est éteint ou injoignable.
 
         1. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
             ![Configurator Release]{ align=right }
 
-            - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-            - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+            - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+            - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
             <br clear="right" />
 
@@ -88,7 +88,7 @@ description: Guide de flashage du module TX NamimnoRC Flash 2.4GHz OLED.
             ![Lua Running]
             </figure>
 
-            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Radio Preparation](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
+            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Préparation de la radiocommande](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
         10. Faites défiler vers le bas et sélectionnez `WiFi Connectivity` et appuyez sur ++enter++.
         11. Sélectionnez `Enable WiFi` et appuyez sur ++enter++.
 
@@ -117,7 +117,7 @@ description: Guide de flashage du module TX NamimnoRC Flash 2.4GHz OLED.
         15. Activez l'onglet `Update`.
 
             <figure markdown>
-            ![TX update tab]
+            ![onglet mise à jour TX][TX update tab]
             </figure>
 
             - Si votre module TX est toujours sur une version de firmware antérieure, alors il n'y a pas d'onglet Update, et au lieu de cela, vous devrez faire défiler vers le bas pour trouver la section Firmware Update.
@@ -146,8 +146,8 @@ description: Guide de flashage du module TX NamimnoRC Flash 2.4GHz OLED.
         1. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
             ![Configurator Release]{ align=right }
 
-            - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-            - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+            - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+            - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
             <br clear="right" />
         2. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.
@@ -201,7 +201,7 @@ description: Guide de flashage du module TX NamimnoRC Flash 2.4GHz OLED.
             ![Lua Running]
             </figure>
 
-            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Radio Preparation](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
+            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Préparation de la radiocommande](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
         10. Faites défiler vers le bas et sélectionnez `Wifi Connectivity` et appuyez sur ++enter++.
         11. Sélectionnez `Enable WiFi` et appuyez sur ++enter++.
             
@@ -231,7 +231,7 @@ description: Guide de flashage du module TX NamimnoRC Flash 2.4GHz OLED.
         14. Activez l'onglet `Update`.
 
             <figure markdown>
-            ![TX update tab]
+            ![onglet mise à jour TX][TX update tab]
             </figure>
 
             - Si votre module TX est toujours sur une version de firmware antérieure, alors il n'y a pas d'onglet Update, et au lieu de cela, vous devrez faire défiler vers le bas pour trouver la section Firmware Update.
@@ -277,7 +277,7 @@ description: Guide de flashage du module TX NamimnoRC Flash 2.4GHz OLED.
             ![Lua Running]
             </figure>
 
-            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Radio Preparation](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
+            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Préparation de la radiocommande](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
         4. Faites défiler vers le bas et sélectionnez `Wifi Connectivity` et appuyez sur ++enter++.
         5. Sélectionnez `Enable WiFi` et appuyez sur ++enter++.
             
@@ -290,8 +290,8 @@ description: Guide de flashage du module TX NamimnoRC Flash 2.4GHz OLED.
         7. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
             ![Configurator Release]{ align=right }
 
-            - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-            - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+            - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+            - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
             <br clear="right" />
         8. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.
@@ -346,7 +346,7 @@ description: Guide de flashage du module TX NamimnoRC Flash 2.4GHz OLED.
             - Pour les autres systèmes d'exploitation, rendez-vous sur ce [site](http://www.wch-ic.com/downloads/CH341SER_ZIP.html) pour télécharger les pilotes dont vous avez besoin.
 
         <br clear="right" />
-    3. Ce module TX a des interrupteurs pour changer la façon dont le port USB interagit avec les différents composants dans le module. Assurez-vous qu'il est défini comme montré. Ceci est la position par défaut et à moins que vous ne l'ayez bougé avant, il n'y a pas besoin d'ouvrir le module.
+    3. Ce module TX a des interrupteurs pour changer la façon dont le port USB interagit avec les différents composants dans le module. Assurez-vous qu.il est défini comme illustré. Ceci est la position par défaut et à moins que vous ne l'ayez bougé avant, il n'y a pas besoin d'ouvrir le module.
 
         <figure markdown>
         ![Interrupteur de sélection UART](../../assets/images/flash_backpack.png)
@@ -358,8 +358,8 @@ description: Guide de flashage du module TX NamimnoRC Flash 2.4GHz OLED.
     4. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
         ![Configurator Release]{ align=right }
 
-        - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-        - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+        - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+        - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
         <br clear="right" />
     5. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.
@@ -388,7 +388,7 @@ description: Guide de flashage du module TX NamimnoRC Flash 2.4GHz OLED.
         
     9. Attendez que le processus se termine. Une barre verte de succès apparaîtra dans le ExpressLRS Configurator.
     10. Débranchez votre module de l'USB.  
-    11. Reconnectez votre module TX dans la bahée de module externe de votre radio.
+    11. Reconnectez votre module TX dans la baie de module externe de votre radio.
     12. Utilisez le script Lua ExpressLRS depuis le menu Outils, vérifiez si la version du firmware a été mise à jour.
 
 ## Flashage/mise à jour du firmware de Flash Non-OLED {#flashingupdating-the-flash-non-oled-firmware}
@@ -407,8 +407,8 @@ description: Guide de flashage du module TX NamimnoRC Flash 2.4GHz OLED.
     1. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
         ![Configurator Release]{ align=right }
 
-        - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-        - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+        - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+        - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
         <br clear="right" />
     2. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.
@@ -450,7 +450,7 @@ description: Guide de flashage du module TX NamimnoRC Flash 2.4GHz OLED.
 
         ??? tip "Pas de synchronisation (cliquez/tapez pour développer)"
             - Assurez-vous d'avoir mis à jour le firmware OpenTX/EdgeTX de votre radio vers une version plus récente
-            - Assurez-vous que le modèle actuel sélectionné sur la radio est configuré pour l'utilisation d'ExpressLRS. Consultez le guide [Radio Preparation].
+            - Assurez-vous que le modèle actuel sélectionné sur la radio est configuré pour l'utilisation d'ExpressLRS. Consultez le guide [Préparation de la radiocommande].
 
     11. Avec le [script Lua ExpressLRS][ExpressLRS Lua Script] dans la page Outils, vérifiez si la version du firmware a été mise à jour.
 
@@ -484,8 +484,8 @@ description: Guide de flashage du module TX NamimnoRC Flash 2.4GHz OLED.
     4. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
         ![Configurator Release]{ align=right }
 
-        - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-        - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+        - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+        - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
         <br clear="right" />
     5. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.

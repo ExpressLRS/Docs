@@ -3,13 +3,13 @@ template: main.html
 description: Prêtez vos modèles ExpressLRS à vos amis sans avoir à reflasher la Binding Phrase à chaque fois.
 ---
 
-![Software Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
+![Bannière logicielle](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 !!! note "Scénario"
     Vous volez avec vos copilotes et votre ami a crashé tous ses modèles. Vous aimeriez pouvoir lui prêter un des vôtres mais vous
     ne pouvez pas parce que ça utilise une binding phrase, alors il est relégué au rôle de récupérateur de modèles crashés pour le reste de la journée !
 
-    Celui-ci n'est plus destiné à courir au bando et retour pour récupérer les quads tombés. Vous pouvez utiliser la fonctionnalité "Loan Model" et lui prêter un de vos modèles !
+    Celui-ci n'est plus destiné à courir au site du crash et retour pour récupérer les quads tombés. Vous pouvez utiliser la fonctionnalité "Loan Model" et lui prêter un de vos modèles !
 
     **Ceci est déprécié et retiré dans ExpressLRS 3.4.0 en faveur des nouvelles Binding Procedures. Voir la page [binding](../quick-start/binding.md) pour les détails.**
 
@@ -18,7 +18,7 @@ description: Prêtez vos modèles ExpressLRS à vos amis sans avoir à reflasher
 ### Sur la radiocommande du prêteur {#on-the-lenders-handset}
 
 * Connectez-vous au modèle que vous souhaitez prêter avec votre radiocommande
-* Entrez dans l'écran LUA et sélectionnez "Other Devices" au bas de la liste
+* Entrez dans l'écran Lua et sélectionnez "Other Devices" au bas de la liste
 
 <figure markdown>
 ![Other Devices](../assets/images/loan-other-devices.png)
@@ -43,7 +43,7 @@ description: Prêtez vos modèles ExpressLRS à vos amis sans avoir à reflasher
 </figure>
 
 ### Sur la radiocommande de l'emprunteur {#on-the-borrowers-handset}
-* Depuis l'écran LUA principal ExpressLRS sélectionnez `[Bind]`
+* Depuis l'écran Lua principal ExpressLRS sélectionnez `[Bind]`
 * La LED du récepteur devrait s'allumer fixe, et la radiocommande devrait se connecter au récepteur
 
 <figure markdown>
@@ -54,10 +54,10 @@ description: Prêtez vos modèles ExpressLRS à vos amis sans avoir à reflasher
 
 Il y a quelques façons de rendre un modèle à son propriétaire. 
 
-La première méthode est pour l'emprunteur de le rendre depuis le script LUA comme suit :
+La première méthode est pour l'emprunteur de le rendre depuis le script Lua comme suit :
 
 * Sur la radiocommande de l'emprunteur, connectez-vous au modèle "prêté"
-* Entrez dans l'écran LUA et sélectionnez "Other Devices" au bas de la liste
+* Entrez dans l'écran Lua et sélectionnez "Other Devices" au bas de la liste
 
 <figure markdown>
 ![Other Devices](../assets/images/loan-other-devices.png)
@@ -77,8 +77,8 @@ La première méthode est pour l'emprunteur de le rendre depuis le script LUA co
 
 La deuxième méthode utilisée si l'emprunteur oublie de rendre le modèle, est la suivante :
 
-1. Faites un cycle d'alimentation du modèle 3 fois de suite rapidement, l'éteignant chaque fois après que la LED a clignoté allumée et éteinte à nouveau.
-2. Si fait correctement, le modèle reviendra à l'état où il est binadé à votre émetteur.
+1. Faites 3 cycles d'alimentation rapide du modèle, en l'éteignant chaque fois que la LED s'est allumée puis éteinte.
+2. Si l'opération est effectuée correctement, le modèle reviendra à l'état « biné » sur votre émetteur.
 
 !!! note
     Si la LED revient à un clignotement normal entre les redémarrages, le compteur est réinitialisé à 0 et vous devez redémarrer le processus.

@@ -8,7 +8,7 @@ description: Un court guide sur comment ajouter une résistance pour le R9M ACCS
 ## Aperçu {#overview}
 
 - Pour bénéficier du débit binaire plus élevé de 400 kilobits par seconde en utilisant `OpenTX`/`EdgeTX` vous avez besoin d'**ajouter une résistance de pull-up à l'inverseur** du port série sur le R9M 2018🗻🆙
-- Fortement suggéré d'être fait pour quiconque cherche des débits de paquets plus élevés que standard en utilisant `ExpressLRS` 🔮
+- Vivement recommandé pour toute personne cherchant des débits de paquets supérieurs aux valeurs standard avec `ExpressLRS` 🔮
 
 ## Identification {#identification}
 
@@ -16,7 +16,7 @@ description: Un court guide sur comment ajouter une résistance pour le R9M ACCS
 
 ## Modification {#modification}
 
-Facile - connectez une **résistance de 300Ω à 1000Ω** entre le `3.3V` et la broche d'inverseur comme montré dans la photo 👧
+Facile - connectez une **résistance de 300Ω à 1000Ω** entre le `3.3V` et la broche d.inverseur comme illustré sur la photo 👧
 
 <figure markdown>
 ![mod de résistance](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/FrSky%20R9M%20(2018%20model)%20resistor%20mod.png)

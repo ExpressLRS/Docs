@@ -8,7 +8,7 @@ description: Allocation de bande passante du mode burst de télémétrie à trav
 
 Telemetry Burst décrit l'allocation des paquets de télémétrie dans ExpressLRS ajoutée dans [#472](https://github.com/ExpressLRS/ExpressLRS/pull/472). Il y a deux types de paquets, LINK et DATA. LINK est les statistiques de lien standard et est toujours disponible, et DATA est la "Télémétrie avancée" qui est la télémétrie venant du contrôleur de vol et partage la bande passante avec les transferts MSP. Le mode Burst tente de maintenir un débit minimum de paquets LINK et d'utiliser le reste des slots de télémétrie disponibles pour DATA.
 
-Le débit LINK choisi était un tous les 512ms, grossièrement 2 par seconde mais légèrement plus haut pour permettre à plus de débits d'avoir un paquet burst additionnel aux ratios plus bas.
+Le ratio LINK choisi donnait un paquet toutes les 512ms, soit environ 2 par seconde, mais légèrement plus fréquent pour permettre à davantage de débits d'avoir un paquet burst additionnel aux ratios inférieurs.
 
 | Air Rate | Telem Ratio | Telem Interval (ms) | Packets/second | Burst Count | Bandwidth (no Burst) | Bandwidth (Burst)
 |---|---|---|---|--|---|---|

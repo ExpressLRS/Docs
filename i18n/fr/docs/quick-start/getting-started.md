@@ -5,14 +5,14 @@ description: Commencez votre expérience ExpressLRS ici ! Ceci est le guide le p
 
 ![Bannière de démarrage](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/quick-start.png)
 
-!!! warning "Soyez informé !"
-    L'équipe ExpressLRS travaille en étroite collaboration avec les fabricants pour examiner et tester le matériel. Ce n'est qu'après les tests qu'un Target spécifique du ExpressLRS Configurator est ajouté.
+!!! warning "Bon à savoir"
+    L'équipe ExpressLRS travaille en étroite collaboration avec les fabricants pour examiner et tester le matériel. Ce n'est qu'après ces tests qu'un Target spécifique du Configurator ExpressLRS est ajouté.
 
-    Un matériel introuvable dans le ExpressLRS Configurator signifie que le matériel n'a pas passé les exigences, ou que le fabricant a choisi de ne pas collaborer. Dans ce cas, le fabricant doit être contacté pour le support technique.
+    Si du matériel est introuvable dans le Configurator ExpressLRS, c'est qu'il n'a pas passé les exigences ou que le fabricant a choisi de ne pas collaborer. Dans ce cas, contactez le fabricant pour obtenir une assistance technique.
 
-    Les targets génériques sont destinés au matériel de pré-production ou DIY. Le matériel du commerce devrait utiliser des targets spécifiques au matériel.
+    Les targets génériques sont destinés au matériel de pré-production ou DIY. Le matériel commercial devrait utiliser des targets qui lui sont propres.
 
-    TL;DR : Vérifiez le Configurator avant d'acheter, et soutenez les fabricants qui soutiennent l'open source et le projet ExpressLRS. 
+    TL;DR : Vérifiez le Configurator avant d'acheter, et soutenez les fabricants qui contribuent à l'open source et au projet ExpressLRS. 
 
 ## Bienvenue dans le guide de démarrage rapide {#welcome-to-the-quick-start-guide}
 

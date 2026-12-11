@@ -3,7 +3,7 @@ template: main.html
 description: ExpressLRS peut conserver une configuration par modèle éliminant le besoin d'ajuster vos paramètres chaque fois que vous changez de modèles dans la radiocommande.
 ---
 
-![Software Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
+![Bannière logicielle](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 ## Configuration de modèle {#model-configuration}
 
@@ -30,7 +30,7 @@ Les paramètres stockés par numéro Receiver sont :
 | Puissance max | Niveau de puissance de sortie de l'émetteur |
 | Dynamic Power | Active le switching de Dynamic Power |
 
-Tous les autres paramètres de configuration sont globaux à travers tous les numéros Receiver. Note : pas "par récepteur" mais "par numéro Receiver". Pour les détails à propos des paramètres configurables, voir [Configuration Lua](../quick-start/transmitters/lua-howto.md#understanding-and-using-the-lua-script).
+Tous les autres paramètres de configuration sont globaux pour tous les numéros Receiver. Note : pas "par récepteur" mais "par numéro Receiver". Pour les détails à propos des paramètres configurables, voir [Configuration Lua](../quick-start/transmitters/lua-howto.md#understanding-and-using-the-lua-script).
 
 ## Model Match {#model-match}
 
@@ -38,7 +38,7 @@ ExpressLRS utilise une binding phrase, ce qui signifie que l'émetteur se connec
 
 Les termes numéro Receiver (défini dans OpenTX/EdgeTX) et numéro Model Match (défini dans le récepteur) sont utilisés de façon interchangeable ici -- ils sont les mêmes.
 
-Si l'option `Model Match` est **Off**, alors seulement les récepteurs sans numéro Model Match (255) peuvent être connectés. Si l'option `Model Match` est **On**, alors le numéro Receiver configuré dans la configuration du module externe (comme montré dans l'image ci-dessus) doit correspondre au numéro Model Match stocké sur le module récepteur pour que le récepteur et l'émetteur se connectent complètement.
+Si l'option `Model Match` est **Off**, alors seulement les récepteurs sans numéro Model Match (255) peuvent être connectés. Si l'option `Model Match` est **On**, alors le numéro Receiver configuré dans la configuration du module externe (comme illustré dans l.image ci-dessus) doit correspondre au numéro Model Match stocké sur le module récepteur pour que le récepteur et l'émetteur se connectent complètement.
 
 L'implémentation suit cet ensemble de règles pour gérer les demi-connexions / connexions complètes
 

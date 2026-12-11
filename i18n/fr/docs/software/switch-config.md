@@ -3,7 +3,7 @@ template: main.html
 description: Pour optimiser la performance d'ExpressLRS, il a différents modes de switch expliqués en détail ici.
 ---
 
-![Software Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
+![Bannière logicielle](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 !!! warning AVERTISSEMENT 
     SI vous utilisez `Arm using CH5`, **mettez votre switch d'armement sur AUX1**, et définissez-le comme **~1000 est désarmé, ~2000 est armé**.
@@ -32,7 +32,7 @@ Ce tableau résume les modes de configuration de switch, les positions de switch
 | 16  | Aux 12 | RSSI% | RSSI% | RSSI% | CRSF Ext<br/>Limits<sup>H</sup> | RSSI% |
 |  | Débits de <br/>paquets | 50 jusqu'à <br/>F1000 | 50 jusqu'à <br/>F1000 | Full Res <br/>seulement | Full Res <br/>seulement | Full Res <br/>seulement |
 
-<small>* v4.0 changes, with the introduction of the new arming methods</small>
+<small>* Changements de la v4.0, avec l'introduction des nouvelles méthodes d'armement</small>
  
 ### Position de switch / résolution de canal {#switch-position-channel-resolution}
 
@@ -54,7 +54,7 @@ Ce tableau résume les modes de configuration de switch, les positions de switch
 !!! note "Sortie PWM 5 ExpressLRS 3.x"
     Si vous utilisez un récepteur avec des sorties PWM et que vous souhaitez utiliser la sortie PWM 5 sur le récepteur pour un servo, un train, etc. Allez dans l'interface WiFi du récepteur et mappez n'importe lequel des autres canaux vers la sortie PWM 5. Le canal Mixer 5 va toujours être utilisé pour armer le module TX, et sera un canal 2-position.
 
-    N'est plus nécessaire à partir d'ExpressLRS 4.x. Sélectionnez l'un des modes Full Res et le canal 5 sera un canal entièrement proportionnel, comme les autres.
+    N'est plus nécessaire à partir d'ExpressLRS 4.x. Sélectionnez l'un des modes Full Res et le canal 5 deviendra un canal proportionnel complet, comme les autres.
 
 ### Taux de mise à jour de canal versus débit de paquets {#channel-update-rate-versus-packet-rate}
 
@@ -69,7 +69,7 @@ Ce tableau résume les modes de configuration de switch, les positions de switch
 ## Description détaillée des modes de configuration de switch {#detailed-description-of-switch-configuration-modes}
 
 !!! note
-    Le mode de configuration de switch ne peut être changé que lorsqu'un récepteur n'est pas connecté à l'émetteur et quand l'émetteur n'est pas armé. Le mode est changé en utilisant la configuration LUA dans EdgeTX / OpenTX ou en utilisant des boutons, joystick, écran, etc. sur l'émetteur lui-même. 
+    Le mode de configuration de switch ne peut être changé que lorsqu'un récepteur n'est pas connecté à l'émetteur et quand l'émetteur n'est pas armé. Le mode se change via la configuration Lua dans EdgeTX / OpenTX ou à l'aide de boutons, d'un joystick, d'un écran, etc. sur l'émetteur lui-même. 
 
 ExpressLRS a quelques options pour comment les switches sont transmis ; Hybrid, Wide, Full Res 8ch, Full Res 16ch Rate/2, Full Res 12ch Mixed.
 
@@ -83,7 +83,7 @@ Les entrées de stick (Chan 1-4) sont envoyées avec chaque paquet à la résolu
 ![Normal Range](../assets/images/channelrange-normal.png)
 </figure>
 
-Le premier switch (Chan 5 / AUX 1) est envoyé avec chaque paquet. **METTRE VOTRE ARM SUR CE CANAL / AUX 1**. Il est utilisé pour activer les garde-fous et les paramètres de performance dans le logiciel et le matériel. Voir la FAQ ci-dessous. Ce switch est 1-bit / 2-position et est mappé à un PWM de **~1000us pour désarmé et ~2000us pour armé**.
+Le premier switch (Chan 5 / AUX 1) est envoyé avec chaque paquet. **METTRE VOTRE SWITCH D'ARMEMENT SUR CE CANAL / AUX 1**. Il est utilisé pour activer les garde-fous et les paramètres de performance dans le logiciel et le matériel. Voir la FAQ ci-dessous. Ce switch est 1-bit / 2-position et est mappé à un PWM de **~1000us pour désarmé et ~2000us pour armé**.
 
 Pour les 7 switches restants (Chan 6 jusqu'à 12 /  AUX 2 jusqu'à AUX 8), seulement un switch est envoyé avec chaque paquet et est fait défiler à chaque paquet (Round Robin).
 
@@ -112,7 +112,7 @@ Si vous utilisez ArduPilot en mode **Wide** vous verrez que les sorties de canal
 
 ### Modes de configuration de switch Full Resolution :new: {#full-resolution-switch-configuration-modes}
 
-Ces modes de switch viennent en trois saveurs basées sur le nombre de canaux de sortie que vous souhaitez et ne sont disponibles qu'aux débits de paquets 100Hz Full et 333Hz Full.
+Ces modes de switch existent en trois variantes selon le nombre de canaux de sortie souhaité et ne sont disponibles qu'aux débits de paquets 100Hz Full et 333Hz Full.
 
 === "Version 4.0 Changes"
     1. **8ch** - Les canaux 1 à 8 sont envoyés 10-bit, au débit de paquets sélectionné.
@@ -136,16 +136,16 @@ Toutes ces positions 10-bit ou 1024 sont mappées à PWM 885us à 2115us dans ce
 
 ## FAQ {#faq}
 
-### <span class="custom-heading" data-id="1">Qu'est-ce qui est si important avec l'Arming ?</span> {#whats-so-important-with-arming}
+### <span class="custom-heading" data-id="1">Pourquoi l'armement est-il si important ?</span> {#whats-so-important-with-arming}
 
-??? Note Qu'y a-t-il de si important avec l'armement ?
+??? Note Pourquoi l'armement est-il si important ?
 
     **SAFETY**
 
-    Votre émetteur et récepteur agissent différemment quand “armé” et quand “désarmé”. Quand désarmé, l'émetteur et le récepteur sont libres d'ajuster leur communication afin de rendre les opérations LUA et autres configurations plus réactives. Quand "désarmé", tout apparaîtra fonctionner de façon appropriée mais aucun des garde-fous ne sera en place et la performance ne sera pas ce que vous attendez. 
+    Votre émetteur et récepteur agissent différemment quand “armé” et quand “désarmé”. Quand il est désarmé, l'émetteur et le récepteur peuvent adapter leur communication pour rendre les opérations Lua et les autres configurations plus réactives. À l'arrêt, tout semblera fonctionner normalement, mais aucun garde-fou ne sera actif et les performances ne seront pas au rendez-vous. 
 
     !!! warning inline end "Aucun garde-fou"
-        Sans ces garde-fous, ces actions peuvent interrompre la transmission OTA causant des déconnexions et ultimement le failsafe.
+        Sans ces garde-fous, ces actions peuvent interrompre la transmission OTA, causant des déconnexions et aboutissant au failsafe.
 
     Quand `Armé`, ces garde-fous sont appliqués :
 
@@ -172,7 +172,7 @@ Toutes ces positions 10-bit ou 1024 sont mappées à PWM 885us à 2115us dans ce
 ??? Note "Pourquoi continuez-vous à dire "*put arm on AUX1*" ?"
     Pour des raisons de sécurité et de performance.
 
-    AUX1 est envoyé avec chaque paquet sortant, c'est la façon la plus fiable d'être capable de dire à votre modèle de désarmer. Si votre switch d'armement est sur un autre canal aux, il peut y avoir plusieurs paquets avant que ce switch soit transmis, et il n'y a aucune garantie que le RX reçoive réellement ce paquet. Il y a une chance non négligeable que votre modèle **ne désarme jamais** si la qualité de lien est basse et s'il se trouve que le paquet contenant le switch d'armement est manqué à chaque fois. Forcer le switch d'armement dans chaque paquet sur AUX1 signifie que si **n'importe quel** paquet est reçu par ExpressLRS, ça désarmera votre modèle, pas juste une chance de moins de 1 sur 7.
+    AUX1 est envoyé avec chaque paquet sortant, c'est la façon la plus fiable d'ordonner à votre modèle de désarmer. Si votre switch d'armement est sur un autre canal aux, il peut y avoir plusieurs paquets avant que ce switch soit transmis, et il n'y a aucune garantie que le RX reçoive réellement ce paquet. Il y a une chance non négligeable que votre modèle **ne désarme jamais** si la qualité de lien est basse et s'il se trouve que le paquet contenant le switch d'armement est manqué à chaque fois. Forcer le switch d'armement dans chaque paquet sur AUX1 signifie que si **n'importe quel** paquet est reçu par ExpressLRS, ça désarmera votre modèle, pas juste une chance de moins de 1 sur 7.
 
     Ceci protège aussi contre les désarmements involontaires causés par un paquet corrompu changeant la valeur du switch d'armement à désarmé. Betaflight requiert que 4x commandes "disarm" soient reçues avant le désarmement pour se garder de cette possibilité. Avec arm sur AUX1, un seul paquet corrompu ne peut pas désarmer votre modèle. Avec arm sur AUX2-8, la valeur de switch corrompue unique sera envoyée 6 fois avant que la valeur soit rafraîchie, mais le contrôleur de vol aurait déjà désarmé à ce point.
 

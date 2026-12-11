@@ -24,7 +24,7 @@ Il est tout de même recommandé de mettre à jour votre équipement vers la der
                 - Si vous devez brancher une LiPo pour allumer votre récepteur :
 
                     - assurez-vous d'avoir déjà vérifié le câblage de l'étape précédente.
-                    - assurez-vous d'avoir un flux d'air soufflant sur votre Video Transmitter (VTX). Vous pouvez aussi le débrancher temporairement du contrôleur de vol.
+                    - assurez-vous de faire circuler de l'air sur votre émetteur vidéo (VTX). Vous pouvez aussi le débrancher temporairement du contrôleur de vol.
 
                 - S'il est déjà alimenté et connecté, ou en sync avec un module TX, éteignez d'abord la radiocommande et le module TX, puis redémarrez (éteignez, puis rallumez) le récepteur.
 
@@ -52,7 +52,7 @@ Il est tout de même recommandé de mettre à jour votre équipement vers la der
                 ![Lua Running]
                 </figure> 
 
-                - Si le script est bloqué sur un écran "Loading...", revenez à la page [Radio Preparation](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
+                - Si le script est bloqué sur un écran "Loading...", revenez à la page [Préparation de la radiocommande](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
             4. Faites défiler vers le bas et sélectionnez `Wifi Connectivity` et appuyez sur ++enter++.
             5. Sélectionnez `Enable RX WiFi` et appuyez sur ++enter++.
             
@@ -108,8 +108,8 @@ Il est tout de même recommandé de mettre à jour votre équipement vers la der
     4. La bannière du Web UI devrait vous indiquer la version du firmware flashée dans votre récepteur.
 
         <figure markdown>
-        ![Web UI Banner](../../assets/images/web-banner-rx.png)
-        <figcaption>The ExpressLRS Web UI Banner </figcaption>
+        ![Bannière de l'interface Web](../../assets/images/web-banner-rx.png)
+        <figcaption>Bannière de l'interface Web ExpressLRS </figcaption>
         </figure>
 
 === "via Lua Script"
@@ -132,7 +132,7 @@ Il est tout de même recommandé de mettre à jour votre équipement vers la der
         ![Lua Running]
         </figure> 
 
-        - Si le script est bloqué sur un écran "Loading...", revenez à la page [Radio Preparation](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
+        - Si le script est bloqué sur un écran "Loading...", revenez à la page [Préparation de la radiocommande](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
 
     4. Faites défiler jusqu'en bas de la page et sélectionnez `Other Devices`.
 
@@ -144,8 +144,8 @@ Il est tout de même recommandé de mettre à jour votre équipement vers la der
         - Montre que le récepteur Happymodel EP a la version de firmware 3.2.1 avec le hash Git 8dbbdb.
 
         <figure markdown>
-        ![ExpressLRS RX Version Info Color](../../assets/images/LuaColor-RXversion_info.jpg)
-        <figcaption>Receiver Version Line on Colored Screen Radio</figcaption>
+        ![Info version RX ExpressLRS couleur](../../assets/images/LuaColor-RXversion_info.jpg)
+        <figcaption>Ligne de version du récepteur sur radio à écran couleur</figcaption>
         </figure>
 
 <hr />
@@ -165,7 +165,7 @@ Une fois que vous avez déterminé la version du firmware actuellement flashée 
     Examples:
 
     - un récepteur avec une chaîne de version 3.1.2 se synchronisera et fonctionnera avec un module TX avec la version de firmware 3.0.1
-    - un récepteur avec une chaîne de version 3.2.0 ne se synchronisera PAS et ne se binadera pas avec un module TX avec la version de firmware 2.4.0
+    - un récepteur avec une chaîne de version 3.2.0 ne se synchronisera PAS et ne se bindera pas avec un module TX avec la version de firmware 2.4.0
 
 
 Pour la dernière version de firmware ExpressLRS, consultez la [page Releases sur Git Hub](https://github.com/ExpressLRS/ExpressLRS/releases)

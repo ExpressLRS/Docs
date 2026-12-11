@@ -3,7 +3,7 @@ template: main.html
 description: Recevoir des données de canaux depuis des sources externes.
 ---
 
-![Software Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
+![Bannière logicielle](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 ## Aperçu {#overview}
 
@@ -19,7 +19,7 @@ pour écraser directement des canaux avant qu'ils ne soient envoyés à un réce
 
 ## Configuration de la radiocommande {#handset-setup}
 
-Dans le script Lua ExpressLRS, allez sélectionner l'entrée de menu "> Backpack"
+Dans le script Lua ExpressLRS, sélectionnez l'entrée de menu "> Backpack"
 
 ![Entrée de menu Backpack](../assets/screenshots/backpack-menu.png)
 
@@ -28,20 +28,20 @@ Assurez-vous que le Backpack est allumé
 ![Backpack activé](../assets/screenshots/backpack-on.png)
 
 
-Faites défiler jusqu'à "HT Enable" et définissez ceci à "On"
+Faites défiler jusqu'à "HT Enable" et réglez-la sur "On"
 
 ![HT Enable](../assets/screenshots/ht-enable.png)
 
 ### Sortie de canal directe {#direct-channel-output}
 
-Comme mentionné ci-dessus ExpressLRS peut écraser directement les canaux étant envoyés au récepteur.
+Comme mentionné ci-dessus, ExpressLRS peut écraser directement les canaux envoyés au récepteur.
 Pour atteindre ceci, définissez "HT Start Channel" à une valeur de "Aux1" à "Aux10".
 
 ![HT Start Aux6](../assets/screenshots/ht-aux6.png)
 
-Par exemple si vous choisissez AUX6 alors les écrasements de canaux seront les canaux 10 vers le haut, dépendamment
-du nombre de canaux envoyés via le backpack. Les lunettes HDZero sortent 3 canaux pour un head tracker Pan/Tilt/Roll
-de head tracker alors si "Aux6" est sélectionné pour le "HT Start Channel", les canaux 10, 11 et 12 seront écrasés quand
+Par exemple, si vous choisissez AUX6, les canaux écrasés seront le canal 10 et suivants, dépendamment
+du nombre de canaux envoyés via le backpack. Les lunettes HDZero fournissent 3 canaux pour un Pan/Tilt/Roll
+headtracker ; ainsi, si "Aux6" est sélectionné pour le "HT Start Channel", les canaux 10, 11 et 12 seront écrasés quand
 envoyés au récepteur.
 
 !!! note "NOTE"
@@ -66,7 +66,7 @@ Une fois ceci fait vous pouvez aller à l'onglet Mixes et définir la source com
 
 ![Mixes](../assets/screenshots/mixes.png)
 
-Avec tout ceci configuré, le canal 1 arrivant à travers le backpack devrait être mappé au canal 10 sur le récepteur.
+Avec tout ceci configuré, le canal 1 arrivant via le backpack devrait être mappé au canal 10 sur le récepteur.
 
 !!! note "NOTE"
     Encore, il est important de se souvenir que vous devez aussi sélectionner un débit de paquets et un mode de switch qui enverra effectivement
@@ -80,7 +80,7 @@ Avec tout ceci configuré, le canal 1 arrivant à travers le backpack devrait ê
 Ceci s'applique aux lunettes HDZero, HDZero Goggle 2 et HDZero BoxPro+ (pas le BoxPro car il n'a pas le backpack)
 
 - Assurez-vous que le backpack des lunettes est mis à jour avec la dernière version du firmware backpack HDZero VRX
-  ![Backpack On](../assets/screenshots/hdzero-backpack-version.png)
+  ![Backpack activé](../assets/screenshots/hdzero-backpack-version.png)
 - Dans le système de menu des lunettes, allez à la section "ELRS" et assurez-vous que le Backpack est "On"
   ![Mixes](../assets/screenshots/hdzero-backpack-on.png)
 - Dans le menu "Head Tracker" assurez-vous que "Tracking" est défini à "On"

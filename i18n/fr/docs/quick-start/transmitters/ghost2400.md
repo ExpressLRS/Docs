@@ -45,8 +45,8 @@ description: Guide de flashage du module TX ImmersionRC Ghost 2.4GHz basé STM32
     5. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
         ![Configurator Release]{ align=right }
 
-        - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-        - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+        - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+        - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
         <br clear="right" />
     6. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.
@@ -93,8 +93,8 @@ description: Guide de flashage du module TX ImmersionRC Ghost 2.4GHz basé STM32
     1. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
         ![Configurator Release]{ align=right }
 
-        - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-        - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+        - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+        - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
         <br clear="right" />
     2. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.
@@ -137,7 +137,7 @@ description: Guide de flashage du module TX ImmersionRC Ghost 2.4GHz basé STM32
 
         ??? tip "Pas de synchronisation (cliquez/tapez pour développer)"
             - Assurez-vous d'avoir mis à jour le firmware OpenTX/EdgeTX de votre radio vers une version plus récente
-            - Assurez-vous que le modèle actuel sélectionné sur la radio est configuré pour l'utilisation d'ExpressLRS. Consultez le guide [Radio Preparation].
+            - Assurez-vous que le modèle actuel sélectionné sur la radio est configuré pour l'utilisation d'ExpressLRS. Consultez le guide [Préparation de la radiocommande][Radio Preparation].
 
     11. Avec le [script Lua ExpressLRS][ExpressLRS Lua Script] dans la page Outils, vérifiez si la version du firmware a été mise à jour.
 

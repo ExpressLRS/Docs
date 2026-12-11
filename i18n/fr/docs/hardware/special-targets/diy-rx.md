@@ -6,7 +6,7 @@ description: Construire des récepteurs ExpressLRS personnalisés basés ESP pou
 
 ## Matériel personnalisé {#custom-hardware}
 
-Peut-être un des plus grands bénéfices d'utiliser `ExpressLRS` est le matériel personnalisé !
+L'un des plus grands avantages d'`ExpressLRS` est peut-être le matériel personnalisé !
 
 - 📶 [RX ESP 2.4 GHz personnalisé](#custom-esp-24-ghz-rx)
 - 📡 [RX ESP 900 MHz personnalisé](#custom-esp-900-mhz-rx)
@@ -19,7 +19,7 @@ Peut-être un des plus grands bénéfices d'utiliser `ExpressLRS` est le matéri
 <figcaption markdown>[20x20 RX](https://github.com/ExpressLRS/ExpressLRS-Hardware/tree/master/PCB/2400MHz/RX_20x20)</figcaption>
 </figure>
 
-- Empreinte 20x20 et utilise des composants SMD de taille 0805. Les composants SMD ont été positionnés sur le PCB d'une façon amicale au fer à souder. 🚸
+- Empreinte 20x20 et utilise des composants SMD de taille 0805. Les composants SMD ont été positionnés sur le PCB de manière à faciliter leur soudure au fer. 🚸
 
 <figure markdown>
 ![RX Nano](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/PCB/2400MHz/RX_Nano/img/front.jpg){ width=40% }

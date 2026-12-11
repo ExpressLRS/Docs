@@ -5,7 +5,7 @@ description: Configurez vos appareils ExpressLRS comme vous le jugez approprié 
 
 ![Setup-Banner](https://github.com/ExpressLRS/ExpressLRS-Hardware/raw/master/img/quick-start.png)
 
-Cette page vise à expliquer uniquement les options clés du ExpressLRS Configurator dont vous pourriez avoir besoin pour votre configuration initiale. Pour une description complète de **toutes** les options disponibles, consultez la [page User Defines](../software/user-defines.md).
+Cette page vise à expliquer uniquement les options clés du Configurator ExpressLRS dont vous pourriez avoir besoin pour votre configuration initiale. Pour une description complète de **toutes** les options disponibles, consultez la [page User Defines](../software/user-defines.md).
 
 Certaines de ces options sont présentes à la fois sur les targets TX et RX. Il est important que ces options correspondent à la fois au module TX et au récepteur pour qu'ils puissent se binder. `team2400` et `team900` partagent également quelques options et certaines options sont uniques à cette bande de fréquence. Montrées ci-dessous, les options communes disponibles sur les TX `team2400` et `team900` respectivement.
 
@@ -33,7 +33,7 @@ Les domaines réglementaires EU sont maintenant conformes LBT !
 
 ## Binding Phrase {#binding-phrase}
 
-Saisir une Binding Phrase vous permet de sauter l'étape de binding avec vos récepteurs-- vous voulez que ceci soit défini. Tout émetteur utilisant la même Binding Phrase se connectera à n'importe quel récepteur avec la même Binding Phrase, donc soyez unique. Limitez-vous à des phrases alphanumériques conformes à l'alphabet latin. Les récepteurs flashés avec des builds de firmware qui n'ont pas la Binding Phrase activée nécessiteront un binding avec la [méthode de binding](binding.md) traditionnelle.
+Saisir une Binding Phrase vous permet de sauter l'étape de binding avec vos récepteurs-- vous voudrez donc la définir. Tout émetteur utilisant la même Binding Phrase se connectera à n'importe quel récepteur avec la même Binding Phrase, donc soyez unique. Limitez-vous à des phrases alphanumériques conformes à l'alphabet latin. Les récepteurs flashés avec des builds de firmware qui n'ont pas la Binding Phrase activée nécessiteront un binding avec la [méthode de binding](binding.md) traditionnelle.
 
 ## Options réseau {#network-options}
 
@@ -48,7 +48,7 @@ Définissez ceci pour que le mode "WiFi Update" essaie de se connecter à un ré
 ```
 UNLOCK_HIGHER_POWER 
 ```
-Active une puissance de sortie plus élevée pour les appareils qui la supportent mais pourrait potentiellement fondre pour vous la donner. Ne l'activez pas sans d'abord mettre à jour votre système de refroidissement ou vérifier que l'appareil ne surchauffe pas lorsqu'il fonctionne à la puissance choisie.
+Active une puissance de sortie plus élevée pour les appareils qui la supportent, mais ceux-ci pourraient potentiellement fondre pour vous l'offrir. Ne l'activez pas sans d'abord mettre à jour votre système de refroidissement ou vérifier que l'appareil ne surchauffe pas lorsqu'il fonctionne à la puissance choisie.
 
 ```
 UART_INVERTED
@@ -87,12 +87,12 @@ Sur le R9MM/R9Mini uniquement, ceci change la broche utilisée pour émettre le 
 ```
 NO_SYNC_ON_ARM
 ```
-Les paquets de synchronisation sont un paquet sur toutes les 5 secondes lorsqu'armé. Laissez ceci désactivé sauf si vous exécutez le ratio de télémétrie Off car vous ne pourrez pas vous reconnecter après un failsafe en étant armé si ceci est activé.
+Les paquets de synchronisation émettent un paquet toutes les 5 secondes lorsqu'armé. Laissez cette option désactivée, sauf si le ratio de télémétrie est sur Off, car vous ne pourrez pas vous reconnecter après un failsafe tant que vous serez armé si elle est activée.
 
 ```
 LOCK_ON_FIRST_CONNECTION
 ```
-Garde le récepteur sur le dernier débit de paquets où il était s'il fait failsafe, au lieu d'essayer chaque débit de paquets pour se reconnecter. Devrait être laissé activé.
+Garde le récepteur sur le dernier débit de paquets utilisé en cas de failsafe, au lieu d'essayer chaque débit de paquets pour se reconnecter. Devrait rester activé.
 
 ## Liste complète {#full-list}
 

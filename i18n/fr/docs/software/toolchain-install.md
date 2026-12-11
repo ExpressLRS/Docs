@@ -3,7 +3,7 @@ template: main.html
 description: Configuration de VSCode, PlatformIO, et Git pour le développement du firmware ExpressLRS.
 ---
 
-![Software Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
+![Bannière logicielle](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 
 !!! note "Note"
@@ -13,7 +13,7 @@ description: Configuration de VSCode, PlatformIO, et Git pour le développement 
 
 `ExpressLRS` est écrit en C++ utilisant le framework Arduino.
 
- * Plutôt que d'utiliser l'Arduino IDE (il faut l'admettre, 🗿 est plutôt gauche), nous utilisons [PlatformIO](https://platformio.org/)
+ * Plutôt que d'utiliser l'Arduino IDE (avouons-le, 🗿 est assez peu maniable), nous utilisons [PlatformIO](https://platformio.org/)
  * Pour faciliter l'utilisation de `pio` nous recommandons d'utiliser l'[extension ](https://platformio.org/install/ide?install=vscode) pour `Visual Studio Code`
 
 ### PlatformIO {#platformio}
@@ -24,10 +24,10 @@ description: Configuration de VSCode, PlatformIO, et Git pour le développement 
 
 ### Configuration de Git {#git-setup}
 
-Nous recommandons d'utiliser le client Git intégré de VSCode, car il requiert le moins de logiciels tiers 🤖.
+Nous recommandons d'utiliser le client Git intégré de VSCode, car cela nécessite le moins de logiciels tiers possible 🤖.
 
 1. 🔽 **Téléchargez** une copie de [git](https://git-scm.com/downloads) ( ceci est aussi nécessaire pour `PlatformIO`)
-2. Installez `git`, cliquez **oui** aux options par défaut (il y en a **BEAUCOUP** 💯)
+2. Installez `git`, cliquez **oui** aux options par défaut (et il y en a **BEAUCOUP** 💯)
 
 !!! important
     Assurez-vous de sélectionner cette option pendant l'installation, elle ajoute git au PATH ce qui est nécessaire pour le clonage VSCode (l'étape suivante).
@@ -49,21 +49,21 @@ Nous recommandons d'utiliser le client Git intégré de VSCode, car il requiert 
 * Choisissez un dossier pour ExpressLRS. 📂
 
 ### Sélectionner la dernière version {#selecting-the-latest-release}
-Avant que nous puissions faire toute construction, vous devez sélectionner une version de release d'ELRS. Par exemple, la release [0.1.0-RC1](https://github.com/ExpressLRS/ExpressLRS/releases/tag/0.1.0-RC1). Dans Visual Studio Code sélectionnez ce tag. L'emplacement du sélecteur est montré ci-dessous. 🖱️
+Avant de pouvoir compiler quoi que ce soit, vous devez sélectionner une version de release d'ELRS. Par exemple, la release [0.1.0-RC1](https://github.com/ExpressLRS/ExpressLRS/releases/tag/0.1.0-RC1). Dans Visual Studio Code sélectionnez ce tag. L'emplacement du sélecteur est montré ci-dessous. 🖱️
 
 <figure markdown>
 ![latest release](../assets/images/src.png)
 </figure>
 
 <figure markdown>
-![branch selecttion](../assets/images/selector.png)
+![Sélection de la branche](../assets/images/selector.png)
 </figure>
 
 Cliquez le sélecteur, puis tapez le nom du tag, dans ce cas `0.1.0-RC1`.
 
 ### Construction PlatformIO {#platformio-building}
 
-Une fois que vous avez passé le temps de votre vie à configurer votre toolchain 🧰 vous êtes **prêt** à Flasher ⚡ ExpressLRS au [matériel](https://github.com/ExpressLRS/ExpressLRS/wiki/Supported-Off-The-Shelf-Hardware) supporté.
+Après avoir passé une vie entière à configurer votre toolchain 🧰, vous êtes **prêt** à Flasher ⚡ ExpressLRS sur le [matériel](https://github.com/ExpressLRS/ExpressLRS/wiki/Supported-Off-The-Shelf-Hardware) supporté.
 
 ### Construction des targets avec PlatformIO {#building-targets-using-platformio}
 
@@ -116,7 +116,7 @@ L'avantage que cette méthode a sur la première méthode est que tous vos chang
 
 ## Éviter que user_defines.txt se retrouve dans un commit ou se fasse écraser {#avoid-user_definestxt-ending-up-in-a-commit-or-getting-overwritten}
 
-Ne changez pas ``user_defines.txt`` pour configurer votre configuration locale. Au lieu créez un nouveau fichier texte ``super_defines.txt` dans le même emplacement que `user_defines.txt` pour définir votre configuration de build locale. `super_defines.txt` sera git-ignoré et ne fera pas partie d'aucun commit et ne sera pas écrasé par les pulls. Exemple `super_defines.txt` :
+Ne modifiez pas ``user_defines.txt`` pour configurer votre configuration locale. Créez plutôt un nouveau fichier texte ``super_defines.txt` dans le même dossier que `user_defines.txt` pour définir votre configuration de compilation locale. `super_defines.txt` sera git-ignoré et ne fera pas partie d'aucun commit et ne sera pas écrasé par les pulls. Exemple `super_defines.txt` :
 
     #-DRegulatory_Domain_EU_CE_2400
     -DRegulatory_Domain_ISM_2400
@@ -180,7 +180,7 @@ pip install platformio dronecan setuptools empy==3.3.4 pexpect
 ### Construction des targets avec PlatformIO {#building-targets-using-platformio_1}
 
 Le paquet platformio vient avec l'exécutable [pio](https://docs.platformio.org/en/latest/core/userguide/cmd_run.html).
-C'est la commande de build de la toolchain.
+C'est la commande de compilation de la toolchain.
 `pio` attend un fichier `platformio.ini` dans le répertoire où il est invoqué, alors changez d'abord dans le répertoire src.
 
 Là trouvez et ouvrez le fichier `user_defines.txt` dans votre éditeur favori.
@@ -188,7 +188,7 @@ Ce fichier contient les build flags que vous connaissez de ELRS Configurator.
 Au moins décommentez la ligne pour votre domaine réglementaire. C'est le minimum requis pour que le build fonctionne.
 Vous pourriez aussi vouloir définir votre binding phrase et tout le reste que vous définiriez normalement dans le ELRS Configurator.
 
-Pour vérifier que votre environnement de build fonctionne, commencez à builder le firmware pour un target 900Mhz commun. Il a évidemment besoin d'un réglage de domaine réglementaire correspondant.
+Pour vérifier que votre environnement de compilation fonctionne, lancez la compilation du firmware pour un target 900MHz courant. Il a évidemment besoin d'un réglage de domaine réglementaire correspondant.
 
 ```
 cd src

@@ -1,14 +1,14 @@
 ---
 template: main.html
-description: Référence de débogage technique pour les codes de statut LUA et les defines de logging de debug.
+description: Référence de débogage technique pour les codes de statut Lua et les defines de logging de debug.
 ---
 
 ![Info Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/information.png)
 
-Cette page explique le côté plus technique pour déboguer les choses vous-même.
+Cette page couvre les aspects plus techniques pour déboguer par vous-même.
 
-## LUA Status {#lua-status}
-En état normal, le coin supérieur droit du LUA affichera `-` ou `C` pour le statut de connexion RX. En Warning ou Critical Warning, le coin supérieur droit du LUA affichera un nombre pour déboguer. Comme le titre LUA ne montrera seulement le warning le plus critique actuel seulement.
+## Lua Status {#lua-status}
+En état normal, le coin supérieur droit du Lua affichera `-` ou `C` pour le statut de connexion RX. En Warning ou Critical Warning, le coin supérieur droit du Lua affichera un nombre pour déboguer. Le titre Lua n'affiche que le warning le plus critique actuel.
 
 En convertissant le nombre dans le coin supérieur droit en bits, vous pouvez décoder les warnings en cours.
 
@@ -17,7 +17,7 @@ En convertissant le nombre dans le coin supérieur droit en bits, vous pouvez d�
 0 | Statut de connexion RX | connectez un RX avec un ratio TLM autre que ``Off`` |
 1 | Reserved Status ||
 2 | Model Mismatch Warning | définissez ModelMatch à Off ou Sélectionnez/Définissez le Model ID correct |
-3 | Statut Armed | Le LUA devrait être fermé pour maximiser la Stick Command envoyée |
+3 | Statut Armed | Le Lua devrait être fermé pour maximiser la Stick Command envoyée |
 4 | Reserved Warning | |
 5 | Pas pendant la connexion | Ne changez pas ce paramètre quand connecté à un RX |
 6 | Critical Warning réservé | |

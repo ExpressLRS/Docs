@@ -1,6 +1,6 @@
 ---
 template: main.html
-description: Le Backpack ExpressLRS ouvre de nouvelles possibilités, comme le tuning sans les mains de vos lunettes FPV.
+description: Le Backpack ExpressLRS ouvre de nouvelles possibilités, comme le réglage à distance de vos lunettes FPV.
 ---
 
 ![Hardware-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/hardware.png)
@@ -10,19 +10,19 @@ description: Le Backpack ExpressLRS ouvre de nouvelles possibilités, comme le t
 Un Backpack est un appareil additionnel qui facilite la communication sans fil entre un module ExpressLRS et un autre appareil (p. ex. un récepteur vidéo sur vos lunettes) en utilisant le protocole ESPnow.
 
 <figure markdown>
-![Backpack Comms](https://github.com/ExpressLRS/Backpack/raw/master/img/flow-diagram-backpack.jpg)
-<figcaption>Communication between an ExpressLRS module and a Video Receiver</figcaption>
+![Communications Backpack](https://github.com/ExpressLRS/Backpack/raw/master/img/flow-diagram-backpack.jpg)
+<figcaption>Communication entre un module ExpressLRS et un récepteur vidéo</figcaption>
 </figure>
 
 ## Scénario d'utilisation {#usage-scenario}
 
-Vous vous préparez à voler avec d'autres, et votre canal vidéo préféré est déjà utilisé. On vous demande d'utiliser R2 car c'est celui de libre. En utilisant le [script Lua ExpressLRS](../../quick-start/transmitters/lua-howto.md#vtx-administrator), vous changez le réglage en R2 (ceci pendant que votre aéronef est encore sans alimentation). Vous allumez vos lunettes équipées d'un VRX Backpack. Puis branchez votre aéronef. À l'établissement de la connexion, le VTX et le VRX sont automatiquement définis à R2. Vous êtes maintenant prêt à voler. Pas de bidouille de canaux sur l'OSD ou vos lunettes.
+Vous vous préparez à voler avec d'autres, et votre canal vidéo préféré est déjà utilisé. On vous demande d'utiliser R2 car c'est le seul libre. En utilisant le [script Lua ExpressLRS](../../quick-start/transmitters/lua-howto.md#vtx-administrator), vous changez le réglage en R2 (ceci pendant que votre aéronef est encore sans alimentation). Vous allumez vos lunettes équipées d'un VRX Backpack. Puis branchez votre aéronef. À l'établissement de la connexion, le VTX et le VRX sont automatiquement définis à R2. Vous êtes maintenant prêt à voler. Pas de bidouille de canaux dans l'OSD ni sur vos lunettes.
 
 ## Bon, je suis conquis. De quoi ai-je besoin pour faire ça fonctionner ? {#okay-im-sold-what-do-i-need-to-get-this-working}
 
 Vous avez déjà la majorité du matériel requis. La plupart des modules ExpressLRS basés ESP viennent avec le TX Backpack. Pour le VRX Backpack, vous pouvez réutiliser n'importe quel récepteur ExpressLRS basé ESP (les récepteurs EP1/EP2 sont recommandés car ils ont des boot pads, au lieu de boot buttons), ou pour une route DIY complète, vous aurez besoin d'un module ESP-01F.
 
-Un VRX Backpack étagère est aussi apparu de Happymodel : l'[EP82](https://www.happymodel.cn/index.php/2021/11/10/ep82-vrx-backpack-module-for-control-rapidfire-vrx-with-elrs-tx-module/)
+Un VRX Backpack du commerce est également disponible chez Happymodel : l'[EP82](https://www.happymodel.cn/index.php/2021/11/10/ep82-vrx-backpack-module-for-control-rapidfire-vrx-with-elrs-tx-module/)
 
 Voir les tableaux ci-dessous pour une liste partielle des appareils supportés :
 
@@ -118,7 +118,7 @@ Pour le VRX Backpack, vous aurez besoin de d'abord mettre à jour le firmware su
 
 * Fixe - Le backpack est allumé et prêt à recevoir des paquets.
 * Clignotement rapide continu - Le mode WiFi est actif, et soit le point d'accès est prêt pour la connexion soit le Backpack s'est connecté à votre réseau WiFi local (0.2.0 ; Home Network SSID et Password ont été définis).
-* Double clignotement, pause - Le Backpack est en mode Binding. En utilisant le script Lua ExpressLRS, appuyez sur `Bind`, et le TX Backpack devrait se binader avec le VRX Backpack.
+* Double clignotement, pause - Le Backpack est en mode Binding. En utilisant le script Lua ExpressLRS, appuyez sur `Bind`, et le TX Backpack devrait se biner avec le VRX Backpack.
 
 ### Opération du bouton (si présent) {#button-operation-if-present}
 
@@ -130,13 +130,13 @@ Pour le VRX Backpack, vous aurez besoin de d'abord mettre à jour le firmware su
 
 Tout comme n'importe quel appareil ExpressLRS, vous pouvez définir une **Binding Phrase** pour les deux le TX Backpack et le VRX Backpack de sorte qu'ils se binadent automatiquement entre eux pendant l'allumage. Cette Binding Phrase peut être la même que ce que vous avez utilisé avec vos autres appareils ExpressLRS ou peut être entièrement différente. Le concept est le même.
 
-Devriez-vous choisir de binader manuellement, la procédure est la suivante :
+Si vous préférez binder manuellement, la procédure est la suivante :
 
 1. Assurez-vous que vous n'avez pas flashé le firmware VRX avec une Binding Phrase.
 2. Faites un cycle d'alimentation du VRX Backpack 3 fois toutes les ~30s. Cet intervalle donne assez de temps pour que vos lunettes et module VRX s'allument et s'éteignent plus gracieusement. Si votre VRX Backpack a un bouton, il peut aussi être utilisé pour faire un cycle d'alimentation de l'appareil en cyclant entre le mode WiFi et le mode Normal 3x (comme le mode WiFi redémarre l'appareil).
 3. La LED sur le Backpack devrait maintenant clignoter deux fois suivie d'une brève pause, puis répète, indiquant qu'il est en mode Binding.
 4. En utilisant le script Lua ExpressLRS, naviguez vers l'option `Bind`. Appuyez une fois, et la LED sur les deux Backpacks devrait clignoter une fois et rester FIXE par la suite.
-5. Vos Backpacks sont maintenant binadés et connectés, et vous pouvez maintenant utiliser **VTX Administrator** sur le script Lua ExpressLRS pour synchroniser vos modules VTX et VRX.
+5. Vos Backpacks sont maintenant binés et connectés, et vous pouvez maintenant utiliser **VTX Administrator** sur le script Lua ExpressLRS pour synchroniser vos modules VTX et VRX.
 
 ### Timeouts {#timeouts}
 

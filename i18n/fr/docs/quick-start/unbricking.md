@@ -9,7 +9,7 @@ description: Guide de récupération pour les récepteurs ExpressLRS basés ESP 
 
 Prenez une respiration, calmez-vous, détendez-vous.
 
-TOUS les récepteurs basés ESP ont un bootloader installé en usine à bord qui NE PEUT PAS être endommagé ou altéré. Vous pouvez complètement rater la mise à jour et toujours la récupérer en utilisant ce bootloader par défaut.
+TOUS les récepteurs basés ESP ont un bootloader installé en usine qui NE PEUT PAS être endommagé ou altéré. Vous pouvez complètement rater la mise à jour et toujours la récupérer en utilisant ce bootloader par défaut.
 
 Donc techniquement, votre récepteur n'est pas briqué à moins que vous n'ayez endommagé le matériel lui-même.
 
@@ -38,12 +38,12 @@ Suivez les étapes ci-dessous très attentivement pour récupérer votre récept
 
     <figure markdown>
     ![betafpv Lite](../assets/images/betaFPVrxLite.png)
-    <figcaption>Example Receiver with Boot Pad</figcaption>
+    <figcaption>Exemple de récepteur avec pad Boot</figcaption>
     </figure>
 
     <figure markdown>
     ![betafpv SuperD](../assets/images/BetaFPVSuperD.png)
-    <figcaption>Example Receiver with Boot Button</figcaption>
+    <figcaption>Exemple de récepteur avec bouton Boot</figcaption>
     </figure>
 
     !!! warning "Avis"

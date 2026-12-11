@@ -11,7 +11,7 @@ Avant de câbler votre VRX Backpack dans votre module VRX, vous DEVEZ d'abord fl
 
 Les bons candidats VRX Backpack sont les récepteurs EP1 ou EP2 de Happymodel car ceux-ci ont des Boot pads au lieu de Boot buttons. Le Boot pad sera détourné pour le signal SPI Clock du module VRX.
 
-Le firmware VRX que vous flasherez dans votre appareil Backpack dépendra duquel module VRX vous voulez le connecter. Si vous ne flash pas le firmware correct, il ne fonctionnera pas correctement.
+Le firmware VRX que vous flasherez dans votre appareil Backpack dépendra du module VRX que vous souhaitez y connecter. Si vous ne flash pas le firmware correct, il ne fonctionnera pas correctement.
 
 ### Flashage via WiFi (récepteurs ExpressLRS basés ESP) {#flashing-via-wifi-esp-based-expresslrs-receivers}
 
@@ -27,7 +27,7 @@ Alternativement, vous pouvez utiliser l'ExpressLRS Configurator pour créer vos 
 ### Flashage via UART/FTDI {#flashing-via-uartftdi}
 
 !!! note "Note"
-    Cette méthode est meilleure à utiliser pour les VRX Backpacks DIY ESP01F, car ces appareils n'ont aucun firmware de la fabrique. 
+    Cette méthode est meilleure à utiliser pour les VRX Backpacks DIY ESP01F, car ces appareils ne disposent d'aucun firmware d'usine. 
 
 Connectez votre pin RX FTDI dans le pad TX de votre appareil VRX, et le pin TX FTDI dans le pad RX de l'appareil VRX ; puis les pads 5V et GND. Le Boot pad doit être ponté avec le pad Ground. Connectez votre FTDI, avec l'appareil VRX connecté, dans un port USB libre (la LED de l'appareil VRX devrait s'allumer FIXE). En utilisant l'ExpressLRS Configurator, sélectionnez votre module VRX, sélectionnez la méthode `via UART` et définissez votre `binding phrase` (Optionnel) et le Home Network SSID et Password (Optionnel ; Disponible à partir de 0.2.0). Cliquez **Build and Flash** et la compilation et le flashage devraient commencer. Si fait correctement, la barre Success devrait apparaître et votre VRX Backpack devrait maintenant être prêt pour être câblé dans votre module VRX sélectionné.
 
@@ -66,17 +66,17 @@ Les VRX Backpacks communiquent avec ces modules via SPI, et requièrent 3 lignes
 </figure>
 
 <figure markdown>
-![Wired](https://github.com/ExpressLRS/Backpack/raw/master/img/ep1-install-rapidfire/EP1-wired-boot0.JPG)
+![Câblé](https://github.com/ExpressLRS/Backpack/raw/master/img/ep1-install-rapidfire/EP1-wired-boot0.JPG)
 </figure>
 
 Pour le module ESP01F, vous aurez à vous procurer un régulateur de tension tel qu'un `AMS1117` (régulateur de tension Low Drop-out 1A) qui abaissera la tension 5V depuis le module VRX vers le `3.3v` requis.
 
 <figure markdown>
-![ESP01f Wiring](https://github.com/ExpressLRS/Backpack/raw/master/img/esp-wiring-diagram.jpg)
+![Câblage ESP01f](https://github.com/ExpressLRS/Backpack/raw/master/img/esp-wiring-diagram.jpg)
 </figure>
 
 <figure markdown>
-![All Wired Up](https://github.com/ExpressLRS/Backpack/raw/master/img/heat-shrink.jpg)
+![Tout est câblé](https://github.com/ExpressLRS/Backpack/raw/master/img/heat-shrink.jpg)
 </figure>
 
 ### Connexion Backpack Rapidfire {#rapidfire-backpack-connection}
@@ -91,7 +91,7 @@ Suivez le guide de câblage ci-dessous pour le module Rapidfire. Assurez-vous qu
 ![Rapidfire Backpack](https://github.com/ExpressLRS/Backpack/raw/master/img/esp-on-rf.jpg)
 </figure>
 
-Le VRX Backpack s'ajuste snugement dans la baie de module. Aucun modding plus avancé n'est requis.
+Le VRX Backpack s'insère parfaitement dans la baie de module. Aucun modding plus avancé n'est requis.
 
 <figure markdown>
 ![Rapidfire in Bay](https://github.com/ExpressLRS/Backpack/raw/master/img/installed.jpg)
@@ -108,7 +108,7 @@ Vous aurez besoin de dessouder 3 pins du module, ou de les couper.
 Suivez le câblage montré dans l'image ci-dessous :
 
 <figure markdown>
-![Steadyview Wiring](https://github.com/ExpressLRS/Backpack/wiki/SkyZone-Wiring.jpg)
+![Câblage Steadyview](https://github.com/ExpressLRS/Backpack/wiki/SkyZone-Wiring.jpg)
 </figure>
 
 * Le fil bleu est le pin CLK (Pin 1 ; connecté au Boot pad, si vous utilisez un récepteur ExpressLRS).
@@ -121,11 +121,11 @@ Les fils d'alimentation sont connectés comme suit :
 * Le fil rouge est l'alimentation 5V et est connecté au dernier pin du module (Pin 9).
 
 <figure markdown>
-![Tidying it up](https://github.com/ExpressLRS/Backpack/wiki/SkyZone-Assembled.jpg)
+![Rangement final](https://github.com/ExpressLRS/Backpack/wiki/SkyZone-Assembled.jpg)
 </figure>
 
 <figure markdown>
-![Covered up](https://github.com/ExpressLRS/Backpack/wiki/SkyZone-Lid-On.jpg)
+![Recouvert](https://github.com/ExpressLRS/Backpack/wiki/SkyZone-Lid-On.jpg)
 </figure>
 
 ### Connexion du module Shark Byte RX5.1 HDZero {#shark-byte-rx51-hdzero-module-connection}
@@ -133,24 +133,24 @@ Les fils d'alimentation sont connectés comme suit :
 Le VRX a un UART facilement accessible sur la carte principale, qui est accédé en retirant les 4 vis qui sécurisent la plaque arrière.
 Utilisez le montage de lunettes pour tirer la plaque arrière du boîtier.
 
-Soudez votre backpack VRX comme montré ci-dessous :
+Soudez votre backpack VRX comme illustré ci-dessous :
 
 <figure markdown>
-![RX5.1 wiring diagram - GND-GND, TX-RX, RX-TX, 5V from the inner edge of voltage regulator "N"](../../assets/images/RX5.1-Backpack-wiring.jpg)
+![Diagramme de câblage RX5.1 - GND-GND, TX-RX, RX-TX, 5V depuis le bord intérieur du régulateur de tension « N »](../../assets/images/RX5.1-Backpack-wiring.jpg)
 </figure>
 
 Il est improbable que vous puissiez fermer la plaque arrière avec le module backpack entre la plaque et la carte principale. Il y a deux solutions :
 
 * Acheminez les fils hors des aérations de refroidissement et montez-les extérieurement
-* Montez le backpack dans le patch avant, acheminant les fils à travers le montage de lunettes comme montré ci-dessous :
+* Montez le backpack dans le patch avant, acheminant les fils à travers le montage de lunettes comme illustré ci-dessous :
 
 <figure markdown>
-![RX5.1 Backpack module located behind the front patches](../../assets/images/RX5.1-Backpack-patch-mounting.jpg)
+![Module Backpack RX5.1 situé derrière les patches avant](../../assets/images/RX5.1-Backpack-patch-mounting.jpg)
 </figure>
 
 ### Connexion RX5808 générique {#generic-rx5808-connection}
 
-Assurez-vous que votre RX5808 tourne en mode SPI. Puis câblez-le comme montré ci-dessous :
+Assurez-vous que votre RX5808 tourne en mode SPI. Puis câblez-le comme illustré ci-dessous :
 <figure markdown>
 ![Generic RX5808 wiring](../../assets/images/GenericRX5808.jpg)
 </figure>

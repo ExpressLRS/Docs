@@ -7,16 +7,16 @@ description: Certains récepteurs ExpressLRS utilisent une antenne "céramique".
 
 ## Aperçu {#overview}
 
-Avez-vous déjà été frustré que vous ne puissiez pas finir une course parce que votre antenne de récepteur s'est faite couper ?  
-Avez-vous déjà souhaité que vous puissiez construire un quad sans vous soucier de comment monter votre antenne ?  
+Avez-vous déjà été frustré de ne pas pouvoir finir une course parce que l'antenne de votre récepteur s'est fait couper ?  
+Avez-vous déjà rêvé de monter un quad sans avoir à vous soucier de l'installation de votre antenne ?  
 Si oui, l'antenne SMD est pour vous !  
 
 <figure markdown>
-![smd antenna](../assets/images/IMG_0665.jpg){ width=40% }
+![antenne SMD](../assets/images/IMG_0665.jpg){ width=40% }
 <figcaption>SMD Antenna</figcaption>
 </figure>
 
-Cet petit camarade espiègle est moins bon à recevoir les signaux que ses frères serpentins, mais ne laissez pas ça vous décourager ! À cause de la portée impressionnante d'ExpressLRS, il obtient quand toute la portée dont un racer pourrait avoir besoin. L'antenne SMD est disponible maintenant sur le matériel Happymodel PP/EP et d'autres récepteurs 2.4GHz. Jetez un œil aux vidéos ci-dessous pour voir ce que M. SMD peut faire pour vous.
+L'antenne SMD reçoit certes moins bien les signaux qu'une antenne filaire classique, mais ne vous laissez pas décourager ! Grâce à la portée impressionnante d'ExpressLRS, elle offre quand même tout ce dont un pilote pourrait avoir besoin. L'antenne SMD est désormais disponible sur le matériel Happymodel PP/EP et d'autres récepteurs 2.4GHz. Les vidéos ci-dessous montrent ce qu'elle peut faire.
 
 ## Tests de portée {#range-tests}
 
@@ -29,14 +29,14 @@ Cet petit camarade espiègle est moins bon à recevoir les signaux que ses frèr
 ## Maintenance {#maintenance}
 
 !!! note 
-    L'antenne est un peu fragile et peut se casser ou être fondue par un fer à souder égaré. Si ceci arrive, vous pouvez sauver votre récepteur en soudant un connecteur U.FL/IPEX1 sur les pads comme montré ici. Assurez juste que la broche centrale a la continuité avec le filtre à l'autre extrémité de la piste, et pas de continuité avec la masse.  
+    L'antenne est un peu fragile et peut se casser ou être fondue par un fer à souder égaré. Si ceci arrive, vous pouvez sauver votre récepteur en soudant un connecteur U.FL/IPEX1 sur les pads comme illustré ici. Assurez juste que la broche centrale a la continuité avec le filtre à l'autre extrémité de la piste, et pas de continuité avec la masse.  
 
 <figure markdown>
-![smd maintenance](../assets/images/IMG_0456.jpg){ width=40% }
+![maintenance SMD](../assets/images/IMG_0456.jpg){ width=40% }
 </figure>
 
-Inversement, l'antenne SMD peut être soudée aux empreintes U.FL régulières si vous êtes brave.  
+Inversement, l'antenne SMD peut être soudée directement sur des empreintes U.FL classiques, si vous vous sentez courageux.  
 
 <figure markdown>
-![smd ufl](../assets/images/IMG_0380_1.jpg){ width=80% }
+![U.FL SMD](../assets/images/IMG_0380_1.jpg){ width=80% }
 </figure>

@@ -21,9 +21,9 @@ Le Nuclear RX est conçu pour être aussi petit que possible, utilisant le même
 ![nuke rx](../../assets/images/IMG_0665.jpg){ width=50% class="center-img" }
 </figure>
 
-Quand vous recevez votre Nuclear RX, il sera probablement sur le firmware de la dernière release. Vous aurez probablement à le mettre à jour pour fonctionner avec votre TX. Pour mettre à jour, suivez les étapes dans la page [Mise à jour WiFi](../../software/updating/wifi-updating.md). Alternativement, vous pouvez utiliser le [betaflight passthrough](../../software/updating/betaflight-passthrough.md) devrait fonctionner, mais le jumper de boot doit être ponté pendant l'application d'alimentation au RX.
+À réception de votre Nuclear RX, il sera probablement sous le firmware de la dernière release. Vous devrez probablement le mettre à jour pour qu'il fonctionne avec votre TX. Pour mettre à jour, suivez les étapes dans la page [Mise à jour WiFi](../../software/updating/wifi-updating.md). Alternativement, vous pouvez utiliser le [betaflight passthrough](../../software/updating/betaflight-passthrough.md) devrait fonctionner, mais le jumper de boot doit être ponté pendant l'application d'alimentation au RX.
 
-Quand vous construisez, utilisez l'un des targets `DIY_2400_RX_ESP8285_SX1280_via_X`. Pour utiliser `via_wifi`, mettez votre RX en mode binding, connectez votre ordinateur au WiFi du RX, et tapez upload.
+Pour la construction, utilisez l'un des targets `DIY_2400_RX_ESP8285_SX1280_via_X`. Pour utiliser `via_wifi`, mettez votre RX en mode binding, connectez votre ordinateur au WiFi du RX, et tapez upload.
 
 | LED | Status |
 | --- | ------ |
@@ -32,7 +32,7 @@ Quand vous construisez, utilisez l'un des targets `DIY_2400_RX_ESP8285_SX1280_vi
 | Clignotement super rapide | Mode mise à jour WiFi  |
 | Allumé fixe | Connecté  |
 
-Si pour quelque raison le RX doit être en mode boot, ponte les jumpers comme montré ici :
+Si pour quelque raison le RX doit être en mode boot, pontez les jumpers comme illustré ici :
 
 <figure markdown>
 ![boot pads](../../assets/images/Capture.png){ width="50%" class="center-img" }
@@ -65,7 +65,7 @@ Claquez-le ensemble comme vu ci-dessous. Soudez les fils au pin header dans l'or
 
 #### Uploader le firmware {#upload-firmware}
 
-Quand vous recevez votre Nuclear TX, il sera probablement sur le firmware de la dernière release. Vous aurez probablement à le mettre à jour pour fonctionner avec le TX que vous avez. Pour mettre à jour, suivez les étapes dans la page [Mise à jour WiFi](../../software/updating/wifi-updating.md). Si votre module d'émission devient un jour brické d'un mauvais upload, connectez-le avec un adaptateur série comme montré ici. **ASSUREZ-VOUS QUE L'ADAPTATEUR EST DÉFINI À 3.3V ; 5V TUERA LE MODULE !** Utilisez des pinces ou de la soudure pour ponter le jumper de boot pendant que vous allumez le module pour le mettre en mode boot. Utilisez le target `DIY_2400_TX_ESP32_SX1280_E28_via_UART`.  
+Quand vous recevez votre Nuclear TX, il sera probablement sur le firmware de la dernière release. Vous aurez probablement à le mettre à jour pour fonctionner avec le TX que vous avez. Pour mettre à jour, suivez les étapes dans la page [Mise à jour WiFi](../../software/updating/wifi-updating.md). Si votre module d'émission devient un jour brické d'un mauvais upload, connectez-le à un adaptateur série comme illustré ici. **ASSUREZ-VOUS QUE L'ADAPTATEUR EST DÉFINI À 3.3V ; 5V TUERA LE MODULE !** Utilisez des pinces ou de la soudure pour ponter le jumper de boot pendant que vous allumez le module pour le mettre en mode boot. Utilisez le target `DIY_2400_TX_ESP32_SX1280_E28_via_UART`.  
 
 <figure markdown>
 ![nuclearTX firmware upload](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/PCB/2400MHz/TX_SX1280_Super_Slim/img/ftdi.png){ width=50% }

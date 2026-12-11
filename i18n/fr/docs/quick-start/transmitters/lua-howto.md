@@ -10,7 +10,7 @@ description: Voici un simple guide du script Lua ExpressLRS expliquant les diff�
 Téléchargez le [script Lua ExpressLRS](https://github.com/ExpressLRS/ExpressLRS/blob/master/src/lua/elrs.lua?raw=true) (vous pouvez simplement faire un clic droit, enregistrer sous) dans la carte SD de votre radio sous le dossier `Scripts/Tools`.
 
 !!! note "ExpressLRS 4.0"
-    À partir d'ExpressLRS 4.0, le script Lua ExpressLRS reviendra une fois de plus à utiliser simplement `elrs.lua` et ne sera plus lié à une version de firmware spécifique.
+    À partir d'ExpressLRS 4.0, le script Lua ExpressLRS reviendra à n'utiliser que `elrs.lua` et ne sera plus lié à une version de firmware spécifique.
 
 <figure markdown>
 ![Dossier Lua](../../assets/images/LuaFolder.jpg)
@@ -69,7 +69,7 @@ La première ligne, "Header", vous montrera quelques informations sur votre lien
 
 :   Montre le nombre de paquets Mauvais et Bons que le module TX reçoit de la radio. Le second ensemble de nombres devrait correspondre à votre débit de paquets sélectionné. p. ex. Si vous avez défini votre débit de paquets sur 500Hz, le compteur de paquets devrait montrer 0/500, ce qui signifie que vous ne recevez aucun paquet Mauvais ( 0 Mauvais Paquets ) et seulement des Bons Paquets ( 500 Bons Paquets ). Toute petite fluctuation est normale et revient souvent à 100% de Bons Paquets, surtout quand vous changez un paramètre et qu'il est commité en mémoire.  
 
-:   Si l'indicateur commence à montrer des paquets Mauvais, et que les Bons Paquets descendent, ce n'est pas une bonne situation. Assurez-vous que votre module ne surchauffe pas et qu'il a toujours une bonne connexion avec la radio. C'est le plus dangereux quand vous êtes armé et que vous volez à plusieurs kilomètres/miles, car cela pourrait signifier un Failsafe soudain.
+:   Si l'indicateur commence à montrer des paquets Mauvais, et que les Bons Paquets descendent, ce n'est pas bon signe. Assurez-vous que votre module ne surchauffe pas et qu'il conserve une bonne connexion avec la radio. C'est le plus dangereux quand vous êtes armé et que vous volez à plusieurs kilomètres/miles, car cela pourrait signifier un Failsafe soudain.
 
 **Connection Indicator**
 
@@ -81,9 +81,9 @@ Le message `Model Mismatch` apparaîtra aussi pour indiquer que vous êtes conne
 ![Model Mismatch Lua](../../assets/images/lua/lua-mismatch.jpg)
 </figure>
 
-Le message `Armed` apparaîtra si vous avez le switch d'armement actif (High, ~2000us). Ceci est destiné à avertir les utilisateurs que changer des paramètres pourrait résulter en une désynchronisation ou une déconnexion avec un récepteur, résultant en un FAILSAFE.
+Le message `Armed` apparaîtra si vous avez le switch d'armement actif (High, ~2000us). Ceci vise à avertir les utilisateurs que la modification de paramètres peut entraîner une désynchronisation ou une déconnexion d'avec un récepteur, et donc un FAILSAFE.
 
-Si vous ne vouliez pas avoir votre système Armé et prêt pour le vol, assurez-vous de basculer ce switch à la position Disarmé (Low, ~1000us). Mettez à jour vos paramètres CH5 sur la radio de sorte que la sortie de ce switch soit correcte (Low = disarmé; High = armé). Consultez [Switch Configs](../../software/switch-config.md).
+Si vous ne souhaitez pas que votre système soit Armé et prêt à voler, basculez ce switch sur la position Disarmé (Low, ~1000us). Mettez à jour les paramètres CH5 de la radio pour que la sortie de ce switch soit correcte (Low = disarmé; High = armé). Consultez [Configurations des switches](../../software/switch-config.md).
 
 <figure markdown>
 ![Lua Armed](../../assets/images/lua/lua-armed.jpg)
@@ -119,9 +119,9 @@ De ces exemples :
 
 ### Titres de dossiers {#folder-titles}
 
-Les éléments avec `>` avant le nom sont un dossier qui quand sélectionné montre un autre niveau de personnalisation. `TX Power`, `VTX Administrator`, `Wifi Connectivity` sont des exemples de ces éléments.
+Les éléments précédés de `>` sont des dossiers qui, une fois sélectionnés, affichent un autre niveau de personnalisation. `TX Power`, `VTX Administrator`, `Wifi Connectivity` sont des exemples de ces éléments.
 
-Ces éléments montreront maintenant ce qui est actuellement défini pour les éléments à l'intérieur. Un exemple serait sur `TX Power`, qui montrera la puissance actuelle définie, et si la puissance dynamique est activée, elle montrera la puissance Max actuelle définie, suivie de l'indicateur `Dyn`.
+Ces éléments montreront maintenant ce qui est actuellement défini pour les éléments à l'intérieur. Par exemple, `TX Power` affichera la puissance actuellement définie, et si la puissance dynamique est activée, elle montrera la puissance Max actuelle définie, suivie de l'indicateur `Dyn`.
 
 ### Bande RF {#rf-band}
 
@@ -147,23 +147,23 @@ Les options suivantes seront disponibles :
 ![Lua Noir Plein](../../assets/images/lua/lua-bw-full.jpg)
 </figure>
 
-Ce sont montrés comme `Packet Rate` et `Telem Ratio` dans le script Lua, ce qui vous permet de changer vos paramètres de performance.  
+Elles sont présentées sous les noms `Packet Rate` et `Telem Ratio` dans le script Lua, ce qui vous permet de modifier vos paramètres de performance.  
 
 * `Packet Rate` définis à quelle vitesse les paquets de données sont envoyés, les débits plus élevés envoient les paquets plus fréquemment et ont une latence plus basse.
 
 	Les options suivantes sont disponibles pour `2.4GHz` :
 
-	- `50Hz, 150Hz, 250Hz & 500Hz` : options basées Lora. Plus élevé signifie une latence plus basse au détriment de la sensibilité. Depuis la v1.0.
+	- `50Hz, 150Hz, 250Hz & 500Hz` : options basées LoRa. Plus le débit est élevé, plus la latence est basse, au détriment de la sensibilité. Depuis la v1.0.
 	- `F500 & F1000` : FLRC pur pour la latence la plus basse, portée réduite comparée au LoRa, 500Hz et 1000Hz. [Détails](https://github.com/ExpressLRS/ExpressLRS/pull/1277)
 	- `D250 & D500` : modes FLRC à transmission redondante. `D` signifie `Déjà Vu`, 250Hz et 500Hz. Latence plus élevée, jitter de paquets réduit et LQ plus élevé. Même portée que les autres modes FLRC. [Détails](https://github.com/ExpressLRS/ExpressLRS/pull/1527)
-	- `100Hz Full & 333Hz Full` : Lora-based 10-bit Full Resolution avec les options de mode Switch 8ch/12ch/16. [Détails](https://github.com/ExpressLRS/ExpressLRS/pull/1572)
+	- `100Hz Full & 333Hz Full` : Full Resolution 10 bit basée LoRa avec les options de mode Switch 8ch/12ch/16. [Détails](https://github.com/ExpressLRS/ExpressLRS/pull/1572)
   - `K1000` :new: : les modes K pour 2.4GHz sont FSK+FEC (Forward Error Correction aussi appelé paquets auto-cicatrisants) et seulement disponibles sur le matériel LR1121. Les modes K sont très similaires au FLRC dans leurs propriétés sur le lien radio et conçus pour les environnements bruités tels que les événements de course. [Détails FSK](https://github.com/ExpressLRS/ExpressLRS/pull/2789) [Détails FEC](https://github.com/ExpressLRS/ExpressLRS/pull/2832)
   - `DK250 & DK500` :new: : ces modes offrent la même redondance que les modes D mais avec les modes K (FSK+FEC).
 	
 	Les options suivantes sont disponibles pour `900MHz` :
 
 	- `25Hz, 50Hz, 100Hz & 200Hz` : options basées LoRa. Plus élevé signifie une latence plus basse au détriment de la sensibilité. Depuis la v1.0.
-	- `100Hz Full` : Lora-based 10-bit Full Resolution avec les options de mode Switch 8ch/12ch/16. [Détails](https://github.com/ExpressLRS/ExpressLRS/pull/1572)
+	- `100Hz Full` : Full Resolution 10 bit basée LoRa avec les options de mode Switch 8ch/12ch/16. [Détails](https://github.com/ExpressLRS/ExpressLRS/pull/1572)
   - `D50Hz` : mode de transmission redondante basé Lora via DVDA. [Détails](https://github.com/ExpressLRS/ExpressLRS/pull/2089)
   - `250Hz` : Seulement disponible pour les appareils GemX. [Détails](https://github.com/ExpressLRS/ExpressLRS/pull/2540)
   - `200Hz Full` :new: : Seulement disponible pour les appareils GemX. [Détails](https://github.com/ExpressLRS/ExpressLRS/pull/2540)
@@ -347,7 +347,7 @@ Pour plus d'informations, consultez le [guide du backpack](../../hardware/backpa
 
 Appuyer sur le bouton `[Bind]` active le mode de binding pour le binding traditionnel. Ceci ne fait rien pour les utilisateurs qui ont configuré une binding phrase et n'est pas nécessaire. Pour plus d'informations, consultez cette page sur le [binding](../binding.md).
 
-### BLE Joystick (TXes ESP32 seulement) {#ble-joystick-esp32-txes-only}
+### BLE Joystick (TX ESP32 seulement) {#ble-joystick-esp32-txes-only}
 
 <figure markdown>
 ![BLE Joystick](../../assets/images/lua/blerm.png)

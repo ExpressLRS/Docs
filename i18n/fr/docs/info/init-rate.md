@@ -21,7 +21,7 @@ L'Init Rate est stocké quand une connexion est établie à partir d'ExpressLRS 
 
 * Allumez à la fois un récepteur et un émetteur et attendez qu'ils se connectent sur n'importe quel débit de paquets.
 * Sur l'émetteur, sélectionnez le débit de paquets pour définir l'Init Rate du récepteur à.
-  * **NOTE** le débit de paquets doit réellement changer pour que le réglage soit envoyé. Ceci signifie changer depuis, puis revenir au débit de paquets désiré si déjà connecté au débit désiré.
+  * **NOTE** le débit de paquets doit réellement changer pour que le réglage soit envoyé. Cela signifie qu'il faut changer de débit, puis revenir au débit souhaité si le récepteur y est déjà connecté.
 * Le récepteur failsafe brièvement quand changeant de modes de paquets et sauvera le débit cible.
 
 Le récepteur va maintenant démarrer au débit sélectionné au prochain démarrage.

@@ -1,6 +1,6 @@
 ---
 template: main.html
-description: L'interface Web ExpressLRS est une partie essentielle de l'écosystème ExpressLRS. Les mises à jour et configurations WiFi peuvent être faites à travers elle.
+description: L'interface Web ExpressLRS est une partie essentielle de l'écosystème ExpressLRS. Les mises à jour et la configuration Wi-Fi peuvent s'effectuer depuis celle-ci.
 ---
 
 ![Setup-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/quick-start.png)
@@ -12,16 +12,16 @@ description: L'interface Web ExpressLRS est une partie essentielle de l'écosyst
 
         === "Auto WiFi On"
 
-            1. Assurez-vous que votre radio avec votre module TX est éteinte.
+            1. Assurez-vous que votre radio et votre module TX sont éteints.
 
-            2. Réalimentez votre récepteur (éteignez-le puis rallumez-le). La LED du récepteur devrait clignoter lentement comme montré ci-dessous. 
+            2. Réalimentez votre récepteur (éteignez-le puis rallumez-le). La LED du récepteur devrait clignoter lentement comme illustré ci-dessous. 
         
                 <figure markdown>
                 ![RX Waiting](../assets/images/LEDSEQ_DISCONNECTED_50_50.gif)
                 </figure>
 
                 ??? warning "La LED du récepteur ne clignote pas ! (cliquez/tapez pour développer)"
-                    Si elle a une lumière LED fixe, elle peut être en mode bootloader si vous venez juste de la câbler. [Recâblez](../quick-start/receivers/wiring-up.md) votre récepteur sur une autre uart. Si vous avez déjà tenté de le mettre à jour avant, alors il pourrait être soft-bricked. Suivez la procédure d'[Unbricking](../quick-start/unbricking.md) pour le remettre en état de fonctionnement normal.
+                    Si sa LED reste fixement allumée, elle peut être en mode bootloader si vous venez juste de la câbler. [Recâblez](../quick-start/receivers/wiring-up.md) votre récepteur sur un autre UART. Si vous avez déjà tenté de le mettre à jour auparavant, il a peut-être un soft-brick. Suivez la procédure d'[unbricking](../quick-start/unbricking.md) pour le remettre en état de marche.
 
             3. Attendez environ 60 secondes ou jusqu'à ce que la LED du récepteur clignote rapidement ou alterne entre le vert ou le jaune indiquant qu'il est maintenant en mode WiFi.
 
@@ -37,7 +37,7 @@ description: L'interface Web ExpressLRS est une partie essentielle de l'écosyst
 
 
         === "via Lua Script"
-            1. Assurez-vous que le récepteur et le module TX sont synchronisés et bindés. Les indicateurs RSSI sur l'écran d'accueil de votre radio devraient être visibles et la LED du récepteur devrait être fixe comme montré.
+            1. Assurez-vous que le récepteur et le module TX sont synchronisés et bindés. Les indicateurs RSSI sur l'écran d'accueil de votre radio devraient être visibles et la LED du récepteur devrait être fixe, comme illustré.
 
                 <figure markdown>
                 ![RX Bound](../assets/images/LED_ON.gif)
@@ -59,7 +59,7 @@ description: L'interface Web ExpressLRS est une partie essentielle de l'écosyst
                 ![Lua Running]
                 </figure> 
 
-                - Si le script est bloqué sur un écran "Loading...", revenez à la page [Radio Preparation](./transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
+                - Si le script est bloqué sur un écran "Loading...", revenez à la page [Préparation de la radiocommande](./transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
                 - il devrait y avoir un C dans le coin supérieur droit du script Lua indiquant que le module TX et le récepteur sont connectés.
             5. Faites défiler vers le bas et sélectionnez `Wifi Connectivity` et appuyez sur ++enter++.
             6. Sélectionnez `Enable RX WiFi` et appuyez sur ++enter++.
@@ -164,7 +164,7 @@ description: L'interface Web ExpressLRS est une partie essentielle de l'écosyst
                 ![Lua Running]
                 </figure> 
 
-                - Si le script est bloqué sur un écran "Loading...", revenez à la page [Radio Preparation](./transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
+                - Si le script est bloqué sur un écran "Loading...", revenez à la page [Préparation de la radiocommande](./transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
             4. Faites défiler vers le bas et sélectionnez `Wifi Connectivity` et appuyez sur ++enter++.
             5. Sélectionnez `Enable WiFi` et appuyez sur ++enter++.
 
@@ -177,7 +177,7 @@ description: L'interface Web ExpressLRS est une partie essentielle de l'écosyst
 
         === "External Module detached from Radio"
 
-            1. Avec votre module TX déconnecté de la bahée de module de votre radio, alimentez-le soit via une source d'alimentation externe (2S) soit en branchant un câble USB dans son port USB.
+            1. Avec votre module TX déconnecté de la baie de module de votre radio, alimentez-le soit via une source d'alimentation externe (2S) soit en branchant un câble USB dans son port USB.
             2. Laissez-le pendant 60s et la LED RGB passera à un motif de LED verte respirante indiquant qu'il est maintenant en mode WiFi.
                 - Les modules TX avec un écran OLED afficheront aussi un message concernant le mode WiFi.
 
@@ -302,7 +302,7 @@ ExpressLRS 4.0 améliore ceci avec une nouvelle mise en page permettant d'affich
     - Go to VTX Channel Menu (saute directement au menu sur l'écran TFT/OLED, si présent)
     - Send VTX Settings (envoie les paramètres VTX admin actuels au FC/Backpack)
     - Start WiFi (démarre immédiatement le mode WiFi)
-    - Enter Binding Mode (dit au TX de commencer à envoyer des messages de bind)
+    - Enter Binding Mode (dit au TX de commencer à envoyer des messages de binding)
 
     ### Onglet Import/Export {#importexport-tab}
 
@@ -364,7 +364,7 @@ ExpressLRS 4.0 améliore ceci avec une nouvelle mise en page permettant d'affich
     ### La bannière {#the-banner}
 
     <figure markdown>
-        ![Web UI Banner](../assets/images/web-banner.png)
+        ![Bannière de l'interface Web](../assets/images/web-banner.png)
         <figcaption>Bannière de l'interface Web ExpressLRS </figcaption>
     </figure>
 
@@ -377,7 +377,7 @@ ExpressLRS 4.0 améliore ceci avec une nouvelle mise en page permettant d'affich
     - Binding Phrase : Saisissez votre Binding Phrase ici si vous voulez la mettre à jour depuis le paramètre d'usine ou depuis un paramètre flashé antérieur.
 
         !!! abstract "C'est vide !"
-            Ce champ ne stocke pas la Binding Phrase en texte clair. Si vous la voyez vide comme montré, ne vous inquiétez pas. Le champ suivant, UID, a l'information.
+            Ce champ ne stocke pas la Binding Phrase en texte clair. Si le champ vous apparaît vide, comme illustré, ne vous inquiétez pas. Le champ suivant, UID, a l'information.
 
     - UID : Au fur et à mesure que vous saisissez votre Binding Phrase dans le champ ci-dessus, ce champ en lecture seule se mettra à jour avec la traduction UID. C'est ce qui est réellement sauvegardé dans votre appareil.
 
@@ -391,7 +391,7 @@ ExpressLRS 4.0 améliore ceci avec une nouvelle mise en page permettant d'affich
     === "Receiver Options"
 
         <figure markdown>
-            ![Web UI Banner](../assets/images/web-options-rx.png)
+            ![Bannière de l'interface Web](../assets/images/web-options-rx.png)
             <figcaption>Onglet Options du récepteur ExpressLRS</figcaption>
         </figure>
 
@@ -406,32 +406,32 @@ ExpressLRS 4.0 améliore ceci avec une nouvelle mise en page permettant d'affich
     === "TX Module Options"
 
         <figure markdown>
-            ![Web UI Banner](../assets/images/web-options-tx.png)
+            ![Bannière de l'interface Web](../assets/images/web-options-tx.png)
             <figcaption>Onglet Options du module TX ExpressLRS</figcaption>
         </figure>
 
         - TLM Report Interval : Ce paramètre contrôle la fréquence à laquelle les paquets de télémétrie sont renvoyés à la radio. 240LU est le paramètre par défaut et est déjà rapide pour EdgeTX ou OpenTX.
 
-        - UART Inverted : Gardez ceci activé ou coché si vous utilisez votre module TX sur une radio OpenTX ou EdgeTX. Les broches S.Port dans les bahées de modules externes sont des broches bidirectionnelles inverseuses.
+        - UART Inverted : Gardez ceci activé ou coché si vous utilisez votre module TX sur une radio OpenTX ou EdgeTX. Les broches S.Port dans les baies de modules externes sont des broches bidirectionnelles inverseuses.
 
         - Fan Runtime (en secondes) : Ce paramètre contrôle pendant combien de temps le ventilateur sur le module TX continuera de tourner même après que la puissance de transmission actuelle du module soit déjà inférieure au paramètre Fan Threshold du script Lua.
 
     ### L'onglet WiFi {#the-wifi-tab}
 
     <figure markdown>
-    ![Web UI Banner](../assets/images/web-homenetwork.png)
+    ![Bannière de l'interface Web](../assets/images/web-homenetwork.png)
     <figcaption>Onglet WiFi de l'interface Web ExpressLRS</figcaption>
     </figure>
 
     ### L'onglet Model {#the-model-tab}
 
     <figure markdown>
-    ![Web UI Banner](../assets/images/web-rxmodel.png)
+    ![Bannière de l'interface Web](../assets/images/web-rxmodel.png)
     <figcaption>Onglet Model de l'interface Web du récepteur ExpressLRS</figcaption>
     </figure>
 
     <figure markdown>
-    ![Web UI Banner](../assets/images/web-pwmoutput.png)
+    ![Bannière de l'interface Web](../assets/images/web-pwmoutput.png)
     <figcaption>Paramètres de sortie de l'interface Web du récepteur PWM ExpressLRS</figcaption>
     </figure>
 
@@ -445,7 +445,7 @@ ExpressLRS 4.0 améliore ceci avec une nouvelle mise en page permettant d'affich
     - the BetaFPV Super G
 
     <figure markdown>
-    ![Web UI Banner](../assets/images/web-buttonsTX.png)
+    ![Bannière de l'interface Web](../assets/images/web-buttonsTX.png)
     <figcaption>Onglet Buttons du module TX ExpressLRS</figcaption>
     </figure>
 
@@ -457,19 +457,19 @@ ExpressLRS 4.0 améliore ceci avec une nouvelle mise en page permettant d'affich
     - Go to VTX Channel Menu (saute directement au menu sur l'écran TFT/OLED, si présent)
     - Send VTX Settings (envoie les paramètres VTX admin actuels au FC/Backpack)
     - Start WiFi (démarre immédiatement le mode WiFi)
-    - Enter Binding Mode (dit au TX de commencer à envoyer des messages de bind)
+    - Enter Binding Mode (dit au TX de commencer à envoyer des messages de binding)
 
     ### L'onglet Update {#the-update-tab}
 
     === "Receiver Update Tab"
         <figure markdown>
-        ![Web UI Banner](../assets/images/web-update-rx.png)
+        ![Bannière de l'interface Web](../assets/images/web-update-rx.png)
         <figcaption>Onglet Update du récepteur ExpressLRS</figcaption>
         </figure>
 
     === "TX Module Update Tab"
         <figure markdown>
-        ![Web UI Banner](../assets/images/web-update-tx.png)
+        ![Bannière de l'interface Web](../assets/images/web-update-tx.png)
         <figcaption>Onglet Update du module TX ExpressLRS</figcaption>
         </figure>
 

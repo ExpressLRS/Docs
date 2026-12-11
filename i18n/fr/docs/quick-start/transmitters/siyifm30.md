@@ -53,7 +53,7 @@ Error during download get_status
 
 ## FR Mini RX comme TX {#fr-mini-rx-as-tx}
 
-Le RX a les mêmes composants RF que le TX, ce qui en fait un candidat possible pour un petit module TX de ~200mW. Le câblage vers la bahée de module JR ne requiert que 3 broches (les broches JR commencent de haut en bas)
+Le RX a les mêmes composants RF que le TX, ce qui en fait un candidat possible pour un petit module TX de ~200mW. Le câblage vers la baie de module JR ne requiert que 3 broches (les broches JR commencent de haut en bas)
 
 Broche module JR | Broche FR Mini | Description
 |--|--|--|

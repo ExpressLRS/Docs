@@ -19,13 +19,13 @@ description: Guide de flashage du module TX EMAX 900MHz avec firmware 3.x pré-i
     === "Manual Upload via AP"
 
         !!! Info "Attention!"
-            Cette option n'est possible que si vous n'avez pas précédemment flashé ou configuré votre module TX avec votre SSID et mot de passe WiFi domestique, ou s'il n'est pas capable de se connecter à ce réseau WiFi parce que le routeur est éteint ou injoignable.
+            Cette option n'est possible que si vous n'avez pas précédemment flashé ou configuré votre module TX avec votre SSID et mot de passe WiFi domestique, ou s'il ne parvient pas à se connecter à ce réseau WiFi, car le routeur est éteint ou injoignable.
 
         1. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
             ![Configurator Release]{ align=right }
 
-            - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-            - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+            - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+            - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
             <br clear="right" />
 
@@ -83,7 +83,7 @@ description: Guide de flashage du module TX EMAX 900MHz avec firmware 3.x pré-i
             ![Lua Running]
             </figure>
 
-            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Radio Preparation](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
+            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Préparation de la radiocommande](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
         10. Faites défiler vers le bas et sélectionnez `WiFi Connectivity` et appuyez sur ++enter++.
         11. Sélectionnez `Enable WiFi` et appuyez sur ++enter++.
 
@@ -112,7 +112,7 @@ description: Guide de flashage du module TX EMAX 900MHz avec firmware 3.x pré-i
         15. Activez l'onglet `Update`.
 
             <figure markdown>
-            ![TX update tab]
+            ![onglet mise à jour TX][TX update tab]
             </figure>
 
             - Si votre module TX est toujours sur une version de firmware antérieure, alors il n'y a pas d'onglet Update, et au lieu de cela, vous devrez faire défiler vers le bas pour trouver la section Firmware Update.
@@ -141,8 +141,8 @@ description: Guide de flashage du module TX EMAX 900MHz avec firmware 3.x pré-i
         1. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
             ![Configurator Release]{ align=right }
 
-            - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-            - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+            - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+            - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
             <br clear="right" />
         2. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.
@@ -197,7 +197,7 @@ description: Guide de flashage du module TX EMAX 900MHz avec firmware 3.x pré-i
             ![Lua Running]
             </figure>
 
-            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Radio Preparation](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
+            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Préparation de la radiocommande](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
         10. Faites défiler vers le bas et sélectionnez `WiFi Connectivity` et appuyez sur ++enter++.
         11. Sélectionnez `Enable WiFi` et appuyez sur ++enter++.
             
@@ -227,7 +227,7 @@ description: Guide de flashage du module TX EMAX 900MHz avec firmware 3.x pré-i
         14. Activez l'onglet `Update`.
 
             <figure markdown>
-            ![TX update tab]
+            ![onglet mise à jour TX][TX update tab]
             </figure>
 
             - Si votre module TX est toujours sur une version de firmware antérieure, alors il n'y a pas d'onglet Update, et au lieu de cela, vous devrez faire défiler vers le bas pour trouver la section Firmware Update.
@@ -273,7 +273,7 @@ description: Guide de flashage du module TX EMAX 900MHz avec firmware 3.x pré-i
             ![Lua Running]
             </figure>
 
-            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Radio Preparation](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
+            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Préparation de la radiocommande](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
         4. Faites défiler vers le bas et sélectionnez `Wifi Connectivity` et appuyez sur ++enter++.
         5. Sélectionnez `Enable WiFi` et appuyez sur ++enter++.
             
@@ -286,8 +286,8 @@ description: Guide de flashage du module TX EMAX 900MHz avec firmware 3.x pré-i
         7. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
             ![Configurator Release]{ align=right }
 
-            - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-            - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+            - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+            - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
             <br clear="right" />
         8. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.
@@ -347,8 +347,8 @@ description: Guide de flashage du module TX EMAX 900MHz avec firmware 3.x pré-i
     3. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
         ![Configurator Release]{ align=right }
 
-        - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-        - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+        - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+        - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
         <br clear="right" />
     4. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.
@@ -378,7 +378,7 @@ description: Guide de flashage du module TX EMAX 900MHz avec firmware 3.x pré-i
         
     8. Attendez que le processus se termine. Une barre verte de succès apparaîtra dans le ExpressLRS Configurator.
     9. Débranchez votre module de l'USB.
-    10. Reconnectez votre module TX dans la bahée de module externe de votre radio.
+    10. Reconnectez votre module TX dans la baie de module externe de votre radio.
     11. Utilisez le [script Lua ExpressLRS][ExpressLRS Lua Script] depuis le menu Outils, vérifiez si la version du firmware a été mise à jour.
 
 [Lua Script]: ../../assets/images/lua1.jpg

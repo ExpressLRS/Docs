@@ -1,6 +1,6 @@
 ---
 template: main.html
-description: ExpressLRS peut être utilisé avec ArduPilot ! Ce guide vous couvre avec les bons paramètres ArduPilot.
+description: ExpressLRS peut être utilisé avec ArduPilot ! Ce guide vous présente les bons paramètres ArduPilot.
 ---
 
 ![Setup-Banner](https://github.com/ExpressLRS/ExpressLRS-Hardware/raw/master/img/quick-start.png)
@@ -9,12 +9,12 @@ description: ExpressLRS peut être utilisé avec ArduPilot ! Ce guide vous couvr
 
 Le firmware ArduPilot doit être en 4.1 ou plus pour exécuter le protocole CRSF.
 Comme pour tout récepteur basé série, vous devez attacher les pads TX/RX à un UART de votre contrôleur de vol, puis activer Serial RX dans l'UART correspondant dans ArduPilot.
-Dans mission planner, vous aurez besoin d'aller dans ```config tab -> parameter tree```
+Dans Mission Planner, allez dans ```config tab -> parameter tree```
 ```
 SERIALx_PROTOCOL = 23 (RCIN)
 RSSI_TYPE = 3 (ReceiverProtocol)
 ```
-Notre débit de paquets est différent du débit de paquets CRSF d'ArduPilot, et ArduPilot continuera de signaler la non-correspondance, mais ils ont récemment une option pour supprimer le signalement. Actuellement ArduPilot fournit un moyen de supprimer cette notification avec le paramètre ci-dessous. (cela n'aura aucun effet sur le lien RC ou le lien de télémétrie.)
+Notre débit de paquets est différent du débit de paquets CRSF d'ArduPilot, et ArduPilot continuera de signaler la non-correspondance, mais une option permet désormais de supprimer ce signalement. ArduPilot fournit actuellement un moyen de désactiver cette notification avec le paramètre ci-dessous. (cela n'aura aucun effet sur le lien RC ou le lien de télémétrie.)
 ```
 RC_OPTIONS turn on Bit 9th which is  "Suppress CRSF mode/rate message for ELRS systems".
 ```

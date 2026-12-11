@@ -31,18 +31,18 @@ Il y a trois méthodes pour déterminer quelle version de firmware vous avez act
         ![Lua Running]
         </figure> 
 
-        - Si le script est bloqué sur un écran "Loading...", revenez à la page [Radio Preparation](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
+        - Si le script est bloqué sur un écran "Loading...", revenez à la page [Préparation de la radiocommande](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
 
     4. Faites défiler jusqu'en bas de la page et vous devriez voir la version actuelle flashée dans votre module TX.
         - Montre que les deux ont la version de firmware 3.2.1 avec le hash Git 8dbbdb.
 
         <figure markdown>
-        ![ExpressLRS Version Info Color](../../assets/images/LuaColor-version_info.jpg)
+        ![Info version ExpressLRS couleur](../../assets/images/LuaColor-version_info.jpg)
         <figcaption>Ligne de version du script Lua ExpressLRS sur écrans couleur</figcaption>
         </figure>
 
         <figure markdown>
-        ![ExpressLRS Version Info B&W](../../assets/images/LuaBW-version_info.jpg)
+        ![Info version ExpressLRS N&B](../../assets/images/LuaBW-version_info.jpg)
         <figcaption>Ligne de version du script Lua ExpressLRS sur écrans monochromes</figcaption>
         </figure>
 
@@ -51,7 +51,7 @@ Il y a trois méthodes pour déterminer quelle version de firmware vous avez act
     Si votre module TX externe est équipé d'un écran, l'écran d'accueil devrait afficher les différents paramètres actuellement configurés sur le module. Cela affichera aussi la version de firmware actuelle flashée dans le module.
 
     <figure markdown>
-    ![ExpressLRS Version Info Color](../../assets/images/OLED-version_info.jpg)
+    ![Info version ExpressLRS couleur](../../assets/images/OLED-version_info.jpg)
     <figcaption>Ligne de version de l'écran OLED</figcaption>
     </figure>
 
@@ -72,7 +72,7 @@ Il y a trois méthodes pour déterminer quelle version de firmware vous avez act
                 ![Lua Running]
                 </figure> 
 
-                - Si le script est bloqué sur un écran "Loading...", revenez à la page [Radio Preparation](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
+                - Si le script est bloqué sur un écran "Loading...", revenez à la page [Préparation de la radiocommande](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
             4. Faites défiler vers le bas et sélectionnez `Wifi Connectivity` et appuyez sur ++enter++.
             5. Sélectionnez `Enable WiFi` et appuyez sur ++enter++.
             
@@ -85,7 +85,7 @@ Il y a trois méthodes pour déterminer quelle version de firmware vous avez act
 
         === "using Auto WiFi mode"
 
-            1. Avec votre module TX déconnecté de la bahée de module de votre radio, alimentez-le soit via une source d'alimentation externe (2S) soit en branchant un câble USB dans son port USB.
+            1. Avec votre module TX déconnecté de la baie de module de votre radio, alimentez-le soit via une source d'alimentation externe (2S) soit en branchant un câble USB dans son port USB.
             2. Laissez-le au moins 60s et la LED RGB passera à un motif de LED verte respirante indiquant qu'il est maintenant en mode WiFi.
                 - Le paramètre Auto WiFi On Interval contrôle combien de temps l'appareil attendra pour initier le mode WiFi quand il est alimenté et qu'il ne reçoit pas de paquets CRSF valides.
                 - Les modules TX avec un écran OLED afficheront aussi un message pour indiquer qu'il est en mode WiFi.
@@ -132,7 +132,7 @@ Il y a trois méthodes pour déterminer quelle version de firmware vous avez act
     4. La bannière de l'interface Web devrait vous indiquer la version de firmware flashée dans votre module TX.
 
         <figure markdown>
-        ![Web UI Banner](../../assets/images/web-banner.png)
+        ![Bannière de l'interface Web](../../assets/images/web-banner.png)
         <figcaption>Bannière de l'interface Web ExpressLRS </figcaption>
         </figure>
 
@@ -162,7 +162,7 @@ Pour la dernière version de firmware ExpressLRS, consultez la [page Releases su
 
 === "I have an old version"
 
-    Consultez la [page suivante](../transmitters/updating.md) pour la procédure de mise à jour typique ou développez la section `Updating Transmitters` du menu à gauche comme montré ci-dessous.
+    Consultez la [page suivante](../transmitters/updating.md) pour la procédure de mise à jour typique ou développez la section `Updating Transmitters` du menu à gauche comme illustré ci-dessous.
 
     <figure markdown>
     ![Menu Updating Transmitters](../../assets/images/menusectionUpdatingTransmitters.png)

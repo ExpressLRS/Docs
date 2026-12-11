@@ -5,7 +5,7 @@ description: Quel matériel ExpressLRS (ELRS) acheter ? Quelle est la différenc
 
 ![HW Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/hardware.png)
 
-ExpressLRS est #blessé avec le bénéfice qu'il y a beaucoup d'options d'émetteurs et de récepteurs disponibles d'une variété de fabricants. Ceci pose la question "quel est le meilleur ?" Il n'y a pas d'option meilleure pour le matériel, seulement celle qui a les fonctionnalités que vous voulez pour le prix que vous voulez payer dans la taille que vous la voulez. ExpressLRS ne recommande pas une marque ou un modèle spécifique, mais fournit les informations pour vous aider à sélectionner le bon matériel ELRS pour vos besoins. La page suivante listera les fabricants et les fonctionnalités à surveiller sur leur matériel.
+ExpressLRS a la chance de compter sur de nombreuses options d'émetteurs et de récepteurs disponibles chez une grande variété de fabricants. Ceci pose la question "quel est le meilleur ?" Il n'y a pas d'option matérielle parfaite, seulement celle qui réunit les fonctionnalités que vous voulez, au prix que vous voulez payer et dans la taille qu'il vous faut. ExpressLRS ne recommande pas une marque ou un modèle spécifique, mais fournit les informations pour vous aider à sélectionner le bon matériel ELRS pour vos besoins. La page suivante listera les fabricants et les fonctionnalités à surveiller sur leur matériel.
 
 !!! note "Matériel supporté"
     L'équipe ExpressLRS (ELRS) travaille en étroite collaboration avec les fabricants de matériel pour réviser et tester les appareils. Un target spécifique est ajouté à l'ExpressLRS Configurator seulement après que ce processus de validation est complet.
@@ -22,13 +22,13 @@ Chaque build est différent, mais ceci sont des choses recommandées à chercher
   * **Whoops / Toothpicks / Aéronefs légers :** La taille est probablement la fonctionnalité la plus importante, avec un récepteur léger et petit et une antenne embarquée étant le meilleur choix.
   * **Quads de course :** La taille est encore la plus importante. Les antennes céramiques pourraient être moins facilement endommagées, et la portée réduite de les glisser à l'intérieur du cadre est correcte à cause de la courte portée de vol. Une antenne dipôle externe 2.4GHz est encore assez facile à monter et peut être rangée au chaud pour une petite amélioration sur la céramique, mais vient avec une chance de Choppage.
   * **Quads freestyle :** La taille minimale n'est plus un problème alors les récepteurs de taille Nano sont le meilleur pari ici. Un LNA va vous donner une meilleure réception derrière les obstacles. Les antennes externes sont un bénéfice aussi, mais vous devez arbitrer entre la façon dont l'antenne sera dégagée versus la faire couper. La diversité peut être d'un bénéfice majeur dans les scénarios de portée moyenne pour empêcher les nuls d'antenne de pointer vers les émetteurs et du carbone ou du béton de bloquer une antenne.
-  * **Longue portée :** Pour sûr vous avez besoin d'un LNA, d'une antenne externe, et d'un PA pour étendre la portée de télémétrie. Ceci ne veut pas dire que ceux-ci sont requis pour la longue portée, 5km est atteignable sur un récepteur à antenne céramique sans LNA/PA à 250Hz/100mW avec une ligne de vue dégagée. La diversité peut être utile pour les quads de plus longue portée, pour empêcher le carbone de bloquer les antennes ou les nuls d'antenne de pointer vers l'émetteur dans certaines orientations de vol. Pour les avions sans contrôleur de vol, les récepteurs PWM fonctionneront très bien. Pour la portée maximale absolue, le 900MHz peut faire plus mais le 2.4GHz peut encore faire 50+km.
+  * **Longue portée :** Pour sûr vous avez besoin d'un LNA, d'une antenne externe, et d'un PA pour étendre la portée de télémétrie. Ceci ne veut pas dire que ceux-ci sont requis pour la longue portée, 5km est atteignable sur un récepteur à antenne céramique sans LNA/PA à 250Hz/100mW avec une ligne de vue dégagée. La diversité peut être utile pour les quads de plus longue portée, pour empêcher le carbone de bloquer les antennes ou des lobes nuls des antennes de pointer vers l'émetteur selon certaines orientations de vol. Pour les avions sans contrôleur de vol, les récepteurs PWM fonctionneront très bien. Pour la portée maximale absolue, le 900MHz peut faire plus mais le 2.4GHz peut encore faire 50+km.
 
 ??? info "Fréquence"
 
-    ExpressLRS offre à la fois les systèmes 2.4GHz et 900MHz, chacun ne fonctionnant qu'avec des récepteurs et émetteurs de la même fréquence. 2.4GHz est la fréquence actuellement la plus populaire étant donné sa légalité, ses fonctionnalités et son coût. Les liens 2.4GHz offrent les débits de paquets les plus rapides permettant une sensation plus locked-in tout en pilotant et offrent encore d'immenses quantités de portée. 900MHz est la fréquence longue portée originale et peut encore être génial pour les environnements de forte pollution wifi avec une pénétration légèrement meilleure.
+    ExpressLRS offre à la fois les systèmes 2.4GHz et 900MHz, chacun fonctionnant uniquement avec des récepteurs et émetteurs de la même fréquence. 2.4GHz est la fréquence actuellement la plus populaire étant donné sa légalité, ses fonctionnalités et son coût. Les liens 2.4GHz offrent les débits de paquets les plus rapides, pour une sensation de pilotage plus immersive, tout en conservant une portée immense. 900MHz est la fréquence longue portée originale et peut encore être génial pour les environnements de forte pollution wifi avec une pénétration légèrement meilleure.
 
-    Pour les nouveaux utilisateurs, à moins que vous ne planifiez voler des centaines de kilomètres ou dans un environnement de bruit élevé nous recommandons le matériel 2.4GHz tel que :
+    Pour les nouveaux utilisateurs, à moins que vous ne planifiiez de voler des centaines de kilomètres ou dans un environnement très bruité nous recommandons le matériel 2.4GHz tel que :
 
       * Happymodel EP Series
       * Radiomaster RP Series
@@ -42,10 +42,10 @@ Chaque build est différent, mais ceci sont des choses recommandées à chercher
 
 ??? info "Type d'antenne"
 
-    Les antennes sont là où les ondes radio vont et viennent du récepteur. ExpressLRS offre beaucoup de types d'antennes différents, avec les dipôles et les antennes céramiques (voir [Antennes SMD](../hardware/smd-antenna.md)) étant les types les plus communs d'antennes de récepteur. En termes de portée : Antenne céramique < Mini Dipôle (style "Minimortal-T") < Dipôle gainé < Dipôle demi-onde. Un diagramme des antennes et de leurs tailles pour la bande 2.4GHz est montré ci-dessous :
+    Les antennes sont l'endroit d'où les ondes radio entrent et sortent pour le récepteur. ExpressLRS offre beaucoup de types d'antennes différents, les dipôles et les antennes céramiques (voir [Antennes SMD](../hardware/smd-antenna.md)) étant les types d'antennes de récepteur les plus courants. En termes de portée : Antenne céramique < Mini Dipôle (style "Minimortal-T") < Dipôle gainé < Dipôle demi-onde. Un diagramme des antennes et de leurs tailles pour la bande 2.4GHz est présenté ci-dessous :
 
     <figure markdown>
-      ![antenna type](../assets/images/hw-selection/antennas.png)
+      ![type d'antenne](../assets/images/hw-selection/antennas.png)
     </figure>
 
     À moins d'indication contraire, la plupart des récepteurs auront un connecteur U.FL/IPEX qui supporte les antennes externes. Certains récepteurs avec des antennes céramiques sont :
@@ -59,7 +59,7 @@ Chaque build est différent, mais ceci sont des choses recommandées à chercher
     La diversité améliore la réception comparée aux récepteurs standards en utilisant plusieurs antennes. Un récepteur standard a une antenne unique, tandis que la diversité d'antenne utilise deux antennes et un switch pour router le signal de l'une ou l'autre. La true diversity va un pas plus loin en utilisant deux puces radio, chacune connectée à une antenne différente, et en choisissant celle avec la réception la plus forte à n'importe quel moment donné. Ceci fournit un niveau de redondance qui est particulièrement bénéfique pour le vol où les nuls d'antenne peuvent pointer vers le pilote (p. ex. vol freestyle)
 
     <figure>
-      ![diversity](../assets/images/hw-selection/diversity.png)
+      ![diversité](../assets/images/hw-selection/diversity.png)
     </figure>
 
     Certains récepteurs avec diversité d'antenne incluent :
@@ -85,7 +85,7 @@ Chaque build est différent, mais ceci sont des choses recommandées à chercher
 
 ??? info "PA/LNA"
 
-    Un Low Noise Amplifier (LNA) ajoute directement à votre RSSI entrant. Les gains typiques sont dans le ballpark de +12dBm qui sera observé dans le RSSI comme étant 12dBm plus haut que ce qu'il aurait été sans le LNA. Ceci est parce que le LNA amplifie le signal entrant venant de l'antenne avant d'aller à la puce RF, ce qui augmente la sensibilité du récepteur en boostant le signal entrant. Un LNA booste aussi le bruit de la même quantité alors la limite de sensibilité sera probablement plus basse que la valeur citée par le Lua.
+    Un Low Noise Amplifier (LNA) ajoute directement à votre RSSI entrant. Les gains typiques sont de l'ordre de +12dBm, qui se reflètent dans le RSSI en 12dBm de plus que ce qu'il aurait été sans le LNA. Cela s'explique par le fait que le LNA amplifie le signal entrant provenant de l'antenne avant qu'il n'atteigne la puce RF, ce qui accroît la sensibilité du récepteur. Un LNA amplifie aussi le bruit de la même quantité, de sorte que la limite de sensibilité sera probablement plus basse que la valeur indiquée par le script Lua.
 
     Un Power Amplifier (PA) booste la force du signal sortant et étend la portée de télémétrie retour au TX. Sans un PA, la sortie de puissance est limitée par la sortie de puissance max de la puce RF elle-même (autour de +13dBm 20mW). Ça fonctionne de la même façon que tourner la sortie de puissance sur le module d'émission, cependant ce n'est pas ajustable. La sortie du récepteur peut être fait tourner à des niveaux de puissance ajustables selon les besoins de portée. La plupart des PA sont 20dBm/100mW, signifiant que la puissance de transmission de télémétrie peut être ajustée à 10, 25, 50 ou 100mW.
 
@@ -115,7 +115,7 @@ Chaque build est différent, mais ceci sont des choses recommandées à chercher
     Récepteurs de taille Nano (taille moyenne, peuvent avoir PA/LNA mais tendent à manquer quelques fonctionnalités) :
 
       * BetaFPV Nano
-      * iFlight RXes
+      * iFlight RX
       * Namimno Flash Diversity RX
       * Axisflying Thor RX
       * Namimno Flash RX
@@ -133,7 +133,7 @@ Tout le monde a des besoins différents pour un émetteur mais les besoins princ
 
 ??? info "Émetteurs intégrés"
 
-    Certain fabricants ont fait des radiocommandes avec des modules ELRS intégrés, qui offrent une intégration plus serrée avec ELRS. Ceux-ci peuvent être mis à jour à travers la radiocommande ainsi que généralement via WiFi comme c'est standard.
+    Certains fabricants ont intégré des modules ELRS dans leurs radiocommandes, ce qui offre une intégration plus étroite avec ELRS. Ceux-ci peuvent être mis à jour via la radiocommande, ainsi que généralement via WiFi comme c'est la norme.
 
     Quelques radiocommandes avec ELRS intégré incluent :
 
@@ -147,9 +147,9 @@ Tout le monde a des besoins différents pour un émetteur mais les besoins princ
 
 ??? info "Fréquence"
 
-    ExpressLRS offre à la fois les systèmes 2.4GHz et 900MHz, chacun ne fonctionnant qu'avec des récepteurs et émetteurs de la même fréquence. 2.4GHz est la fréquence actuellement la plus populaire étant donné sa légalité, ses fonctionnalités et son coût. Les liens 2.4GHz offrent les débits de paquets les plus rapides permettant une sensation plus locked-in tout en pilotant et offrent encore d'immenses quantités de portée. 900MHz est la fréquence longue portée originale et peut encore être génial pour les environnements de forte pollution wifi avec une pénétration légèrement meilleure.
+    ExpressLRS offre à la fois les systèmes 2.4GHz et 900MHz, chacun fonctionnant uniquement avec des récepteurs et émetteurs de la même fréquence. 2.4GHz est la fréquence actuellement la plus populaire étant donné sa légalité, ses fonctionnalités et son coût. Les liens 2.4GHz offrent les débits de paquets les plus rapides, pour une sensation de pilotage plus immersive, tout en conservant une portée immense. 900MHz est la fréquence longue portée originale et peut encore être génial pour les environnements de forte pollution wifi avec une pénétration légèrement meilleure.
 
-    Pour les nouveaux utilisateurs à moins que vous ne planifiez voler des centaines de kilomètres ou dans un environnement de bruit élevé nous recommandons le matériel 2.4GHz tel que :
+    Pour les nouveaux utilisateurs à moins que vous ne planifiiez de voler des centaines de kilomètres ou dans un environnement très bruité nous recommandons le matériel 2.4GHz tel que :
 
       * Axisflying Thor
       * RadioMaster Ranger
@@ -166,28 +166,28 @@ Tout le monde a des besoins différents pour un émetteur mais les besoins princ
 
     La plupart des modules d'émission ExpressLRS rentrent dans une de deux classes - Micro et Nano. Il y a quelques exceptions qui rentrent dans plusieurs ou ont des fonctionnalités intéressantes qui pourraient les faire mieux fonctionner pour vos besoins.
     
-    Les modules Micro rentreront dans le baie JR d'un émetteur standard tel qu'un TX16s ou QX7, avec quelques exemples incluant :
+    Les modules Micro se montent dans la baie JR d'un émetteur standard comme un TX16S ou QX7, à titre d'exemple :
 
       * RadioMaster Ranger Micro
       * Namimno Flash
       * HappyModel ES24TX
     
-    Les modules Nano rentreront dans une baie de module lite telle que celle sur un Zorro, T-Pro ou X-Lite avec quelques exemples incluant :
+    Les modules Nano se montent dans une baie de module lite comme celle d'un Zorro, d'un T-Pro ou d'un X-Lite, à titre d'exemple :
 
       * HappyModel ES24TX Slim Pro
       * RadioMaster Ranger Nano
       * Jumper AION Nano
       * BetaFPV Nano
 
-    Quelques exceptions notables qui peuvent rentrer dans plusieurs ou des baies de module très spécifiques incluent :
+    Quelques exceptions notables qui peuvent se monter dans plusieurs baies ou des baies très spécifiques incluent :
 
-      * HappyModel ES24TX Lite - Fits onto Jumper T-Lite
-      * Axisflying Thor - Has a wire system to be able to plug into any radio with a CRSF output
-      * Radiomaster Ranger - includes Micro & Nano mounts and wiring for any CRSF compatible radio
+      * HappyModel ES24TX Lite - se monte sur le Jumper T-Lite
+      * Axisflying Thor - dispose d'un système de câbles permettant de se brancher sur toute radio dotée d'une sortie CRSF
+      * Radiomaster Ranger - inclut les supports Micro & Nano et le câblage pour toute radio compatible CRSF
 
 ??? info "Puissance"
 
-    La plupart des émetteurs ELRS ont un plafond de puissance de 250mW ou 500mW, mais si vous avez besoin d'aller un peu plus loin, quelques modules 1W sélects existent (voir la [loi du carré inverse](https://en.wikipedia.org/wiki/Inverse-square_law) pour des infos sur pourquoi 1W ne double pas la portée au-delà de 500mW), packant ce punch nécessaire pour aller encore plus loin. Ces émetteurs incluent de grands radiateurs, des ventilateurs et parfois de la détection de température pour refroidir les composants RF. Certains de ces émetteurs 1W sont :
+    La plupart des émetteurs ELRS ont un plafond de puissance de 250mW ou 500mW, mais si vous avez besoin d'aller un peu plus loin, un choix limité de modules 1W existe (voir la [loi du carré inverse](https://en.wikipedia.org/wiki/Inverse-square_law) pour comprendre pourquoi 1W ne double pas la portée au-delà de 500mW), avec la puissance nécessaire pour aller encore plus loin. Ces émetteurs incluent de grands radiateurs, des ventilateurs et parfois de la détection de température pour refroidir les composants RF. Certains de ces émetteurs 1W sont :
 
       * HappyModel ES24TX Pro
       * RadioMaster Ranger (Full Size, Micro and Nano all are 1W)
@@ -199,10 +199,10 @@ Tout le monde a des besoins différents pour un émetteur mais les besoins princ
 
 ??? info "Écrans"
 
-    Certain émetteurs incluent un petit écran qui affiche des informations utiles et s'associe avec un petit joystick pour rapidement changer les paramètres en déplacement. Ceci peut être utile quand associé avec des radiocommandes exécutant un firmware qui ne supporte pas les scripts lua. Les deux types principaux d'écrans sont TFT et OLED :
+    Certains émetteurs incluent un petit écran qui affiche des informations utiles et s'associe avec un petit joystick pour rapidement changer les paramètres en déplacement. Ceci peut être utile quand associé avec des radiocommandes exécutant un firmware qui ne supporte pas les scripts lua. Les deux types principaux d'écrans sont TFT et OLED :
 
     <figure>
-      ![tx screens](../assets/images/hw-selection//screens.png)
+      ![écrans TX](../assets/images/hw-selection//screens.png)
     </figure>
 
     Le seul émetteur avec un écran TFT sur le marché pour l'instant est l'Axisflying Thor TX.
@@ -236,12 +236,12 @@ Tout le monde a des besoins différents pour un émetteur mais les besoins princ
 
     Ces connecteurs montent beaucoup de types d'antennes qui ont des types différents de patrons de radiation. La première figure dépeint les types d'antennes communément vendus avec les émetteurs :
     <figure>
-      ![TX antenna](../assets/images/hw-selection/antenna-tx.png)
+      ![Antenne TX](../assets/images/hw-selection/antenna-tx.png)
     </figure>
 
     Les antennes les plus communes vendues à part les dipôles simples sont les moxons et les dipôles pliés, qui visuellement se ressemblent ce qui aide à distinguer les deux :
     <figure>
-      ![TX moxon vs dipole](../assets/images/hw-selection/mox-v-dipole-pcb.png)
+      ![Moxon TX vs dipôle](../assets/images/hw-selection/mox-v-dipole-pcb.png)
     </figure>
 
     Les patrons de radiation d'un moxon et d'un dipôle plié sont dépeints ci-dessous en une vue isotropique, latérale et de dessus
@@ -256,7 +256,7 @@ Tout le monde a des besoins différents pour un émetteur mais les besoins princ
 
     Certains émetteurs ont des "fonctionnalités bling" qui sont moins importantes que les autres fonctionnalités listées. Quelques-unes de celles-ci incluent les LEDS RGB, capteurs de température et capteurs G.
 
-    [Les LEDS RGB](../quick-start/led-status.md) sont incluses sur beaucoup de TXes modernes, et servent aussi comme un indicateur de statut utile.
+    [Les LED RGB](../quick-start/led-status.md) sont incluses sur beaucoup de TX modernes, et servent aussi comme un indicateur de statut utile.
 
     Les capteurs de température sont utiles pour les émetteurs de puissance plus haute, pour allumer le ventilateur seulement quand nécessaire au lieu de tourner constamment pendant la transmission ce qui réduit le bruit. Actuellement le seul émetteur avec cette fonctionnalité est l'Axisflying Thor.
 

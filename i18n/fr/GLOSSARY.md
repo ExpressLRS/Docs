@@ -15,6 +15,7 @@ acronymes restent en anglais (voir aussi `.cache/i18n-brief/RULES.md`).
 | flash (verb: write FW) | flasher | |
 | update | mise à jour / mettre à jour | |
 | bind / binding | binding | terme consacré ; éviter « appairage » |
+| bind (verbe) | biner / binder | verbe communautaire « biner », participe « biné » ; éviter « binader/binadé » ; « bouton de binding », « message de binding » |
 | binding phrase | Binding Phrase | nom du champ dans le Configurator : garder en anglais |
 | packet rate | Packet Rate | libellé d'interface Lua/OpenTX : garder en anglais ; prose : « débit de paquets » |
 | telemetry | télémétrie | |
@@ -78,6 +79,7 @@ acronymes restent en anglais (voir aussi `.cache/i18n-brief/RULES.md`).
 | version string | chaîne de version | ex. 3.1.2 |
 | sync (sync up) | se synchroniser | |
 | DIY | DIY | garder en anglais |
+| module bay | baie de module | « module bay lite » = baie de module lite |
 
 ## Style rules
 
@@ -89,7 +91,7 @@ acronymes restent en anglais (voir aussi `.cache/i18n-brief/RULES.md`).
   d'une traduction entre parenthèses à la première occurrence sur la page.
 - Noms de produits, marques et protocoles restent en anglais : ExpressLRS, ELRS,
   Betaflight, INAV, EdgeTX, OpenTX, ArduPilot, RadioMaster, Happymodel, Jumper,
-  BetaFPV, CRSF, SBUS, UART, PWM, SPI, TX, RX, FC, ESP32, STM32, LNA, LUA/Lua.
+  BetaFPV, CRSF, SBUS, UART, PWM, SPI, TX, RX, FC, ESP32, STM32, LNA, Lua.
 - « firmware », « firmware » : toujours en anglais, jamais « micrologiciel ».
 - Noms de targets de compilation en anglais (ex. `DIY2400TX`, `BETAFPV2400`).
 - « binding » reste en anglais ; « Binding Phrase » (nom du champ) en anglais.

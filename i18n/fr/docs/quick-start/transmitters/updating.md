@@ -16,13 +16,13 @@ description: Directives générales pour la mise à jour du firmware du module T
     === "Manual Upload via AP"
 
         !!! Info "Attention!"
-            Cette option n'est possible que si vous n'avez pas précédemment flashé ou configuré votre module TX avec votre SSID et mot de passe WiFi domestique, ou s'il n'est pas capable de se connecter à ce réseau WiFi parce que le routeur est éteint ou injoignable.
+            Cette option n'est possible que si vous n'avez pas précédemment flashé ou configuré votre module TX avec votre SSID et mot de passe WiFi domestique, ou s'il ne parvient pas à se connecter à ce réseau WiFi, car le routeur est éteint ou injoignable.
 
         1. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
             ![Configurator Release]{ align=right }
 
-            - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-            - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+            - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+            - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
             <br clear="right" />
 
@@ -72,7 +72,7 @@ description: Directives générales pour la mise à jour du firmware du module T
             ![Lua Running]
             </figure>
 
-            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Radio Preparation](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
+            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Préparation de la radiocommande](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
         10. Faites défiler vers le bas et sélectionnez `WiFi Connectivity` et appuyez sur ++enter++.
         11. Sélectionnez `Enable WiFi` et appuyez sur ++enter++.
 
@@ -101,7 +101,7 @@ description: Directives générales pour la mise à jour du firmware du module T
         15. Activez l'onglet `Update`.
 
             <figure markdown>
-            ![TX update tab]
+            ![onglet mise à jour TX][TX update tab]
             </figure>
 
             - Si votre module TX est toujours sur une version de firmware antérieure, alors il n'y a pas d'onglet Update, et au lieu de cela, vous devrez faire défiler vers le bas pour trouver la section Firmware Update.
@@ -130,8 +130,8 @@ description: Directives générales pour la mise à jour du firmware du module T
         1. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
             ![Configurator Release]{ align=right }
 
-            - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-            - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+            - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+            - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
             <br clear="right" />
         2. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.
@@ -178,7 +178,7 @@ description: Directives générales pour la mise à jour du firmware du module T
             ![Lua Running]
             </figure>
 
-            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Radio Preparation](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
+            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Préparation de la radiocommande](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
         10. Faites défiler vers le bas et sélectionnez `WiFi Connectivity` et appuyez sur ++enter++.
         11. Sélectionnez `Enable WiFi` et appuyez sur ++enter++.
             
@@ -208,7 +208,7 @@ description: Directives générales pour la mise à jour du firmware du module T
         14. Activez l'onglet `Update`.
 
             <figure markdown>
-            ![TX update tab]
+            ![onglet mise à jour TX][TX update tab]
             </figure>
 
             - Si votre module TX est toujours sur une version de firmware antérieure, alors il n'y a pas d'onglet Update, et au lieu de cela, vous devrez faire défiler vers le bas pour trouver la section Firmware Update.
@@ -254,7 +254,7 @@ description: Directives générales pour la mise à jour du firmware du module T
             ![Lua Running]
             </figure>
 
-            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Radio Preparation](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
+            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Préparation de la radiocommande](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
         4. Faites défiler vers le bas et sélectionnez `WiFi Connectivity` et appuyez sur ++enter++.
         5. Sélectionnez `Enable WiFi` et appuyez sur ++enter++.
             
@@ -267,8 +267,8 @@ description: Directives générales pour la mise à jour du firmware du module T
         7. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
             ![Configurator Release]{ align=right }
 
-            - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-            - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+            - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+            - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
             <br clear="right" />
         8. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.
@@ -321,8 +321,8 @@ description: Directives générales pour la mise à jour du firmware du module T
     4. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
         ![Configurator Release]{ align=right }
 
-        - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-        - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+        - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+        - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
         <br clear="right" />
     5. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.
@@ -345,7 +345,7 @@ description: Directives générales pour la mise à jour du firmware du module T
         
     9. Attendez que le processus se termine. Une barre verte de succès apparaîtra dans le ExpressLRS Configurator.
     10. Débranchez votre module de l'USB. Remettez les dipswitches ou blocs de jumpers à leur position "Normal Operation".
-    11. Reconnectez votre module TX dans la bahée de module externe de votre radio.
+    11. Reconnectez votre module TX dans la baie de module externe de votre radio.
     12. Utilisez le [script Lua ExpressLRS][ExpressLRS Lua Script] depuis le menu Outils, vérifiez si la version du firmware a été mise à jour.
 
 === "via ETX Passthrough"
@@ -384,7 +384,7 @@ description: Directives générales pour la mise à jour du firmware du module T
         9. Une fois l'écriture terminée, redémarrez la radio.
         10. Vérifiez la page Version de la radio pour vérifier que vous avez la version dont vous avez besoin.
 
-    De plus, assurez-vous d'avoir un module ELRS interne sur votre radio. Les étapes suivantes s'appliquent uniquement aux radiocommandes avec des modules internes spécifiques ExpressLRS. Il y a des stickers marqués "ELRS" attachés à l'emballage ou aux boîtes de votre radio, ainsi que sur les bahées de modules JR indiquant le type de module RF interne que la radio a.
+    De plus, assurez-vous d'avoir un module ELRS interne sur votre radio. Les étapes suivantes s'appliquent uniquement aux radiocommandes avec des modules internes spécifiques ExpressLRS. Il y a des stickers marqués "ELRS" attachés à l'emballage ou aux boîtes de votre radio, ainsi que sur les baies de modules JR indiquant le type de module RF interne que la radio a.
 
     Le modèle actuel sur la radio devrait utiliser le [module ExpressLRS interne](../transmitters/tx-prep.md#rf-protocol). Testez ceci en chargeant le script Lua ExpressLRS depuis le menu Outils.
 
@@ -392,7 +392,7 @@ description: Directives générales pour la mise à jour du firmware du module T
     ![Lua Running]
     </figure>
 
-    Il y a un paramètre de plus que vous voulez vous assurer d'avoir défini correctement avant de procéder.
+    Veillez également à bien configurer le paramètre supplémentaire suivant avant de poursuivre.
 
     1. Appuyez sur la touche ++"SYS"++ de la radio.
         - Les radios sans touche ++"SYS"++ dédiée devront appuyer longuement sur la touche ++context-menu++ pour accéder au menu Système.
@@ -407,13 +407,13 @@ description: Directives générales pour la mise à jour du firmware du module T
     1. Connectez votre radio allumée à votre ordinateur via un câble de données USB.
 
         <figure markdown>
-        ![usb picture](../../assets/images/tx-internalUSBPlugged.jpg)
+        ![photo USB](../../assets/images/tx-internalUSBPlugged.jpg)
         </figure>
 
     2. Sur votre radio, faites défiler vers le bas et sélectionnez `USB Serial(VCP)` puis appuyez sur la touche ++enter++. Mettez votre radio de côté entre-temps.
 
         <figure markdown>
-        ![Debug option](../../assets/images/tx-internalSerialDebug.jpg)
+        ![Option de débogage](../../assets/images/tx-internalSerialDebug.jpg)
         </figure>
 
     3. Sur votre ordinateur, vérifiez si votre radio est correctement reconnue comme périphérique {==STMicroelectronics Virtual COM Port==}.
@@ -424,7 +424,7 @@ description: Directives générales pour la mise à jour du firmware du module T
         Les utilisateurs Windows peuvent utiliser le Gestionnaire de périphériques pour vérifier si la radio est correctement reconnue.
 
         <figure markdown>
-        ![Device Manager](../../assets/images/DeviceMngr.png)
+        ![Gestionnaire de périphériques](../../assets/images/DeviceMngr.png)
         </figure>
 
         :material-alert-outline: Les triangles d'avertissement jaune dans le Gestionnaire de périphériques, ou toute mention de `<Radio Name> Serial Port` signifient que les pilotes ne sont pas installés.
@@ -438,8 +438,8 @@ description: Directives générales pour la mise à jour du firmware du module T
     4. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
         ![Configurator Release]{ align=right }
 
-        - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-        - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+        - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+        - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
         <br clear="right" />
     5. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.

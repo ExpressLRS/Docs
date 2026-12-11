@@ -1,6 +1,6 @@
 ---
 template: main.html
-description: Bloqué sur votre configuration ExpressLRS ? Laissez-nous vous aider ! Voici quelques astuces de dépannage pour vous débloquer.
+description: Vous êtes bloqué dans la configuration d'ExpressLRS ? Laissez-nous vous aider ! Voici quelques astuces de dépannage pour sortir de l'impasse.
 ---
 
 ![Setup-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/quick-start.png)
@@ -12,7 +12,7 @@ description: Bloqué sur votre configuration ExpressLRS ? Laissez-nous vous aide
 ??? Note "Mon RX et TX sont binés, mais le FC ne répond pas aux entrées, et je ne vois que 10 capteurs de télémétrie"
     Vérifiez que vous avez câblé le récepteur correctement et que les fils RX et TX ne sont pas inversés.
     
-    Aussi, vérifiez que vous avez la configuration SerialRX correcte. Vous pourriez vouloir revisiter la page [Préparation FC](receivers/configuring-fc.md#serial-rx-setup) pour la configuration du contrôleur de vol.
+    Aussi, vérifiez que vous avez la configuration SerialRX correcte. Vous pourriez vouloir revisiter la page [Configuration du FC](receivers/configuring-fc.md#serial-rx-setup) pour la configuration du contrôleur de vol.
     
     Aussi, assurez-vous que l'UART où vous avez connecté le récepteur n'a pas d'inversion et qu'il est en mode full duplex. Vous pouvez aussi essayer un UART différent.
 
@@ -41,7 +41,7 @@ description: Bloqué sur votre configuration ExpressLRS ? Laissez-nous vous aide
 ### <span class="custom-heading" data-id="4">Je pense que mon récepteur et émetteur sont binés, car la LED sur le récepteur est fixe. Mais je n'ai pas d'entrées de stick ou de RSSI sur la radiocommande.</span> {#i-think-my-receiver-and-transmitter-are-bound-as-the-led-on-the-receiver-is-solid-but-i-do-not-have-stick-inputs-or-rssi-on-the-radio}
 
 ??? Note "Je pense que mon récepteur et émetteur sont binés, car la LED sur le récepteur est fixe. Mais je n'ai pas d'entrées de stick ou de RSSI sur la radiocommande."
-    Vous n'êtes pas biné. Votre récepteur est probablement en mode bootloader.
+    Vos appareils ne sont pas binés. Votre récepteur est probablement en mode bootloader.
 
     * Assurez-vous d'avoir dé-pontifié les boot pads si vous l'avez flashé via passthrough.
 
@@ -62,17 +62,17 @@ description: Bloqué sur votre configuration ExpressLRS ? Laissez-nous vous aide
 ### <span class="custom-heading" data-id="6">Mon OSD affiche LQ 3:1 parfois LQ 3:9</span> {#my-osd-is-showing-lq-31-sometimes-lq-39}
 
 ??? Note "Mon OSD affiche LQ 3:1 parfois LQ 3:9"
-    Déplacez votre élément OSD LQ autour car il pourrait être obstrué par un autre élément ou il est trop à droite de l'aperçu.
+    Déplacez votre élément OSD LQ : il est peut-être obstrué par un autre élément ou situé trop à droite de l'aperçu.
 
 ### <span class="custom-heading" data-id="7">Je reçois Telemetry Lost/Recovered et ça devient agaçant</span> {#i-am-getting-telemetry-lostrecovered-and-is-getting-annoying}
 
 ??? Note "Je reçois Telemetry Lost/Recovered et ça devient agaçant"
-    Il y a une poignée de raisons pourquoi ceci se produit, et si vous avez une radiocommande plus récente, ça ne devrait pas arriver du tout à moins que vous ne voliez très loin en utilisant un récepteur sans amplificateur pour son signal de télémétrie (p. ex. les récepteurs EP).
+    Quelques raisons peuvent expliquer ce phénomène et, si vous possédez une radiocommande plus récente, cela ne devrait pas se produire du tout, à moins que vous ne voliez très loin avec un récepteur dont le signal de télémétrie n'est pas amplifié (p. ex. les récepteurs EP).
 
-    - Vous êtes sur un X9D(+) ou un QX7 avec des puces inverseurs médiocres. Voir [cette page](../hardware/x9d-troubleshooting.md) sur comment y remédier.
+    - Vous êtes sur un X9D(+) ou un QX7 avec des puces inverseurs médiocres. Voir [cette page](../hardware/x9d-troubleshooting.md) pour savoir comment y remédier.
     - Vous êtes sur une première version du Happymodel Slim Pro. Voir [ce post FB](https://www.facebook.com/groups/636441730280366/permalink/835603713697499/) pour le correctif du fabricant.
     - Vous utilisez un ACCST R9M 2018, tout en utilisant une radiocommande avec un débit Baud de 400k ou plus élevé. Vous devrez soit abaisser le débit Baud de votre radiocommande à 115200 (QX7) soit faire le mod Résistor sur le module comme décrit [ici](../hardware/inverter-mod.md).
-    - Votre module devient desserré à l'intérieur de son boîtier, le plus courant sur les premiers lots du Happymodel ES24TX (boîtier imprimée 3D blanche ; bien que le noir ne soit que marginalement meilleur ayant 4 points de vis au lieu de 2). Vous devez soit imprimer votre boîtier (cherchez "expresslrs" sur Thingiverse) soit trouver un moyen de serrer ou caler le boîtier avec le circuit du module.
+    - Votre module se desserre à l'intérieur de son boîtier, phénomène le plus courant sur les premiers lots du Happymodel ES24TX (boîtier imprimé en 3D blanc ; le noir n'est que marginalement meilleur avec 4 points de vis au lieu de 2). Vous devez soit imprimer votre boîtier (cherchez "expresslrs" sur Thingiverse), soit trouver un moyen de serrer ou caler le boîtier contre le circuit du module.
     - Vérifiez la broche S.Port et la connexion dans votre module et la baie du module, et assurez-vous qu'ils ont une connexion physique solide. Sur les modules DIY, particulièrement le module pleine taille, le trou rond/via pour la broche plate du connecteur Molex pourrait ne pas avoir une bonne connexion à cause d'une jointure de soudure froide, ou de soudure insuffisante.
 
 
@@ -114,9 +114,9 @@ description: Bloqué sur votre configuration ExpressLRS ? Laissez-nous vous aide
 ### <span class="custom-heading" data-id="13">Je ne peux pas changer mon Packet Rate à F1000 !</span> {#i-cannot-change-my-packet-rate-to-f1000}
 
 ??? Note "Je ne peux pas changer mon débit de paquets vers F1000 !"
-    F1000 requiert des débits baud plus élevés que 400K. D'abord mettez à jour votre paramètre de débit baud soit dans le menu Model Setup soit dans le menu Système -> Hardware, redémarrez votre radio pour vous assurer que le paramètre de débit baud a été appliqué puis changez le débit de paquets.
+    F1000 requiert des débits baud supérieurs à 400K. Tout d'abord, mettez à jour votre paramètre de débit baud soit dans le menu Model Setup soit dans le menu Système -> Hardware, redémarrez votre radio pour vous assurer que le paramètre de débit baud a été appliqué puis changez le débit de paquets.
 
-    Notez que pas chaque radiocommande est capable de débits plus élevés que 400K baud. Voir le [Guide de configuration de la radiocommande](transmitters/tx-prep.md) pour les détails.
+    Notez que toutes les radiocommandes ne sont pas capables de gérer des débits supérieurs à 400K baud. Voir le [Guide de configuration de la radiocommande](transmitters/tx-prep.md) pour les détails.
 
 ### <span class="custom-heading" data-id="14">Je ne peux pas changer vers les Full Resolution Rates !</span> {#i-cannot-change-to-full-resolution-rates}
 
@@ -139,32 +139,32 @@ description: Bloqué sur votre configuration ExpressLRS ? Laissez-nous vous aide
 ### <span class="custom-heading" data-id="17">Sur la v1.x, je peux choisir 2W sur le Lua, mais je ne peux plus le faire. Qu'est-ce qui se passe ?</span> {#on-v1x-i-can-choose-2w-on-the-lua-but-i-cannot-do-that-anymore-what-gives}
 
 ??? Note "Sur la v1.x, je peux choisir 2W sur le Lua, mais je ne peux plus le faire. Qu'est-ce qui se passe ?"
-    Cela signifie que votre module ne peut pas aller si haut ou si bas. Les niveaux de puissance que vous pouvez sélectionner sur le nouveau script Lua sont basés sur les niveaux de puissance que votre module supporte.
+    Cela signifie que votre module ne peut pas atteindre des puissances aussi hautes ou aussi basses. Les niveaux de puissance que vous pouvez sélectionner sur le nouveau script Lua sont basés sur les niveaux de puissance que votre module supporte.
     Ceci s'applique aussi aux autres options comme `Enable Backpack WiFi` ou `BLE Joystick`. Si votre module ne supporte aucune de ces fonctions, elle n'apparaîtra pas sur le script Lua.
 
 ## Flashage/mise à jour {#flashingupdating}
 
 !!! Attention
-    Le guide de flashage et mise à jour matériel individuel peut être trouvé en utilisant le menu dans la barre latérale gauche. Vous pouvez aussi utiliser la barre de recherche en haut de la page pour atteindre plus vite le guide de flashage de votre appareil.
+    Le guide de flashage et de mise à jour propre à chaque matériel est accessible via le menu de la barre latérale gauche. Vous pouvez aussi utiliser la barre de recherche en haut de la page pour atteindre plus vite le guide de flashage de votre appareil.
 
 ### <span class="custom-heading" data-id="18">Configuration RX série invalide détectée</span> {#invalid-serial-rx-configuration-detected}
 
 ??? Note "Configuration RX série invalide détectée"
-    Ceci est souvent causé par un protocole Serial RX incorrect (devrait être CRSF), ou `serialrx_inverted = on` (devrait être off) ou `serialrx_halfduplex=on` (devrait être off). La section **Passthrough Init** du log vous montrera quel paramètre devrait être corrigé. Voir le [Guide de préparation FC](receivers/configuring-fc.md) pour les paramètres corrects.
+    Ceci est souvent causé par un protocole Serial RX incorrect (devrait être CRSF), ou `serialrx_inverted = on` (devrait être off) ou `serialrx_halfduplex=on` (devrait être off). La section **Passthrough Init** du log vous montrera quel paramètre devrait être corrigé. Voir le [Guide de configuration du FC](receivers/configuring-fc.md) pour les paramètres corrects.
 
 ### <span class="custom-heading" data-id="19">RX Serial non trouvé !!</span> {#rx-serial-not-found}
 
 ??? Note "RX Serial non trouvé !!"
-    Assurez-vous que votre Serial RX dans l'onglet Ports de votre configurateur de firmware FC est réglé sur le bon UART. Voir le [Guide de préparation FC](receivers/configuring-fc.md) pour les paramètres corrects.
+    Assurez-vous que votre Serial RX dans l'onglet Ports de votre configurateur de firmware FC est bien réglé sur le bon UART. Voir le [Guide de configuration du FC](receivers/configuring-fc.md) pour les paramètres corrects.
 
 ### <span class="custom-heading" data-id="20">Pas de CLI disponible</span> {#no-cli-available}
 
 ??? Note "Pas de CLI disponible"
-    Ce message peut être vu dans le log de l'ExpressLRS Configurator en utilisant la méthode Passthrough et peut être causé par un port Com occupé. Assurez-vous que toute autre app de Configurateur a été fermée et débranchez/rebranchez votre FC à l'USB. Vous pourriez aussi vouloir utiliser un port USB ou un câble différent.
+    Ce message peut être vu dans le log de l'ExpressLRS Configurator en utilisant la méthode Passthrough et peut être dû à un port Com occupé. Assurez-vous que les autres applications du Configurator ont été fermées et débranchez/rebranchez votre FC à l'USB. Vous pourriez aussi vouloir utiliser un port USB ou un câble différent.
 
     Cela pourrait aussi signifier que le FC ne peut pas être détecté par le script. Ceci pourrait aussi être dû au fait que le FC est en mode DFU, ce qui, pour le flashage passthrough, n'est pas nécessaire.
 
-    Certaines apps tournent en arrière-plan qui pourraient causer ceci. Parmi elles il y a Cura Slicer. S'il y a de telles apps, fermez-les d'abord avant de tenter un autre Build et Flash. 
+    Certaines applications tournent en arrière-plan et peuvent provoquer ce problème, comme Cura Slicer. S'il y en a de telles, fermez-les d'abord avant de tenter un autre Build et Flash. 
 
     Débranchez/rebranchez l'USB du FC avant une autre tentative.
 
@@ -173,7 +173,7 @@ description: Bloqué sur votre configuration ExpressLRS ? Laissez-nous vous aide
 ??? Note "10 Réessais mais pas de succès"
     Ceci peut être dû à plusieurs choses :
 
-    - Le bootloader incorrect est flashé ou il n'est pas flashé correctement. Ceci arrive principalement sur les récepteurs R9. Aller consulter le [Guide de flashage du bootloader](receivers/r9.md#bootloaders).
+    - Un bootloader incorrect est flashé, ou il ne l'est pas correctement. Ceci arrive principalement sur les récepteurs R9. Consultez le [Guide de flashage du bootloader](receivers/r9.md#bootloaders).
     - Câblage incorrect. Assurez-vous que le RX dans le récepteur est connecté à un pad TX dans le FC et que le TX dans le récepteur est connecté à un pad RX dans le FC. Aussi, assurez-vous que le récepteur reçoit assez de tension (min 4v5) du FC ou de la source de tension. Le guide de câblage est [ici](receivers/wiring-up.md)
     - Le récepteur est ÉTEINT. Vérifiez si la LED sur le récepteur est allumée, indiquant qu'il est alimenté et dans un état de fonctionnement.
     - L'UART a l'inversion matérielle. Assurez-vous que l'UART où vous avez connecté le récepteur n'est pas un UART SBUS qui a généralement l'inversion matérielle (le plus courant parmi les contrôleurs de vol F4). Il y a des contrôleurs de vol qui requièrent de pontifier une paire de pads pour activer ou désactiver l'inversion matérielle d'un pad RX. Vous pouvez simplement essayer un UART différent.

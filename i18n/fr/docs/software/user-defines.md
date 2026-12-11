@@ -3,13 +3,13 @@ template: main.html
 description: Les User Defines sont des flags de firmware assimilables aux Firmware Options. Vous pouvez utiliser ces defines avec le Mode Manuel dans l'ExpressLRS Configurator.
 ---
 
-![Software Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
+![Bannière logicielle](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
-Avec plus de fonctionnalités étant ajoutées constamment, [`./src/user_defines.txt`](https://github.com/ExpressLRS/ExpressLRS/blob/master/src/user_defines.txt) est devenu compliqué 🤷‍♂️. Alors nous allons le décomposer ! 🔨
+Avec l'ajout constant de fonctionnalités, [`./src/user_defines.txt`](https://github.com/ExpressLRS/ExpressLRS/blob/master/src/user_defines.txt) est devenu compliqué 🤷‍♂️. Alors nous allons le décomposer ! 🔨
 
 !!! info
 
-    Ceci est la liste complète des User Defines actuellement supportés et vous aiderait dans le cas où vous auriez l'intention de compiler le firmware en utilisant la [Toolchain](toolchain-install.md) ou le mode manuel sur l'ExpressLRS Configurator.
+    Voici la liste complète des User Defines supportés, utile si vous comptez compiler le firmware avec la [Toolchain](toolchain-install.md) ou en mode manuel dans l'ExpressLRS Configurator.
 
 ## Introduction aux Defines {#defines-101}
 
@@ -28,7 +28,7 @@ Les récepteurs flashés avec des builds de firmware qui n'ont pas les binding p
 
 Cette fonctionnalité peut, mais ne devrait pas être utilisée comme une fonctionnalité de model match (pour verrouiller un émetteur spécifique unique à un récepteur spécifique unique). Pour cette utilisation, l'[option Model Match](model-config-match.md#model-match).
 
-<small><sup>*</sup> This phrase gets md5 hashed and gets built into the binary you will be flashing.</small>
+<small><sup>*</sup> Cette phrase est hashée en md5 et intégrée au binaire que vous allez flasher.</small>
 
 ## Domaine réglementaire {#regulatory-domain}
 
@@ -40,7 +40,7 @@ Regulatory_Domain_EU_433
 Regulatory_Domain_FCC_915
 Regulatory_Domain_ISM_2400
 ```
-Ceci est un relativement simple - activez le domaine réglementaire où vous êtes. `EU 868` 🇪🇺  est conforme à la fréquence mais **n'est pas** conforme LBT 👂 . Toute autre bande est presque conforme 👿  mais pourrait ne pas être pleinement conforme pour votre domaine réglementaire.
+Ceci est relativement simple - activez le domaine réglementaire dans lequel vous vous trouvez. `EU 868` 🇪🇺  est conforme à la fréquence mais **n'est pas** conforme LBT 👂 . Toute autre bande est presque conforme 👿  mais pourrait ne pas être pleinement conforme pour votre domaine réglementaire.
 
 ```
 TLM_REPORT_INTERVAL_MS=240LU
@@ -52,16 +52,16 @@ Le module TX envoie la télémétrie LinkStats à l'OpenTX fréquemment pour lai
 ````
 UNLOCK_HIGHER_POWER
 ````
-Par défaut la puissance max du matériel est limitée à ce qu'il peut sortir en sécurité sans refroidissement extra. Certain matériel supporte d'augmenter la puissance en activant l'option suivante. Vérifiez la page [matériel supporté](../hardware/hardware-selection.md) pour voir si ceci est disponible et quelles modifications de refroidissement peuvent être faites. En activant ceci, vous risquez des dommages permanents à votre matériel, parfois même quand vous ajoutez du refroidissement extra. Par exemple, les modules R9M vont griller sans refroidissement.
+Par défaut la puissance max du matériel est limitée à ce qu'il peut sortir en sécurité sans refroidissement supplémentaire. Certains types de matériel supportent d'augmenter la puissance en activant l'option suivante. Vérifiez la page [matériel supporté](../hardware/hardware-selection.md) pour voir si ceci est disponible et quelles modifications de refroidissement peuvent être faites. En activant ceci, vous risquez des dommages permanents à votre matériel, parfois même quand vous ajoutez du refroidissement extra. Par exemple, les modules R9M vont griller sans refroidissement.
 
 ## Options de performance {#performance-options}
 
 ```
 LOCK_ON_FIRST_CONNECTION
 ```
-Verrouillage du mode RF - Quand le RX attend une connexion, il cycl à travers tous les débits disponibles en attendant une connexion sur chacun. Par défaut, ExpressLRS reviendra à ce mode après une déconnexion (failsafe). Si `LOCK_ON_FIRST_CONNECTION` est utilisé, ELRS ne cyclera pas après une déconnexion, mais au lieu restera au débit où la dernière connexion était. Ceci rend le ré-établissement de connexion rapide, parce que le RX écoute toujours au bon débit. Ceci est généralement ce que tout le monde veut, mais il y a de l'utilité à être capable de basculer le TX au débit le plus bas pour obtenir plus de portée pour rétablir un lien avec un modèle tombé, ce qui ne peut pas arriver si le RX est verrouillé au débit précédent.
+Verrouillage du mode RF - Quand le RX attend une connexion, il passe en revue tous les débits disponibles en attendant une connexion sur chacun. Par défaut, ExpressLRS reviendra à ce mode après une déconnexion (failsafe). Si `LOCK_ON_FIRST_CONNECTION` est utilisé, ELRS ne cyclera pas après une déconnexion, mais au lieu restera au débit où la dernière connexion était. Ceci rend le ré-établissement de connexion rapide, parce que le RX écoute toujours au bon débit. Ceci est généralement ce que tout le monde veut, mais il y a de l'utilité à être capable de basculer le TX au débit le plus bas pour obtenir plus de portée pour rétablir un lien avec un modèle tombé, ce qui ne peut pas arriver si le RX est verrouillé au débit précédent.
 
-Quand il cycl à travers les débits, le RX commence avec le débit de paquets le plus rapide et travaille vers le plus lent, puis répète. Il attend `PACKET_INTERVAL * PACKS_PER_HOP * HOP_COUNT * 1.1` à chaque débit. Exemple : 4ms * 4 * 80 * 1.1 = 1.408s pour 250Hz. La durée est étendue 10x si un paquet valide est reçu pendant ce temps. Même avec `LOCK_ON_FIRST_CONNECTION`, le débit peut être changé en changeant le débit TX utilisant ELRS.lua pendant que connecté, ou en redémarrant électriquement le RX.
+Lorsqu'il passe en revue les débits, le RX commence avec le débit de paquets le plus rapide et descend vers le plus lent, puis répète. Il attend `PACKET_INTERVAL * PACKS_PER_HOP * HOP_COUNT * 1.1` à chaque débit. Exemple : 4ms * 4 * 80 * 1.1 = 1.408s pour 250Hz. La durée est étendue 10x si un paquet valide est reçu pendant ce temps. Même avec `LOCK_ON_FIRST_CONNECTION`, le débit peut être changé en changeant le débit TX utilisant ELRS.lua pendant que connecté, ou en redémarrant électriquement le RX.
 
 ```
 FAN_MIN_RUNTIME=30
@@ -73,12 +73,12 @@ Pour les appareils TX avec des ventilateurs, FAN_MIN_RUNTIME garde le ventilateu
 ```
 UART_INVERTED
 ```
-Ceci **ne fonctionne que** avec les TXes basés `ESP32` (ne fonctionnera pas avec les modules sans inversion/non-inversion intégrée), mais active la compatibilité avec les radios qui sortent du CRSF inversé, tels que le FrSky QX7, TBS Tango 2, RadioMaster TX16S. Vous voulez garder ceci activé dans la plupart des cas. Si votre radio est un T8SG V2 ou vous utilisez le firmware Deviation mettez ce réglage off.
+Ceci **ne fonctionne que** avec les TX basés `ESP32` (ne fonctionnera pas avec les modules sans inversion/non-inversion intégrée), mais active la compatibilité avec les radios qui sortent du CRSF inversé, tels que le FrSky QX7, TBS Tango 2, RadioMaster TX16S. Vous voulez garder ceci activé dans la plupart des cas. Si votre radio est un T8SG V2 ou vous utilisez le firmware Deviation mettez ce réglage off.
 
 ```
 RCVR_INVERT_TX
 ```
-Ceci **ne fonctionne que** avec les RXes basés `ESP8266/ESP8285`. Inverse la broche TX dans le code du récepteur pour permettre qu'une broche RX inversée sur le contrôleur de vol soit utilisée (généralement labellisée entrée SBUS ou RXI). Sortie CRSF inversée. La broche RX (télémétrie) n'est pas affectée. La mise à jour via_BetaflightPassthrough ne fonctionnera pas, seulement via_Wifi. Notez que juste parce que cette description inclut le mot SBUS, ça ne veut pas dire que le RX sortira du SBUS. C'est toujours un protocole CRSF, seulement inversé, alors CRSF devrait toujours être le protocole de récepteur sélectionné dans le logiciel du contrôleur de vol.
+Ceci **ne fonctionne que** avec les RX basés `ESP8266/ESP8285`. Inverse la broche TX dans le code du récepteur pour permettre qu'une broche RX inversée sur le contrôleur de vol soit utilisée (généralement labellisée entrée SBUS ou RXI). Sortie CRSF inversée. La broche RX (télémétrie) n'est pas affectée. La mise à jour via_BetaflightPassthrough ne fonctionnera pas, seulement via_Wifi. Notez que juste parce que cette description inclut le mot SBUS, ça ne veut pas dire que le RX sortira du SBUS. C'est toujours un protocole CRSF, seulement inversé, alors CRSF devrait toujours être le protocole de récepteur sélectionné dans le logiciel du contrôleur de vol.
 
 ```
 RCVR_UART_BAUD=420000
@@ -113,13 +113,13 @@ JUST_BEEP_ONCE
 MY_STARTUP_MELODY="<music string>|<bpm>|<semitone offset>" -or-
 MY_STARTUP_MELODY="<rtttl string>"
 ```
-Pour les TXes comme le R9M, ceci défini si le TX bippe seulement une fois **versus** jouer une chanson de démarrage. Actuellement, il est défini pour jouer la chanson de démarrage 🎼 , mais si vous ne l'aimez pas, décommentez ceci pour l'éteindre. ✖️
+Pour les TX comme le R9M, ceci définit si le TX bippe seulement une fois **versus** jouer une chanson de démarrage. Actuellement, il est défini pour jouer la chanson de démarrage 🎼 , mais si vous ne l'aimez pas, décommentez ceci pour l'éteindre. ✖️
 
 Pour tous vos besoins de personnalisation, utilisez `DMY_STARTUP_MELODY` pour définir votre propre mélodie de démarrage en utilisant la syntaxe BLHeli32 ou RTTTL. Pour BLHeli32, les paramètres `music string` et `bpm` sont requis, tandis que `semitone offset` est optionnel pour transposer la mélodie entière vers le haut ou le bas par la quantité de demi-tons définie.
 
 Par exemple, les mélodies BLHeli32 sont disponibles sur [la chaîne youtube de Rox Wolf](https://www.youtube.com/playlist?list=PL_O0XT_1mZinetucKyuBUvkju8P7DEg-v), bien que certaines expérimentations pourraient être requises. :musical_note: Pour écrire votre propre mélodie, **[celui-ci (Sheet Music 101)](https://github.com/nseidle/AxelF_DoorBell/wiki/How-to-convert-sheet-music-into-an-Arduino-Sketch)** et **[celui-ci (BLHeli Piano)](https://dra6n.github.io/blhelikeyboard.github.io/)** sont des ressources utiles.
 
-Le processus de build supporte aussi les chaînes de sonnerie au format RTTTL. Les mélodies RTTTL sont délimitées par des deux-points `:` et commencent avec une description versus le style BLHeli avec des pipes `|`. p. ex. `Mario:d=4,o=5,b=100:32p,16e6,16e6,16p,16e6,16p,16c6,16e6,16p,16g6,8p,16p,16g`
+Le processus de compilation prend aussi en charge les chaînes de sonnerie au format RTTTL. Les mélodies RTTTL sont délimitées par des deux-points `:` et commencent avec une description versus le style BLHeli avec des pipes `|`. p. ex. `Mario:d=4,o=5,b=100:32p,16e6,16e6,16p,16e6,16p,16c6,16e6,16p,16g6,8p,16p,16g`
 
 ```
 DISABLE_STARTUP_BEEP
@@ -166,7 +166,7 @@ Imprime une ligne de log pour chaque paquet de canaux reçu au RX `ID,Antenna,RS
 ```
 DEBUG_FREQ_CORRECTION
 ```
-Active le reportage de FreqCorrection RF dans les LinkStatistics SNR du récepteur, diminue aussi le débit de paquets sur Team2.4 pour le temps additionnel requis pour inclure l'en-tête de paquet / activer FreqCorrection. La valeur FreqCorrection actuelle sera reportée dans RSNR dans les LinkStats échelonnées -127 à +127, où 127 est la déviation maximale autorisée. 200kHz pour Team2.4, 100kHz pour Team900. La puissance dynamique doit être OFF, sinon elle ajustera basées sur la FreqCorrection reportée dans SNR. **Le TX et le RX doivent tous avoir cette définition activée sinon ils ne se binaderont pas.**
+Active le reportage de FreqCorrection RF dans les LinkStatistics SNR du récepteur, diminue aussi le débit de paquets sur Team2.4 pour le temps additionnel requis pour inclure l'en-tête de paquet / activer FreqCorrection. La valeur FreqCorrection actuelle sera reportée dans RSNR dans les LinkStats échelonnées -127 à +127, où 127 est la déviation maximale autorisée. 200kHz pour Team2.4, 100kHz pour Team900. La puissance dynamique doit être OFF, sinon elle ajustera basées sur la FreqCorrection reportée dans SNR. **Le TX et le RX doivent tous avoir cette définition activée sinon ils ne se binderont pas.**
 
 ## user_defines obsolètes {#obsolete-user_defines}
 

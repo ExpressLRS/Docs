@@ -7,16 +7,16 @@ description: Préparez votre radiocommande pour ExpressLRS avec ce guide de conf
 
 ## Modules ExpressLRS externes {#external-expresslrs-modules}
 
-Insérez ou attachez votre module d'émission ExpressLRS externe dans la bahée de module de votre radio, en vous assurant qu'aucune broche n'est tordue ou manquante. Les modules ExpressLRS externes requièrent trois (3) broches pour fonctionner : VCC/VBAT, GND et S.Port/Data/Signal.
+Insérez ou attachez votre module d'émission ExpressLRS externe dans la baie de module de votre radio, en vous assurant qu'aucune broche n'est tordue ou manquante. Les modules ExpressLRS externes requièrent trois (3) broches pour fonctionner : VCC/VBAT, GND et S.Port/Data/Signal.
 
 <figure markdown>
 ![Pinout ExternalRF Micro](../../assets/images/pinout-extmicro.jpg)
-<figcaption>Pinout de la bahée externe Micro</figcaption>
+<figcaption>Pinout de la baie externe Micro</figcaption>
 </figure>
 
 <figure markdown>
 ![Pinout ExternalRF Nano](../../assets/images/pinout-extnano.jpg)
-<figcaption>Pinout de la bahée externe Nano</figcaption>
+<figcaption>Pinout de la baie externe Nano</figcaption>
 </figure>
 
 ## Modules ExpressLRS internes {#internal-expresslrs-modules}
@@ -24,11 +24,11 @@ Insérez ou attachez votre module d'émission ExpressLRS externe dans la bahée 
 Assurez-vous d'avoir bien un module ExpressLRS interne sur votre radio flambant neuve. Les radiocommandes suivantes existent en variantes ELRS (ExpressLRS) ou 4-en-1 ; certaines avec une troisième (CC2500). Seule la variante ELRS fonctionne avec ExpressLRS. Les autres ne fonctionneront pas car elles ont un matériel différent incompatible avec ExpressLRS.
 
 - RadioMaster TX16S Mark II (ELRS, 4-en-1 CC2500) - La variante ExpressLRS aura un sticker ELRS sur la boîte.
-- RadioMaster TX12 Mark II (ELRS, 4-en-1, CC2500) - La variante ExpressLRS aura un sticker ELRS sur la boîte et un sticker ELRS bleu dans la bahée de module JR.
+- RadioMaster TX12 Mark II (ELRS, 4-en-1, CC2500) - La variante ExpressLRS aura un sticker ELRS sur la boîte et un sticker ELRS bleu dans la baie de module JR.
 - RadioMaster Zorro (ELRS, 4-en-1, CC2500) - La variante ExpressLRS aura un sticker ELRS sur la boîte.
-- RadioMaster Boxer (ELRS, 4-en-1, CC2500) - La variante ExpressLRS aura un sticker ELRS sur la boîte et un sticker ELRS bleu à l'intérieur de la bahée de batterie.
+- RadioMaster Boxer (ELRS, 4-en-1, CC2500) - La variante ExpressLRS aura un sticker ELRS sur la boîte et un sticker ELRS bleu à l'intérieur de la baie de batterie.
 - RadioMaster Pocket (ELRS, CC2500) - La variante ExpressLRS aura un sticker ELRS sur la boîte et un sticker ELRS bleu à l'intérieur de la radio.
-- RadioMaster MT12 (ELRS, 4-en-1) - La variante ExpressLRS aura un sticker ELRS sur la boîte et un sticker ELRS bleu dans la bahée de batterie.
+- RadioMaster MT12 (ELRS, 4-en-1) - La variante ExpressLRS aura un sticker ELRS sur la boîte et un sticker ELRS bleu dans la baie de batterie.
 - Jumper T-Lite V2 (ELRS, 4-en-1, CC2500) 
 - Jumper T-Pro V1/V2 (ELRS, 4-en-1)
 - BetaFPV Lite Radio 3 Pro (ELRS, CC2500) - Un sticker avec le code-barres au bas de la boîte devrait vous indiquer si c'est une variante ELRS ou la variante CC2500.
@@ -55,7 +55,7 @@ Pour déterminer la version de votre système d'exploitation de radio, chargez l
 2. Appuyez sur la touche ++"PAGE"++ jusqu'à atteindre la page Version.
 
 <figure markdown>
-![System Key](../../assets/images/SystemKey.jpg)
+![Touche Système](../../assets/images/SystemKey.jpg)
 <figcaption>Touche Système ; appui court pour accéder au menu Système</figcaption>
 </figure>
 
@@ -110,7 +110,7 @@ Pour accéder au paramètre de débit baud sur votre radio :
     7. Redémarrez la radio (éteignez-la, puis rallumez-la).
 
     <figure markdown>
-    ![Baudrate](../../assets/images/txprep-clr-hardware.jpg)
+    ![Débit baud](../../assets/images/txprep-clr-hardware.jpg)
     <figcaption>Paramètre Baudrate sur EdgeTX pour les modules ExpressLRS internes</figcaption>
     </figure>
 
@@ -128,7 +128,7 @@ Pour accéder au paramètre de débit baud sur votre radio :
     8. Redémarrez la radio (éteignez-la, puis rallumez-la).
 
     <figure markdown>
-    ![ExternalRF Color](../../assets/images/txprep-clr-externalRF.jpg)
+    ![ExternalRF couleur](../../assets/images/txprep-clr-externalRF.jpg)
     <figcaption>Paramètre Baudrate sur EdgeTX pour les modules ExpressLRS externes</figcaption>
     </figure>
 
@@ -146,7 +146,7 @@ Pour accéder au paramètre de débit baud sur votre radio :
     7. Redémarrez la radio (éteignez-la, puis rallumez-la).
 
     <figure markdown>
-    ![Baud Rate](https://fpvfrenzy.com/wp-content/uploads/2017/11/baud-rate.jpg)
+    ![Débit baud](https://fpvfrenzy.com/wp-content/uploads/2017/11/baud-rate.jpg)
     <figcaption>Paramètre Baudrate sur les radios plus anciennes</figcaption>
     </figure>
 
@@ -287,11 +287,11 @@ ExpressLRS utilise le protocole série CRSF pour communiquer entre l'émetteur e
     6. Appuyez sur la touche ++"RTN"++ ou quittez le menu Modèle
 
     <figure markdown>
-    ![ExternalRF BW](../../assets/images/txprep-bw-externalRF.jpg)
+    ![ExternalRF N&B](../../assets/images/txprep-bw-externalRF.jpg)
     </figure>
 
     <figure markdown>
-    ![ExternalRF Color](../../assets/images/txprep-clr-externalRF.jpg)
+    ![ExternalRF couleur](../../assets/images/txprep-clr-externalRF.jpg)
     </figure>
 
 === "Internal ExpressLRS Modules"
@@ -335,10 +335,10 @@ ExpressLRS utilise le protocole série CRSF pour communiquer entre l'émetteur e
 
 À partir d'ExpressLRS v4.0.0, une méthode d'armement supplémentaire est introduite.
 
-!!! info "Qu'y a-t-il de si important avec l'armement ?"
+!!! info "Pourquoi l'armement est-il si important ?"
     ExpressLRS vérifie une position d'interrupteur pour déterminer quelles protections ou améliorations de performance seront actives pour empêcher les déconnexions, surtout quand le récepteur est sur un aéronef ou véhicule RC en vol/en mouvement. Consultez [L'importance de l'armement](../../software/switch-config.md#whats-so-important-with-arming) pour une explication approfondie.
 
-La méthode d'armement traditionnelle, utilisant le canal 5 (Aux1) piloté par le canal 5 du Mixer EdgeTX est la valeur par défaut et est toujours encouragée à être utilisée par la majorité des pilotes FPV utilisant Betaflight, INAV ou Ardupilot (et leurs dérivés respectifs comme Emuflight, Rotorflight, etc.) d'autant plus quand on utilise des modes non-Full Res. Cela est parce que vous avez toujours besoin d'avoir un mode pour l'armement utilisant un canal Aux. Ceci sera maintenant appelé **Arm using CH5** et est défini par EdgeTX (2.11 ou plus récent) par défaut.
+La méthode d'armement traditionnelle, utilisant le canal 5 (Aux1) piloté par le canal 5 du Mixer EdgeTX est la valeur par défaut et reste recommandée à la majorité des pilotes FPV utilisant Betaflight, INAV ou Ardupilot (et leurs dérivés respectifs comme Emuflight, Rotorflight, etc.) d'autant plus quand on utilise des modes non-Full Res. En effet, un mode d'armement utilisant un canal Aux reste nécessaire. Ceci sera maintenant appelé **Arm using CH5** et est défini par EdgeTX (2.11 ou plus récent) par défaut.
 
 <figure markdown>
 ![Arming Color](../../assets/images/armingSwitch01.png)

@@ -7,17 +7,17 @@ hide:
 
 # Programme de partenaires {#partners-program}
 
-Intéressé à développer du matériel compatible ExpressLRS ou à collaborer avec notre projet ?
+Vous souhaitez développer du matériel compatible ExpressLRS ou collaborer avec notre projet ?
 
-Nous accueillons favorablement les partenariats avec des fabricants qui s'engagent envers la qualité et l'innovation dans les systèmes RC. Pour commencer à travailler
+Nous accueillons favorablement les partenariats avec des fabricants engagés dans la qualité et l'innovation en RC. Pour commencer à travailler
 avec l'équipe de développement ExpressLRS, envoyez simplement un email à info@expresslrs.org.
 
 Une fois que nous recevons votre demande, notre équipe établira une ligne de communication directe pour discuter de votre projet et esquisser
-les prochaines étapes. Nous travaillerons avec vous tout au long du processus pour assurer un chemin fluide vers la compatibilité et le support
+les prochaines étapes. Nous travaillerons avec vous tout au long du processus pour garantir un parcours fluide vers la compatibilité et le support
 officiel.
 
-!!! tip "Parlez-nous tôt"
-    Le meilleur moment pour contacter est **avant** que vous finalisiez un design ou vous engagiez dans l'outillage. La collaboration précoce nous aide à signaler les questions de compatibilité et de spécifications matériel pendant que les changements sont encore bon marché, vous fait gagner du temps et du retravail plus tard, et garde l'expérience consistante pour les pilotes qui voleront votre produit.
+!!! tip "Contactez-nous en amont"
+    Le meilleur moment pour nous contacter est **avant** que vous ne finalisiez la conception ou que vous ne vous engagiez dans l'outillage. Une collaboration précoce nous permet de signaler les questions de compatibilité et de spécifications matériel tant que les modifications sont encore peu coûteuses, vous fait gagner du temps et évite les retouches plus tard, et garantit une expérience cohérente pour les pilotes qui utiliseront votre produit.
 
 Construisons quelque chose de génial ensemble.
 

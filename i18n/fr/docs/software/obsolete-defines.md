@@ -3,7 +3,7 @@ template: main.html
 description: Archive des defines de firmware supprimés ou remplacés avec les versions de suppression et les remplacements.
 ---
 
-![Software Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
+![Bannière logicielle](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 !!! note
     Cette page contient les anciens user_defines.txt qui ont été supprimés ou remplacés par de nouveaux defines.
@@ -15,7 +15,7 @@ Les nouveaux éléments doivent être ajoutés en haut de la liste pour que la d
 ```
 USE_DIVERSITY
 ```
-Active la diversité à commutation d'antenne pour les RX qui la supportent. Sans risque de la laisser activée pour le matériel qui n'a pas de diversité, sauf pour les builds DIY qui n'ont pas peuplé le switch RF.
+Active la diversité à commutation d'antenne pour les RX qui la supportent. Peut être laissée activée pour le matériel sans diversité, à l'exception des builds DIY qui n'ont pas peuplé le switch RF.
 
 {++**REMOVED** 3.0. Diversity is now a receiver option, changed via Lua for devices that support it in hardware.++}
 
@@ -90,7 +90,7 @@ Ceci active le support de télémétrie avancé. Cette option doit être activé
 ```
 -DUSE_500HZ
 ```
-Ceci active le mode 500Hz pour les RXes et TXes 2.4 GHz. L'inconvénient est que vous devez abandonner le mode 25Hz pour ajouter le mode 500Hz. Il requiert [OpenTX 2.3.12 ou plus récent](https://www.open-tx.org/2021/06/14/opentx-2.3.12), [EdgeTX](https://github.com/EdgeTX/edgetx) ou un firmware de radio qui a CRSFShot ou Mixer Sync.
+Ceci active le mode 500Hz pour les RX et TX 2.4 GHz. L'inconvénient est que vous devez abandonner le mode 25Hz pour ajouter le mode 500Hz. Il requiert [OpenTX 2.3.12 ou plus récent](https://www.open-tx.org/2021/06/14/opentx-2.3.12), [EdgeTX](https://github.com/EdgeTX/edgetx) ou un firmware de radio qui a CRSFShot ou Mixer Sync.
 
 {++**REMOVED** 1.0.0-RC9, this option is now always enabled and in turn, 25Hz has been dropped/removed.++}
 
@@ -118,7 +118,7 @@ Une option qui ajoute une sync initiale plus rapide, en changeant combien de tem
 ```
 Si vous utilisez un canal différent du défaut vous **devez** éditer 🔥 (ou vous pourriez ne pas pouvoir gagner la sync en sécurité - le défaut est listé dans `#DARM_CHANNEL` comme AUX1 qui est le canal 5).
 
-NB Cette fonctionnalité suppose qu'une valeur basse du switch d'armement est désarmé, et une valeur haute est armé. Si vous avez le switch d'armement inversé ça ne fonctionnera pas correctement et le lien ne sera pas établi. Pour cette raison, il peut être préférable de ne pas activer no sync on arm quand vous configurez ExpressLRS pour la première fois car ça peut être une source de confusion.
+NB Cette fonctionnalité suppose qu'une valeur basse du switch d'armement correspond au désarmement (disarmed) et une valeur haute à l'armement (armed). Si votre switch d'armement est inversé, cela ne fonctionnera pas correctement et le lien ne sera pas établi. Pour cette raison, il peut être préférable de ne pas activer no sync on arm quand vous configurez ExpressLRS pour la première fois car ça peut être une source de confusion.
 
 {++**REMOVED** 1.0.0-RC1 AUX1 is **always** the arm switch now, no longer configurable++}
 

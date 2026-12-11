@@ -3,7 +3,7 @@ template: main.html
 description: Protocole série de récepteur pour les récepteurs PWM et série réguliers.
 ---
 
-![Software Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
+![Bannière logicielle](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 ## Description {#description}
 
@@ -23,7 +23,7 @@ Les récepteurs ExpressLRS peuvent communiquer en utilisant une variété de pro
     Pour les récepteurs R9MM et R9-Mini les protocoles `SBUS`, `DJI RS2 Pro` et `CRSF Inverted` seront en sortie sur le pad SBUS (A2).
     Ceci est une limitation matérielle de ces récepteurs, car ils n'ont pas d'inverseurs contrôlables par logiciel.
 
-Sur un récepteur basé série ou un récepteur PWM avec des broches de sortie configurées pour la communication série (comme montré ci-dessous), le protocole utilisé pour la communication série peut être sélectionné depuis le WebUI du récepteur dans la section `Serial Protocol`.
+Sur un récepteur basé série ou un récepteur PWM avec des broches de sortie configurées pour la communication série (comme illustré ci-dessous), le protocole utilisé pour la communication série peut être sélectionné depuis le WebUI du récepteur dans la section `Serial Protocol`.
 
 <figure markdown>
 ![Protocoles série PWM](../assets/images/pwm-serial-protocol.png)
@@ -40,17 +40,17 @@ Alternativement, dans le script Lua, entrez `> Other Devices` et changez la vale
 Un récepteur PWM peut aussi être configuré pour communiquer via série sur deux de ses broches. Les broches exactes varieront dépendamment du récepteur. Ceci peut être configuré soit dans le WebUI du récepteur soit dans le script Lua du récepteur.
 
 !!! note "Note"
-    Toutes les broches ne supportent pas la communication série. Seules les broches qui supportent le série auront l'option dans le menu déroulant `Mode` dans le WebUI ou le champ `Output Mode` dans le script Lua.
+    Toutes les broches ne supportent pas la communication série. Seules les broches prenant en charge la communication série auront l'option dans le menu déroulant `Mode` dans le WebUI ou le champ `Output Mode` dans le script Lua.
 
 ### WebUI {#webui}
 
-Démarrez le WebUI sur le récepteur et allez à l'onglet `Model`. De là vous serez capable de sélectionner `Serial TX` ou `Serial RX` sur une broche de sortie qui supporte la communication série.
+Démarrez le WebUI sur le récepteur et allez à l'onglet `Model`. De là, vous pourrez sélectionner `Serial TX` ou `Serial RX` sur une broche de sortie prenant en charge la communication série.
 
 <figure markdown>
 ![sélection de protocole webui](../assets/images/receiver-serial.png)
 </figure>
 
-Une fois que vous avez configuré les broches de sortie pour permettre les communications Serial vous serez présenté avec une nouvelle section, `Serial Protocol`, sous la section `PWM Output`. Dans cette section vous pouvez choisir le protocole série que vous souhaitez utiliser.
+Une fois les broches de sortie configurées pour permettre les communications série, une nouvelle section, `Serial Protocol`, s'affichera sous la section `PWM Output`. Dans cette section vous pouvez choisir le protocole série que vous souhaitez utiliser.
 
 ### Script Lua {#lua-script}
 
@@ -63,7 +63,7 @@ Quand connecté au récepteur avec l'émetteur, entrez dans le script Lua Expres
 
 ## Seconde interface série sur les récepteurs ESP32 non-PWM et PWM {#second-serial-interface-on-esp32-non-pwm-and-pwm-receivers}
 
-À partir de la version de firmware 3.5 une interface série additionnelle (Serial2) peut être assignée sur n'importe quelle PWM Output avec cette fonctionnalité ou les broches exposées de certains récepteurs non-PWM pour exécuter n'importe lequel des protocoles série disponibles. Les deux interfaces série peuvent être utilisées simultanément. Ceci permet des configurations comme faire tourner une unité de stabilisation d'aile CRSF et la télémétrie HoTT, Tramp ou SmartAudio en même temps. Serial2 peut aussi être utilisé pour simplifier le câblage de p. ex. une connexion SBUS sur les récepteurs qui ont la première interface série sur des connecteurs séparés (p. ex. les récepteurs RM avec des connecteurs JST).
+À partir de la version de firmware 3.5 une interface série additionnelle (Serial2) peut être assignée sur n'importe quelle PWM Output disposant de cette fonctionnalité, ou sur les broches exposées de certains récepteurs non-PWM, pour exécuter l'un des protocoles série disponibles. Les deux interfaces série peuvent être utilisées simultanément. Ceci permet des configurations comme faire tourner une unité de stabilisation d'aile CRSF et la télémétrie HoTT, Tramp ou SmartAudio en même temps. Serial2 peut aussi être utilisé pour simplifier le câblage de p. ex. une connexion SBUS sur les récepteurs qui ont la première interface série sur des connecteurs séparés (p. ex. les récepteurs RM avec des connecteurs JST).
 
 ### Assignation de Serial2 TX versus Serial2 RX et Serial2 TX {#assigning-serial2-tx-vs-serial2-rx-and-serial2-tx}
 
@@ -74,7 +74,7 @@ La plupart des protocoles série supportés sont uni-directionnels (seulement en
 
 ### Configuration de Serial2 sur les récepteurs ESP32 PWM {#configuring-serial2-on-esp32-pwm-receivers}
 
-Serial2 est mieux configuré en utilisant le WebUI mais peut aussi être configuré en utilisant le script LUA.
+Serial2 est mieux configuré en utilisant le WebUI mais peut aussi être configuré en utilisant le script Lua.
 
 Ouvrez le WebUI comme décrit dans la section "Comment arriver au Web UI" et faites défiler jusqu'à la table PWM Output. Toute PWM Output avec le tag de fonctionnalité Serial2 bleu peut être utilisée pour assigner Serial2 TX ou Serial2 RX. 
 
@@ -100,7 +100,7 @@ Redémarrez le récepteur et connectez votre appareil série à la PWM Output co
 
 ### Configuration de Serial2 sur les récepteurs ESP32 non-PWM {#configuring-serial2-on-esp32-non-pwm-receivers}
 
-Certain récepteurs non-PWM comme le RadioMaster RP4TD ont des broches de rechange exposées. Les broches sont configurées pour Serial2 par défaut. Pour la sélection du protocole Serial2 utilisez le script LUA ELRS et suivez la section Protocol 2 de ["Other Devices"](https://www.expresslrs.org/quick-start/transmitters/lua-howto/?h=2+protocol#other-devices).
+Certain récepteurs non-PWM comme le RadioMaster RP4TD ont des broches de rechange exposées. Les broches sont configurées pour Serial2 par défaut. Pour la sélection du protocole Serial2 utilisez le script Lua ELRS et suivez la section Protocol 2 de ["Other Devices"](https://www.expresslrs.org/quick-start/transmitters/lua-howto/?h=2+protocol#other-devices).
 
 <figure markdown>
 ![récepteur non-PWM](../assets/images/Serial2-4.png)
@@ -204,7 +204,7 @@ Le protocole Télémétrie HoTT tourne sur un bus single wire half duplex capabl
 - Altitude GPS (MSL)
 - Nombre de satellites GPS
 - Distance GPS - possible si ajoutée comme capteur calculé EdgeTX
-- Distance parcourue GPS - possible avec le script LUA
+- Distance parcourue GPS - possible avec le script Lua
 - Tension batterie
 - Courant batterie
 - Capacité batterie
@@ -225,7 +225,7 @@ Capteurs de télémétrie de turbine ESC VSpeak supportés :
 
 Exigences pour utiliser la Télémétrie HoTT :
 
-- Le port Serial doit être activé. Le port Serial est activé par défaut sur certains récepteurs, p. ex. les récepteurs RadioMaster ER6x/ER8x. Sur d'autres récepteurs le port Serial doit être activé en utilisant le WebUI ou le script LUA, voir la section ci-dessus WebUI et Script Lua.
+- Le port Serial doit être activé. Le port Serial est activé par défaut sur certains récepteurs, p. ex. les récepteurs RadioMaster ER6x/ER8x. Sur d'autres récepteurs le port Serial doit être activé en utilisant le WebUI ou le script Lua, voir la section ci-dessus WebUI et Script Lua.
 - Le Serial Protocol doit être défini à HoTT Telemetry, voir la section ci-dessus WebUI et Script Lua.
 - Sur certains récepteurs des câbles adaptateurs sont requis.
 

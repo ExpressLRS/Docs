@@ -1,6 +1,6 @@
 ---
 template: main.html
-description: Binader ExpressLRS est facile ! Avec la Binding Phrase, aucune pression de bouton n'est nécessaire ! Le binding manuel est aussi disponible si vous aimez appuyer sur les boutons.
+description: Binder ExpressLRS est facile ! Avec la Binding Phrase, aucun appui sur un bouton n'est nécessaire ! Le binding manuel reste disponible si vous aimez appuyer sur des boutons.
 ---
 
 ![Setup-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/quick-start.png)
@@ -14,22 +14,22 @@ Examples:
 - un module TX avec une chaîne de version de 3.1.2 se synchronisera et fonctionnera avec un récepteur avec la version de firmware 3.0.1
 - un module TX avec une chaîne de version de 3.2.0 ne se synchronisera PAS ni ne se bindera avec un récepteur avec la version de firmware 2.4.0
 - un récepteur avec une chaîne de version 3.1.2 se synchronisera et fonctionnera avec un module TX avec la version de firmware 3.0.1
-- un récepteur avec une chaîne de version 3.2.0 ne se synchronisera PAS et ne se binadera pas avec un module TX avec la version de firmware 2.4.0
-- Les récepteurs basés SPI avec (officiellement) Betaflight 4.3.1 et plus anciens ne se synchroniseront ou ne se binaderont qu'avec le firmware ExpressLRS 2.x
-- Les récepteurs basés SPI avec Betaflight 4.4.0 et plus récents ne se synchroniseront ou ne se binaderont qu'avec le firmware ExpressLRS 3.x
+- un récepteur avec une chaîne de version 3.2.0 ne se synchronisera PAS et ne se binera pas avec un module TX avec la version de firmware 2.4.0
+- Les récepteurs basés SPI avec (officiellement) Betaflight 4.3.1 et plus anciens ne se synchroniseront ou ne se binderont qu'avec le firmware ExpressLRS 2.x
+- Les récepteurs basés SPI avec Betaflight 4.4.0 et plus récents ne se synchroniseront ou ne se binderont qu'avec le firmware ExpressLRS 3.x
 
-Si vos versions de firmware sont incompatibles, AUCUN des méthodes ci-dessous ne fonctionnera. 
+Si vos versions de firmware sont incompatibles, AUCUNE des méthodes ci-dessous ne fonctionnera. 
 
 Voir ces pages sur la façon de vérifier la version du firmware de vos appareils ExpressLRS :
 
 - [Modules TX](../quick-start/transmitters/firmware-version.md)
-- [Receivers](../quick-start/receivers/firmware-version.md)
+- [Récepteurs](../quick-start/receivers/firmware-version.md)
 - [Récepteurs SPI](../hardware/spi-receivers.md)
 
 
-## Comment binader les appareils ExpressLRS entre eux {#how-to-bind-expresslrs-devices-together}
+## Comment binder des appareils ExpressLRS entre eux {#how-to-bind-expresslrs-devices-together}
 
-Il y a **DEUX** méthodes pour binader/synchroniser un module TX ExpressLRS et un récepteur :
+Il y a **DEUX** méthodes pour binder/synchroniser un module TX ExpressLRS et un récepteur :
 
 1. [Utilisation d'une Binding Phrase unique](#unique-phrase)
 2. [La méthode de binding traditionnelle](#traditional-binding)
@@ -44,15 +44,15 @@ Ci-dessous sont les différentes procédures de binding pour ExpressLRS.
 Vous pouvez sélectionner une Binding Phrase courte et simple pour vos appareils avant de flasher ou mettre à jour en utilisant le champ dans l'[ExpressLRS Configurator](installing-configurator.md).
 
 <figure markdown>
-![Binding Phrase Field](../assets/images/bindingphrase-textfield.png)
-<figcaption>Binding Phrase Field</figcaption>
+![Champ Binding Phrase](../assets/images/bindingphrase-textfield.png)
+<figcaption>Champ Binding Phrase</figcaption>
 </figure>
 
 Alternativement, vous pouvez aussi changer la Binding Phrase via le WebUI si votre appareil a des capacités WiFi et est déjà mis à jour en ExpressLRS 3.0 ou plus récent. Voir cette [page](webui.md) pour le guide utilisateur du WebUI.
 
 <figure markdown>
-![Binding Phrase Field WebUI](../assets/images/bindingphrase-webui.png)
-<figcaption>Binding Phrase Field in the WebUI</figcaption>
+![Champ Binding Phrase WebUI](../assets/images/bindingphrase-webui.png)
+<figcaption>Champ Binding Phrase dans la WebUI</figcaption>
 </figure>
 
 Nous recommandons d'utiliser une phrase **unique** d'au moins 8 caractères alpha-numériques. Le meilleur candidat est votre Pilot Handle. Cette phrase n'a pas besoin d'être compliquée ou super secrète car ce n'est pas un mot de passe ou une clé de chiffrement. 
@@ -89,7 +89,7 @@ La LED du récepteur devrait aussi clignoter quand il est allumé.
     3. Déconnectez les fils RX et TX du récepteur du contrôleur de vol. Reconnectez l'alimentation du drone ou de l'aéronef. Observez une fois de plus la LED du récepteur.
         - Si elle commence à clignoter lentement (Blink Pattern 500ms), vous devrez déplacer le câblage du récepteur vers un autre UART.
         - Si l'autre UART est occupé par un autre périphérique, déconnectez-le et échangez les places avec le récepteur.
-        - S'il n'y a pas d'autre Full UART, vous pouvez essayer de câbler une résistance de Pull-up : connectez une résistance (valeur de 300 Ohm à 1k Ohm ; une valeur plus basse est plus efficace) entre le pad RX de cet UART et un pad 5v ou 3.3v comme montré ci-dessous:
+        - S'il n'y a pas d'autre Full UART, vous pouvez essayer de câbler une résistance de Pull-up : connectez une résistance (valeur de 300 Ohm à 1k Ohm ; une valeur plus basse est plus efficace) entre le pad RX de cet UART et un pad 5v ou 3.3v comme illustré ci-dessous:
 
         <figure markdown>
         ![ExpressLRS Pull-up](../assets/images/pull-up.png)
@@ -109,7 +109,7 @@ La procédure est la suivante :
     !!! warning "Attention"
         Cette étape se fait de préférence avec un pack LiPo de vol, alors assurez-vous d'avoir câblé correctement votre contrôleur de vol et vérifié l'absence de courts-circuits. Vous ne voulez pas lâcher la fumée bleue !
 
-3. Assurez-vous que la LED fait un double clignotement rapide, ce qui indique que le récepteur est en mode bind.
+3. Assurez-vous que la LED fait un double clignotement rapide, ce qui indique que le récepteur est en mode binding.
 
     <figure markdown>
     ![LEDSEQ_BINDING](../assets/images/LEDSEQ_BINDING_10_10_10_100.gif)
@@ -129,7 +129,7 @@ La procédure est la suivante :
 
 ## Procédure de binding mise à jour depuis ExpressLRS 3.4.0 {#updated-binding-procedure-since-expresslrs-340}
 
-Avec [PR#2542](https://github.com/ExpressLRS/ExpressLRS/pull/2542) faisant partie de la mise à jour 3.4.0, les utilisateurs ont maintenant les méthodes suivantes pour binader un récepteur ExpressLRS avec un module TX :
+Avec [PR#2542](https://github.com/ExpressLRS/ExpressLRS/pull/2542) faisant partie de la mise à jour 3.4.0, les utilisateurs ont maintenant les méthodes suivantes pour binder un récepteur ExpressLRS avec un module TX :
 
 1. Binding Phrase, flashée ou définie (via le WebUI) dans les deux appareils.
 2. Redémarrage 3x.
@@ -144,9 +144,9 @@ Avec les 3 dernières méthodes, la LED du récepteur clignotera deux fois, fera
 
 Après qu'un récepteur est biné en utilisant l'une des méthodes ci-dessus, les utilisateurs peuvent remettre le récepteur en Bind Mode à tout moment en suivant l'une des 3 dernières méthodes ci-dessus. Le bind persistera ou restera avec le récepteur jusqu'à ce qu'une autre procédure de binding soit initiée, avec l'une des méthodes ci-dessus.
 
-Pour annuler le Bind Mode, un redémarrage ou un redémarrage électrique est nécessaire, ou binader le récepteur avec un émetteur. L'ancienne Binding Info sera utilisée si le récepteur est redémarré sans le nouveau bind.
+Pour annuler le Bind Mode, un redémarrage ou une coupure d.alimentation est nécessaire, ou il faut binder le récepteur avec un émetteur. L'ancienne Binding Info sera utilisée si le récepteur est redémarré sans le nouveau bind.
 
-Une option de script Lua ou WebUI peut être basculée pour rendre le bind volatil au redémarrage électrique ou redémarrage. Un bind volatil signifie que le bind n'est valide que tant que le récepteur est alimenté. Une fois que le récepteur est redémarré électriquement ou redémarré, l'information de bind est effacée et le récepteur démarrera en Bind Mode. 
+Une option de script Lua ou WebUI peut être basculée pour rendre le binding volatil lors d.coupure d.alimentation ou d.un redémarrage. Un bind volatil signifie que le bind n'est valide que tant que le récepteur est alimenté. Une fois le récepteur réalimenté ou redémarré, l.information de binding est effacée et le récepteur démarrera en Bind Mode. 
 
 ## Vérification de connexion {#connection-check}
 

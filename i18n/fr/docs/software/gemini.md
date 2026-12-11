@@ -3,13 +3,13 @@ template: main.html
 description: ExpressLRS Gemini est un système double canal 2.4GHz et/ou 900MHz.
 ---
 
-![Software Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
+![Bannière logicielle](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 ## Qu'est-ce que Gemini ? {#what-is-gemini}
 
 Gemini est un mode de transmission double canal 2.4GHz et/ou 900MHz (et potentiellement d'autres fréquences basses) qui tire parti du matériel true diversity pour maximiser le LQ.
 
-Il y a le Gemini mono-bande ; qui utilise le matériel de diversité pour transmettre sur plusieurs canaux au sein de la même bande (2.4GHz ou 900MHz) et il y a aussi le Gemini Xrossband (Crossband ; c.-à-d. double bande) qui est capable de transmettre sur les bandes 2.4GHz et 900MHz simultanément en utilisant deux transceivers LR1121.
+Il y a le Gemini mono-bande, qui utilise le matériel de diversité pour transmettre sur plusieurs canaux au sein de la même bande (2.4GHz ou 900MHz) et il y a aussi le Gemini Xrossband (Crossband ; c.-à-d. double bande) qui est capable de transmettre sur les bandes 2.4GHz et 900MHz simultanément en utilisant deux transceivers LR1121.
 
 En mode Gemini mono-bande, un module TX transmet simultanément un paquet dans deux fréquences espacées de 40MHz pour les utilisateurs 2.4GHz et ~10MHz pour les utilisateurs 900MHz. La séparation de paquets utilisée est la moitié du domaine de fréquence sélectionné et variera un peu.
 
@@ -17,13 +17,13 @@ En mode GemX double bande (p. ex. X150 ou X100 Full Res), un module TX transmet 
 
 Un récepteur true diversity est utilisé pour recevoir les deux paquets simultanément.
 
-Transmettre sur 2 fréquences séparées fournit une meilleure évitation et/ou atténuation des interférences, d'une manière similaire à ce que DVDA fait en envoyant des paquets répétés séquentiellement sur des fréquences différentes. Ceci signifie que le récepteur a une chance accrue de recevoir le paquet. Ceci résulte en un LQ bien plus haut et stable.
+Transmettre sur 2 fréquences séparées améliore l'évitement et/ou l'atténuation des interférences, de la même façon que le fait DVDA en envoyant des paquets répétés séquentiellement sur des fréquences différentes. Ceci signifie que le récepteur a une chance accrue de recevoir le paquet. Ceci se traduit par un LQ bien plus élevé et plus stable.
 
 ## Configuration {#setup}
 
 **Via Lua définissez vos modes d'antenne TX ET RX à Gemini.**
 
-Utilisez le [Model Config Matching](model-config-match.md) pour définir le mode d'antenne correct basé sur le modèle actif sur la radiocommande.
+Utilisez le [Model Config Matching](model-config-match.md) pour définir le bon mode d'antenne en fonction du modèle actif sur la radiocommande.
 p. ex. utilisez le modèle 5 pour les récepteurs à antenne unique, le modèle 6 pour les récepteurs compatibles Gemini.
 
 ## Vidéo d'introduction et tests {#introductory-video-and-testing}
@@ -34,9 +34,9 @@ p. ex. utilisez le modèle 5 pour les récepteurs à antenne unique, le modèle 
 
 ## Et utiliser Gemini avec DVDA ? {#what-about-using-gemini-with-dvda}
 
-Gemini double la redondance des modes DVDA.  Par exemple, D500 envoie 2 paquets répétés sur 2 fréquences différentes. En utilisant D500 avec un TX Gemini vous aurez maintenant 4 paquets envoyés à travers 4 fréquences différentes.
+Gemini double la redondance des modes DVDA.  Par exemple, D500 envoie 2 paquets répétés sur 2 fréquences différentes. Avec un TX Gemini et D500, vous aurez donc 4 paquets envoyés sur 4 fréquences différentes.
 
-En utilisant D250 qui envoie 4 paquets répétés à travers 3 fréquences.  Avec Gemini vous aurez maintenant 8 paquets répétés à travers 6 fréquences différentes.
+Avec D250, qui envoie 4 paquets répétés sur 3 fréquences, un TX Gemini vous offre désormais 8 paquets répétés sur 6 fréquences différentes.
 
 ## Quels sont les avantages ? {#what-are-the-benefits}
 
@@ -46,11 +46,11 @@ Voler dans des environnements urbains avec beaucoup de bruit RF ? Gemini va aide
 
 ### Pilotes de course {#racers}
 
-Voler lors d'événements avec 6 à 8 racers en l'air, plus qui sait combien de radiocommandes laissées allumées dans les pits, peut faire subir un coup à votre précieux lien.  Gemini est un choix évident pour ces environnements quand chaque paquet compte.
+Voler lors d'événements avec 6 à 8 pilotes en l'air, sans compter qui sait combien de radiocommandes restées allumées dans les pits, peut porter un coup à votre précieux lien.  Gemini est un choix évident pour ces environnements quand chaque paquet compte.
 
 ### Amateurs de télémétrie {#lovers-of-telemetry}
 
-Un TX Gemini a l'avantage de non seulement envoyer des paquets simultanés, mais aussi de recevoir des paquets simultanés.  Ou quand utilisé en mode antenne unique (ou mode switch) les deux antennes écouteront le même paquet TLM, de la même manière qu'un RX diversité écoute les paquets RC.  Alors votre lien TLM devient plus fort avec moins de paquets manqués, même quand pas utilisé en mode Gemini et avec des récepteurs à antenne unique.
+Un TX Gemini a l'avantage de non seulement envoyer des paquets simultanés, mais aussi de recevoir des paquets simultanés.  Ou quand utilisé en mode antenne unique (ou mode switch) les deux antennes écouteront le même paquet TLM, de la même manière qu'un RX diversité écoute les paquets RC.  Votre lien TLM en devient donc plus robuste et rate moins de paquets, même sans mode Gemini et avec des récepteurs à antenne unique.
 
 ### Utilisateurs d'AirPort et MAVLink {#airport-and-mavlink-users}
 

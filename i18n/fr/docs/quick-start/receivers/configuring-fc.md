@@ -16,12 +16,12 @@ Dans l'exemple ci-dessous, le récepteur est câblé à UART1 (pads TX1 et RX1),
 
 <figure markdown>
 ![Ports Tab](../../assets/images/PortsTab.png)
-<figcaption>Example Betaflight Serial RX Configuration</figcaption>
+<figcaption>Exemple de configuration Serial RX dans Betaflight</figcaption>
 </figure>
 
 <figure markdown>
 ![INAV Ports](../../assets/images/FC-portsconfig-INAV.png)
-<figcaption>Example INAV Serial RX Configuration</figcaption>
+<figcaption>Exemple de configuration Serial RX dans INAV</figcaption>
 </figure>
 
 ## Protocole du récepteur série {#serial-receiver-protocol}

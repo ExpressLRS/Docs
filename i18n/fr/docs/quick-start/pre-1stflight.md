@@ -5,7 +5,7 @@ description: Qu'est-ce que le Bench Test ? Comment définir Aux1 pour l'Arming ?
 
 ![Bannière de démarrage](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/quick-start.png)
 
-Avant votre premier vol ExpressLRS, vous pourriez vouloir faire quelques réglages à votre configuration pour assurer une expérience ExpressLRS amusante et sans problèmes !
+Avant votre premier vol ExpressLRS, vous pourriez vouloir faire quelques réglages à votre configuration pour assurer une expérience ExpressLRS agréable et sans accroc !
 
 ## Modes {#modes}
 
@@ -14,7 +14,7 @@ Par défaut, ExpressLRS utilise des bits limités pour les switches AUX (1 bit p
 Une chose importante à garder en tête est que Aux1 devrait être utilisé comme votre switch d'Arming, avec LOW (~1000us) comme `disarmed` et HIGH (~2000us) comme `armed`. AUX1 est le switch à basse latence, envoyé avec chaque paquet, et ne supporte que le fonctionnement on/off (2 positions). ExpressLRS utilise AUX1 pour déterminer si votre modèle est armé et c'est la façon la plus fiable de pouvoir dire à votre modèle de désarmer. Si votre switch d'armement est sur un autre canal aux, il peut y avoir plusieurs paquets avant que ce switch soit transmis, et il n'y a aucune garantie que le récepteur reçoive ce paquet.
 
 !!! warning AVERTISSEMENT 
-    Veuillez vous assurer que votre **mode ARM est sur le canal AUX1, et que l'état armé est réglé à ~2000.**
+    Veuillez vous assurer que votre **mode ARM est sur le canal AUX1, et que l'état armé est réglé sur ~2000.**
 
 <figure markdown>
 ![Modes](../assets/images/Modes.jpg)
@@ -51,8 +51,8 @@ Plus d'informations sur les métriques de signal peuvent être trouvées dans ce
 ## Test sur établi {#bench-test}
 
 <figure markdown>
-![ExpressLRS Bench Test](../assets/images/BenchTest.jpg)
-<figcaption>ExpressLRS Bench Test</figcaption>
+![Test sur établi ExpressLRS](../assets/images/BenchTest.jpg)
+<figcaption>Test sur établi ExpressLRS</figcaption>
 </figure>
 
 Montré ci-dessus est un Bench Test pour déterminer si vous obtenez un bon signal de votre radiocommande. Ceci vise à vous fournir des informations sur s'il faut vérifier vos antennes (particulièrement le Super 8 du R9) ou si vous avez bon matériel globalement. 
@@ -73,8 +73,8 @@ Sur le matériel 900MHz, une valeur de -20dBm ou aux alentours est une bonne ind
 </figure>
 
 <figure markdown>
-![NotSuper8 for sure](../assets/images/super8notsuper2.jpg)
-<figcaption>Super8 Antenna's common points of failure</figcaption>
+![Pas Super8, pour sûr](../assets/images/super8notsuper2.jpg)
+<figcaption>Points de défaillance courants de l'antenne Super8</figcaption>
 </figure>
 
 - Vérifiez qu'il n'y a pas de composants manquants dans vos récepteurs, comme le filtre RF (peut être trouvé près de l'antenne ou de l'UFL). Vérifiez aussi que l'antenne SMD n'est pas cassée ou endommagée et qu'elle est soudée correctement.
@@ -165,13 +165,13 @@ Les valeurs restantes sont mises à jour à un taux différent (dépendant du ta
 Si vous utilisez 200Hz et 1:2 comme ratio Tlm les étoiles ne cligneront même pas parce que la mise à jour arrive si vite :
 
 <figure markdown>
-![Fast update rate](https://github.com/ExpressLRS/ExpressLRS-Hardware/raw/master/img/wiki-from-discord/fast.gif)
+![Taux de mise à jour rapide](https://github.com/ExpressLRS/ExpressLRS-Hardware/raw/master/img/wiki-from-discord/fast.gif)
 </figure>
 
 ## MSP {#msp}
 
 Pour configurer Betaflight depuis votre émetteur il est possible d'utiliser les scripts lua Betaflight. Si vous avez des problèmes, assurez-vous d'exécuter la dernière [betaflight nightly lua](https://github.com/betaflight/betaflight-tx-lua-scripts-nightlies/releases). 
-Ceci requiert la fonctionnalité de télémétrie activée pour le RX+TX. Si la page de télémétrie de votre radiocommande ne montre pas des mises à jour régulières pour tous les capteurs, le script LUA ne fonctionnera pas.
+Ceci requiert la fonctionnalité de télémétrie activée pour le RX+TX. Si la page de télémétrie de votre radiocommande ne montre pas des mises à jour régulières pour tous les capteurs, le script Lua ne fonctionnera pas.
 
 Pour obtenir une UI réactive, configurez ExpressLRS pour un transfert de données rapide. Utilisez quelque chose comme `200Hz/500Hz` avec un ratio Tlm `1:2` et un débit série d'au moins `400000`. Le téléchargement initial des tables VTX prend un certain temps - mais est mis en cache après cela. 
 

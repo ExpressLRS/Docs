@@ -4,13 +4,13 @@ description: Contrôle VTX série
 title: Serial VTX
 ---
 
-![Software Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
+![Bannière logicielle](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 !!! note "NOTE"
-    SmartAudio/Tramp sont des protocoles définis de façon lâche avec des cas limites, des mauvaises interprétations, et des implémentations clonées bâclées. ExpressLRS *n'a pas* l'intention de supporter la vaste majorité des VTXes. SmartAudio a été testé sur un TBS Unify Pro32 HV, et Tramp a été testé sur un ImmersionRC Tramp HV, et les deux ont été testés avec OpenVTX. Ça pourrait fonctionner sur d'autres matériels, mais ce n'est pas garanti et des changements ne seront pas faits pour accommoder des implémentations cassées.
+    SmartAudio/Tramp sont des protocoles définis de façon lâche, avec des cas limites, des interprétations erronées et des implémentations clonées bâclées. ExpressLRS *n'a pas* l'intention de supporter la vaste majorité des VTX. SmartAudio a été testé sur un TBS Unify Pro32 HV, et Tramp a été testé sur un ImmersionRC Tramp HV, et les deux ont été testés avec OpenVTX. Ça pourrait fonctionner sur d'autres matériels, mais ce n'est pas garanti et des changements ne seront pas faits pour accommoder des implémentations cassées.
 
 !!! note "NOTE"
-    ESP32 est la seule plateforme supportée pour SmartAudio/Tramp pour l'instant ; les RXes ESP8266 manquent la fonctionnalité UART nécessaire pour faire ceci de la bonne façon, et ne sont pas supportés.
+    ESP32 est la seule plateforme supportée pour SmartAudio/Tramp pour l'instant ; les récepteurs ESP8266 ne disposent pas de la fonctionnalité UART nécessaire pour faire ceci correctement et ne sont donc pas supportés.
 
 ## Description {#description}
 
@@ -29,7 +29,7 @@ La version minimale pour utiliser cette fonctionnalité est :
 
 ## Configuration du contrôle VTX série (via Lua) {#setting-up-serial-vtx-control-via-lua}
 
-1. Ouvrez le script LUA ExpressLRS, faites défiler jusqu'en bas et sélectionnez `Other Devices`, puis sélectionnez votre récepteur.
+1. Ouvrez le script Lua ExpressLRS, faites défiler jusqu'en bas et sélectionnez `Other Devices`, puis sélectionnez votre récepteur.
 
 1. Sélectionnez `Output Map`, et assignez un `Output Ch` disponible comme `Serial2 TX`.
 
@@ -49,7 +49,7 @@ ExpressLRS n'a pas l'intention de supporter le contrôle VTX complet, et particu
 
 ### Bandes/Canaux {#bandschannels}
 
-Seulement les bandes A/B/E/F/R/L et les canaux 1-8 sont supportés. Les fréquences personnalisées, et les VTXes non-5.8GHz ne fonctionnent pas, et nous ne nous intéressons pas à les faire fonctionner.
+Seulement les bandes A/B/E/F/R/L et les canaux 1-8 sont supportés. Les fréquences personnalisées et les VTX non-5.8GHz ne fonctionnent pas, et nous ne cherchons pas à les faire fonctionner.
 
 ### Bidirectionnalité {#bidirectionality}
 
@@ -70,7 +70,7 @@ Voici le résultat sur un Unify Pro32 HV
 
 ### Mode pit SmartAudio {#smartaudio-pit-mode}
 
-SmartAudio a encore 3 façons différentes de faire quelque chose : le mode pit peut être spécifié comme "in-range", "out-range", **les deux en même temps**, et un flag de fonctionnement ou non (qui est documenté à l'envers de comment ça fonctionne réellement). Il est difficile de déterminer la façon "correcte" d'entrer/sortir du pitmode, et ça ne s'est jamais comporté comme je m'y attendais dans les tests. YMMV.
+SmartAudio propose là encore 3 façons différentes de faire la même chose : le mode pit peut être spécifié comme "in-range", "out-range", **les deux en même temps**, ainsi que d'un indicateur d'activation (documenté à l'envers par rapport au fonctionnement réel). Il est difficile de déterminer la façon "correcte" d'entrer/sortir du pitmode, et ça ne s'est jamais comporté comme je m'y attendais dans les tests. YMMV.
 
 ### Niveaux de puissance Tramp {#tramp-power-levels}
 

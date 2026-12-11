@@ -43,8 +43,8 @@ description: Guide de flashage du récepteur Jumper R9 Mini basé STM32 900MHz v
     4. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
         ![Configurator Release]{ align=right }
 
-        - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-        - Assurez-vous de sélectionner la version Released que vous voulez flasher dans votre récepteur.
+        - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+        - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre récepteur.
 
         <br clear="right" />
     5. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.
@@ -93,19 +93,19 @@ description: Guide de flashage du récepteur Jumper R9 Mini basé STM32 900MHz v
     1. Assurez-vous d'avoir correctement effectué votre [Câblage du récepteur][Receiver Wiring] et que votre contrôleur de vol est [Configuré][Configured]. Aussi, assurez-vous que les [bootloaders][bootloaders] sont déjà flashés à votre récepteur R9 lorsque c'est applicable.
 
         !!! Warning Étape importante !
-            Ceci est une étape importante qui garantit le succès de la mise à jour. Si vous ne l'avez pas fait, REVENEZ à ces pages.
+            Il s'agit d'une étape importante pour garantir le succès de la mise à jour. Si ce n'est pas fait, retournez aux pages concernées.
 
         - Déconnectez et fermez votre application Configurator de FC (Betaflight Configurator, INAV Configurator, etc.).
         - Coupez puis rétablissez l'alimentation du contrôleur de vol.
             - Si vous avez branché une LiPo, débranchez-la.
             - Débranchez/rebranchez le câble USB de votre contrôleur de vol ou de votre ordinateur.
-            - Si vous devez brancher une LiPo pour allumer votre récepteur, assurez-vous d'avoir un flux d'air soufflant sur votre Video Transmitter (VTX). Vous pouvez aussi le débrancher temporairement du contrôleur de vol.
+            - Si vous devez brancher une LiPo pour allumer votre récepteur, assurez-vous de faire circuler de l'air sur votre émetteur vidéo (VTX). Vous pouvez aussi le débrancher temporairement du contrôleur de vol.
 
     2. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
         ![Configurator Release]{ align=right }
 
-        - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-        - Assurez-vous de sélectionner la version Released que vous voulez flasher dans votre récepteur.
+        - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+        - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre récepteur.
 
         <br clear="right" />
     3. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.

@@ -3,27 +3,27 @@ template: main.html
 description: Correction de l'outil STLink obsolète dans PlatformIO pour supporter les récepteurs basés STM32L.
 ---
 
-![Software Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
+![Bannière logicielle](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 ## Aperçu {#overview}
 
-PlatformIO a une version plus ancienne de STLink. Il est incapable de communiquer avec les MCUs STM32L sur certains RXs.  
+PlatformIO a une version plus ancienne de STLink. Il ne parvient pas à communiquer avec les MCUs STM32L de certains RX.  
 
 ### Récepteurs affectés {#affected-receivers}
 
 - (DIY) PP
 
-Échanger le contenu du dossier STLink de PIO avec le STLink actuel permettra d'utiliser le configurateur avec ces RXs.
+Remplacer le contenu du dossier STLink de PIO par la version actuelle du STLink permettra d'utiliser le configurateur avec ces RX.
 
 **Allez à votre dossier STLink**
 
 - **Copiez le contenu de "ST-Link Utility"**  
 `C:\Program Files (x86)\STMicroelectronics\STM32 ST-LINK Utility\ST-LINK Utility`
 
-![Folder details](../assets/images/stlink.jpg)
+![Détails du dossier](../assets/images/stlink.jpg)
 
 - **Collez les fichiers du dossier "st-link utility" dans le dossier "stlink" de votre emplacement utilisateur PIO**  
 `C:\Users\username\ .platformio\packages\tool-stm32duino`
 
-![Destination Folder](../assets/images/pio.jpg)
+![Dossier de destination](../assets/images/pio.jpg)
 

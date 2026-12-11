@@ -1,15 +1,15 @@
 ---
 template: main.html
-description: ExpressLRS se pavane d'une grande portée à n'importe quel débit de paquets donné. Voici ce que d'autres ont atteint avec leur aéronef.
+description: ExpressLRS est réputé pour sa grande portée, quel que soit le débit de paquets. Voici ce que d'autres ont atteint avec leur aéronef.
 ---
 
 ![FAQ-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/community.png)
 
-L'un des questions les plus fréquemment posées qui sont posées par des gens qui s'intéressent à, mais n'ont pas encore essayé ELRS est "Jusqu'où ça va, et à quel niveau de puissance ?"
+L'une des questions les plus fréquemment posées par les personnes qui s'intéressent à ELRS sans l'avoir encore essayé est "Jusqu'où ça va, et à quel niveau de puissance ?"
 
-La table suivante est un classement du détenteur actuel du record pour chaque débit de paquets, et la plus longue distance depuis la maison. Noticez que pas chaque vol a résulté en un failsafe à la portée max, alors le lien pourrait aller plus loin dans certains cas. Le classement est séparé en deux tables différentes : 2.4GHz, et 900MHz. Une entrée de classement ne restera que si elle est la "meilleure" pour un débit de paquets spécifique, ce soit via la puissance, la portée, ou le type d'aéronef.
+La table suivante est un classement du détenteur actuel du record pour chaque débit de paquets, et la plus longue distance depuis la maison. Notez que tous les vols ne se sont pas soldés par un failsafe à la portée maximale ; le lien pourrait aller plus loin dans certains cas. Le classement est séparé en deux tables différentes : 2.4GHz, et 900MHz. Une entrée de classement ne restera que si elle est la "meilleure" pour un débit de paquets spécifique, ce soit via la puissance, la portée, ou le type d'aéronef.
 
-Pour entrer, appuyez sur le crayon dans le coin supérieur droit de cette page, et entrez les infos de votre record dans la table, trié par distance, puis PR-le dans le dépôt de docs,
+Pour entrer, appuyez sur le crayon dans le coin supérieur droit de cette page, et saisissez les informations de votre record dans la table, triées par distance, puis proposez-les via une PR dans le dépôt de docs,
 
 ## Règles {#rules}
 N'importe qui peut ajouter une entrée à la table, et les entrées devraient inclure le :

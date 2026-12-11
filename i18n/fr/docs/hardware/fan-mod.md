@@ -5,7 +5,7 @@ description: Un court guide sur comment ajouter un ventilateur sur votre module 
 
 ![Hardware-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/hardware.png)
 
-Initialement, ce mod est mis au monde par [Niklas Voigt](https://discordapp.com/users/773143572354039828) et Seba112PL comme beta testeur et est encore un travail en cours.. si vous avez des suggestions n'hésitez pas à contacter.
+À l'origine, ce mod a été conçu par [Niklas Voigt](https://discordapp.com/users/773143572354039828) et Seba112PL, qui en était le beta testeur, et reste un travail en cours.. si vous avez des suggestions, n'hésitez pas à les partager.
 
 !!! warning "AVERTISSEMENT"
     Les utilisateurs ont expérimenté des [problèmes de température](https://github.com/ExpressLRS/ExpressLRS/issues/429) sur R9M qui dégradent la qualité de lien. Nous recommandons d'utiliser le réglage de puissance le plus bas requis pour votre vol et d'activer la puissance dynamique tout le temps (ELRS v2.0+)
@@ -23,13 +23,13 @@ Initialement, ce mod est mis au monde par [Niklas Voigt](https://discordapp.com/
 </figure>
 
 Vous avez besoin d'un **ventilateur** **20x20mm** ou **25x25mm** en version **5V**. 
-Les deux tailles sont supportées. Pour sécuriser le ventilateur dans le cover vous pouvez utiliser **2x vis M2**, un filetage est déjà dans l'impression.
+Les deux tailles sont supportées. Pour fixer le ventilateur dans le cover, vous pouvez utiliser **2x vis M2** : le filetage est déjà prévu dans l'impression.
 Vous pouvez souder les pins du ventilateur directement au **port 5v du R9M** ou utiliser le [**Mod de ventilateur contrôlable**](#controllable-fan-mod) qui peut contrôler le ventilateur hors logiciel (le ventilateur souffle seulement à >250mW). 
 
 Le R9M Fan Mod Cover est construit à partir de quatre pièces et un sticker :
 
 <figure markdown>
-![cover Fan Mod R9M](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/STL/R9M-Fan-Mod-Case/view-description.png){ width=50% }
+![Cover du Fan Mod R9M](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/STL/R9M-Fan-Mod-Case/view-description.png){ width=50% }
 </figure>
 
 ### Téléchargement {#download}
@@ -44,7 +44,7 @@ ou depuis [Thingiverse](https://www.thingiverse.com/thing:4829360)
 
 ## Mod de ventilateur contrôlable {#controllable-fan-mod}
 
-En plus du ventilateur, vous aurez besoin d'un transistor NPN (p. ex. `2N4401`) ou d'un MOSFET N-Channel (p. ex. `BS170` a une diode Schottky intégrée) et d'une résistance (200-3k7)
+En plus du ventilateur, vous aurez besoin d'un transistor NPN (p. ex. `2N4401`) ou d'un MOSFET N-Channel (p. ex. `BS170`, avec sa diode Schottky intégrée) et d'une résistance (200-3k7)
 
 <figure markdown>
 ![Mod ventilateur contrôlable](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/wiki-from-discord/n-channel-mosfet.png){ width=40% }'
@@ -63,7 +63,7 @@ L'emplacement du pad PB9 sur le module R9M2019 est un peu différent. Veuillez v
 ## Mod 2W {#2w-mod}
 
 !!! warning AVERTISSEMENT
-    Ne faites ceci que si vous êtes à l'aise avec le modding de matériel
+    Ne faites ceci que si vous êtes à l'aise avec la modification de matériel
 
 En plus du [Cover imprimé 3D](#download) & du [**Mod de ventilateur contrôlable**](#controllable-fan-mod) vous aurez besoin :
 

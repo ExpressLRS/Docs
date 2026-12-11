@@ -10,7 +10,7 @@ hide:
 ## <span class="custom-heading" data-id="1">Pourquoi ExpressLRS ?</span> {#why-expresslrs}
 
 ??? faq "Pourquoi ExpressLRS ?"
-    ExpressLRS est un protocole de contrôle radio open-source haute performance construit depuis le sol pour être un système extrêmement rapide (<strong>E</strong>xpress), extrêmement sensible (<strong>L</strong>ong <strong>R</strong>ange) <strong>S</strong>ystem. ELRS utilise les transceivers Semtech `SX12xx` ou `LR1121` et un protocole over-the-air (OTA) léger et hautement optimisé pour fournir une performance supérieure comparée aux liens RC hérités. Tandis qu'ExpressLRS a commencé avec du DIY et du matériel détourné, un grand nombre de fabricants produisent maintenant des émetteurs et récepteurs de haute qualité et faible coût pour rendre ça facile à n'importe qui de démarrer !
+    ExpressLRS est un protocole de contrôle radio open-source haute performance conçu dès le départ pour être un système extrêmement rapide (<strong>E</strong>xpress), extrêmement sensible (<strong>L</strong>ong <strong>R</strong>ange) <strong>S</strong>ystem. ELRS utilise les transceivers Semtech `SX12xx` ou `LR1121` et un protocole over-the-air (OTA) léger et hautement optimisé pour fournir une performance supérieure comparée aux liens RC hérités. Si ExpressLRS a commencé avec du DIY et du matériel récupéré, de nombreux fabricants produisent désormais des émetteurs et récepteurs de haute qualité à faible coût, pour que n'importe qui puisse démarrer facilement !
 ## <span class="custom-heading" data-id="2">Comment ExpressLRS se compare-t-il aux autres systèmes ?</span> {#how-does-expresslrs-compare-to-other-systems}
 
 ??? faq "Comment ExpressLRS se compare-t-il aux autres systèmes ?"
@@ -20,7 +20,7 @@ hide:
 ??? faq "De quelle version OpenTX/EdgeTX ai-je besoin et pourquoi devrais-je mettre à jour ?"
     ExpressLRS requiert [OpenTX 2.3.12](https://www.open-tx.org/downloads.html#Releases23-ref) ou plus récent, car il dépend de CRSFShot (alias mixer sync) pour fonctionner correctement. Cependant, comme OpenTX n'est plus maintenu, il est fortement recommandé de mettre à jour vers [EdgeTX](https://github.com/EdgeTX/edgetx) afin de profiter des dernières améliorations de performance et corrections de bugs. 
 	
-	Cliquez [ici](quick-start/transmitters/tx-prep.md) pour lire plus à propos des exigences et configuration du firmware radio.
+	Cliquez [ici](quick-start/transmitters/tx-prep.md) pour en savoir plus sur les exigences et la configuration du firmware radio.
 
 ## <span class="custom-heading" data-id="4">Comment flasher/mettre à jour mon récepteur/module ?</span> {#how-do-i-flashupdate-my-receivermodule}
 
@@ -37,7 +37,7 @@ hide:
 ??? faq "Quelle est la différence entre les différents récepteurs 2.4 GHz (PP, EP1/RP1, EP2/RP2, EP1 Dual, RP3, RP4TD, TCXO) ?"
     Les premiers récepteurs ELRS comme le HappyModel PP utilisaient un MCU STM32, tandis que les designs plus tardifs EP1/EP2/etc utilisent des MCU ESP. Tous offrent les mises à jour de firmware via UART ou Betaflight Passthrough, mais le matériel basé ESP supporte aussi la mise à jour de firmware et la configuration sur WiFi. Les récepteurs EP1/RP1 utilisent des antennes u.fl (externes), tandis que les récepteurs EP2/RP2 utilisent des antennes céramiques embarquées. Des récepteurs comme le RP3 et R24D ont deux antennes pour la diversité d'antenne, tandis que des récepteurs comme l'EP1 Dual, RP4TD, et SuperD ajoutent un second chemin RF parallèle pour fournir la diversité de récepteur complète. 
 	
-	  Voir [ici](software/gemini.md#comparison-with-other-antenna-modes) pour plus à propos des différentes configurations d'antenne. 
+	  Voir [ici](software/gemini.md#comparison-with-other-antenna-modes) pour en savoir plus sur les différentes configurations d'antenne. 
 
 ## <span class="custom-heading" data-id="7">Qu'est-ce requis pour atteindre un débit de mise à jour de 1000 Hz sur 2.4 GHz ?</span> {#what-is-required-to-achieve-a-1000-hz-update-rate-on-24-ghz}
 

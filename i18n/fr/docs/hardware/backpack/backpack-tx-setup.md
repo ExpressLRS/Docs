@@ -64,7 +64,7 @@ S'applique à : Les modules TX plus récents qui n'ONT PAS de DIP switches / jum
 S'applique à : Tous les modules TX qui ont un Backpack (cette méthode suppose que le firmware Backpack a été flashé dans le passé et est fonctionnel).
 
 - En utilisant le script Lua ExpressLRS, naviguez vers `WiFi Connectivity` et sélectionnez `Enable Backpack WiFi`.
-- Le script LUA montrera brièvement `Sending`, puis reviendra au menu WiFi.
+- Le script Lua montrera brièvement `Sending`, puis reviendra au menu WiFi.
 - Le point d'accès WiFi Backpack (ou Home WiFi, si vous l'avez activé) va s'activer.
 
 !!! info "Home WiFi"
@@ -81,7 +81,7 @@ S'applique à : Tous les modules TX qui ont un Backpack (cette méthode suppose 
 - Cliquez `Update`. Attendez un peu (~10s) pour le "Update Success! Rebooting...". L'AP devrait disparaître et se déconnecter automatiquement.
 
 <figure markdown>
-![WiFi ESP](../../assets/images/backpackwifiESP.png)
+![ESP WiFi](../../assets/images/backpackwifiESP.png)
 <figcaption>WiFi ESP</figcaption>
 </figure>
 
@@ -90,7 +90,7 @@ S'applique à : Tous les modules TX qui ont un Backpack (cette méthode suppose 
 Pour les modules TX NamimnoRC de première génération (Pas d'OLED), vous aurez à d'abord `Build` le firmware Backpack. Une fois buildé, prenez le fichier `backpack.bin` depuis le dossier que l'ExpressLRS Configurator a ouvert. Ouvrez l'URL http://elrs_tx.local sur votre navigateur et faites défiler jusqu'à où la section **WiFi Backpack Firmware Update** est (montrée dans l'image ci-dessous). Si la page ne charge pas, assurez-vous d'avoir suivi le guide de flashage Wifi pour ces modules (voir [Guide de flashage](../../quick-start/transmitters/flash2400.md#via-wifi)).
 
 <figure markdown>
-![Wifi Backpack](../../assets/images/backpackwifi.png)
+![Backpack WiFi](../../assets/images/backpackwifi.png)
 <figcaption>Backpack Wifi</figcaption>
 </figure>
 

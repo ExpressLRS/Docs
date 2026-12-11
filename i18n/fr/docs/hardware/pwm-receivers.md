@@ -11,11 +11,11 @@ ExpressLRS supporte maintenant la sortie PWM directe depuis les récepteurs. Cet
 Le mapping de canaux par défaut est direct : CH1 depuis le TX va à PWM Output 1, CH2 à Output 2, etc. Pour changer ceci sur les récepteurs basés ESP, allowez le récepteur à entrer en mode WiFi puis utilisez le WebUI pour configurer le mapping. N'importe quel canal d'entrée peut être mappé à n'importe quel canal de sortie, et la même entrée peut être utilisée pour autant de sorties que désiré. AUX1/CH5 est toujours 1-bit, alors vous voudrez probablement changer ce mapping à un canal avec plus de résolution.
 
 <figure markdown>
-![default PWM Output webui](../assets/images/web-pwmoutput.png)
-<figcaption>PWM Output WebUI</figcaption>
+![WebUI Sortie PWM par défaut](../assets/images/web-pwmoutput.png)
+<figcaption>WebUI Sortie PWM</figcaption>
 </figure>
 
-Les valeurs de failsafe sont définies en utilisant cette UI aussi avec des valeurs qui peuvent varier de 988us à 2012us. Le failsafe est entré si le récepteur est connecté et que la Link Quality (LQ) descend à 0, ou 1 seconde s'est passée sans qu'un paquet de canaux valide soit reçu, peu importe ce qui vient en premier. Au démarrage, aucune impulsion n'est générée jusqu'à ce qu'un émetteur se connecte, permettant la calibration de gaz ESC avec la méthode standard "montez le gaz avant de connecter". La valeur de failsafe par défaut est 1500us pour tous les canaux excepté Output 3, qui a 988us par défaut.
+Les valeurs de failsafe sont définies en utilisant cette UI aussi avec des valeurs qui peuvent varier de 988us à 2012us. Le failsafe est déclenché si le récepteur est connecté et que la Link Quality (LQ) descend à 0, ou s'il s'est écoulé 1 seconde sans qu'un paquet de canaux valide soit reçu, selon le premier des deux. Au démarrage, aucune impulsion n'est générée jusqu'à ce qu'un émetteur se connecte, permettant l'étalonnage des ESC avec la méthode standard « gaz avant connexion ». La valeur de failsafe par défaut est 1500us pour tous les canaux excepté Output 3, qui a 988us par défaut.
 
 ## Résolution de canal {#channel-resolution}
 La sortie PWM est toujours soumise à la résolution du protocole ELRS, ce qui signifie que par défaut il y a encore seulement 4x canaux pleine résolution (10-bit CH1-CH4) et 8x canaux de switch (CH5-CH12). Pour la meilleure résolution sur les canaux de switch, utilisez `Switch Mode: Wide` et un `TLM Ratio` de `1:8` à `1:256` pour la résolution de canal de switch 7-bit (128 pos). Les TLM Ratios plus hauts (1:2 et 1:4) sont réduits à la résolution 6-bit (64 pos). Rappelez-vous que les canaux de switch sont envoyés un par paquet en mode Wide, prenant 8 paquets pour envoyer les 7 canaux (p. ex. mode 150Hz 1:64 = updates à 18.657Hz vers CH6-CH12). AUX1/CH5 est envoyé dans chaque paquet dans tous les modes de switch mais est seulement 1-bit (2-pos). Voir [Configs de switch](https://www.expresslrs.org/software/switch-config/) pour plus d'informations.
@@ -42,7 +42,7 @@ Les broches par défaut utilisées pour la sortie série varient par récepteur.
 
 <figure markdown>
 ![RadioMaster ER6 Serial Output](../assets/images/ER6-serial.png)
-<figcaption>JST-GH Serial Port on RadioMaster ER6 PWM Receiver</figcaption>
+<figcaption>Port série JST-GH du récepteur PWM RadioMaster ER6</figcaption>
 </figure>
 
 !!! warning "Mapping de sortie avancé"

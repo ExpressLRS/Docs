@@ -15,15 +15,15 @@ Les modules TX et RX du monde réel dévient de la fréquence de référence, d�
 ![mismatch de fréquence TX/RX](https://user-images.githubusercontent.com/12195507/155923027-7eda810e-d874-432e-ac87-7833870f50f9.png)
 </figure>
 
-Ceci problème pourrait affecter les unités 2.4GHz et 900MHz. Pour compenser ceci, les modules 900MHz font la correction de fréquence en ligne, qui tune la fréquence RX automatiquement à l'unité TX une fois connectée. Même dans ce cas, si l'erreur de fréquence TX/RX est trop grande pour faire n'importe quelle connexion,  la correction de fréquence n'aidera pas. Les modules 2.4GHz sont plus vulnérables à l'erreur de fréquence parce qu'ils ne peuvent pas faire de correction de fréquence à cause de quelques problèmes techniques, ce qui a des risques d'une chute de connexion à cause de la dérive de fréquence du changement de température de l'unité.
+Ce problème pourrait affecter les unités 2.4GHz et 900MHz. Pour compenser ceci, les modules 900MHz font la correction de fréquence en ligne, qui tune la fréquence RX automatiquement à l'unité TX une fois connectée. Même dans ce cas, si l'erreur de fréquence TX/RX est trop grande pour faire n'importe quelle connexion,  la correction de fréquence n'aidera pas. Les modules 2.4GHz sont plus vulnérables à l'erreur de fréquence parce qu'ils ne peuvent pas faire de correction de fréquence à cause de quelques problèmes techniques, ce qui a des risques d'une chute de connexion à cause de la dérive de fréquence du changement de température de l'unité.
 
 ### Recommandation aux fabricants de matériel ELRS {#recommendation-to-elrs-hardware-manufacturers}
 
- - POUR SX1280/1281, **UTILISEZ XO 52 MHZ NOTÉ 10 PPM TOLÉRANCE, 10 PF CAPACITANCE DE CHARGE.**
+ - POUR SX1280/1281, **UTILISEZ UN XO 52 MHZ NOTÉ 10 PPM DE TOLÉRANCE, 10 PF DE CAPACITÉ DE CHARGE.**
  - N'ajoutez pas de condensateurs de charge extra inutiles. Si vous ajoutez les caps extra pour le fine-tune de fréquence, veuillez **VÉRIFIER LA PRÉCISION DE FRÉQUENCE AVEC VOTRE PRODUIT FINAL** (pour chaque nouveau batch). La procédure détaillée est décrite dans ce document.
 
 ### La solution ultime -- TCXO {#the-ultimate-solution-tcxo}
-TCXO (Temperature Compensated Crystal Oscillator) est un genre spécial d'oscillateur à cristal, qui équipe un circuit de compensation de température à l'intérieur du package. Malheureusement, TCXO ne pourrait pas être un remplacement drop-in pour un XO normal, car il requiert un circuitage additionnel et requiert une redesign du module. Veuillez vous référer au design de référence SX1280 (partie 15.2, Application Design "with optional TCXO") pour appliquer.
+TCXO (Temperature Compensated Crystal Oscillator) est un oscillateur à cristal spécial qui intègre un circuit de compensation de température dans le package. Malheureusement, un TCXO ne peut pas servir de remplacement direct (drop-in) d'un XO normal, car il nécessite un câblage additionnel et une refonte du module. Veuillez vous référer au design de référence SX1280 (partie 15.2, Application Design "with optional TCXO") pour appliquer.
 
 L'avantage du TCXO sur un XO normal est sa précision et stabilité de fréquence. Généralement, la tolérance de fréquence d'un TCXO est <2 ppm, tandis que l'erreur d'un XO *bon* est limitée à environ 10 ppm. Tandis qu'un XO bon est totalement bien pour les opérations ELRS (il peut tolérer jusqu'à 50 ppm d'erreurs relatives), un TCXO pourrait être une silver bullet pour éliminer le problème d'offset de fréquence entièrement.
 
@@ -37,9 +37,9 @@ Jusqu'à maintenant, nous avons établi deux façons de mesurer l'erreur de fré
 ### Mesure de l'erreur absolue XO (pas pour tout le monde) {#measuring-absolute-xo-error-not-for-everyone}
 
 !!! note "Note"
-    Cette procédure requiert un instrument spécial, qui n'est pas attendu d'un utilisateur ELRS régulier.
+    Cette procédure requiert un instrument spécial, qu'un utilisateur ELRS ordinaire n'aurait pas.
 
-La branche `master` ELRS actuelle (après PR #1785) équipe un mode test-tone. Après avoir flashé une unité TX/RX avec la branche `master`, entrez en mode mise à jour WiFi, et accédez à `http://10.0.0.1/cw.html` qui devrait ressembler à la figure ci-dessous :
+La branche `master` actuelle d'ELRS (après la PR #1785) dispose d'un mode test-tone. Après avoir flashé une unité TX/RX avec la branche `master`, entrez en mode mise à jour WiFi, et accédez à `http://10.0.0.1/cw.html` qui devrait ressembler à la figure ci-dessous :
 
 <figure markdown>
 ![Une page WebUI pour le mode de test d'onde continue](https://user-images.githubusercontent.com/512740/185773219-9e2488d1-f889-4b93-b616-5060e1a14020.png){ width=90% }
@@ -51,7 +51,7 @@ Attention : n'utilisez pas le mode Continuous Wave pour des périodes plus longu
 
 ### Mesure de l'erreur XO relative entre une paire TX-RX {#measuring-relative-xo-error-between-a-tx-rx-pair}
 
-Vous aurez besoin d'utiliser "Manual mode" dans le configurateur pour activer un mode de débogage spécial. En plus de ce flag de mode de débogage, vous devriez ajouter n'importe quels autres user defines dont vous avez besoin pour que votre TX/RX se connecte (vérifiez la [section user defines](https://www.expresslrs.org/3.0/software/user-defines/)).
+Vous aurez besoin d'utiliser "Manual mode" dans le configurateur pour activer un mode de débogage spécial. En plus de ce flag de mode de débogage, vous devrez ajouter les autres user defines nécessaires pour que votre TX/RX se connecte (vérifiez la [section user defines](https://www.expresslrs.org/3.0/software/user-defines/)).
 
 Par exemple, ceci pourrait ressembler à ceci (ce qui est safe de juste copy-paster en général) :
 
@@ -100,7 +100,7 @@ Veuillez noter que ce ne sont que quelques échantillons acquis par les devs, qu
 
 Il y a quelques points intéressants dans le graphique.
 
-1 Les trois échantillons de JHEMCU ont significativement dévié plus que les autres fabricants. Un module TX à la fréquence de référence ne se binadera pas à `JHEMCU #3 (barres jaunes)`. Aussi, un module TX avec une légère déviation de fréquence positive ne se binadera pas à `JHEMCU #1 et #2` non plus.
+1 Les trois échantillons de JHEMCU ont significativement dévié plus que les autres fabricants. Un module TX à la fréquence de référence ne se bindera pas à `JHEMCU #3 (barres jaunes)`. Aussi, un module TX avec une légère déviation de fréquence positive ne se bindera pas à `JHEMCU #1 et #2` non plus.
 2 La température ambiante change la fréquence de fonctionnement d'un module. Dans le graphique, `Jumper Aion RX (barres bleues)` et `JHEMCU #3 (barres jaunes)` ont été refroidis et chauffés, et leurs fréquences de fonctionnement ont changé autour de +- 50 kHz.
 3 Quelques fabricants ont ajouté des condensateurs de charge extra au XO, ce qui a abaissé leurs fréquences de fonctionnement. Dans ce graphique, les modules Matek (barres rose et verte) et Jumper (barres bleues) ont été expédiés avec les caps de charge extra. Les retirer a décalé la fréquence vers le côté plus haut.
 4 Les erreurs de fréquence globales ont tendance à se décaler vers le côté négatif. Ceci pourrait être causé par l'utilisation de XO conçu pour une charge de 8pF, tandis que la capacitance de charge interne du SX1280 est de 10 pF.
@@ -109,8 +109,8 @@ Pour conclure, l'erreur de fréquence XO est inévitable. Cependant, une concept
 
 Juste pour noter, nous avons eu quelques cas de mismatching comme suit :
 
- * Les unités **JHEMCU** (qui sont rebrandées et vendues comme **Flywoo, HiYounger** aussi) SP24S et EP24S ont fréquemment rapporté de ne pas pouvoir se binader. (Leurs unités testées ici sont mauvaises aussi)
- * Quelques cas ont été rapportés que les unités **Matek R24-D, R24-S**, et **Jumper Aion RX Mini** n'étaient pas capables de se binader avec certains TXes (p. ex., HappyModel ES24TX Pro). Retirer les caps additionnels autour du XO 52 MHz a résolu le problème.
+ * Les unités **JHEMCU** (qui sont rebrandées et vendues comme **Flywoo, HiYounger** aussi) SP24S et EP24S ont fréquemment rapporté de ne pas pouvoir se binder. (Leurs unités testées ici sont mauvaises aussi)
+ * Il a été rapporté à plusieurs reprises que les unités **Matek R24-D, R24-S** et **Jumper Aion RX Mini** ne pouvaient pas se binder avec certains TX (p. ex., HappyModel ES24TX Pro). Retirer les caps additionnels autour du XO 52 MHz a résolu le problème.
 
 <figure markdown>
 ![La position des deux caps à retirer](https://user-images.githubusercontent.com/45789971/148380518-4cf323d7-7741-4081-83c8-5e438a97b62d.png)

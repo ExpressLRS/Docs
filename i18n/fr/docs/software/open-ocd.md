@@ -3,7 +3,7 @@ template: main.html
 description: Utiliser OpenOCD sur Linux pour déverrouiller les récepteurs basés STLink pour le flashage.
 ---
 
-![Software Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
+![Bannière logicielle](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 ## Aperçu {#overview}
 
@@ -16,5 +16,5 @@ Si vous utilisez Linux alors vous ne pouvez pas utiliser l'utilitaire ST-LINK de
 
     b. Pour Ghost Atto/Zepto `openocd -f interface/stlink-v2.cfg -f target/stm32f3x.cfg -c 'init; reset halt; stm32f3x unlock 0; flash protect 0 0 last off; reset halt; exit'`
 
-3. Redémarrez votre appareil pour que la protection de lecture désactivée puisse prendre effet.
+3. Redémarrez votre appareil pour que la désactivation de la protection de lecture prenne effet.
 4. Maintenant vous pouvez procéder au flashage de votre récepteur. Ceci peut fonctionner sur d'autres appareils ou peut-être pas.

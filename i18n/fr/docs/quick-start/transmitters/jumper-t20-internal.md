@@ -25,13 +25,13 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
     === "Manual Upload via AP"
 
         !!! Info "Attention!"
-            Cette option n'est possible que si vous n'avez pas précédemment flashé ou configuré votre module TX avec votre SSID et mot de passe WiFi domestique, ou s'il n'est pas capable de se connecter à ce réseau WiFi parce que le routeur est éteint ou injoignable.
+            Cette option n'est possible que si vous n'avez pas précédemment flashé ou configuré votre module TX avec votre SSID et mot de passe WiFi domestique, ou s'il ne parvient pas à se connecter à ce réseau WiFi, car le routeur est éteint ou injoignable.
 
         1. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
             ![Configurator Release]{ align=right }
 
-            - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-            - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+            - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+            - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
             <br clear="right" />
 
@@ -89,7 +89,7 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
             ![Lua Running]
             </figure>
 
-            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Radio Preparation](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
+            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Préparation de la radiocommande](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
         10. Faites défiler vers le bas et sélectionnez `Wifi Connectivity` et appuyez sur ++enter++.
         11. Sélectionnez `Enable WiFi` et appuyez sur ++enter++.
 
@@ -118,7 +118,7 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
         15. Activez l'onglet `Update`.
 
             <figure markdown>
-            ![TX update tab]
+            ![onglet mise à jour TX][TX update tab]
             </figure>
 
         16. Glissez-déposez le fichier de firmware depuis le dossier Temp dans le champ File Upload.
@@ -141,8 +141,8 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
         1. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
             ![Configurator Release]{ align=right }
 
-            - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-            - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+            - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+            - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
             <br clear="right" />
         2. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.
@@ -199,7 +199,7 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
             ![Lua Running]
             </figure>
 
-            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Radio Preparation](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
+            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Préparation de la radiocommande](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
         10. Faites défiler vers le bas et sélectionnez `WiFi Connectivity` et appuyez sur ++enter++.
         11. Sélectionnez `Enable WiFi` et appuyez sur ++enter++.
             
@@ -229,7 +229,7 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
         14. Activez l'onglet `Update`.
 
             <figure markdown>
-            ![TX update tab]
+            ![onglet mise à jour TX][TX update tab]
             </figure>
 
         15. Glissez-déposez le fichier de firmware depuis le dossier Temp dans le champ File Upload.
@@ -269,7 +269,7 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
             ![Lua Running]
             </figure>
 
-            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Radio Preparation](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
+            - Si le script est bloqué sur un écran "Loading...", revenez à la page [Préparation de la radiocommande](../transmitters/tx-prep.md) et assurez-vous d'avoir configuré votre radio correctement pour l'utilisation d'ExpressLRS.
         4. Faites défiler vers le bas et sélectionnez `WiFi Connectivity` et appuyez sur ++enter++.
         5. Sélectionnez `Enable WiFi` et appuyez sur ++enter++.
             
@@ -282,8 +282,8 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
         7. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
             ![Configurator Release]{ align=right }
 
-            - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-            - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+            - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+            - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
             <br clear="right" />
         8. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.
@@ -358,7 +358,7 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
     ![Lua Running]
     </figure>
 
-    Il y a un paramètre de plus que vous voulez vous assurer d'avoir défini correctement avant de procéder.
+    Veillez également à bien configurer le paramètre supplémentaire suivant avant de poursuivre.
 
     1. Appuyez longuement sur la touche "Menu" ++context-menu++ de la radio.
         - Consultez le manuel utilisateur de votre radio sur la façon d'accéder au menu Système.
@@ -373,13 +373,13 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
     1. Connectez votre radio allumée à votre ordinateur via un câble de données USB.
 
         <figure markdown>
-        ![usb picture](../../assets/images/t20-usb.jpg)
+        ![photo USB](../../assets/images/t20-usb.jpg)
         </figure>
 
     2. Sur votre radio, faites défiler vers le bas et sélectionnez `USB Serial(VCP)` puis appuyez sur la touche ++enter++. Mettez votre radio de côté entre-temps.
 
         <figure markdown>
-        ![Debug option](../../assets/images/t20-usbVCP.jpg)
+        ![Option de débogage](../../assets/images/t20-usbVCP.jpg)
         </figure>
 
     3. Sur votre ordinateur, vérifiez si votre radio est correctement reconnue comme périphérique {==STMicroelectronics Virtual COM Port==}.
@@ -390,7 +390,7 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
         Les utilisateurs Windows peuvent utiliser le Gestionnaire de périphériques pour vérifier si la radio est correctement reconnue.
 
         <figure markdown>
-        ![Device Manager](../../assets/images/DeviceMngr.png)
+        ![Gestionnaire de périphériques](../../assets/images/DeviceMngr.png)
         </figure>
 
         :material-alert-outline: Les triangles d'avertissement jaune dans le Gestionnaire de périphériques, ou toute mention de `<Radio Name> Serial Port` signifient que les pilotes ne sont pas installés.
@@ -404,8 +404,8 @@ description: Guide de flashage des émetteurs internes 2.4GHz et 900MHz Jumper T
     4. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
         ![Configurator Release]{ align=right }
 
-        - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-        - Assurez-vous de sélectionner la version publiée que vous voulez flasher dans votre module TX.
+        - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+        - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre module TX.
 
         <br clear="right" />
     5. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.

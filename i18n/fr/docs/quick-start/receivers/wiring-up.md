@@ -9,7 +9,7 @@ description: Connectons votre récepteur ExpressLRS à votre contrôleur de vol.
     Les UARTs de récepteur suggérés par le fabricant, ou les UARTs alloués aux récepteurs, ont généralement une résistance de pull-down pour faciliter le SBUS (inversion du pad RX), ce qui résultera en des LED FIXES sur les récepteurs ExpressLRS basés ESP. Il est préférable d'éviter ces UARTs à moins que vous ne connaissiez vos UARTs.
 
 !!! tip "Astuce !"
-    Les FC KISS peuvent labelliser leurs UARTs différemment. Vous pourriez devoir câbler la broche RX dans un pad RX, et la broche TX dans un pad TX. Vérifiez toujours le guide/manual de câblage de votre FC.
+    Les FC KISS peuvent nommer leurs UARTs différemment. Vous pourriez devoir câbler la broche RX dans un pad RX, et la broche TX dans un pad TX. Vérifiez toujours le guide/manual de câblage de votre FC.
 
 ## Introduction {#introduction}
 
@@ -21,12 +21,12 @@ Voici un pinout typique d'un récepteur ExpressLRS indiquant auquel pad du contr
 ![HM2400 connection](../../assets/images/EPWiring.png)
 </figure>
 
-La broche TX d'un récepteur ExpressLRS envoie ou transmet les signaux de contrôle qu'il a reçus de la radiocommande au contrôleur de vol. Pendant ce temps, la broche RX d'un récepteur ExpressLRS accepte ou reçoit les données de télémétrie (comme la tension de la batterie, la consommation de courant, les coordonnées GPS et/ou l'attitude de l'aéronef) du contrôleur de vol pour les renvoyer à la radiocommande.
+La broche TX d'un récepteur ExpressLRS transmet au contrôleur de vol les signaux de contrôle qu'elle a reçus de la radiocommande. Pendant ce temps, la broche RX d'un récepteur ExpressLRS reçoit les données de télémétrie (comme la tension de la batterie, la consommation de courant, les coordonnées GPS et/ou l'attitude de l'aéronef) du contrôleur de vol pour les renvoyer à la radiocommande.
 
 ??? Tip "Qu'est-ce qu'un UART ? (cliquez/tapez pour développer)"
     Un UART est une paire de pads RX et TX sur le contrôleur de vol. Il est courant de le comparer aux ports USB de votre contrôleur de vol où vous pouvez connecter différents périphériques comme un GPS ou un récepteur. Un seul périphérique peut occuper un UART et il ne peut faire qu'une seule fonction.
 
-    R3 et T3 appartiennent à UART3 ; RX2 et TX2 appartiennent à UART2. Les fabricants de contrôleurs de vol labellisent leurs UARTs différemment. Certains utilisent simplement "R" et "T" suivis du numéro d'UART. D'autres utilisent "RX" et "TX" suivis du numéro d'UART.
+    R3 et T3 appartiennent à UART3 ; RX2 et TX2 appartiennent à UART2. Les fabricants de contrôleurs de vol nomment leurs UARTs différemment. Certains utilisent simplement "R" et "T" suivis du numéro d'UART. D'autres utilisent "RX" et "TX" suivis du numéro d'UART.
 
     __UART__ est un acronyme pour Universal Asynchronous Receiver/Transmitter
 
@@ -91,7 +91,7 @@ Si la LED de votre récepteur s'allume mais qu'il s'agit juste d'une lumière fi
     3. Déconnectez les fils RX et TX du récepteur du contrôleur de vol. Reconnectez l'alimentation du drone ou de l'aéronef. Observez une fois de plus la LED du récepteur.
         - Si elle commence à clignoter lentement (Blink Pattern 500ms), vous devrez déplacer le câblage du récepteur vers un autre UART.
         - Si l'autre UART est occupé par un autre périphérique, déconnectez-le et échangez les places avec le récepteur.
-        - S'il n'y a pas d'autre Full UART, vous pouvez essayer de câbler une résistance de Pull-up : connectez une résistance (valeur de 300 Ohm à 1k Ohm ; une valeur plus basse est plus efficace) entre le pad RX de cet UART et un pad 5v ou 3.3v comme montré ci-dessous:        
+        - S'il n'y a pas d'autre Full UART, vous pouvez essayer de câbler une résistance de Pull-up : connectez une résistance (valeur de 300 Ohm à 1k Ohm ; une valeur plus basse est plus efficace) entre le pad RX de cet UART et un pad 5v ou 3.3v comme illustré ci-dessous:        
 
         <figure markdown>
         ![ExpressLRS Pull-up](../../assets/images/pull-up.png)

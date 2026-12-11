@@ -1,11 +1,11 @@
 ---
 template: main.html
-description: Le ExpressLRS Configurator a fait des améliorations sur l'accessibilité d'ExpressLRS. C'est un outil inestimable pour mettre à jour votre appareil ExpressLRS.
+description: Le Configurator ExpressLRS a amélioré l'accessibilité d'ExpressLRS. C'est un outil inestimable pour mettre à jour votre appareil ExpressLRS.
 ---
 
 ![Setup-Banner](https://github.com/ExpressLRS/ExpressLRS-Hardware/raw/master/img/quick-start.png)
 
-Il y a deux façons de construire et flasher ExpressLRS :
+Il y a deux façons de compiler et flasher ExpressLRS :
 
 1. [ExpressLRS Configurator](https://github.com/ExpressLRS/ExpressLRS-Configurator/releases) (**Recommandé**)
 2. [Web Flasher](https://expresslrs.github.io/web-flasher/)
@@ -20,6 +20,6 @@ Il y a deux façons de construire et flasher ExpressLRS :
 <figcaption>ExpressLRS Configurator</figcaption>
 </figure>
 
-Les targets pour chacun du matériel supporté peuvent être vus sur les pages individuelles des appareils. Utilisez le menu de navigation à gauche pour arriver à la page du matériel spécifique.
+Les targets de chaque matériel supporté sont présentées sur les pages individuelles des appareils. Utilisez le menu de navigation à gauche pour arriver à la page du matériel spécifique.
 
 Sur la page suivante, vous trouverez les différentes Options de firmware que vous pouvez définir ainsi que leurs explications.

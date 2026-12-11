@@ -7,7 +7,7 @@ description: Construire des modules d'émission ExpressLRS personnalisés basés
 
 ## Matériel personnalisé {#custom-hardware}
 
-Peut-être un des plus grands bénéfices d'utiliser `ExpressLRS` est le matériel personnalisé !
+L'un des plus grands avantages d'`ExpressLRS` est peut-être le matériel personnalisé !
 
 - 📶 [TX ESP 2.4 GHz personnalisé](#custom-esp-24-ghz-tx-for-jr-module-bay)
 - 📡 [TX ESP 2.4 GHz Super Slim personnalisé](#custom-super-slim-esp-24-ghz-tx-for-lite-module-bay)
@@ -18,7 +18,7 @@ Peut-être un des plus grands bénéfices d'utiliser `ExpressLRS` est le matéri
 Toute l'info sur ce sujet peut être trouvée [ici](https://github.com/ExpressLRS/ExpressLRS-Hardware/tree/master/PCB/2400MHz/TX_SX1280)
 
 <figure markdown>
-![custom tx](../../assets/images/diytx0.jpg){ width=50% }
+![TX personnalisé](../../assets/images/diytx0.jpg){ width=50% }
 </figure>
 
 ### TX ESP 2.4 GHz Super Slim personnalisé (pour baie de module lite) {#custom-super-slim-esp-24-ghz-tx-for-lite-module-bay}
@@ -26,7 +26,7 @@ Toute l'info sur ce sujet peut être trouvée [ici](https://github.com/ExpressLR
 Le super slim est une évolution du slim. Il utilise le même matériel de base que celui de taille JR. Il est de la même taille qu'un R9M Lite, et s'ajuste dans toutes les radiocommandes avec une baie de module lite telles que la X-Lite, X9 Lite, et Tango 2 (avec l'adaptateur approprié). Le reste de l'info peut être trouvé [ici](https://github.com/ExpressLRS/ExpressLRS-Hardware/tree/master/PCB/2400MHz/TX_SX1280_Super_Slim)
 
 <figure markdown>
-![custom tx slim](../../assets/images/diytx1.jpg){ width=50% }
+![TX slim personnalisé](../../assets/images/diytx1.jpg){ width=50% }
 </figure>
 
 ### TX 900 MHz personnalisé (plus construit) {#custom-900-mhz-tx-not-built-anymore}

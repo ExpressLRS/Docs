@@ -43,8 +43,8 @@ description: Guide de flashage du récepteur SIYI FR Mini basé STM32 via STLink
     3. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
         ![Configurator Release]{ align=right }
 
-        - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-        - Assurez-vous de sélectionner la version Released que vous voulez flasher dans votre récepteur.
+        - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+        - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre récepteur.
 
         <br clear="right" />
     4. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.
@@ -110,7 +110,7 @@ description: Guide de flashage du récepteur SIYI FR Mini basé STM32 via STLink
     1. Assurez-vous d'avoir correctement effectué votre [Câblage du récepteur][Receiver Wiring] et que votre contrôleur de vol est [Configuré][Configured]. Aussi, assurez-vous que les [bootloaders][bootloaders] sont déjà flashés à votre récepteur R9 lorsque c'est applicable.
 
         !!! Warning Étape importante !
-            Ceci est une étape importante qui garantit le succès de la mise à jour. Si vous ne l'avez pas fait, REVENEZ à ces pages.
+            Il s'agit d'une étape importante pour garantir le succès de la mise à jour. Si ce n'est pas fait, retournez aux pages concernées.
 
         - Déconnectez et fermez votre application Configurator de FC (Betaflight Configurator, INAV Configurator, etc.).
         - Si votre récepteur s'allume avec seulement l'USB connecté à votre contrôleur de vol, débranchez-le. Appuyez sur le boot button du récepteur (pas du FC) et maintenez-le enfoncé, puis branchez l'USB. Relâchez le bouton juste après que la LED soit devenue fixe.
@@ -119,8 +119,8 @@ description: Guide de flashage du récepteur SIYI FR Mini basé STM32 via STLink
     2. Lancez le [ExpressLRS Configurator](../installing-configurator.md) sur votre ordinateur.
         ![Configurator Release]{ align=right }
 
-        - Assurez-vous que `Official Releases` est actif depuis l'onglet horizontal.
-        - Assurez-vous de sélectionner la version Released que vous voulez flasher dans votre récepteur.
+        - Assurez-vous que `Official Releases` est sélectionné dans l'onglet horizontal.
+        - Assurez-vous de sélectionner la version que vous souhaitez flasher dans votre récepteur.
 
         <br clear="right" />
     3. Sélectionnez la catégorie d'appareil et le target d'appareil correspondant à votre matériel.

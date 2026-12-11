@@ -1,16 +1,16 @@
 ---
 template: main.html
-description: ExpressLRS peut limiter sa puissance de transmission au niveau dont il a besoin pour maintenir une bonne Signal Health.
+description: ExpressLRS peut limiter sa puissance de transmission au niveau nécessaire pour maintenir une bonne santé du signal.
 ---
 
-![Software Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
+![Bannière logicielle](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 ## Description {#description}
 
 Dynamic Power permet au module TX de baisser sa puissance de sortie depuis le niveau de puissance configuré en utilisant les informations de signal du RX. Le TX baissera la puissance si le niveau de signal est au-dessus d'un seuil (voir ci-dessous) et montera la puissance si ce n'est pas le cas, s'il a un LQ bas, ou s'il y a une chute soudaine de LQ. Parce que Dynamic Power dépend de la télémétrie, la télémétrie doit être activée. C'est-à-dire, "Telem Ratio" doit être défini à n'importe quoi sauf "Off" ou "Race".
 
 !!! warning AVERTISSEMENT
-    Dynamic Power dépend de la télémétrie. Si aucune télémétrie n'est reçue pendant que armé, alors le niveau de puissance sera poussé au niveau de puissance maximal configuré.
+    Dynamic Power dépend de la télémétrie. Si aucune télémétrie n'est reçue alors que l'appareil est armé, le niveau de puissance sera relevé au niveau maximal configuré.
 
 ### Comment configurer Dynamic Power {#how-to-configure-dynamic-power}
 
@@ -35,13 +35,13 @@ Au démarrage du module avec Dynamic Power activé, la puissance de transmission
 
 Pour les modes non-FLRC, Dynamic Power utilise le rapport signal sur bruit (SNR) moyen reporté par le récepteur. Si le SNR est au-dessus d'un seuil, la puissance sera abaissée d'un niveau. SNR est utilisé parce qu'il prend en compte l'interférence (le "bruit" dans signal-sur-bruit) et n'est pas affecté par les récepteurs avec des LNA, qui boostent le RSSI dBm. Les seuils pour abaisser la puissance sont spécifiques à chaque débit de paquets. Par exemple, 250Hz (LoRa) abaissera la puissance si SNR est >= 9.5 mais 150Hz (LoRa) abaissera la puissance si le SNR est >= 8.5.
 
-Pour les modes FLRC (débits de paquets commençant par `F` ou `D`) Dynamic Power moyenne les dernières lectures RSSI dBm du RX. Si le RSSI est >= -83dBm, la puissance de transmission est abaissée d'un niveau.
+Pour les modes FLRC (débits de paquets commençant par `F` ou `D`) Dynamic Power calcule la moyenne des dernières lectures RSSI dBm du RX. Si le RSSI est >= -83dBm, la puissance de transmission est abaissée d'un niveau.
 
 Pour les deux algorithmes, la puissance ne sera abaissée que si la qualité de lien (LQ) est de 95% ou plus.
 
 ### Augmentation de puissance {#raising-power}
 
-L'opposé de l'algorithme d'"abaissement de puissance" est aussi en place, pour monter la puissance au besoin lentement tel que quand on vole au loin sur un vol longue portée. Les algorithmes sont les mêmes que pour l'abaissement de puissance, sauf avec des seuils différents. Exemples :
+L'opposé de l'algorithme d'"abaissement de puissance" est également en place, pour augmenter lentement la puissance au besoin, comme lorsqu'on s'éloigne lors d'un vol longue portée. Les algorithmes sont les mêmes que pour l'abaissement de puissance, sauf avec des seuils différents. Exemples :
 
   * 250Hz (LoRa) monte la puissance si SNR <= 3.0
   * 150Hz (LoRa) monte la puissance si SNR <= 0.0
@@ -57,7 +57,7 @@ Pour être proactif quand la télémétrie n'est pas reçue, Dynamic Power augme
 
 En plus de la montée en puissance lente, trois conditions basées sur le LQ monteront la puissance immédiatement à la valeur maximale configurée.
 
-1. Si le LQ descend jamais sous la limite dure (50% LQ), la puissance sautera au max.
+1. Si le LQ descend un jour sous la limite stricte (50 % LQ), la puissance sautera au maximum.
 2. Si le LQ chute soudainement en une seule mise à jour de télémétrie comparé à la moyenne mobile. Ceci est destiné à réagir au vol derrière une structure où le LQ prend soudainement un coup et est attendu de descendre davantage. Exemple : le LQ tourne à 100% (comme ExpressLRS le fait dans la plupart des conditions) et le TX reçoit un paquet de télémétrie avec 80% LQ, la puissance sautera au max.
 3. Si la télémétrie est entièrement perdue avec le switch d'armement haut. Chaque fois que le TX est "déconnecté" tout en étant armé, la puissance sautera au max.
 
@@ -89,7 +89,7 @@ Pour voir la puissance de sortie actuelle sur votre OSD FPV, activez l'élément
 
 Alternativement, une fonction spéciale de radiocommande peut être utilisée pour générer une notification audio quand le niveau de puissance TX change.
 
-* Définissez un switch logique à `|Δ|>x` / `TPWR` / `1mW` comme montré dans L04 ci-dessous. Le switch logique se déclenche quand la puissance change d'au moins 1mW.
+* Définissez un switch logique à `|Δ|>x` / `TPWR` / `1mW` comme illustré dans L04 ci-dessous. Le switch logique se déclenche quand la puissance change d'au moins 1mW.
 
 <figure markdown>
 ![Page de switch logique OpenTX, L04 est défini à delta absolu égal ou plus grand que x, TPWR, 1mW](../assets/images/IMG_9220.png)

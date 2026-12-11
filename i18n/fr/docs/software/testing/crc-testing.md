@@ -3,11 +3,11 @@ template: main.html
 description: Résultats de test de stress de détection d'erreurs CRC-14 bit pour le protocole de paquet ExpressLRS.
 ---
 
-![Software Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
+![Bannière logicielle](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 ## Aperçu {#overview}
 
-Après avoir effectué des tests CRC en utilisant le CRC-13 il a été trouvé que le CRC inclut la vérification de parité alors qu'ajouter une vérification de parité séparée était gaspilleux. La vérification CRC a maintenant été mise à jour à 14-bit.
+Des tests CRC effectués avec le CRC-13 ont montré que le CRC inclut déjà une vérification de parité, alors qu'ajouter une vérification de parité séparée gaspillerait des ressources. La vérification CRC a maintenant été mise à jour à 14-bit.
 
 Les tests suivants ont été effectués en utilisant la nouvelle implémentation CRC-14 bit avec un polynôme de `0x372B`, qui donne une distance hamming de 6 dans une plage de 57-bit. Ce que ceci signifie est que ça peut détecter jusqu'à 5 bits inversés aléatoirement d'un message qui fait 57 bits de long.
 
@@ -17,7 +17,7 @@ Gardez à l'esprit que le CRC n'est pas dans les données et n'est donc pas suje
 
 ## Bits inversés aléatoirement dans la plage 14-bit {#random-flipped-bits-within-14-bit-range}
 
-Tout au-delà de 14 est assez inutile car ça va juste inverser les bits en arrière !
+Tout ce qui dépasse 14 est assez inutile, car ça ne ferait que réinverser les bits !
 ```
 1 : 0 out of 1000000 false positives, 0.000000%
 2 : 0 out of 1000000 false positives, 0.000000%
@@ -89,7 +89,7 @@ Le nombre 1-30 est le nombre de bits consécutifs qui sont inversés à une posi
 
 ## Bits inversés aléatoirement {#randomly-flipped-bits}
 
-Intéressamment ceci est où la distance hamming montre n'importe quels bits inversés moins que HD6 sont détectés.
+Fait intéressant, c'est ici que la distance de Hamming montre que tout bit inversé en dessous de HD6 est détecté.
 Aussi ceci est où la parité intégrée apparaît car elle détecte les inversions de bits de numéro impair.
 ```
 1 : 0 out of 1000000 false positives, 0.000000%

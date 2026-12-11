@@ -6,7 +6,7 @@ description: Des contrôleurs de vol tout-en-un ont été sortis avec des récep
 ![HW Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/hardware.png)
 
 !!! note "Modes RF supportés"
-    Les récepteurs SPI **NE supportent PAS** les modes D(D250, D500), F(F500, F1000) et Full Res(100Hz Full Res, 333Hz Full Res) (débits de paquets) et donc ne se binaderont pas ou se synchroniseront pas avec un module TX dans aucun de ces modes.
+    Les récepteurs SPI **NE supportent PAS** les modes D(D250, D500), F(F500, F1000) et Full Res(100Hz Full Res, 333Hz Full Res) (débits de paquets) et donc ne se binderont pas ou se synchroniseront pas avec un module TX dans aucun de ces modes.
 
     Vous devez utiliser l'un de ces débits de paquets avec un récepteur SPI : 50Hz, 150Hz, 250Hz, 500Hz.
 	
@@ -39,7 +39,7 @@ Si votre modèle de contrôleur de vol n'est pas dans la liste ci-dessus, consul
 Si vous utilisez Windows et le flashage échoue à démarrer, vous pourriez avoir besoin de corriger les pilotes en utilisant un outil comme [ImpulseRC Driver Fixer](https://github.com/ImpulseRC/ImpulseRC_Driver_Fixer). Ces outils et d'autres pilotes sont aussi linkés dans l'onglet Welcome du Betaflight Configurator.
 
 <figure markdown>
-![BF settings](../assets/images/BetaflightConfiguratorTools.png)
+![paramètres BF](../assets/images/BetaflightConfiguratorTools.png)
 </figure>
 
 Une fois flashé, vous aurez besoin de vous connecter et restaurer les paramètres depuis le `diff all` que vous avez sauvé. Allez dans l'onglet CLI du Betaflight Configurator et appuyez sur le bouton "Load From File". Sélectionnez le fichier `diff all` que vous avez fait précédemment et appuyez sur execute. S'il y a eu des erreurs, vous aurez besoin de taper manuellement la commande `save` et appuyer sur enter. Le Betaflight Configurator devrait se déconnecter. Après reconnexion, passez en revue vos paramètres Betaflight (par exemple le Receiver Type et le Protocol dans l'onglet Receiver ; ceci devrait être défini à `SPI Receiver`, avec Provider comme `ExpressLRS`).
@@ -47,24 +47,24 @@ Une fois flashé, vous aurez besoin de vous connecter et restaurer les paramètr
 Depuis Betaflight 4.4 (avec la version 10.9.0 du Betaflight Configurator ou plus récente), votre Binding Phrase ExpressLRS peut être défini directement sur l'onglet receiver dans le Betaflight Configurator.
 
 <figure markdown>
-![BF settings](../assets/images/SPIReceiverSetupBF4.4.png)
+![paramètres BF](../assets/images/SPIReceiverSetupBF4.4.png)
 </figure>
-Configuration appropriée de l'onglet Receiver de Betaflight pour les récepteurs SPI ExpressLRS. Le Receiver Mode (1) devrait être défini à SPI RX. Le SPI Bus Receiver Provider (2) devrait être défini à EXPRESSLRS. Entrez votre binding phrase dans la boîte (3) et elle sera convertie en octets UID (4) et sauvée dans votre config Betaflight. Vous pouvez aussi saisir cette opportunité pour activer la Telemetry (5) si désiré, et vous assurer que RSSI_ADC (6) et RSSI Channel (7) sont désactivés comme montré. 
+Configuration appropriée de l'onglet Receiver de Betaflight pour les récepteurs SPI ExpressLRS. Le Receiver Mode (1) devrait être défini à SPI RX. Le SPI Bus Receiver Provider (2) devrait être défini à EXPRESSLRS. Entrez votre binding phrase dans la boîte (3) et elle sera convertie en octets UID (4) et sauvée dans votre config Betaflight. Vous pouvez aussi saisir cette opportunité pour activer la Telemetry (5) si désiré, et vous assurer que RSSI_ADC (6) et RSSI Channel (7) sont désactivés comme illustré. 
 
 ## Procédures de binding alternatives {#alternate-binding-procedures}
 
-Il y a deux façons de binader le récepteur, comme montré ci-dessous
+Il y a deux façons de binder le récepteur, comme illustré ci-dessous
 
 ### Binding par bouton {#button-binding}
 
-Mettez le récepteur en mode bind en utilisant n'importe laquelle de ces procédures :
+Mettez le récepteur en mode binding en utilisant n'importe laquelle de ces procédures :
 
 - Bouton "Bind" dans le Betaflight Configurator, page Receiver (si ne peut pas être trouvé, mettez à jour le firmware Betaflight).
 - En utilisant la CLI, tapez `bind_rx` et appuyez sur enter une fois.
-- Appuyez sur le bouton de bind sur le contrôleur de vol.
+- Appuyez sur le bouton de binding du contrôleur de vol.
 - En utilisant la CLI, tapez `set expresslrs_uid = 0`, appuyez sur enter une fois, puis sauvez et redémarrez
 
-Une fois que le récepteur SPI est en mode Bind (indiqué par deux clignotements immédiats suivis d'une courte pause), exécutez le [script Lua ExpressLRS](../quick-start/transmitters/lua-howto.md) dans votre radiocommande et appuyez sur l'option `Bind`. Le RX et le TX devraient maintenant être binadés (indiqué par une LED FIXE sur le contrôleur de vol).
+Une fois que le récepteur SPI est en mode Bind (indiqué par deux clignotements immédiats suivis d'une courte pause), exécutez le [script Lua ExpressLRS](../quick-start/transmitters/lua-howto.md) dans votre radiocommande et appuyez sur l'option `Bind`. Le RX et le TX devraient maintenant être binés (indiqué par une LED FIXE sur le contrôleur de vol).
 
 **Veuillez respecter l'ordre, RX d'abord, TX deuxième.**
 
@@ -80,10 +80,10 @@ La binding phrase est hashée en 6 octets représentés comme des nombres. Ces 6
 Les octets UID sont entrés dans la CLI Betaflight pour le binding. Veuillez [regarder ci-dessous](#setting-binding-phrase) pour les instructions. 
 
 !!! info "NOTE"
-    Quand vous construisez via l'ExpressLRS Configurator ou via VS Code, notez les octets UID depuis le log de build. Vous pouvez aussi utiliser le [générateur ci-dessous](#uid-byte-generator) pour récupérer vos octets UID depuis votre binding phrase.
+    Lorsque vous compilez via l'ExpressLRS Configurator ou VS Code, notez les octets UID dans le log de compilation. Vous pouvez aussi utiliser le [générateur ci-dessous](#uid-byte-generator) pour récupérer vos octets UID depuis votre binding phrase.
 
 <figure markdown>
-![UID String](../assets/images/UIDsource.png)
+![Chaîne UID](../assets/images/UIDsource.png)
 </figure>
 
 #### Générateur d'octets UID {#uid-byte-generator}
@@ -103,7 +103,7 @@ Octets UID
 
 ### Model ID {#model-id}
 
-Afin de définir ou récupérer le Model ID actuel à travers Betaflight vous avez besoin d'utiliser la CLI :
+Afin de définir ou récupérer le Model ID actuel depuis Betaflight vous avez besoin d'utiliser la CLI :
 - Définir un nouveau Model ID : `set expresslrs_model_id = N`
 - Obtenir le Model ID actuel : `get expresslrs_model_id`
 
@@ -122,7 +122,7 @@ Alllez à la CLI Betaflight et entrez les commandes suivantes.
 Comme montré ci-dessus, le Betaflight Configurator 10.9.0 supporte aussi l'entrée de la Binding Phrase directement dans l'onglet Receiver. Ça générera les octets UID pour vous. Cliquer `Save and Reboot` sauvera la Binding Phrase dans la configuration du contrôleur de vol.
 
 !!! note "Modes RF supportés"
-    Les récepteurs SPI **NE supportent PAS** les modes D(D250, D500), F(F500, F1000) et Full Res(100Hz Full Res, 333Hz Full Res) (débits de paquets) et donc ne se binaderont pas ou se synchroniseront pas avec un module TX dans aucun de ces modes.
+    Les récepteurs SPI **NE supportent PAS** les modes D(D250, D500), F(F500, F1000) et Full Res(100Hz Full Res, 333Hz Full Res) (débits de paquets) et donc ne se binderont pas ou se synchroniseront pas avec un module TX dans aucun de ces modes.
 
 ## Remerciements {#acknowledgments}
 
