@@ -28,7 +28,7 @@ Empfänger, die mit Firmware-Builds geflasht wurden, bei denen keine Binding Phr
 
 Diese Funktion kann, sollte aber nicht als Model-Match-Funktion verwendet werden (um einen einzelnen bestimmten Sender auf einen einzelnen bestimmten Empfänger zu sperren). Verwende dafür die [Model-Match-Option](model-config-match.md#model-match).
 
-<small><sup>*</sup> This phrase gets md5 hashed and gets built into the binary you will be flashing.</small>
+<small><sup>*</sup> Diese Phrase wird md5-gehasht und in die Binary eingebaut, die du flashen wirst.</small>
 
 ## Regulatory Domain {#regulatory-domain}
 
@@ -40,12 +40,12 @@ Regulatory_Domain_EU_433
 Regulatory_Domain_FCC_915
 Regulatory_Domain_ISM_2400
 ```
-Dies ist eine relativ einfache - aktiviere die Regulatory Domain, in der du dich befindest. `EU 868` 🇪🇺  entspricht der Frequenz, aber **ist nicht** LBT-konform 👂 . Jedes andere Band ist fast konform 👿 , aber möglicherweise nicht vollständig konform für deine Regulatory Domain.
+Diese Option ist relativ einfach - aktiviere die Regulatory Domain, in der du dich befindest. `EU 868` 🇪🇺  entspricht der Frequenz, aber **ist nicht** LBT-konform 👂 . Jedes andere Band ist fast konform 👿 , aber möglicherweise nicht vollständig konform für deine Regulatory Domain.
 
 ```
 TLM_REPORT_INTERVAL_MS=240LU
 ```
-Das TX-Modul sendet die LinkStats-Telemetrie häufig an OpenTX, damit das Handset weiß, dass die Verbindung noch aktiv ist, und "Telemetrie Lost"-Warnungen reduziert. Das Senken dieses Werts kann Warnungen reduzieren, die durch Handset-Fehler bei höheren Baudraten verursacht werden. Dies betrifft nur die Verbindung vom TX-Modul zum Handset und tut nichts mit der Telemetrie-Verbindung vom Empfänger. Der Standardwert ist **240LU**. Wenn du diesen Wert änderst, hänge **LU** an deinen Millisekunden-Wert. Um z. B. eine 100ms-LinkStats-Aktualisierungsrate anzugeben, musst du es so eingeben: **100LU**.
+Das TX-Modul sendet die LinkStats-Telemetrie häufig an OpenTX, damit das Handset weiß, dass die Verbindung noch aktiv ist, und "Telemetrie Lost"-Warnungen reduziert. Das Senken dieses Werts kann Warnungen reduzieren, die durch Handset-Fehler bei höheren Baudraten verursacht werden. Dies betrifft nur die Verbindung vom TX-Modul zum Handset und hat nichts mit der Telemetrie-Verbindung vom Empfänger zu tun. Der Standardwert ist **240LU**. Wenn du diesen Wert änderst, hänge **LU** an deinen Millisekunden-Wert. Um z. B. eine 100ms-LinkStats-Aktualisierungsrate anzugeben, musst du es so eingeben: **100LU**.
 
 ## Ausleistungsgrenze {#output-power-limit}
 

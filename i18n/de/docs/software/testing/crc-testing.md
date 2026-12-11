@@ -9,15 +9,15 @@ description: CRC-14-Bit-Fehlererkennungs-Stresstest-Ergebnisse für das ExpressL
 
 Nach der Durchführung von CRC-Tests mit CRC-13 wurde festgestellt, dass CRC die Paritätsprüfung bereits enthält, daher war das Hinzufügen einer separaten Paritätsprüfung Verschwendung. Die CRC-Prüfung wurde jetzt auf 14 Bit aktualisiert.
 
-Die folgenden Tests wurden mit der neuen CRC-14-Bit-Implementierung mit einem Polynom von `0x372B` durchgeführt, was eine Hamming-Distanz von 6 in einem 57-Bit-Bereich ergibt. Das bedeutet, dass sie bis zu 5 zufällig gedrehte Bits einer 57 Bit langen Nachricht erkennen kann.
+Die folgenden Tests wurden mit der neuen CRC-14-Bit-Implementierung mit einem Polynom von `0x372B` durchgeführt, was eine Hamming-Distanz von 6 in einem 57-Bit-Bereich ergibt. Das bedeutet, dass sie bis zu 5 zufällig invertierte Bits einer 57 Bit langen Nachricht erkennen kann.
 
 Drei Stresstests wurden mit CRC-14 auf den 50-Bit-Daten durchgeführt. Die Tests erstellen zufällige Daten in 7 Bytes (das erste Byte hat nur die unteren 2 Bits gesetzt) und führen dann zufälliges Bit-Flipping basierend auf drei Stilen durch.
 
 Beachte, dass sich die CRC nicht in den Daten befindet und daher nicht dem Bit-Flipping unterliegt.
 
-## Zufällig gedrehte Bits innerhalb des 14-Bit-Bereichs {#random-flipped-bits-within-14-bit-range}
+## Zufällig invertierte Bits innerhalb des 14-Bit-Bereichs {#random-flipped-bits-within-14-bit-range}
 
-Alles über 14 ist ziemlich unnütz, da es einfach Bits zurückdreht!
+Alles über 14 ist ziemlich unnütz, denn es dreht Bits einfach wieder zurück!
 ```
 1 : 0 out of 1000000 false positives, 0.000000%
 2 : 0 out of 1000000 false positives, 0.000000%
@@ -53,7 +53,7 @@ Alles über 14 ist ziemlich unnütz, da es einfach Bits zurückdreht!
 
 ## Gedrehte Bits in einer einzelnen Sequenz an der zufälligen Startposition {#flipped-bits-in-a-single-sequence-at-the-random-start-position}
 
-Die Zahl 1-30 ist die Anzahl der aufeinanderfolgenden Bits, die an einer zufälligen Startposition gedreht werden.
+Die Zahl 1-30 ist die Anzahl der aufeinanderfolgenden Bits, die an einer zufälligen Startposition invertiert werden.
 ```
 1 : 0 out of 1000000 false positives, 0.000000%
 2 : 0 out of 1000000 false positives, 0.000000%
@@ -87,9 +87,9 @@ Die Zahl 1-30 ist die Anzahl der aufeinanderfolgenden Bits, die an einer zufäll
 30 : 0 out of 1000000 false positives, 0.000000%
 ```
 
-## Zufällig gedrehte Bits {#randomly-flipped-bits}
+## Zufällig invertierte Bits {#randomly-flipped-bits}
 
-Interessanterweise ist hier die Stelle, an der die Hamming-Distanz zeigt, dass alle gedrehten Bits weniger als HD6 erkannt werden.
+Interessanterweise ist hier die Stelle, an der die Hamming-Distanz zeigt, dass alle invertierten Bits weniger als HD6 erkannt werden.
 Auch hier zeigt sich die eingebaute Parität, da sie die ungerade nummerierten Bit-Flips erkennt.
 ```
 1 : 0 out of 1000000 false positives, 0.000000%
@@ -126,9 +126,9 @@ Auch hier zeigt sich die eingebaute Parität, da sie die ungerade nummerierten B
 
 ## OTA-Tests {#ota-testing}
 
-Ein 5-stündiger OTA-Dauertest wurde bei RSSI -108dBm (2,4GHz, 500Hz) und Branch [`counting-flipped-bits@e3ddcc`](https://github.com/ExpressLRS/ExpressLRS/commit/e3ddcc) durchgeführt. RC-Datenbytes waren hartcodiert `0xAA` und wurden auf CRC14 PASS/FAIL geprüft, und die Anzahl der gedrehten Bits wurde gezählt.
+Ein 5-stündiger OTA-Dauertest wurde bei RSSI -108dBm (2,4GHz, 500Hz) und Branch [`counting-flipped-bits@e3ddcc`](https://github.com/ExpressLRS/ExpressLRS/commit/e3ddcc) durchgeführt. RC-Datenbytes waren hartcodiert `0xAA` und wurden auf CRC14 PASS/FAIL geprüft, und die Anzahl der invertierten Bits wurde gezählt.
 
-Die Spalten der Tabelle unten sind die Anzahl der gedrehten Bits, CRC-Passed-Zählung, CRC-Failed-Zählung. Wobei passed bedeutet, dass ein schlechtes Paket die CRC-Prüfung besteht und vom RX akzeptiert würde. In der `0`-Zeile ist `Passed` gut, und `Failed` ist, wo die Daten gut sind, aber die CRC selbst durch Bit-Flips geändert wurde.
+Die Spalten der Tabelle unten sind die Anzahl der invertierten Bits, CRC-Passed-Zählung, CRC-Failed-Zählung. Wobei passed bedeutet, dass ein schlechtes Paket die CRC-Prüfung besteht und vom RX akzeptiert würde. In der `0`-Zeile ist `Passed` gut, und `Failed` ist, wo die Daten gut sind, aber die CRC selbst durch Bit-Flips geändert wurde.
 ```
 CRC | Passed | Failed
 0   | 5589423 | 55438

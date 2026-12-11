@@ -21,7 +21,7 @@ Hier ist ein typisches Pinout eines ExpressLRS-Empfängers, das anzeigt, mit wel
 ![HM2400-Anschluss](../../assets/images/EPWiring.png)
 </figure>
 
-Der TX-Pin eines ExpressLRS-Empfängers sendet oder überträgt die Control-Signale, die er vom Radio empfangen hat, an den Flugcontroller. Der RX-Pin eines ExpressLRS-Empfängers hingegen nimmt die Telemetriedaten (wie Batteriespannung, Stromverbrauch, GPS-Koordinaten und/oder Fahrzeughaltung) vom Flugcontroller entgegen, um sie an das Radio-Handset zurückzusenden.
+Der TX-Pin eines ExpressLRS-Empfängers überträgt die von ihm empfangenen Control-Signale vom Radio an den Flugcontroller. Der RX-Pin eines ExpressLRS-Empfängers hingegen empfängt die Telemetriedaten (wie Batteriespannung, Stromverbrauch, GPS-Koordinaten und/oder Fahrzeughaltung) vom Flugcontroller entgegen, um sie an das Radio-Handset zurückzusenden.
 
 ??? Tip "Was ist ein UART? (klicken/antippen zum Erweitern)"
     Ein UART ist ein Paar aus RX- und TX-Pads auf dem Flugcontroller. Es ist üblich, ihn als die USB-Ports deines Flugcontrollers zu bezeichnen, an denen du verschiedene Peripheriegeräte wie ein GPS oder einen Empfänger anschließen kannst. Nur ein Gerät kann einen UART belegen, und er kann nur eine Funktion ausführen.
@@ -91,7 +91,7 @@ Wenn deine Empfänger-LED aufgeht, aber nur ein fixes Licht ist, befindet sie si
     3. Trenne die RX- und TX-Drähte des Empfängers vom Flugcontroller. Verbinde die Stromversorgung der Drohne oder des Flugzeugs erneut an. Beobachte die LED am Empfänger noch einmal.
         - Wenn sie langsam zu blinken beginnt (500ms-Blink-Muster), musst du die Empfänger-Verdrahtung auf einen anderen UART verlegen.
         - Wenn der andere UART von einem anderen Peripheriegerät belegt ist, trenne es und tausche die Plätze mit dem Empfänger.
-        - Wenn es keinen anderen Full-UART gibt, kannst du versuchen, einen Pull-up-Widerstand zu verdrahten: Schließe einen Widerstand (300 Ohm bis 1k Ohm; ein niedrigerer Wert ist wirksamer) zwischen den RX-Pad dieses UARTs und einen 5v- oder 3.3v-Pad an, wie unten gezeigt:        
+        - Wenn es keinen anderen Full-UART gibt, kannst du versuchen, einen Pull-up-Widerstand zu verdrahten: Schließe einen Widerstand (300 Ohm bis 1k Ohm; ein niedrigerer Wert ist wirksamer) zwischen den RX-Pad dieses UARTs und einen 5v- oder 3.3v-Pad an, wie unten zu sehen:        
 
         <figure markdown>
         ![ExpressLRS Pull-up](../../assets/images/pull-up.png)

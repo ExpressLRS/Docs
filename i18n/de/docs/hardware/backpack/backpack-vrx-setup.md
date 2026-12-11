@@ -13,7 +13,7 @@ Gute VRX-Backpack-Kandidaten sind die EP1- oder EP2-Empfänger von Happymodel, d
 
 Die VRX-Firmware, die du in dein Backpack-Gerät flashst, hängt davon ab, welches VRX-Modul du damit verbinden willst. Wenn du nicht die richtige Firmware flashst, wird sie nicht richtig funktionieren.
 
-### Flaschen via WiFi (ESP-basierte ExpressLRS-Empfänger) {#flashing-via-wifi-esp-based-expresslrs-receivers}
+### Flashen via WiFi (ESP-basierte ExpressLRS-Empfänger) {#flashing-via-wifi-esp-based-expresslrs-receivers}
 
 Schalte dein ausgewähltes VRX-Backpack-Gerät ein (verbinde die 5V- und GND-Pads mit einer beliebigen 5V-Stromquelle). Lass es in den WiFi-Update-Modus gehen (schnell blinkende LED) und lade die WiFi-Update-Seite. Füge in der Adressleiste deines Browsers `?force=true` hinzu, um sicherzustellen, dass sie die VRX-Backpack-Firmware annimmt. Die resultierende URL sollte lauten `http://10.0.0.1/?force=true` (wenn du über Access Point verbunden bist) oder `http://elrs_rx.local/?force=true` (wenn sich dein Gerät mit deinem lokalen WiFi-Netzwerk verbunden hat).
 
@@ -24,7 +24,7 @@ Gehe zum Assets-Abschnitt des [Backpack-Release](https://github.com/ExpressLRS/B
 
 Alternativ kannst du den ExpressLRS-Configurator verwenden, um die Binärdateien für dich zu erstellen. **Build**e deine Binärdatei, mit der gesetzten `binding phrase` (Optional) sowie Heimnetzwerk-SSID und -Passwort (Optional; verfügbar ab 0.2.0). Lade die resultierende Binärdatei wie oben beschrieben auf der WiFi-Update-Seite hoch.
 
-### Flaschen via UART/FTDI {#flashing-via-uartftdi}
+### Flashen via UART/FTDI {#flashing-via-uartftdi}
 
 !!! note Hinweis
     Diese Methode eignet sich am besten für die DIY-ESP01F-VRX-Backpacks, da diese Geräte ab Werk keine Firmware haben. 
@@ -133,7 +133,7 @@ Die Stromversorgungskabel sind wie folgt verbunden:
 Das VRX hat einen leicht zugänglichen UART auf der Hauptplatine, auf den zugegriffen wird, indem die 4 Schrauben entfernt werden, die die Rückplatte sichern.
 Verwende die Brillenbefestigung, um die Rückplatte aus dem Gehäuse zu ziehen.
 
-Löte deinen VRX-Backpack wie unten gezeigt:
+Löte deinen VRX-Backpack wie unten zu sehen:
 
 <figure markdown>
 ![RX5.1-Verdrahtungsdiagramm - GND-GND, TX-RX, RX-TX, 5V von der inneren Kante des Spannungsreglers "N"](../../assets/images/RX5.1-Backpack-wiring.jpg)
@@ -142,7 +142,7 @@ Löte deinen VRX-Backpack wie unten gezeigt:
 Es ist unwahrscheinlich, dass du die Rückplatte schließen kannst, mit dem Backpack-Modul zwischen der Platte und der Hauptplatine. Es gibt zwei Lösungen:
 
 * Führe die Kabel aus den Kühlluftschlitzen nach außen und montiere sie extern
-* Montiere den Backpack in der Front-Lasche und führe die Kabel durch die Brillenbefestigung wie unten gezeigt:
+* Montiere den Backpack in der Front-Lasche und führe die Kabel durch die Brillenbefestigung wie unten zu sehen:
 
 <figure markdown>
 ![RX5.1-Backpack-Modul hinter den Front-Laschenlocated](../../assets/images/RX5.1-Backpack-patch-mounting.jpg)
@@ -150,7 +150,7 @@ Es ist unwahrscheinlich, dass du die Rückplatte schließen kannst, mit dem Back
 
 ### Generic-RX5808-Verbindung {#generic-rx5808-connection}
 
-Stelle sicher, dass dein RX5808 im SPI-Modus läuft. Verdrahte ihn dann wie unten gezeigt:
+Stelle sicher, dass dein RX5808 im SPI-Modus läuft. Verdrahte ihn dann wie unten zu sehen:
 <figure markdown>
 ![Generic-RX5808-Verdrahtung](../../assets/images/GenericRX5808.jpg)
 </figure>

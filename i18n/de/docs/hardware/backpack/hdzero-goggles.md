@@ -5,7 +5,7 @@ description: Wie du deinen HDZero-Goggles-ExpressLRS-Backpack einrichtest, flash
 
 ![Hardware-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/hardware.png)
 
-## Flaschen des HDZero-Goggles-Backpacks: {#flashing-the-hdzero-goggles-backpack}
+## Flashen des HDZero-Goggles-Backpacks: {#flashing-the-hdzero-goggles-backpack}
 
 Kopiere nach dem Bauen der VRX-Firmware die folgenden 4 Dateien in einen Ordner namens `ELRS` auf der Wurzel der SD-Karte:
 - firmware.bin

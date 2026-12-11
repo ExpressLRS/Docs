@@ -100,7 +100,7 @@ Jeder Build ist unterschiedlich, aber dies sind empfohlene Dinge, auf die du bei
 
 ??? info "Größe"
 
-    Die FPV-Welt erschütterte, als ELRS Empfänger veröffentlichte, die halb so groß waren wie "nano"-große Empfänger, die Antenne an Bord einschlossen und trotzdem Kilometer Reichweite bei 250Hz/100mW hatten. Ein kleiner Empfänger passt an enge Stellen, aber bedenke, dass das Verstecken der Keramikantenne eines winzigen Empfängers tief in einem Stack hinter Carbon dessen Leistung reduziert, die bereits durch die Beseitigung der Verstärker, um ihn so klein zu machen, beeinträchtigt war. Größere ELRS-Empfänger erhalten diese Verstärker zurück und bieten besseren Empfang und Telemetriereichweite auf Kosten von Größe und Gewicht. Die gängigen Größenklassen sind unten gezeigt, aber es gibt andere Empfänger mit etwas anderen Größen:
+    Die FPV-Welt war erschüttert, als ELRS Empfänger veröffentlichte, die halb so groß waren wie "nano"-große Empfänger, die die Antenne mit eingebaut hatten und trotzdem Kilometerreichweite bei 250Hz/100mW schafften. Ein kleiner Empfänger passt an enge Stellen, aber bedenke: Wenn du die Keramikantenne eines winzigen Empfängers tief in einem Stack hinter Carbonfaser versteckst, reduzieren sich dessen Leistungseigenschaften - und sie waren ohnehin schon durch den Wegfall der Verstärker beeinträchtigt, die nötig gewesen wären, um den Empfänger so klein zu bauen. Größere ELRS-Empfänger bringen diese Verstärker wieder mit und bieten besseren Empfang und mehr Telemetriereichweite, dafür kosten sie Größe und Gewicht. Die gängigen Größenklassen sind unten gezeigt, aber es gibt noch andere Empfänger in etwas anderen Größen:
 
     <figure>
       ![Empfänger-Größe](../assets/images/hw-selection/sizes.png)

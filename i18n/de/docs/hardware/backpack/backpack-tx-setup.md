@@ -22,11 +22,11 @@ Die meisten ESP-basierten ExpressLRS-Module kommen mit dem TX-Backpack. Ein "TX-
 - Gib deine Binding Phrase und deine Home-WiFi-SSID und -Passwort ein (optional).
 - Wähle deine `Flashing Method` basierend auf deiner Hardware (wähle aus den Optionen unten):
 
-### Flaschen via USB/UART (für ältere TX-Module mit DIP-Schaltern / Jumper-Pins) {#flashing-via-usbuart-for-older-tx-modules-with-dip-switches-jumper-pins}
+### Flashen via USB/UART (für ältere TX-Module mit DIP-Schaltern / Jumper-Pins) {#flashing-via-usbuart-for-older-tx-modules-with-dip-switches-jumper-pins}
 
 Gilt für: Ältere TX-Module, die DIP-Schalter oder Jumper-Pins haben, z. B. `Happymodel TX modules`. Neuere Sendermodule benötigen keine Vorbereitung, bevor die TX-Backpack-Firmware geflasht wird. Wenn dein TX-Modul keine DIP-Schalter oder Jumper-Pins hat, kannst du diesen Schritt überspringen und weiter zum Flashen via Passthrough oder WiFi übergehen.
 
-Für ältere TX-Module wie die Happymodel-TX-Module musst du die Jumper oder DIP-Schalter vor dem Flashen der Firmware in die richtige Position bringen. Bitte siehe den USB/UART-Flashen-Abschnitt deines konkreten TX-Moduls für die Jumper- oder DIP-Schalter-Position.
+Für ältere TX-Module wie die Happymodel-TX-Module musst du die Jumper oder DIP-Schalter vor dem Flashen der Firmware in die richtige Position bringen. Siehe den USB/UART-Flashen-Abschnitt deines konkreten TX-Moduls für die Jumper- oder DIP-Schalter-Position.
 
 - [ES24TX-Jumper](../../quick-start/transmitters/es24tx.md#via-uart)
 - [ES900TX-Jumper](../../quick-start/transmitters/es900tx.md#via-uart)
@@ -50,7 +50,7 @@ Verbinde dich bei den Happymodel-TX-Modulen per USB mit deinem Computer. Wie obe
 - Zieh das USB ab und ändere die Position der Jumper/DIP-Schalter für den `Normal Operation` (siehe die Flashing-Guide-Seite des Moduls für die richtige Position).
 - Bringe die Abdeckung des Moduls wieder an und befestige es in deiner Modulbuchte.
 
-### Flaschen via Passthrough {#flashing-via-passthrough}
+### Flashen via Passthrough {#flashing-via-passthrough}
 
 Gilt für: Neuere TX-Module, die KEINE DIP-Schalter / Jumper-Pins haben, z. B. `Radiomaster Ranger Series`
 
@@ -59,7 +59,7 @@ Gilt für: Neuere TX-Module, die KEINE DIP-Schalter / Jumper-Pins haben, z. B. `
 - Stelle sicher, dass du die Schritte im Setup-Abschnitt oben abgeschlossen hast, und klicke dann auf `Flash` im ExpressLRS-Configurator.
 - Warte, bis der Prozess abgeschlossen ist, und du solltest die grüne `Success`-Benachrichtigung sehen.
 
-### Flaschen via WiFi {#flashing-via-wifi}
+### Flashen via WiFi {#flashing-via-wifi}
 
 Gilt für: Alle TX-Module, die einen Backpack haben (diese Methode setzt voraus, dass die Backpack-Firmware in der Vergangenheit geflasht wurde und funktionsfähig ist).
 
@@ -85,7 +85,7 @@ Gilt für: Alle TX-Module, die einen Backpack haben (diese Methode setzt voraus,
 <figcaption>WiFi ESP</figcaption>
 </figure>
 
-### Flaschen via WiFi (ältere NamimnoRC-Gen1-TX-Module) {#flashing-via-wifi-older-namimnorc-gen1-tx-modules}
+### Flashen via WiFi (ältere NamimnoRC-Gen1-TX-Module) {#flashing-via-wifi-older-namimnorc-gen1-tx-modules}
 
 Für die TX-Module der ersten Generation NamimnoRC (kein OLED) musst du zuerst die Backpack-Firmware `Build`en. Sobald gebaut, hol die `backpack.bin`-Datei aus dem Ordner, den der ExpressLRS-Configurator geöffnet hat. Öffne die URL http://elrs_tx.local in deinem Browser und scrolle herunter, wo der Abschnitt **WiFi Backpack Firmware Update** ist (wie auf dem Bild unten gezeigt). Wenn die Seite nicht lädt, stelle sicher, dass du den Wifi-Flashing-Guide für diese Module befolgt hast (siehe [Flashing-Guide](../../quick-start/transmitters/flash2400.md#via-wifi)).
 
@@ -96,7 +96,7 @@ Für die TX-Module der ersten Generation NamimnoRC (kein OLED) musst du zuerst d
 
 Warte kurz (~10s), nachdem die Nachricht "Update Success! Rebooting..." erscheint, bevor du das Modul stromlos machst. Dein TX-Backpack sollte jetzt bereit sein.
 
-### Flaschen via ETX-Passthrough {#flashing-via-etx-passthrough}
+### Flashen via ETX-Passthrough {#flashing-via-etx-passthrough}
 
 Gilt für: Interne ExpressLRS-TX-Module, z. B. `RadioMaster Zorro TX Backpack`, `RadioMaster TX16S Backpack` usw.
 
@@ -107,7 +107,7 @@ Gilt für: Interne ExpressLRS-TX-Module, z. B. `RadioMaster Zorro TX Backpack`, 
 - Wähle `USB Serial(Debug)` oder `USB Serial(VCP)` in dem Optionsfenster, das erscheint.
 
 <figure markdown>
-![usb picture](../../assets/images/tx-internalUSBPlugged.jpg)
+![USB-Bild](../../assets/images/tx-internalUSBPlugged.jpg)
 </figure>
 
 <figure markdown>

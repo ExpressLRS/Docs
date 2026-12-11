@@ -12,7 +12,7 @@ description: Flash-Anleitung für den BetaFPV-SuperD-900MHz-Diversity-Empfänger
 
 <figure markdown>
 ![betafpv SuperD](../../assets/images/BetaFPVSuperD.png)
-<figcaption>BetaFPV SuperD Diversity Receiver, ESP-based</figcaption>
+<figcaption>BetaFPV SuperD Diversity-Empfänger, ESP-basiert</figcaption>
 </figure>
 
 Das Bild oben zeigt die Empfänger-Pinouts und ihre Verbindungen. Da wir es mit einer UART-Verbindung zu tun haben, geht RX am Empfänger an einen TX-Pad auf dem FC, und TX am Empfänger geht an einen uninvertierten RX-Pad auf dem FC.

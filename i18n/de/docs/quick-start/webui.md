@@ -14,7 +14,7 @@ description: Die ExpressLRS-Web-UI ist ein wesentlicher Bestandteil des ExpressL
 
             1. Stelle sicher, dass dein Radio mit deinem TX-Modul AUS ist.
 
-            2. Mache einen Power-Cycle an deinem Empfänger (schalte es AUS und dann wieder EIN). Die Empfänger-LED sollte langsam blinken, wie unten gezeigt. 
+            2. Mache einen Power-Cycle an deinem Empfänger (schalte es AUS und dann wieder EIN). Die Empfänger-LED sollte langsam blinken, wie unten zu sehen. 
         
                 <figure markdown>
                 ![RX wartet](../assets/images/LEDSEQ_DISCONNECTED_50_50.gif)
@@ -37,7 +37,7 @@ description: Die ExpressLRS-Web-UI ist ein wesentlicher Bestandteil des ExpressL
 
 
         === "via Lua Script"
-            1. Stelle sicher, dass Empfänger und TX-Modul synchronisiert und gebunden sind. Die RSSI-Anzeigen auf deinem Radio-Bildschirm sollten sichtbar sein und die Empfänger-LED sollte fix sein, wie gezeigt.
+            1. Stelle sicher, dass Empfänger und TX-Modul synchronisiert und gebunden sind. Die RSSI-Anzeigen auf deinem Radio-Bildschirm sollten sichtbar sein und die Empfänger-LED sollte fix sein, wie zu sehen.
 
                 <figure markdown>
                 ![RX gebunden](../assets/images/LED_ON.gif)
@@ -377,7 +377,7 @@ ExpressLRS 4.0 verbessert dies mit einem neuen Layout, das es erlaubt, dem Nutze
     - Binding Phrase: Tippe hier deine Binding-Phrase ein, wenn du sie entweder von der Werkseinstellung oder von einer früher geflashten Einstellung aus aktualisieren willst.
 
         !!! abstract "Sie ist leer!"
-            Dieses Feld speichert die Binding-Phrase nicht im Klartext. Wenn du es wie gezeigt leer siehst, keine Sorge. Das nächste Feld, UID, hat die Information.
+            Dieses Feld speichert die Binding-Phrase nicht im Klartext. Wenn du es leer siehst, keine Sorge. Das nächste Feld, UID, hat die Information.
 
     - UID: Während du deine Binding-Phrase in das Feld oben tippst, wird dieses schreibgeschütztes Feld mit der UID-Übersetzung aktualisiert. Dies ist das, was tatsächlich in deinem Gerät gespeichert wird.
 

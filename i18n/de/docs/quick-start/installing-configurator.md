@@ -5,7 +5,7 @@ description: Der ExpressLRS-Configurator hat die Zugänglichkeit von ExpressLRS 
 
 ![Setup-Banner](https://github.com/ExpressLRS/ExpressLRS-Hardware/raw/master/img/quick-start.png)
 
-Es gibt zwei Möglichkeiten, ExpressLRS zu builden und zu flashen:
+Es gibt zwei Möglichkeiten, ExpressLRS zu kompilieren und zu flashen:
 
 1. [ExpressLRS Configurator](https://github.com/ExpressLRS/ExpressLRS-Configurator/releases) (**Empfohlen**)
 2. [Web Flasher](https://expresslrs.github.io/web-flasher/)

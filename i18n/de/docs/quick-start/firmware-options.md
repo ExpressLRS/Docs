@@ -1,6 +1,6 @@
 ---
 template: main.html
-description: Richte deine ExpressLRS-Geräte ein, wie du es für passend hältst! Passe deine Empfänger und Sender-Module mit den Firmware-Optionen an deine Bedürfnisse an.
+description: Richte deine ExpressLRS-Geräte ein, wie es für dich passt! Passe deine Empfänger und Sender-Module mit den Firmware-Optionen an deine Bedürfnisse an.
 ---
 
 ![Setup-Banner](https://github.com/ExpressLRS/ExpressLRS-Hardware/raw/master/img/quick-start.png)
@@ -48,7 +48,7 @@ Setze diese, damit der "WiFi Update"-Modus versucht, sich mit diesen Zugangsdate
 ```
 UNLOCK_HIGHER_POWER 
 ```
-Aktiviert höhere Sendeleistung für Geräte, die sie unterstützen, aber sie können sich vielleicht selbst schmelzen, um sie dir zu geben. Aktiviere es nicht, ohne zuerst deine Kühlkonfiguration zu verbessern oder zu überprüfen, dass das Gerät nicht überhitzt, wenn es mit deiner gewählten Leistung läuft.
+Aktiviert höhere Sendeleistung für Geräte, die sie unterstützen - aber sie könnten sich dabei vielleicht selbst durchbrennen, um dir die Leistung zu geben. Aktiviere es nicht, ohne zuerst deine Kühlkonfiguration zu verbessern oder zu überprüfen, dass das Gerät nicht überhitzt, wenn es mit deiner gewählten Leistung läuft.
 
 ```
 UART_INVERTED

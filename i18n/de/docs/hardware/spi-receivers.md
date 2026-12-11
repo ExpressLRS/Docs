@@ -12,7 +12,7 @@ description: All-in-one-Flugcontroller wurden mit ExpressLRS-Empfängern unter V
 	
 	**Update** Betaflight 4.5.1 und neuer unterstützen jetzt FLRC-Modi (F500,F1000) für SPI-Empfänger. F1000 wird für FCs mit F411-MCUs *nicht* empfohlen. 
 
-Ein paar Flugcontroller und AIOs wurden mit ExpressLRS-Empfängern an Bord veröffentlicht, die SPI statt eines regulären UART verwenden. Das bedeutet, dass du einen kompakteren und leichteren Whoop oder nano-Long-Range-Rig bauen kannst, ohne einen externen Empfänger zu brauchen. Weitere dieser Flugcontroller kommen in die Läden.
+Ein paar Flugcontroller und AIOs wurden mit verbauten ExpressLRS-Empfängern veröffentlicht, die SPI statt eines regulären UART verwenden. Das bedeutet, dass du einen kompakteren und leichteren Whoop oder nano-Long-Range-Rig bauen kannst, ohne einen externen Empfänger zu brauchen. Weitere dieser Flugcontroller kommen in die Läden.
 
 Da der ExpressLRS-Code "eingebacken" in die Flugcontroller-Firmware ist, anstatt einen zweiten Mikrocontroller zu verwenden, können diese nicht auf die gleiche Weise aktualisiert werden wie externe UART-basierte Empfänger. 
 
@@ -34,7 +34,7 @@ Wenn dein Flugcontroller-Modell nicht in der obigen Liste ist, frag deinen Flugc
 !!! info HINWEIS
     Der Happymodel Mobula6 900MHz AIO mit dem CrazyF4 ELRS FC (Target: CRAZYBEEF4DX) verwendet keinen SPI-ExpressLRS-Empfänger. Prüfe stattdessen die Seite für [ES915RX](../quick-start/receivers/hmes900.md#updating-your-receiver-firmware-es915rxes868rx).
     
-    Ebensowenig kommt der [v2.0 BetaFPV F4 1S 5A](https://betafpv.com/collections/brushless-flight-controller/products/f4-1s-5a-aio-brushless-flight-controller-elrs-2-4g) mit einem UART-basierten ExpressLRS-Empfänger an Bord und verwendet nicht die SPI-ExpressLRS-Implementierung. Verwende das Device-Target `BETAFPV AIO 2400 RX`.
+    Ebensowenig ist der [v2.0 BetaFPV F4 1S 5A](https://betafpv.com/collections/brushless-flight-controller/products/f4-1s-5a-aio-brushless-flight-controller-elrs-2-4g) mit einem UART-basierten ExpressLRS-Empfänger ausgestattet und verwendet nicht die SPI-ExpressLRS-Implementierung. Verwende das Device-Target `BETAFPV AIO 2400 RX`.
 
 Wenn du Windows verwendest und das Flashen nicht zu starten scheint, musst du möglicherweise die Treiber mit einem Tool wie [ImpulseRC Driver Fixer](https://github.com/ImpulseRC/ImpulseRC_Driver_Fixer) korrigieren. Diese Tools und andere Treiber sind auch im Welcome-Tab des Betaflight-Configurators verlinkt.
 
@@ -49,11 +49,11 @@ Seit Betaflight 4.4 (mit Betaflight-Configurator-Version 10.9.0 oder neuer) kann
 <figure markdown>
 ![BF-Einstellungen](../assets/images/SPIReceiverSetupBF4.4.png)
 </figure>
-Richtige Konfiguration des Betaflight-Receiver-Tabs für ExpressLRS-SPI-Empfänger. Receiver Mode (1) sollte auf SPI RX gesetzt sein. SPI Bus Receiver Provider (2) sollte auf EXPRESSLRS gesetzt sein. Gib deine Binding Phrase in das Feld (3) ein und sie wird in UID-Bytes (4) konvertiert und in deine Betaflight-Konfiguration gespeichert. Du kannst diese Gelegenheit auch nutzen, um Telemetrie (5) zu aktivieren, wenn gewünscht, und sicherstellen, dass RSSI_ADC (6) und RSSI Channel (7) wie gezeigt deaktiviert sind. 
+Richtige Konfiguration des Betaflight-Receiver-Tabs für ExpressLRS-SPI-Empfänger. Receiver Mode (1) sollte auf SPI RX gesetzt sein. SPI Bus Receiver Provider (2) sollte auf EXPRESSLRS gesetzt sein. Gib deine Binding Phrase in das Feld (3) ein und sie wird in UID-Bytes (4) konvertiert und in deine Betaflight-Konfiguration gespeichert. Du kannst diese Gelegenheit auch nutzen, um Telemetrie (5) zu aktivieren, wenn gewünscht, und sicherstellen, dass RSSI_ADC (6) und RSSI Channel (7) wie abgebildet deaktiviert sind. 
 
 ## Alternative Binding-Prozeduren {#alternate-binding-procedures}
 
-Es gibt zwei Möglichkeiten, den Empfänger zu binden, wie unten gezeigt
+Es gibt zwei Möglichkeiten, den Empfänger zu binden, wie unten zu sehen
 
 ### Button-Binding {#button-binding}
 
@@ -119,7 +119,7 @@ Gehe zur Betaflight-CLI und gib die folgenden Befehle ein.
   });
 </script>
 
-Wie oben gezeigt unterstützt der Betaflight-Configurator 10.9.0 auch das direkte Eingeben der Binding Phrase im Receiver-Tab. Er generiert die UID-Bytes für dich. Ein Klick auf `Save and Reboot` speichert die Binding Phrase in der Flugcontroller-Konfiguration.
+Wie oben zu sehen unterstützt der Betaflight-Configurator 10.9.0 auch das direkte Eingeben der Binding Phrase im Receiver-Tab. Er generiert die UID-Bytes für dich. Ein Klick auf `Save and Reboot` speichert die Binding Phrase in der Flugcontroller-Konfiguration.
 
 !!! note "Unterstützte RF-Modi"
     SPI-Empfänger unterstützen **NICHT** D(D250, D500), F(F500, F1000) und Full Res(100Hz Full Res, 333Hz Full Res) Modi (Paketraten) und werden sich daher in einem dieser Modi nicht binden oder mit einem TX-Modul synchronisieren.

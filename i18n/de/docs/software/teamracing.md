@@ -1,6 +1,6 @@
 ---
 template: main.html
-description: TeamRacing erlaubt die Auswahl zwischen mehreren verbundenen Modellen und versetzt alle nicht ausgewählten Modelle in den Failsafe.
+description: Team Racing erlaubt die Auswahl zwischen mehreren verbundenen Modellen und versetzt alle nicht ausgewählten Modelle in den Failsafe.
 ---
 
 <img src="https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png">
@@ -22,7 +22,7 @@ Team Racing ist in diesem Kontext definiert als:
   * Übertragen von Telemetrie an den TX
   * Aktualisieren der Servo-Positionen
 
-### Team Racing tut NICHT {#team-racing-does-not}
+### Was Team Racing NICHT tut {#team-racing-does-not}
 
 * Erlauben, dass mehrere Piloten (mehr als 1 aktiver Sender) ein Modell steuern. Es gibt nur eine Binding Phrase und die ExpressLRS-Regel ist ein aktiver Sender pro Binding Phrase.
 * Unterstützen unterschiedlicher Paketraten / Schaltermodi pro Modell. Alle Modelle verwenden dieselben Paketparameter.
@@ -31,7 +31,7 @@ Team Racing ist in diesem Kontext definiert als:
 
 ## Setup {#setup}
 
-Zwei Konfigurationsparameter sind im Receiver-Lua vorhanden (ExpressLRS Lua -> "Other Devices" -> (Empfänger-Eintrag auswählen) -> Team Race). Siehe [ExpressLRS-Lua-Script](../quick-start/transmitters/lua-howto.md#team-race)
+Zwei Konfigurationsparameter sind im Empfänger-Lua vorhanden (ExpressLRS Lua -> "Other Devices" -> (Empfänger-Eintrag auswählen) -> Team Race). Siehe [ExpressLRS-Lua-Script](../quick-start/transmitters/lua-howto.md#team-race)
 
 * Channel - Der Kanal, der geprüft wird, um das derzeit ausgewählte Modell zu bestimmen.
 * Position - Welche Stellung des TeamRace-Kanals dieses Modell aktiviert.
@@ -42,4 +42,4 @@ Team Racing funktioniert im Hybrid- und Wide-Schaltermodus sowie in FullRes-Pake
 
 ## VTX-Steuerung {#vtx-control}
 
-Es wird derzeit keine VTX Admin / Control ausgeführt, wenn ein Modell abgewählt wird, da es viele Möglichkeiten gibt, wie ein Nutzer seinen VTX in den Pit-Modus bringen könnte: ExpressLRS VTX Admin Pit Switch, Betaflight PitMode-Modusschalter oder USER1/USER2/pinio_box-Stromabschaltung. Der Nutzer muss seine Methode weiterhin so konfigurieren, dass er den abgewählten VTX unter Verwendung des Team-Race-Kanals deaktiviert. Für CRSF-Modus-Serienausgabe garantiert ExpressLRS, dass mindestens ein Paket mit der richtigen abgewählten Kanalstellung an den Flugcontroller gesendet wird, um dies zu handhaben.
+Wenn ein Modell abgewählt wird, läuft derzeit kein VTX Admin / Control, da es viele Möglichkeiten gibt, wie ein Nutzer seinen VTX in den Pit-Modus bringen könnte: ExpressLRS VTX Admin Pit Switch, Betaflight PitMode-Modusschalter oder USER1/USER2/pinio_box-Stromabschaltung. Der Nutzer muss seine Methode weiterhin so konfigurieren, dass er den abgewählten VTX unter Verwendung des Team-Race-Kanals deaktiviert. Für CRSF-Modus-Serienausgabe garantiert ExpressLRS, dass mindestens ein Paket mit der richtigen abgewählten Kanalstellung an den Flugcontroller gesendet wird, um das abzudecken.

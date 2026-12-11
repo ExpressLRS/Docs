@@ -8,7 +8,7 @@ hide:
 # Über ExpressLRS {#about-expresslrs}
 
 **ExpressLRS LLC** widmet sich der Bereitstellung leistungsstarker, Open-Source-Funkfernsteuer-Link-Lösungen für die RC
-Community. Unsere Mission ist es, Hobbys, Hersteller und Enthusiasten mit zuverlässiger, modernster Technologie zu befähigen.
+Community. Unsere Mission ist es, Hobbyisten, Hersteller und Enthusiasten mit zuverlässiger, modernster Technologie zu stärken.
 
 Wir setzen uns dafür ein, eine blühende Community rund um unsere Produkte zu fördern und Hardware-Entwickler zu unterstützen, die
 ExpressLRS-kompatible Geräte erstellen wollen.
@@ -17,7 +17,7 @@ ExpressLRS-kompatible Geräte erstellen wollen.
 
 ## Kontaktiere uns {#contact-us}
 
-Wir würden uns freuen, von dir zu hören! Für allgemeine Anfragen erreichst uns unter:
+Wir würden uns freuen, von dir zu hören! Für allgemeine Anfragen erreichst du uns unter:
 
 **E-Mail:** [info@expresslrs.org](mailto:info@expresslrs.org)
 
@@ -26,13 +26,13 @@ Wir würden uns freuen, von dir zu hören! Für allgemeine Anfragen erreichst un
 ## Partnerschaften {#partnerships}
 
 Bist du ein Hersteller, der daran interessiert ist, **ExpressLRS-kompatible Hardware** zu entwickeln? Erfahre mehr über
-unser [Partnerschaftsprogramm](partners-program.md) und schließe dich unserem wachsenden Ökosystem an.
+unser [Partnerschaftsprogramm](partners-program.md) und werde Teil unseres wachsenden Ökosystems.
 
 ---
 
 ## Community-Support {#community-support}
 
-Für Fragen, Troubleshooting oder einfach um dich mit anderen Enthusiasten zu verbinden, tritt unserer lebendigen Community bei:
+Für Fragen, Troubleshooting oder einfach, um mit anderen Enthusiasten in Kontakt zu treten, tritt unserer lebendigen Community bei:
 
 - [Discord](https://discord.gg/dS6ReFY)
 - [Facebook-Gruppe](https://www.facebook.com/groups/636441730280366)

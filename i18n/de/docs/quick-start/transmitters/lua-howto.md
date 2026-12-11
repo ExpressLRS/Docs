@@ -21,7 +21,7 @@ Lade das [ExpressLRS-Lua-Script](https://github.com/ExpressLRS/ExpressLRS/blob/m
 Greife auf das Script zu, indem du zu deinem System-Menü navigierst.
 
 !!! note "EdgeTX 3.0 Update"
-    EdgeTX 3.0 wird Änderungen daran bringen, wie Radios mit Farbbildschirm navigiert werden. Bitte siehe das EdgeTX-Benutzerhandbuch für diese Änderungen.
+    EdgeTX 3.0 wird Änderungen daran bringen, wie Radios mit Farbbildschirm navigiert werden. Siehe das EdgeTX-Benutzerhandbuch für diese Änderungen.
 
 1. Drücke die ++"SYS"++-Taste auf deinem Radio.
     - Ältere Radios oder solche mit nur einer Menü-Taste müssen die ++context-menu++-Taste lange gedrückt halten, um auf das System-Menü zuzugreifen.
@@ -40,7 +40,7 @@ Greife auf das Script zu, indem du zu deinem System-Menü navigierst.
 
 3. Drücke ++enter++, um es zu laden.
 
-??? failure "Hänged bei `Loading...` fest (klicken/antippen zum Erweitern)"
+??? failure "Bei `Loading...` hängen geblieben (klicken/antippen zum Erweitern)"
     Gehe zurück zur [Radio-Vorbereitungsanleitung](tx-prep.md) und stelle sicher, dass das aktuelle Modell für die ExpressLRS-Nutzung konfiguriert ist.
 
     Setze auch deine Internal- oder External-RF-Baudrate auf einen höheren Wert, wenn das Script nach ordnungsgemäßer Konfiguration deines Modells immer noch nicht lädt. 

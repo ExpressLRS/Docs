@@ -23,7 +23,7 @@ Diese Fähigkeit ist besonders nützlich für Geräte wie den Sentinel Antenna T
 ## Einrichten der Backpack-Telemetrie-Funktion {#setting-up-the-backpack-telemetry-feature}
 
 ### Schritt 1: Firmware aktualisieren {#step-1-update-firmware}
-Stelle sicher, dass dein Sender und Empfänger die neueste Firmware laufen haben. Folge dem [Firmware-Update-Leitfaden](https://www.expresslrs.org/quick-start/getting-started/) für detaillierte Anweisungen. Diese Funktion ist seit v3.4.0 verfügbar.
+Stelle sicher, dass dein Sender und Empfänger die neueste Firmware haben. Folge dem [Firmware-Update-Leitfaden](https://www.expresslrs.org/quick-start/getting-started/) für detaillierte Anweisungen. Diese Funktion ist seit v3.4.0 verfügbar.
 
 ### Schritt 2: Aktiviere Backpack-Telemetrie im ELRS-LUA-Script {#step-2-enable-backpack-telemetry-in-elrs-lua-script}
 1. **Auf das LUA-Script zugreifen:**

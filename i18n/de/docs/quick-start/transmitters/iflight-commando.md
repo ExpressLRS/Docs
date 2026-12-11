@@ -347,7 +347,7 @@ description: Flash-Anleitung für iFlight-Commando-2.4GHz- und 900MHz-TX-Module.
 
         <figure markdown>
         ![Commando Back](../../assets/images/iFlight-cmndoUSB.jpg)
-        <figcaption>TX Module and USB-C connection</figcaption>
+        <figcaption>TX-Modul und USB-C-Anschluss</figcaption>
         </figure>
 
     2. Bestimme, ob dein TX-Modul korrekt als USB-zu-UART-Gerät erkannt wird.

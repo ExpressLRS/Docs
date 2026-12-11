@@ -382,13 +382,13 @@ description: Flash-Anleitung für den internen 2.4GHz-Sender BetaFPV LR3 Pro.
     1. Verbinde dein eingeschaltetes Radio über ein USB-Datenkabel mit deinem Computer.
 
         <figure markdown>
-        ![usb picture](../../assets/images/betafpv-ETXpassthrough.jpg)
+        ![USB-Bild](../../assets/images/betafpv-ETXpassthrough.jpg)
         </figure>
 
     2. Scrolle auf deinem Radio nach unten und wähle `USB Serial(VCP)`, dann drücke die ++enter++-Taste. Lege dein Radio in der Zwischenzeit beiseite.
 
         <figure markdown>
-        ![Debug option](../../assets/images/betafpv-VCP.jpg)
+        ![Debug-Option](../../assets/images/betafpv-VCP.jpg)
         </figure>
 
     3. Prüfe auf deinem Computer, ob dein Radio korrekt als {==STMicroelectronics Virtual COM Port==}-Gerät erkannt wird.

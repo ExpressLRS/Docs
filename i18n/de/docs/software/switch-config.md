@@ -1,12 +1,12 @@
 ---
 template: main.html
-description: Um die Leistung von ExpressLRS zu optimieren, gibt es hier verschiedene Schaltermodi, die hier im Detail erläutert werden.
+description: Um die Leistung von ExpressLRS zu optimieren, gibt es verschiedene Schaltermodi, die hier im Detail erläutert werden.
 ---
 
 ![Software Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 !!! warning WARNUNG 
-    WENN du `Arm using CH5` verwendest, **lege deinen Arms-Schalter auf AUX1** und stelle ihn als **~1000 ist disarmed, ~2000 ist armed** ein.
+    WENN du `Arm using CH5` verwendest, **lege deinen Arming-Schalter auf AUX1** und stelle ihn als **~1000 ist disarmed, ~2000 ist armed** ein.
 
 ## Zusammenfassung der Schalterkonfigurationsmodi {#summary-of-switch-configuration-modes}
 
@@ -49,12 +49,12 @@ Diese Tabelle fasst die Schalterkonfigurationsmodi, verfügbare Kanalschalterste
 
 
 !!! warning WARNUNG 
-    WENN du `Arm using CH5` verwendest, **lege deinen Arms-Schalter auf AUX1** und stelle ihn als **~1000 ist disarmed, ~2000 ist armed** ein.
+    WENN du `Arm using CH5` verwendest, **lege deinen Arming-Schalter auf AUX1** und stelle ihn als **~1000 ist disarmed, ~2000 ist armed** ein.
 
 !!! note "ExpressLRS-3.x-PWM-Ausgang 5"
     Wenn du einen Empfänger mit PWM-Ausgängen verwendest und den PWM-Ausgang 5 am Empfänger für einen Servo, Fahrwerk usw. nutzen möchtest, gehe in die WiFi-Oberfläche des Empfängers und mappe einen der anderen Kanäle auf PWM-Output 5. Mixer-Kanal 5 wird weiterhin zum Arming des TX-Moduls verwendet und ist ein 2-Stellung-Kanal.
 
-    Ab ExpressLRS 4.x nicht mehr erforderlich. Wähle einen der Full-Res-Modi, und Kanal 5 wird ein voll proportioner Kanal wie die anderen.
+    Ab ExpressLRS 4.x nicht mehr erforderlich. Wähle einen der Full-Res-Modi, und Kanal 5 wird zu einem vollwertigen Proportional-Kanal wie die anderen.
 
 ### Kanal-Aktualisierungsrate gegenüber Paketrate {#channel-update-rate-versus-packet-rate}
 
@@ -83,7 +83,7 @@ Die Stick-Eingaben (Kanal 1-4) werden mit jedem Paket mit der Normal-Range-Aufl�
 ![Normal Range](../assets/images/channelrange-normal.png)
 </figure>
 
-Der erste Schalter (Kanal 5 / AUX 1) wird mit jedem Paket gesendet. **LEGE DEINEN ARM AUF DIESEN KANAL / AUX 1**. Er wird verwendet, um Sicherheitsvorkehrungen und Leistungseinstellungen in der Software und Hardware zu aktivieren. Siehe die FAQ unten. Dieser Schalter ist 1 Bit / 2-Stellung und wird auf ein PWM von **~1000us für disarmed und ~2000us für armed** gemappt.
+Der erste Schalter (Kanal 5 / AUX 1) wird mit jedem Paket gesendet. **LEGE DEINEN ARMING-SCHALTER AUF DIESEN KANAL / AUX 1**. Er wird verwendet, um Sicherheitsvorkehrungen und Leistungseinstellungen in der Software und Hardware zu aktivieren. Siehe die FAQ unten. Dieser Schalter ist 1 Bit / 2-Stellung und wird auf ein PWM von **~1000us für disarmed und ~2000us für armed** gemappt.
 
 Für die restlichen 7 Schalter (Kanal 6 bis 12 / AUX 2 bis AUX 8) wird nur ein Schalter mit jedem Paket gesendet und bei jedem Paket rotiert (Round Robin).
 
@@ -99,7 +99,7 @@ Im **Hybrid**-Modus sind AUX2-AUX7 / Kanal6-11 3 Bit und können als 2-Stellungs
 |||5|1807 | 1725 | Mode5
 |2|3|6|2012 | 2000 | Mode6 (untere Stellung für 2-Stellung / 3-Stellung)
 
-Im **Hybrid**-Modus ist AUX8 / Kanal12 4 Bit / 16-Stellung und wird auf die PWM-Tabelle unten gemappt. Es dauert 7 Pakete, den vollständ Satz an Schaltern zu senden, bevor es zurück zu AUX2 zyklisiert. Du kannst all deine Modi hier stapeln, Bardwell-Stil, oder etwas Low-Res-Kamerapan-Aktion bekommen (180 Grad / 16 = ~11 Grad pro Stellung, was nicht schlimm ist). Clevere Mathe-Köpfe könnten anmerken, dass es keine "mittlere Stellung" (1500us) in einem 16-Stellung-Schalter gibt, daher die Verwendung von AUX8 mit einem 3-Stellung-Schalter bedeutet, dass am Flugcontroller 1533 herauskommt.
+Im **Hybrid**-Modus ist AUX8 / Kanal12 4 Bit / 16-Stellung und wird auf die PWM-Tabelle unten gemappt. Es dauert 7 Pakete, den vollständigen Satz an Schaltern zu senden, bevor es zurück zu AUX2 zyklisiert. Du kannst all deine Modi hier stapeln, Bardwell-Stil, oder etwas Low-Res-Kamerapan-Aktion bekommen (180 Grad / 16 = ~11 Grad pro Stellung, was nicht schlimm ist). Clevere Mathe-Köpfe könnten anmerken, dass es keine "mittlere Stellung" (1500us) in einem 16-Stellung-Schalter gibt, daher die Verwendung von AUX8 mit einem 3-Stellung-Schalter bedeutet, dass am Flugcontroller 1533 herauskommt.
 
 | Switch Position | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -128,7 +128,7 @@ Diese Schaltermodi gibt es in drei Varianten basierend auf der Anzahl der Ausgan
 
     3. **12ch Mixed** - Die Kanäle 1 bis 4 werden mit Kanal 5 (AUX1) in 1 Bit (2-Stellung) für Arming mit der gewählten Paketrate 10 Bit gesendet. Die Kanäle 6 bis 13 werden dann mit 10 Bit, aber mit halber Rate gesendet.
 
-All diese 10 Bit oder 1024 Stellungen werden auf PWM 885us bis 2115us gemappt, in dem, was als **"CRSF Extended Limits"** bezeichnet wird
+Alle diese 10 Bit oder 1024 Stellungen werden auf PWM 885us bis 2115us gemappt, in dem, was als **"CRSF Extended Limits"** bezeichnet wird
 
 <figure markdown>
 ![CRSF Extended Limits](../assets/images/channelrange-crsf.png)
@@ -172,16 +172,16 @@ All diese 10 Bit oder 1024 Stellungen werden auf PWM 885us bis 2115us gemappt, i
 ??? Note "Warum sagst du immer *'put arm on AUX1'*?"
     Aus Sicherheits- und Leistungsgründen.
 
-    AUX1 wird mit jedem ausgehenden Paket gesendet; dies ist die zuverlässigste Möglichkeit, deinem Modell zu sagen, dass es disarmschen soll. Wenn dein Arms-Schalter auf einem anderen Aux-Kanal liegt, können mehrere Pakete vergehen, bis dieser Schalter übertragen wird, und es gibt keine Garantie, dass der RX dieses Paket tatsächlich erhält. Es gibt eine nicht unerhebliche Chance, dass dein Modell **jemals nicht disarmschen**, wenn die Link-Qualität niedrig ist und es juste so kommt, dass das Paket mit dem Arms-Schalter jedes Mal verpasst wird. Wenn der Arms-Schalter erzwungenermaßen in jedem Paket auf AUX1 liegt, bedeutet das, dass ExpressLRS, wenn irgendein **Paket** empfängt, dein Modell disarmschen wird, nicht nur eine Chance von weniger als 1 zu 7.
+    AUX1 wird mit jedem ausgehenden Paket gesendet; dies ist die zuverlässigste Möglichkeit, deinem Modell zu sagen, dass es disarmschen soll. Wenn dein Arming-Schalter auf einem anderen Aux-Kanal liegt, können mehrere Pakete vergehen, bis dieser Schalter übertragen wird, und es gibt keine Garantie, dass der RX dieses Paket tatsächlich erhält. Es gibt eine nicht unerhebliche Chance, dass dein Modell **jemals nicht disarmschen**, wenn die Link-Qualität niedrig ist und es juste so kommt, dass das Paket mit dem Arming-Schalter jedes Mal verpasst wird. Wenn der Arming-Schalter erzwungenermaßen in jedem Paket auf AUX1 liegt, bedeutet das, dass ExpressLRS, wenn irgendein **Paket** empfängt, dein Modell disarmschen wird, nicht nur eine Chance von weniger als 1 zu 7.
 
-    Es schützt auch vor unabsichtlichen Disarms, die durch ein beschädigtes Paket verursacht werden, das den Wert des Arms-Schalters auf disarmed ändert. Betaflight erfordert, dass 4x "disarm"-Befehle empfangen werden, bevor disarmed wird, um diese Möglichkeit abzusichern. Mit Arm auf AUX1 kann ein einzelnes beschädigtes Paket dein Modell nicht disarmschen. Mit Arm auf AUX2-8 wird der eine beschädigte Schalterwert 6 Mal gesendet, bevor der Wert aktualisiert wird, aber der Flugcontroller hätte zu diesem Zeitpunkt bereits disarmscht.
+    Es schützt auch vor unabsichtlichen Disarms, die durch ein beschädigtes Paket verursacht werden, das den Wert des Arming-Schalters auf disarmed ändert. Betaflight erfordert, dass 4x "disarm"-Befehle empfangen werden, bevor disarmed wird, um diese Möglichkeit abzusichern. Mit Arm auf AUX1 kann ein einzelnes beschädigtes Paket dein Modell nicht disarmschen. Mit Arm auf AUX2-8 wird der eine beschädigte Schalterwert 6 Mal gesendet, bevor der Wert aktualisiert wird, aber der Flugcontroller hätte zu diesem Zeitpunkt bereits disarmscht.
 
     Bitte verwende Aux 1 / Kanal 5 mit ~1000us als **disarmed**-Zustand und ~2000us als **armed**-Zustand.
 
 ### <span class="custom-heading" data-id="3">Ich verwende einen 3-Stellung-Schalter für Arm, ist diese Software unbenutzbar?</span> {#i-use-a-3-pos-switch-for-arm-this-software-is-unusable}
 
 ??? Note "Ich verwende einen 3-Stellung-Schalter für Arm, ist diese Software unbenutzbar?"
-    Gute Nachricht, du kannst immer noch einen 3-Stellung-Schalter zum Arming verwenden! Du musst jedoch die Modell-Eingangs-/Mixer-Einstellungen für AUX1 in EdgeTX / OpenTX anpassen, um den Schalter als 2-Stellungs-/Ein-Aus-Schalter neu zu mappen. Wenn dein 3-Stellungs-Arms-Schalter auch eine zweite Funktion hatte, wie das Aktivieren der Blackbox, verwende einfach einen der anderen Kanäle, um denselben Schalter über einen zweiten Kanal mit den Modell-Eingangs-/Mixer-Einstellungen EdgeTX / OpenTX zu senden.
+    Gute Nachricht, du kannst immer noch einen 3-Stellung-Schalter zum Arming verwenden! Du musst jedoch die Modell-Eingangs-/Mixer-Einstellungen für AUX1 in EdgeTX / OpenTX anpassen, um den Schalter als 2-Stellungs-/Ein-Aus-Schalter neu zu mappen. Wenn dein 3-Stellungs-Arming-Schalter auch eine zweite Funktion hatte, wie das Aktivieren der Blackbox, verwende einfach einen der anderen Kanäle, um denselben Schalter über einen zweiten Kanal mit den Modell-Eingangs-/Mixer-Einstellungen EdgeTX / OpenTX zu senden.
 
 ### <span class="custom-heading" data-id="4">Wie ist der "Normal"-Ein-Bit-Schaltermodus?</span> {#what-about-normal-one-bit-switch-mode}
 

@@ -7,10 +7,10 @@ title: Serial VTX
 ![Software-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 !!! note HINWEIS
-    SmartAudio/Tramp sind lose definierte Protokolle mit Edge Cases, Fehlauslegungen und schäbigen geklonten Implementierungen. ExpressLRS *beabsichtigt nicht*, die allermeisten VTX zu unterstützen. SmartAudio wurde auf einem TBS Unify Pro32 HV getestet und Tramp auf einem ImmersionRC Tramp HV, und beide wurden mit OpenVTX getestet. Es könnte auf anderer Hardware funktionieren, aber es ist nicht garantiert, und es werden keine Änderungen vorgenommen, um kaputte Implementierungen zu berücksichtigen.
+    SmartAudio/Tramp sind locker definierte Protokolle mit Edge Cases, Fehlauslegungen und schäbigen Klon-Implementierungen. ExpressLRS *beabsichtigt nicht*, die allermeisten VTX zu unterstützen. SmartAudio wurde auf einem TBS Unify Pro32 HV getestet und Tramp auf einem ImmersionRC Tramp HV, und beide wurden mit OpenVTX getestet. Es könnte auf anderer Hardware funktionieren, aber es ist nicht garantiert, und es werden keine Änderungen vorgenommen, um kaputte Implementierungen zu berücksichtigen.
 
 !!! note HINWEIS
-    ESP32 ist die einzige unterstützte Plattform für SmartAudio/Tramp zum jetzigen Zeitpunkt; ESP8266-RXen fehlt die notwendige UART-Funktionalität, um dies richtig zu tun, und sie werden nicht unterstützt.
+    ESP32 ist die einzige unterstützte Plattform für SmartAudio/Tramp zum jetzigen Zeitpunkt; ESP8266-Empfängern fehlt die notwendige UART-Funktionalität, um dies richtig zu tun, und sie werden nicht unterstützt.
 
 ## Beschreibung {#description}
 

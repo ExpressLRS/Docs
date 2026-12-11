@@ -23,11 +23,11 @@ ExpressLRS bietet vollständige bidirektionale [MAVLink](https://mavlink.io/en/)
 - **Mehr Reichweite** als traditionelle Telemetrie-Funkspreche dank der LoRa-Modi
 - **Stubborn Sender** ELRS verwendet sein stubborn-Telemetrie-Sendersystem für MAVLink-Nachrichten - dieses System wiederholt Pakete, die nicht geliefert wurden, und hält die MAVLink-Link-Qualität über größere Distanzen und/oder bei Interferenz hoch. Dies stellt eine zuverlässige Zustellung von MAVLink-Nachrichten sicher, auch in Situationen mit signifikantem Paketverlust
 - **Vollständige Parameter-Bearbeitung** und Missionsplanung
-- **Kompatibel mit allen großen GCS-Software** (Mission Planner, QGroundControl usw.)
+- **Kompatibel mit großer GCS-Software** (Mission Planner, QGroundControl usw.)
 
 ## Hardware-Anforderungen {#hardware-requirements}
 
-Um MAVLink zu verwenden, benötigst du nur einen ESP-basierten ELRS-Sender und einen ESP-basierten ELRS-Empfänger. Die Mehrheit der neueren ELRS-Hardware ist ESP-basiert und mit MAVLink kompatibel. Ein einfacher Weg zum Prüfen: Wenn der RX/TX WiFi hat, ist er ESP-basiert. STM32-basierte Hardware kann den MAVLink-Modus nicht unterstützen.
+Um MAVLink zu verwenden, benötigst du nur einen ESP-basierten ELRS-Sender und einen ESP-basierten ELRS-Empfänger. Der Großteil der neueren ELRS-Hardware ist ESP-basiert und mit MAVLink kompatibel. Ein einfacher Weg zum Prüfen: Wenn der RX/TX WiFi hat, ist er ESP-basiert. STM32-basierte Hardware kann den MAVLink-Modus nicht unterstützen.
 
 !!! note "HINWEIS: Leistung"
     **Empfehlung:** Verwende für MAVLink immer wenn möglich 2,4GHz- oder Dual-Band-fähige (LR1121) Hardware. Wenn du die ältere 900MHz-(SX127X)-Hardware verwenden musst, sei auf langsame Datenübertragungen gefasst.

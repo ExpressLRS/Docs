@@ -23,7 +23,7 @@ ExpressLRS-Empfänger können mit einer Vielzahl von seriellen Protokollen kommu
     Bei R9MM- und R9-Mini-Empfängern werden die Protokolle `SBUS`, `DJI RS2 Pro` und `CRSF Inverted` auf dem SBUS-(A2)-Pad ausgegeben.
     Dies ist eine Hardware-Beschränkung dieser Empfänger, da sie keine softwarekontrollierbaren Inverter haben.
 
-Bei einem seriellen Empfänger oder einem PWM-Empfänger mit für serielle Kommunikation konfigurierten Ausgangspins (wie unten gezeigt) kann das für die serielle Kommunikation verwendete Protokoll in der Empfänger-WebUI im Abschnitt `Serial Protocol` ausgewählt werden.
+Bei einem seriellen Empfänger oder einem PWM-Empfänger mit für serielle Kommunikation konfigurierten Ausgangspins (wie unten zu sehen) kann das für die serielle Kommunikation verwendete Protokoll in der Empfänger-WebUI im Abschnitt `Serial Protocol` ausgewählt werden.
 
 <figure markdown>
 ![PWM-serielle Protokolle](../assets/images/pwm-serial-protocol.png)
@@ -65,7 +65,7 @@ Wenn du mit dem Sender mit dem Empfänger verbunden bist, öffne das ExpressLRS-
 
 Ab der Firmware-Version 3.5 kann an jedem mit diesem versehenen PWM-Output oder an freiliegenden Pins einiger Non-PWM-Empfänger zusätzlich eine serielle Schnittstelle (Serial2) zugewiesen werden, um eines der verfügbaren seriellen Protokolle zu betreiben. Beide seriellen Schnittstellen können gleichzeitig verwendet werden. Dies ermöglicht Setups wie das gleichzeitige Betreiben einer CRSF-Flügelstabilisierungseinheit und HoTT-Telemetrie, Tramp oder SmartAudio. Serial2 kann auch verwendet werden, um die Verdrahtung von z. B. einer SBUS-Verbindung an Receivern zu vereinfachen, die die erste serielle Schnittstelle auf separaten Steckern haben (z. B. RM-Empfänger mit JST-Steckern).
 
-### Zuweisen von Serial2 TX gegenüber Serial2 RX und Serial2 TX {#assigning-serial2-tx-vs-serial2-rx-and-serial2-tx}
+### Zuweisen von Serial2 TX im Vergleich zu Serial2 RX und Serial2 TX {#assigning-serial2-tx-vs-serial2-rx-and-serial2-tx}
 
 Die meisten unterstützten seriellen Protokolle sind unidirektional (nur Daten senden) oder bidirektional (Daten senden und empfangen) auf einem einzelnen Draht (half duplex). Für diese Protokolle ist es nur erforderlich, einen TX-Pin zuzuweisen. Echte (full duplex) serielle Protokolle erfordern die Zuweisung von RX und TX. Die folgende Liste zeigt die Konfigurationsanforderungen für die unterstützten Protokolle:
 
@@ -76,7 +76,7 @@ Die meisten unterstützten seriellen Protokolle sind unidirektional (nur Daten s
 
 Serial2 wird am besten über die WebUI konfiguriert, kann aber auch über das LUA-Script konfiguriert werden.
 
-Öffne die WebUI wie im Abschnitt "How to get to the Web UI" beschrieben und scrolle zur PWM-Output-Tabelle herab. Jeder PWM-Output mit dem blauen Serial2-Feature-Tag kann verwendet werden, um Serial2 TX oder Serial2 RX zuzuweisen. 
+Öffne die WebUI wie im Abschnitt "So gelangst du zur Web UI" beschrieben und scrolle zur PWM-Output-Tabelle herab. Jeder PWM-Output mit dem blauen Serial2-Feature-Tag kann verwendet werden, um Serial2 TX oder Serial2 RX zuzuweisen. 
 
 <figure markdown>
 ![Feature-Flags](../assets/images/Serial2-1.png)
@@ -144,7 +144,7 @@ Hier sind ein paar Dinge, auf die du dich einstellen solltest, wenn du diesen Em
 
 - Der ELRS-TX sollte auf 100Hz Full und der Schaltermodus auf 8ch gesetzt sein.
 - Die Kanäle 1, 2, 4 sind Pan, Tilt, Roll
-- Aux1/CH5 wird nicht verwendet, sollte aber als Arms-Schalter gesetzt und in der ungescharfgeschalteten Stellung (Low) belassen werden.
+- Aux1/CH5 wird nicht verwendet, sollte aber als Arming-Schalter gesetzt und in der ungescharfgeschalteten Stellung (Low) belassen werden.
 - Aux2/CH6 sollte ein 3-Stellung-Schalter sein. Von der Mittelstellung des Schalters zu high/low kann Rec Start/Stopp oder Fotos aufgenommen werden.
 - Aux3/CH7 sollte ein 3-Stellung-Schalter sein. Jede der 3 Stellungen entspricht den Modi 1, 2 oder 3.
 - Aux4/CH8 sollte ein 3-Stellung-Schalter sein. Von der Mittelstellung des Schalters zu high/low können Selfie oder Recenter aktiviert werden.
@@ -231,13 +231,13 @@ Anforderungen für die Verwendung von HoTT-Telemetrie:
 
 Adapterkabel
 
-Ob ein Adapterkabel erforderlich ist, hängt von der Plattform ab, auf der der Receiver basiert (ESP8285 oder ESP32), und von der Art, wie der serielle Port am spezifischen Receiver designt ist. RadioMaster verwendet einen dedizierten JST-Stecker, bei anderen Receivern, einschließlich des BetaFPV SuperP, werden ein oder zwei der PWM-Servo-Stecker verwendet.
+Ob ein Adapterkabel erforderlich ist, hängt von der Plattform ab, auf der der Empfänger basiert (ESP8285 oder ESP32), und von der Art, wie der serielle Port am spezifischen Receiver designt ist. RadioMaster verwendet einen dedizierten JST-Stecker, bei anderen Receivern, einschließlich des BetaFPV SuperP, werden ein oder zwei der PWM-Servo-Stecker verwendet.
 
-ESP32-basierte Receiver mit serieller Schnittstelle auf dedizierten PWM-Servo-Steckern wie der BetaFPV SuperP 14ch:
+ESP32-basierte Empfänger mit serieller Schnittstelle auf dedizierten PWM-Servo-Steckern wie der BetaFPV SuperP 14ch:
 
 - Kein Adapterkabel erforderlich. HoTT-Sensoren können direkt am PWM-Servo-Stecker eines beliebigen der für Serial2 TX konfigurierten PWM-Pins angeschlossen werden (siehe Abschnitt oben).
 
-ESP32-basierte Receiver mit serieller Schnittstelle auf dem JST-Stecker.
+ESP32-basierte Empfänger mit serieller Schnittstelle auf dem JST-Stecker.
 
 - RadioMaster ER6x/ER8x benötigen einen JST-zu-JR-Adapter. Das im Paket enthaltene JST-Pigtail von RadioMaster kann verwendet werden.
 - Achtung: Der SuperP 14ch hat ebenfalls einen JST-Stecker, aber dieser kann nicht als serieller Port verwendet werden, siehe die erste ESP32-Kategorie.

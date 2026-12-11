@@ -32,7 +32,7 @@ NO_SYNC_ON_ARM
 ```
 **no sync on arm** überträgt keine Sync-Pakete, während scharfgeschaltet ist. Dies ist nützlich für Rennen, da weniger Zeit und Pakete 🗑️ mit dem Senden von Sync-Paketen verschwendet werden (ein Paket alle 5 Sekunden, wenn verbunden). **ABER** wenn du ernsthaft Long Range betreibst ⛰️, lass dies deaktiviert, denn im Fall eines anhaltenden Failsafe kann der Link während des Armed-Seins nicht wiedererlangt werden.
 
-AUX1 ist der Kanal, den ExpressLRS verwendet, um "ARMED" zu erkennen, und diese Funktion geht davon aus, dass ein **niedriger Wert des Arms-Schalters disarmed bedeutet und ein hoher Wert armed**. OpenTX kann deinen Schalter invertieren, wenn du möchtest, dass er mechanisch invertiert ist. Es ist am besten, no sync on arm nicht zu aktivieren, wenn du ExpressLRS zuerst einrichtest, da es eine Quelle der Verwirrung sein kann.
+AUX1 ist der Kanal, den ExpressLRS verwendet, um "ARMED" zu erkennen, und diese Funktion geht davon aus, dass ein **niedriger Wert des Arming-Schalters disarmed bedeutet und ein hoher Wert armed**. OpenTX kann deinen Schalter invertieren, wenn du möchtest, dass er mechanisch invertiert ist. Es ist am besten, no sync on arm nicht zu aktivieren, wenn du ExpressLRS zuerst einrichtest, da es eine Quelle der Verwirrung sein kann.
 
 {++**ENTFERNT** 3.0. Ersetzt durch den "Race"-Telemetriemodus, der ebenfalls das Senden von SYNC beim Armed-Sein deaktiviert.++}
 
@@ -45,7 +45,7 @@ Diese Funktionen ermöglichen **niedrigere Latenz** 🏃‍♂️ und **Offset**
 
 Beide erfordern [OpenTX `2.3.12`](https://www.open-tx.org/) oder höher. Um es zu installieren, musst du die OpenTX-Companion-Anwendung verwenden.
 
-Deviation-Radio-Nutzer wie jene mit dem T8SG v2/v3 sollten diese Funktion deaktivieren.
+Nutzer von Deviation-Radios wie etwa jene mit dem T8SG v2/v3 sollten diese Funktion deaktivieren.
 
 Du kannst auch [EdgeTX](https://github.com/EdgeTX/edgetx) verwenden.
 
@@ -118,9 +118,9 @@ Eine Option, die schnelleres initiales Synchronisieren hinzufügt, indem sie än
 ```
 Wenn du einen anderen Kanal als den Standard verwendest, musst du 🔥 bearbeiten (oder du kannst möglicherweise den Sync nicht sicher erlangen - der Standard ist in `#DARM_CHANNEL` als AUX1 aufgeführt, was Kanal 5 ist).
 
-HINWEIS Diese Funktion geht davon aus, dass ein niedriger Wert des Arms-Schalters disarmed bedeutet und ein hoher Wert armed. Wenn du den Arms-Schalter umgekehrt hast, funktioniert sie nicht korrekt und der Link wird nicht hergestellt. Aus diesem Grund ist es vielleicht am besten, no sync on arm nicht zu aktivieren, wenn du ExpressLRS zuerst einrichtest, da es eine Quelle der Verwirrung sein kann.
+HINWEIS Diese Funktion geht davon aus, dass ein niedriger Wert des Arming-Schalters disarmed bedeutet und ein hoher Wert armed. Wenn du den Arming-Schalter umgekehrt hast, funktioniert sie nicht korrekt und der Link wird nicht hergestellt. Aus diesem Grund ist es vielleicht am besten, no sync on arm nicht zu aktivieren, wenn du ExpressLRS zuerst einrichtest, da es eine Quelle der Verwirrung sein kann.
 
-{++**ENTFERNT** 1.0.0-RC1 AUX1 ist jetzt **immer** der Arms-Schalter, nicht mehr konfigurierbar++}
+{++**ENTFERNT** 1.0.0-RC1 AUX1 ist jetzt **immer** der Arming-Schalter, nicht mehr konfigurierbar++}
 
 ```
 #-DLOCK_ON_50HZ

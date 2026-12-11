@@ -8,7 +8,7 @@ description: Eine kurze Anleitung, wie man einen Widerstand für den R9M-ACCST-I
 ## Überblick {#overview}
 
 - Um von der höheren Bitrate von 400 Kilobit pro Sekunde mit `OpenTX`/`EdgeTX` zu profitieren, musst du einen **Pull-up-Widerstand am Inverter** des seriellen Ports auf dem R9M 2018 hinzufügen 🗻🆙
-- Dringend empfohlen für alle, die höhere als standardmäßige Paketraten mit `ExpressLRS` suchen 🔮
+- Dringend empfohlen für alle, die mit `ExpressLRS` nach höheren als Standard-Paketraten suchen 🔮
 
 ## Identifikation {#identification}
 
@@ -16,7 +16,7 @@ description: Eine kurze Anleitung, wie man einen Widerstand für den R9M-ACCST-I
 
 ## Modifikation {#modification}
 
-Einfach - verbinde einen **300Ω bis 1000Ω-Widerstand** zwischen dem `3.3V`- und dem Inverter-Pin, wie auf dem Bild gezeigt 👧
+Einfach - verbinde einen **300Ω bis 1000Ω-Widerstand** zwischen dem `3.3V`- und dem Inverter-Pin, wie im Bild zu sehen 👧
 
 <figure markdown>
 ![Widerstands-Mod](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/FrSky%20R9M%20(2018%20model)%20resistor%20mod.png)
@@ -24,7 +24,7 @@ Einfach - verbinde einen **300Ω bis 1000Ω-Widerstand** zwischen dem `3.3V`- un
 
 ## Sender-Hinweise {#transmitter-notes}
 
-Einige Radios/Sender erfordern je nach Baudrate, die du verwenden willst oder verwenden kannst, den Inverter-/[Crossfire-Mod](https://blog.seidel-philipp.de/fixed-inverter-mod-for-tbs-crossfire-and-frsky-qx7/). 
+Einige Radios/Sender erfordern den Inverter-/[Crossfire-Mod](https://blog.seidel-philipp.de/fixed-inverter-mod-for-tbs-crossfire-and-frsky-qx7/), je nachdem, welche Baudrate du verwenden willst oder kannst. 
 
 | Radio | Baudrate | Inverter-/Crossfire-Mod | R9M-ACCST-MOD | Sonstige Hinweise |
 |---|---|---|---|---|
@@ -36,4 +36,4 @@ Einige Radios/Sender erfordern je nach Baudrate, die du verwenden willst oder ve
 | QX7 | 115200 | Nicht erforderlich | Nicht erforderlich | Max. unterstützte Paketrate ist 200Hz |
 | Andere | 400000+ | Nicht erforderlich | Erforderlich | TX16S, TX12, T16/T18 usw. |
 
-`ACCESS`-Radios brauchen den Inverter-/Crossfire-Mod nicht.
+`ACCESS`-Radios benötigen den Inverter-/Crossfire-Mod nicht.

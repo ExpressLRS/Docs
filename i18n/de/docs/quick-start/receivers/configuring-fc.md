@@ -16,12 +16,12 @@ Im Beispiel unten ist der Empfänger an UART1 verdrahtet (TX1- und RX1-Pads), da
 
 <figure markdown>
 ![Ports Tab](../../assets/images/PortsTab.png)
-<figcaption>Example Betaflight Serial RX Configuration</figcaption>
+<figcaption>Beispielhafte Betaflight-Serial-RX-Konfiguration</figcaption>
 </figure>
 
 <figure markdown>
 ![INAV Ports](../../assets/images/FC-portsconfig-INAV.png)
-<figcaption>Example INAV Serial RX Configuration</figcaption>
+<figcaption>Beispielhafte INAV-Serial-RX-Konfiguration</figcaption>
 </figure>
 
 ## Serielles Empfängerprotokoll {#serial-receiver-protocol}
@@ -44,7 +44,7 @@ Folge den Schritten unten, um dein serieles Empfängerprotokoll einzurichten:
 
 
 !!! Note
-    Die Position oder Beschriftungen dieser Einstellungen können sich von Version zu Version deines Flugcontroller-Configurators ändern. Bitte siehe die Benutzerhandbücher deines Flugcontroller-Configurators.
+    Die Position oder Beschriftungen dieser Einstellungen können sich von Version zu Version deines Flugcontroller-Configurators ändern. Siehe die Benutzerhandbücher deines Flugcontroller-Configurators.
 
 <figure markdown>
 ![Conf Tab](../../assets/images/ConfigurationTab.png)

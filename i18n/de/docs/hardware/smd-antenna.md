@@ -16,7 +16,7 @@ Wenn ja, ist die SMD-Antenne das Richtige für dich!
 <figcaption>SMD-Antenne</figcaption>
 </figure>
 
-Dieser frische kleine Kerl ist schlechter im Empfang von Signalen als seine schlangenartigen Brüder, aber lass dich davon nicht abschrecken! Wegen der erstaunlichen Reichweite von ExpressLRS bekommt er trotzdem all die Reichweite, ein Rennfahrer je brauchen könnte. Die SMD-Antenne ist jetzt auf Happymodel-PP/EP-Hardware und anderen 2,4GHz-Empfängern verfügbar. Sieh dir die Videos unten an, um zu sehen, was Mr. SMD für dich tun kann.
+Die kleine SMD-Antenne empfängt zwar schlechter als eine klassische Drahtantenne, aber lass dich davon nicht abschrecken! Dank der erstaunlichen Reichweite von ExpressLRS reicht sie trotzdem für alles, was ein Rennfahrer je brauchen könnte. Die SMD-Antenne ist jetzt auf Happymodel-PP/EP-Hardware und anderen 2,4GHz-Empfängern verfügbar. Die Videos unten zeigen, was die SMD-Antenne alles kann.
 
 ## Reichweitentests {#range-tests}
 

@@ -10,7 +10,7 @@ Möglicherweise einer der größten Vorteile der Verwendung von `ExpressLRS` ist
 
 - 📶 [Benutzerdefinierter ESP-2,4-GHz-RX](#custom-esp-24-ghz-rx)
 - 📡 [Benutzerdefinierter ESP-900-MHz-RX](#custom-esp-900-mhz-rx)
-- ⚡ [Flaschen ESP-basierter RX](#flashing-custom-rx)
+- ⚡ [Flashen ESP-basierter RX](#flashing-custom-rx)
 
 ### Benutzerdefinierter ESP-2,4-GHz-RX {#custom-esp-24-ghz-rx}
 
@@ -26,7 +26,7 @@ Möglicherweise einer der größten Vorteile der Verwendung von `ExpressLRS` ist
 <figcaption markdown>[ELRS Nano](https://github.com/ExpressLRS/ExpressLRS-Hardware/tree/master/PCB/2400MHz/RX_Nano)</figcaption>
 </figure>
 
-- The `ELRS Nano` RX is 18mm x 11mm and uses the same pinout as the `Crossfire Nano` RX. This allows for direct mounting to compatible flight controllers. ⚠️ This PCB uses 0402 SMD components and will require a hot air rework station and probably a microscope. 🔬
+- Der `ELRS Nano` RX ist 18mm x 11mm groß und hat die gleiche Belegung wie der `Crossfire Nano` RX. Das ermöglicht den direkten Anbau an kompatible Flugcontroller. ⚠️ Diese Platine verwendet 0402-SMD-Komponenten und erfordert dafür eine Heißluft-Station und wahrscheinlich ein Mikroskop. 🔬
 
 ### Benutzerdefinierter ESP-900-MHz-RX {#custom-esp-900-mhz-rx}
 
@@ -46,7 +46,7 @@ Möglicherweise einer der größten Vorteile der Verwendung von `ExpressLRS` ist
     * [`Mini RX`](https://github.com/ExpressLRS/ExpressLRS-Hardware/tree/master/PCB/900MHz/RX_Mini_v1.1) - das kleinste Formfaktor, leichtestens Gewicht und niedrigste Kosten pro PCB
 * Wenn du Hilfe beim Löten brauchst, sieh dir bitte [dieses Video](https://www.youtube.com/watch?v=fqHleZjTaH8) an
 
-### Flaschen des benutzerdefinierten RX {#flashing-custom-rx}
+### Flashen des benutzerdefinierten RX {#flashing-custom-rx}
 
 #### Bevor du startest {#before-you-start}
 

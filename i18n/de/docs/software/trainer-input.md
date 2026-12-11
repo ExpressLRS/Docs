@@ -32,7 +32,7 @@ Scrolle zu "HT Enable" herunter und setze dies auf "On"
 
 ![HT Enable](../assets/screenshots/ht-enable.png)
 
-### Direakter Kanalausgang {#direct-channel-output}
+### Direkter Kanalausgang {#direct-channel-output}
 
 Wie oben erwähnt kann ExpressLRS Kanäle direkt überschreiben, die an den Empfänger gesendet werden.
 Stelle dies ein, indem du "HT Start Channel" auf einen Wert von "Aux1" bis "Aux10" einstellst.
@@ -41,7 +41,7 @@ Stelle dies ein, indem du "HT Start Channel" auf einen Wert von "Aux1" bis "Aux1
 
 Als Beispiel: Wenn du AUX6 wählst, sind die Kanal-Overrides die Kanäle 10 aufwärts, abhängig
 von der Anzahl der Kanäle, die über den Backpack gesendet werden. Die HDZero-Brille gibt 3 Kanäle für einen Pan/Tilt/Roll-
-Kopftracker aus, also wenn "Aux6" für den "HT Start Channel" gewählt ist, werden die Kanäle 10, 11 und 12 überschreibt,
+Kopftracker aus, also wenn "Aux6" für den "HT Start Channel" gewählt ist, werden die Kanäle 10, 11 und 12 überschrieben,
 wenn sie an den Empfänger gesendet werden.
 
 !!! note "HINWEIS"
@@ -75,18 +75,18 @@ Mit all dem konfiguriert sollte Kanal 1, der über den Backpack kommt, auf Kanal
 
 ## Beispielverwendung {#example-usage}
 
-### HDZero-Goggle-Kopfnachführung {#hdzero-goggle-head-tracking}
+### HDZero-Goggle-Head-Tracking {#hdzero-goggle-head-tracking}
 
 Dies gilt für die HDZero Goggle, HDZero Goggle 2 und HDZero BoxPro+ (nicht die BoxPro, da sie keinen Backpack hat)
 
-- Stelle sicher, dass der Brille-Backpack mit der neuesten Version der HDZero-VRX-Backpack-Firmware aktualisiert ist
+- Stelle sicher, dass der Backpack der Brille auf dem neuesten Stand der HDZero-VRX-Backpack-Firmware ist
   ![Backpack On](../assets/screenshots/hdzero-backpack-version.png)
-- Gehe im Brillen-Menüsystem zum "ELRS"-Abschnitt und stelle sicher, dass der Backpack "On" ist
+- Gehe im Menü der Brille zum Abschnitt "ELRS" und stelle sicher, dass der Backpack "On" ist
   ![Mixes](../assets/screenshots/hdzero-backpack-on.png)
 - Stelle im "Head Tracker"-Menü sicher, dass "Tracking" auf "On" gesetzt ist
   ![Mixes](../assets/screenshots/hdzero-headtracker-on.png)
 
-Das sollte alles sein, was nötig ist, um die Kopfnachführung mit der HDZero-Brille zu bekommen.
+Das sollte alles sein, was nötig ist, um das Head-Tracking mit der HDZero-Brille zu bekommen.
 
 ### Boost-Pedal {#boost-pedal}
 

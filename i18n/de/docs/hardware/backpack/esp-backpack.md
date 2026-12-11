@@ -1,6 +1,6 @@
 ---
 template: main.html
-description: Der ExpressLRS-Backpack eröffnet neue Möglichkeiten, wie etwa die Hand-free-Tuning deiner FPV-Brille.
+description: Der ExpressLRS-Backpack eröffnet neue Möglichkeiten, wie etwa das Tuning deiner FPV-Brille aus der Ferne.
 ---
 
 ![Hardware-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/hardware.png)
@@ -16,13 +16,13 @@ Ein Backpack ist ein Add-on-Gerät, das die drahtlose Kommunikation zwischen ein
 
 ## Anwendungsszenario {#usage-scenario}
 
-Du bereitest dich darauf vor, mit anderen zu fliegen, und dein lieber Video-Kanal ist bereits in Gebrauch. Du wirst gebeten, R2 zu verwenden, da dies der freie ist. Mit dem [ExpressLRS-Lua-Script](../../quick-start/transmitters/lua-howto.md#vtx-administrator) änderst du die Einstellung auf R2 (während dein Modell noch stromlos ist). Du schaltest deine mit einem VRX-Backpack ausgestattete Brille ein. Dann steckst du dein Modell ein. Sobald die Verbindung hergestellt ist, werden VTX und VRX automatisch auf R2 gesetzt. Du bist jetzt startbereit. Kein Herumfummeln an Kanälen im OSD oder an deiner Brille.
+Du bereitest dich darauf vor, mit anderen zu fliegen, und dein Lieblings-Videokanal ist bereits in Gebrauch. Du wirst gebeten, R2 zu verwenden, da dies der freie ist. Mit dem [ExpressLRS-Lua-Script](../../quick-start/transmitters/lua-howto.md#vtx-administrator) änderst du die Einstellung auf R2 (während dein Modell noch stromlos ist). Du schaltest deine mit einem VRX-Backpack ausgestattete Brille ein. Dann steckst du dein Modell ein. Sobald die Verbindung hergestellt ist, werden VTX und VRX automatisch auf R2 gesetzt. Du bist jetzt startbereit. Kein Herumfummeln an Kanälen im OSD oder an deiner Brille.
 
 ## Okay, ich bin überzeugt. Was brauche ich, um das zum Laufen zu bringen? {#okay-im-sold-what-do-i-need-to-get-this-working}
 
 Du hast schon den Großteil der benötigten Hardware. Die meisten ESP-basierten ExpressLRS-Module kommen mit dem TX-Backpack. Für den VRX-Backpack kannst du jeden ESP-basierten ExpressLRS-Empfänger wiederverwenden (empfohlen sind die EP1/EP2-Empfänger, da sie Boot-Pads statt Boot-Knopf haben), oder für eine komplette DIY-Route brauchst du ein ESP-01F-Modul.
 
-Ein fertiges VRX-Backpack ist auch von Happymodel erschienen: das [EP82](https://www.happymodel.cn/index.php/2021/11/10/ep82-vrx-backpack-module-for-control-rapidfire-vrx-with-elrs-tx-module/)
+Ein fertiges VRX-Backpack gibt es auch von Happymodel: das [EP82](https://www.happymodel.cn/index.php/2021/11/10/ep82-vrx-backpack-module-for-control-rapidfire-vrx-with-elrs-tx-module/)
 
 Siehe die Tabellen unten für eine teilweise Liste unterstützter Geräte:
 

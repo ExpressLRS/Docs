@@ -346,7 +346,7 @@ description: Flash-Anleitung für das NamimnoRC-Flash-2.4GHz-OLED-TX-Modul.
             - Gehe für andere Betriebssysteme zu dieser [Seite](http://www.wch-ic.com/downloads/CH341SER_ZIP.html), um die von dir benötigten Treiber herunterzuladen.
 
         <br clear="right" />
-    3. Dieses TX-Modul hat Schalter, um zu ändern, wie der USB-Port mit den verschiedenen Komponenten im Modul interagiert. Stelle sicher, dass er wie gezeigt gesetzt ist. Dies ist die Standardposition und es ist nicht nötig, das Modul zu öffnen, außer du hast ihn vorher bewegt.
+    3. Dieses TX-Modul hat Schalter, um zu ändern, wie der USB-Port mit den verschiedenen Komponenten im Modul interagiert. Stelle sicher, dass er wie im Bild gesetzt ist. Dies ist die Standardposition und es ist nicht nötig, das Modul zu öffnen, außer du hast ihn vorher bewegt.
 
         <figure markdown>
         ![Uart Select Switch](../../assets/images/flash_backpack.png)

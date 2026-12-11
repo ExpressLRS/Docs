@@ -5,11 +5,11 @@ description: Wiederherstellungsanleitung für soft-gebrickte ESP-basierte Expres
 
 ![Setup-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/quick-start.png)
 
-## HELP I BRICKED MY RX! {#help-i-bricked-my-rx}
+## HILFE, ICH HABE MEINEN RX GEBRICKT! {#help-i-bricked-my-rx}
 
 Ein tiefes Durchatmen, ruhiger werden, entspannen.
 
-ALLE ESP-basierten Empfänger haben einen werkseitig installierten Bootloader an Bord, der NICHT beschädigt oder manipuliert werden kann. Du kannst das Upgrade komplett vermüllen und es immer mit diesem Standard-Bootloader zurückbekommen.
+ALLE ESP-basierten Empfänger haben ab Werk einen Bootloader vorinstalliert, der NICHT beschädigt oder manipuliert werden kann. Du kannst das Upgrade komplett vermasseln und es immer mit diesem Standard-Bootloader zurückbekommen.
 
 Technisch gesehen ist dein Empfänger also nicht gebrickt, es sei denn, du hast die Hardware selbst beschädigt.
 

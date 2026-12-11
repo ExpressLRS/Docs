@@ -9,7 +9,7 @@ hide:
 ExpressLRS ist ein **100% Open-Source-Projekt**, und wir ermutigen Journalisten, Partner und Community-Mitglieder, frei
 unsere Branding-Assets gemäß den bereitgestellten Richtlinien zu verwenden.
 
-Alle offiziellen Logos, Icons und Markematerialien sind in unserem GitHub-Repository verfügbar:
+Alle offiziellen Logos, Icons und Markenmaterialien sind in unserem GitHub-Repository verfügbar:
 
 **[Erkunde das ExpressLRS-Branding-Repository](https://github.com/ExpressLRS/Branding)**
 

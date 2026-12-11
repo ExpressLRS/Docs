@@ -13,7 +13,7 @@ description: Einrichten von VSCode, PlatformIO und Git für die ExpressLRS-Firmw
 
 `ExpressLRS` ist in C++ geschrieben und verwendet das Arduino-Framework.
 
- * Anstelle der Arduino IDE (sei der Wahrheit ins Gesicht, 🗿 ist sie ziemlich sperrig) verwenden wir [PlatformIO](https://platformio.org/)
+ * Anstelle der Arduino IDE (seien wir ehrlich, 🗿 ist sie ziemlich sperrig) verwenden wir [PlatformIO](https://platformio.org/)
  * Um die Verwendung von `pio` zu erleichtern, empfehlen wir die [Extension](https://platformio.org/install/ide?install=vscode) für `Visual Studio Code`
 
 ### PlatformIO {#platformio}
@@ -24,10 +24,10 @@ description: Einrichten von VSCode, PlatformIO und Git für die ExpressLRS-Firmw
 
 ### Git-Setup {#git-setup}
 
-Wir empfehlen, den eingebauten Git-Client von VSCode zu verwenden, da er am wenigsten 3rd-Party-Software erfordert 🤖.
+Wir empfehlen, den eingebauten Git-Client von VSCode zu verwenden, da dafür am wenigsten Zusatzsoftware nötig ist 🤖.
 
 1. 🔽 **Lade** eine Kopie von [git](https://git-scm.com/downloads) herunter (dies wird auch für `PlatformIO` benötigt)
-2. Installiere `git` und klicke bei den Standardoptionen auf **yes** (von denen gibt es jede **Menge** 💯)
+2. Installiere `git` und klicke bei den Standardoptionen auf **yes** (von denen es jede **Menge** gibt 💯)
 
 !!! important
     Stelle sicher, dass du diese Option während der Installation auswählst; sie fügt git zu PATH hinzu, was für das Klonen mit VSCode (der nächste Schritt) erforderlich ist.

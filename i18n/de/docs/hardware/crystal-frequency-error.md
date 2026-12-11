@@ -23,9 +23,9 @@ Dieses Problem kann sowohl 2,4GHz- als auch 900MHz-Einheiten betreffen. Um dies 
  - Füge keine unnötigen zusätzlichen Lastkondensatoren hinzu. Wenn du zusätzliche Caps für das Feintuning der Frequenz hinzufügst, **PRÜFE BITTE DIE FREQUENZGENAUIGKEIT DEINES FINALEN PRODUKTS** (für jede neue Charge). Das detaillierte Vorgehen ist in diesem Dokument beschrieben.
 
 ### Die ultimative Lösung -- TCXO {#the-ultimate-solution-tcxo}
-TCXO (Temperature Compensated Crystal Oscillator) ist eine spezielle Art von Kristalloszillator, die eine Temperaturschaltungs-Kompensation im Package an Bord hat. Leider kann ein TCXO kein Drop-in-Ersatz für ein normales XO sein, da sie zusätzliche Schaltungen erfordert und eine Neugestaltung des Moduls braucht. Bitte siehe SX1280-Referenzdesign (Teil 15.2, "Application Design with optional TCXO") zur Anwendung.
+TCXO (Temperature Compensated Crystal Oscillator) ist eine spezielle Art von Kristalloszillator, die über eine im Package integrierte Temperaturschaltung zur Kompensation verfügt. Leider kann ein TCXO kein Drop-in-Ersatz für ein normales XO sein, da sie zusätzliche Schaltungen erfordert und eine Neugestaltung des Moduls braucht. Siehe SX1280-Referenzdesign (Teil 15.2, "Application Design with optional TCXO") zur Anwendung.
 
-Der Vorteil eines TCXO gegenüber einem normalen XO ist seine Frequenzgenauigkeit und -stabilität. Üblicherweise liegt die Frequenztoleranz eines TCXO bei <2 ppm, während der Fehler eines *guten* XO auf etwa 10 ppm begrenzt ist. Ein gutes XO ist für ELRS-Betrieb völlig in Ordnung (es toleriert bis zu 50 ppm relative Fehler), aber ein TCXO könnte die Silberkugel sein, um das Frequenz-Offset-Problem völlig zu beseitigen.
+Der Vorteil eines TCXO gegenüber einem normalen XO ist seine Frequenzgenauigkeit und -stabilität. Üblicherweise liegt die Frequenztoleranz eines TCXO bei <2 ppm, während der Fehler eines *guten* XO auf etwa 10 ppm begrenzt ist. Ein gutes XO ist für ELRS-Betrieb völlig in Ordnung (es toleriert bis zu 50 ppm relative Fehler), aber ein TCXO könnte die Patentlösung sein, um das Frequenz-Offset-Problem völlig zu beseitigen.
 
 ## Fehlermessung der Frequenz {#frequency-error-measurement}
 
@@ -39,7 +39,7 @@ Bisher haben wir zwei Arten etabliert, den XO-Frequenzfehler zu messen:
 !!! note Hinweis
     Dieses Vorgehen erfordert ein spezielles Instrument, was von einem regulären ELRS-Nutzer nicht erwartet wird.
 
-Der aktuelle ELRS-`master`-Branch (nach PR #1785) hat einen Test-Ton-Modus an Bord. Flashe eine TX/RX-Einheit mit dem `master`-Branch, gehe in den WiFi-Update-Modus und greife auf `http://10.0.0.1/cw.html` zu, was so aussehen sollte wie die Abbildung unten:
+Der aktuelle ELRS-`master`-Branch (nach PR #1785) bietet einen Test-Ton-Modus. Flashe eine TX/RX-Einheit mit dem `master`-Branch, gehe in den WiFi-Update-Modus und greife auf `http://10.0.0.1/cw.html` zu, was so aussehen sollte wie die Abbildung unten:
 
 <figure markdown>
 ![Eine WebUI-Seite für den Continuous-Wave-Testmodus](https://user-images.githubusercontent.com/512740/185773219-9e2488d1-f889-4b93-b616-5060e1a14020.png){ width=90% }

@@ -11,7 +11,7 @@ Die `Init Rate`-Receiver-Lua-Option wurde in ExpressLRS 3.4 zugunsten der automa
 
 ### Was ist die Init Rate? {#what-is-init-rate}
 
-Beim Start lauscht der Empfänger auf das Sync-Paket, beginnend mit dem schnellsten RF-Modus oder der schnellsten Paketrate, runter zur langsamsten, dann zyklisiert er, bis er endlich synct und bindet.  Die `Initialization Rate` steuert die Paketrate, mit der der Empfänger zu prüfen beginnt, was eine fast sofortige Verbindung erlauben kann, wenn der Empfänger eingeschaltet wird.
+Beim Start lauscht der Empfänger auf das Sync-Paket, beginnend mit dem schnellsten RF-Modus oder der schnellsten Paketrate, hinunter zur langsamsten, dann zyklisiert er, bis er endlich synct und bindet.  Die `Initialization Rate` steuert die Paketrate, mit der der Empfänger zu prüfen beginnt, was eine fast sofortige Verbindung erlauben kann, wenn der Empfänger eingeschaltet wird.
 
 Die Init Rate wird seit ExpressLRS 3.5.6 gespeichert, wenn eine Verbindung hergestellt wird, und es sind keine weiteren Schritte erforderlich. In ExpressLRS 3.4.x und den meisten 3.5.x wird die Init Rate jedoch stattdessen gespeichert, wenn eine Verbindung endet, und erfordert einen der zusätzlichen Schritte unten, um die Init Rate zu verankern.
 

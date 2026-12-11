@@ -31,7 +31,7 @@ Auf dem Markt gibt es mehr `ESP8285`-basierte Empfänger, da es eine massive Kna
 ## Verdrahten deines Empfängers {#wiring-up-your-receiver}
 
 !!! attention Hinweis
-    Es gibt Flugcontroller, die die RX-Pads auf `LOW` ziehen, was ESP-basierte Empfänger versehentlich in den `Bootloader Mode` versetzt. Eine fixe LED an diesen Empfängern, auch wenn das TX-Modul AUS ist, ist ein Zeichen, dass sie sich im Bootloader-Modus befinden. Wenn dies der Fall ist, verdrahte den Empfänger an einen anderen UART neu.
+    Es gibt Flugcontroller, die die RX-Pads auf `LOW` ziehen, was ESP-basierte Empfänger versehentlich in den `Bootloader Mode` versetzt. Eine fixe LED an diesen Empfängern, auch wenn das TX-Modul AUS ist, ist ein Zeichen, dass sie sich im Bootloader-Modus befinden. Wenn dies der Fall ist, verdrahte den Empfänger neu an einen anderen UART.
 
 <figure markdown>
 ![NamimnoRC Flash](../../assets/images/Pinout-Flash.png){ width=80% }

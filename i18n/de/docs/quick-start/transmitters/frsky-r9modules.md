@@ -109,17 +109,17 @@ description: Flash-Anleitung für FrSky R9M- und R9M-Lite-Pro-STM32-basierte 900
 
         <figure markdown>
         ![R9M-stlink](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/FrSky%20R9M%20(2018%20model)%20st%20link%20connection.png)
-        <figcaption>R9M STLink Connection</figcaption>
+        <figcaption>R9M STLink-Verbindung</figcaption>
         </figure>
 
         <figure markdown>
         ![R9M Lite](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS/de61d9f59d5b606ccd5b92ceb5f666d33646c938/img/stlink_connection_r9m_lite.JPG)
-        <figcaption>R9M Lite STLink Connection</figcaption>
+        <figcaption>R9M Lite STLink-Verbindung</figcaption>
         </figure>
 
         <figure markdown>
         ![R9M Lite Pro](../../assets/images/R9LitePro-STLINK.jpg)
-        <figcaption>R9M Lite Pro STLink Connection</figcaption>
+        <figcaption>R9M Lite Pro STLink-Verbindung</figcaption>
         </figure>
 
     3. Verbinde deinen STLink-V2-Dongle mit dem USB-Port deines Computers. Stelle sicher, dass er korrekt erkannt wird.

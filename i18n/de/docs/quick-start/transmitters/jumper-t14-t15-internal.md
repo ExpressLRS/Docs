@@ -371,13 +371,13 @@ description: Flash-Anleitung für interne 2.4GHz- und 900MHz-Sender des Jumper T
     1. Verbinde dein eingeschaltetes Radio über ein USB-Datenkabel mit deinem Computer.
 
         <figure markdown>
-        ![usb picture](../../assets/images/jumper-t14-usb.jpg)
+        ![USB-Bild](../../assets/images/jumper-t14-usb.jpg)
         </figure>
 
     2. Scrolle auf deinem Radio nach unten und wähle `USB Serial(VCP)`, dann drücke die ++enter++-Taste. Lege dein Radio in der Zwischenzeit beiseite.
 
         <figure markdown>
-        ![Debug option](../../assets/images/jumper-t14-vcp.jpg)
+        ![Debug-Option](../../assets/images/jumper-t14-vcp.jpg)
         </figure>
 
     3. Prüfe auf deinem Computer, ob dein Radio korrekt als {==STMicroelectronics Virtual COM Port==}-Gerät erkannt wird.

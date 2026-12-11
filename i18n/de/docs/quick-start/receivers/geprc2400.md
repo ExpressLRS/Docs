@@ -19,7 +19,7 @@ description: Flash-Anleitung für GEPRC-Nano- und Dual-2.4GHz-Empfänger über W
 ## Verdrahten deines Empfängers {#wiring-up-your-receiver}
 
 !!! attention Hinweis
-    Es gibt Flugcontroller, die die RX-Pads auf `LOW` ziehen, was ESP-basierte Empfänger versehentlich in den `Bootloader Mode` versetzt. Eine fixe LED an diesen Empfängern, auch wenn das TX-Modul AUS ist, ist ein Zeichen, dass sie sich im Bootloader-Modus befinden. Wenn dies der Fall ist, verdrahte den Empfänger an einen anderen UART neu.
+    Es gibt Flugcontroller, die die RX-Pads auf `LOW` ziehen, was ESP-basierte Empfänger versehentlich in den `Bootloader Mode` versetzt. Eine fixe LED an diesen Empfängern, auch wenn das TX-Modul AUS ist, ist ein Zeichen, dass sie sich im Bootloader-Modus befinden. Wenn dies der Fall ist, verdrahte den Empfänger neu an einen anderen UART.
 
 <figure markdown>
 ![GEPRC Nano 2.4GHz](../../assets/images/GEPRC-Nano2400.png)
@@ -42,7 +42,7 @@ Siehe die [Receiver Wiring]-Seite für eine eingehendere Anleitung und Troublesh
 
     <figure markdown>
     ![GEPRC Receiver Identification](../../assets/images/GEPRC_24_Receivers.png)
-	<figcaption>How to identify the correct GEPRC 2.4GHz receiver target</figcaption>
+	<figcaption>Wie du das richtige GEPRC-2,4GHz-Empfänger-Target identifizierst</figcaption>
     </figure>
 
 

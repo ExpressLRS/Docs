@@ -19,20 +19,20 @@ description: Flash-Anleitung für RadioMaster-RP1- und RP2-2.4GHz-Empfänger üb
 ## Verdrahten deines Empfängers {#wiring-up-your-receiver}
 
 !!! attention Hinweis
-    Es gibt Flugcontroller, die die RX-Pads auf `LOW` ziehen, was ESP-basierte Empfänger versehentlich in den `Bootloader Mode` versetzt. Eine fixe LED an diesen Empfängern, auch wenn das TX-Modul AUS ist, ist ein Zeichen, dass sie sich im Bootloader-Modus befinden. Wenn dies der Fall ist, verdrahte den Empfänger an einen anderen UART neu.
+    Es gibt Flugcontroller, die die RX-Pads auf `LOW` ziehen, was ESP-basierte Empfänger versehentlich in den `Bootloader Mode` versetzt. Eine fixe LED an diesen Empfängern, auch wenn das TX-Modul AUS ist, ist ein Zeichen, dass sie sich im Bootloader-Modus befinden. Wenn dies der Fall ist, verdrahte den Empfänger neu an einen anderen UART.
 
 <figure markdown>
-![RadioMaster RP1 2.4GHz wiring pinout](../../assets/images/RM-RP1.png)
+![RadioMaster RP1 2.4GHz Verdrahtungs-Pinout](../../assets/images/RM-RP1.png)
 <figcaption>RadioMaster RP1 2.4GHz</figcaption>
 </figure>
 
 <figure markdown>
-![RadioMaster RP2 2.4GHz wiring pinout](../../assets/images/RM-RP2.png)
+![RadioMaster RP2 2.4GHz Verdrahtungs-Pinout](../../assets/images/RM-RP2.png)
 <figcaption>RadioMaster RP2 2.4GHz</figcaption>
 </figure>
 
 <figure markdown>
-![RadioMaster RP3 2.4GHz wiring pinout](../../assets/images/RM-RP3.png)
+![RadioMaster RP3 2.4GHz Verdrahtungs-Pinout](../../assets/images/RM-RP3.png)
 <figcaption>RadioMaster RP3 2.4GHz</figcaption>
 </figure>
 

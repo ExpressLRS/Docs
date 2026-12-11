@@ -361,7 +361,7 @@ description: Flash-Anleitung für HappyModel-ES24TX-2.4GHz-TX-Modul-Varianten (L
 
         <figure markdown>
         ![JumperLite](../../assets/images/jumper-es24Lite.png)
-        <figcaption>ES24TX Lite, for Jumper T-Lite</figcaption>
+        <figcaption>ES24TX Lite, für Jumper T-Lite</figcaption>
         </figure>
 
         <figure markdown>

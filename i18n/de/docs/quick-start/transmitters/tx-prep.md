@@ -45,7 +45,7 @@ FlySky bietet ebenfalls jetzt Handsets mit einem ExpressLRS-kompatiblen internen
 ExpressLRS **benötigt** CRSFShot oder Mixer Sync, um volle Unterstützung für hohe Paketraten sicherzustellen. Du solltest [OpenTX 2.3.12](https://www.open-tx.org/2021/06/14/opentx-2.3.12) oder neuer oder [EdgeTX 2.4.0](https://github.com/EdgeTX/edgetx/releases/tag/v2.4.0) oder neuer haben; Diese Versionen haben volle CRSFShot/Mixer-Sync-Unterstützung.
 
 !!! note "EdgeTX 3.0 Update"
-    EdgeTX 3.0 wird Änderungen daran bringen, wie Radios mit Farbbildschirm navigiert werden. Bitte siehe das EdgeTX-Benutzerhandbuch für diese Änderungen.
+    EdgeTX 3.0 wird Änderungen daran bringen, wie Radios mit Farbbildschirm navigiert werden. Siehe das EdgeTX-Benutzerhandbuch für diese Änderungen.
 
 Um deine Radio-Betriebssystem-Version zu bestimmen, lade die Versions-Seite aus dem System-Menü deines Radios:
 

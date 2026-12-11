@@ -23,13 +23,13 @@ Verbinde dich mit dem Hotspot, den das Gerät erstellt hat. Für TX-Module sollt
     Unter iOS kann die WiFi-Update-Seite sofort öffnen. Du kannst sie über die "Cancel"-Schaltfläche oben rechts schließen und "Use without internet" wählen
 
     <figure markdown>
-    ![iOS acknowledge](../../assets/images/WifiHotspotIosAcknowledge.jpg)
+    ![iOS-Bestätigung](../../assets/images/WifiHotspotIosAcknowledge.jpg)
     </figure>
 
     Unter Android siehst du möglicherweise eine Benachrichtigung. Klicke auf die Benachrichtigung, um die WiFi-Update-Seite zu öffnen, und klicke dann oben rechts auf die drei Punkte und wähle "Use this network as is".
     
     <figure markdown>
-    ![android acknowledge](../../assets/images/WifiHotspotAndroidAcknowledge.jpg)
+    ![Android-Bestätigung](../../assets/images/WifiHotspotAndroidAcknowledge.jpg)
     </figure>
 
     Fahre jetzt mit der Anleitung unten fort.
@@ -47,7 +47,7 @@ Verbinde dich mit dem Hotspot, den das Gerät erstellt hat. Für TX-Module sollt
 
 Navigiere deinen Browser zu `http://10.0.0.1/` und die WiFi-Update-Seite sollte erscheinen.
 
-Navigationiere mit der `Choose File`-Schaltfläche zu dem Ordner, in dem sich die Firmware-Datei befindet. Du kannst die Datei auch per Drag-and-drop aus dem Ordnerfenster in das Choose-File-Feld ziehen.
+Navigiere mit der `Choose File`-Schaltfläche zu dem Ordner, in dem sich die Firmware-Datei befindet. Du kannst die Datei auch per Drag-and-drop aus dem Ordnerfenster in das Choose-File-Feld ziehen.
 
 <figure markdown>
 ![Web Firmware Update](../../assets/images/web-firmwareupdate.png)
@@ -83,7 +83,7 @@ Versetze dein Gerät in den WiFi-Update-Modus. Für TX-Module geschieht dies mit
 
 Navigationiere mit deinem Browser zur WiFi-Update-Seite. Für TX-Module sollte dies `http://elrs_tx.local` sein, während die URL für Empfänger `http://elrs_rx.local` sein sollte.
 
-Navigationiere mit der `Choose File`-Schaltfläche zu dem Ordner, in dem sich die Firmware-Datei befindet. Du kannst die Datei auch per Drag-and-drop aus dem Ordnerfenster in das Choose-File-Feld ziehen.
+Navigiere mit der `Choose File`-Schaltfläche zu dem Ordner, in dem sich die Firmware-Datei befindet. Du kannst die Datei auch per Drag-and-drop aus dem Ordnerfenster in das Choose-File-Feld ziehen.
 
 <figure markdown>
 ![Web Firmware Update](../../assets/images/web-firmwareupdate.png)

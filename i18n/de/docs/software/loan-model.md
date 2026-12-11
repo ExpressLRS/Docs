@@ -7,9 +7,9 @@ description: Leihe deine ExpressLRS-Modelle deinen Freunden, ohne jedes Mal die 
 
 !!! note "Szenario"
     Du fliegst mit deinen Kumpels und dein Freund hat all seine Modelle abgestürzt. Du möchtest ihm eines von deinen leihen können, aber du
-    kannst nicht, weil es eine Binding Phrase verwendet, also ist er für den rest des Tages zum Absturz-Modell-Holer verurteilt!
+    kannst nicht, weil es eine Binding Phrase verwendet, also muss er den Rest des Tages abgestürzte Modelle holen!
 
-    Er muss nicht mehr zum Bando und zurück rennen, um abgestürzte Quads zu holen. Du kannst die "Loan Model"-Funktion verwenden und ihm eines deiner Modelle leihen!
+    Er muss nicht mehr zum Crash-Platz und zurück rennen, um abgestürzte Quads zu bergen. Du kannst die "Loan Model"-Funktion verwenden und ihm eines deiner Modelle leihen!
 
     **Dies ist veraltet und wurde in ExpressLRS 3.4.0 zugunsten der neuen Binding-Prozeduren entfernt. Siehe die [Binding](../quick-start/binding.md)-Seite für Details.**
 
@@ -17,7 +17,7 @@ description: Leihe deine ExpressLRS-Modelle deinen Freunden, ohne jedes Mal die 
 
 ### Auf dem Handset des Verleihers {#on-the-lenders-handset}
 
-* Verbinde dich mit dem Modell, das du mit deinem Handset outlenen möchtest
+* Verbinde dich mit dem Modell, das du mit deinem Handset verleihen möchtest
 * Gehe in den LUA-Bildschirm und wähle unten in der Liste "Other Devices"
 
 <figure markdown>
@@ -36,7 +36,7 @@ description: Leihe deine ExpressLRS-Modelle deinen Freunden, ohne jedes Mal die 
 ![Loan Model](../assets/images/loan-rx-menu.png)
 </figure>
 
-* Die LED des Empfängers sollte in den Bind-Blinkzustand gehen
+* Die LED des Empfängers sollte zu blinken beginnen (Bind-Modus)
 
 <figure markdown>
 ![LEDSEQ_BINDING](../assets/images/LEDSEQ_BINDING_10_10_10_100.gif)
@@ -52,7 +52,7 @@ description: Leihe deine ExpressLRS-Modelle deinen Freunden, ohne jedes Mal die 
 
 ## Zurückgeben eines "geliehenen" Modells {#returning-a-loaned-model}
 
-Gibt es ein paar Möglichkeiten, ein Modell dem Besitzer zurückzugeben. 
+Es gibt ein paar Möglichkeiten, ein Modell dem Besitzer zurückzugeben. 
 
 Die erste Methode besteht darin, dass der Entleiher es über das LUA-Script zurückgibt, wie folgt:
 
@@ -77,7 +77,7 @@ Die erste Methode besteht darin, dass der Entleiher es über das LUA-Script zur�
 
 Die zweite Methode, die verwendet wird, wenn der Entleiher vergisst, das Modell zurückzugeben, ist wie folgt:
 
-1. Schalte das Modell 3 Mal in schneller Folge aus und wieder ein, dabei jedes Mal aus, nachdem die LED an- und wieder ausgeblitzt hat.
+1. Schalte das Modell 3 Mal in schneller Folge aus und wieder ein, dabei jedes Mal aus, nachdem die LED kurz an- und wieder ausgegangen ist.
 2. Wenn es richtig gemacht wurde, kehrt das Modell in den Zustand zurück, in dem es an deinen Sender gebunden ist.
 
 !!! note
@@ -86,7 +86,7 @@ Die zweite Methode, die verwendet wird, wenn der Entleiher vergisst, das Modell 
 
 ## Bump to Loan {#bump-to-loan}
 
-Auf Sendermodulen mit Beschleunigungssensor (wie dem Axis Thor) kannst du ein Modell ausleihen und zurückgeben, indem du es gegen einen anderen Sender stößt. 
+Auf Sendermodulen mit Beschleunigungssensor (wie dem Axis Thor) kannst du ein Modell ausleihen und zurückgeben, indem du es mit einem anderen Sender anstößst. 
 
 Der Prozess ist einfach - halte einfach beide Sender, den des Verleihers und den des Entleihers, senkrecht, während ein Modell verbunden und nicht scharfgeschaltet ist, und stoße sie zusammen. 
 

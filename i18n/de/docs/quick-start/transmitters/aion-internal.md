@@ -387,7 +387,7 @@ description: Flash-Anleitung für interne 2.4GHz- und 900MHz-Sender des Jumper T
     Sobald du beide Hälften des Radios voneinander getrennt hast, musst du ein Stück Draht an den Boot-Pad an einen der Momentary-Schalter am Radio löten. Siehe das Bild unten, wo die Enden des Drahts gelötet werden.
 
     <figure markdown>
-    ![tPro janky boot](../../assets/images/tpro_bootOnSwitch.jpg)
+    ![tPro-Boot mit Draht](../../assets/images/tpro_bootOnSwitch.jpg)
     </figure>
 
     Sobald der Draht ausreichend gelötet ist, baue das Radio wieder zusammen. Ziehe die zehn(10) Schrauben an, um beide Hälften des Radios zu sichern. 
@@ -402,7 +402,7 @@ description: Flash-Anleitung für interne 2.4GHz- und 900MHz-Sender des Jumper T
     2. Scrolle auf deinem Radio nach unten und wähle `USB Serial(VCP)`, dann drücke die ++enter++-Taste. Lege dein Radio in der Zwischenzeit beiseite.
 
         <figure markdown>
-        ![Debug option](../../assets/images/tx-internalSerialDebug.jpg)
+        ![Debug-Option](../../assets/images/tx-internalSerialDebug.jpg)
         </figure>
 
     3. Prüfe auf deinem Computer, ob dein Radio korrekt als {==STMicroelectronics Virtual COM Port==}-Gerät erkannt wird.
@@ -458,7 +458,7 @@ description: Flash-Anleitung für interne 2.4GHz- und 900MHz-Sender des Jumper T
     9. Warte auf den Abschnitt Passthrough Init oder Passthrough Done des Logs und drücke den Schalter am Radio, an dem du den Boot-Knopf verdrahtet hast, und halte ihn gedrückt, bis sich das Script verbunden hat. Siehe das Bild unten für das korrekte Timing.
 
         <figure markdown>
-        ![tPro press it](../../assets/images/tpro_viaETXPress.png)
+        ![tPro-Schalter drücken](../../assets/images/tpro_viaETXPress.png)
         </figure>
 
     10. Warte, bis der Prozess fertig ist. Ein grüner Success-Balken wird im ExpressLRS-Configurator angezeigt.
@@ -551,7 +551,7 @@ description: Flash-Anleitung für interne 2.4GHz- und 900MHz-Sender des Jumper T
         !!! info "ACHTUNG"
             Falsche oder lockere Verbindungen können dazu führen, dass diese Methode fehlschlägt. Falls dem so ist, trenne den Seriell-Adapter vom USB, stelle sicher, dass du die richtige Verbindung hast, und wiederhole den Prozess. Halte den Boot-Knopf gedrückt, bevor du den Seriell-Adapter mit dem USB verbindest. 
 
-    11. Trenne den FTDI-/UART-Adapter und verbinde das Modul wieder an die Hauptplatine des Radios, wie unten gezeigt.
+    11. Trenne den FTDI-/UART-Adapter und verbinde das Modul wieder an die Hauptplatine des Radios, wie unten zu sehen.
     
         <figure markdown>
         ![tPro Connection](../../assets/images/tproUART-AllSet.jpg)

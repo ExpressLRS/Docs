@@ -57,7 +57,7 @@ Die neueste Version der Nuclear-TX-STL-Dateien kann [hier](https://github.com/Ex
 
 #### Zusammenbauen {#assemble}
 
-Schlage es zusammen, wie unten zu sehen. Löte die Drähte in der Reihenfolge auf dem Bild an den Pin-Header, dann schiebe ihn von außen hinein. Der Header sollte mit etwas Kraft eindrücken. Füge etwas Kleber auf der Innenseite hinzu, damit er nicht herausrutscht, wenn du ihn aus deinem Handset nimmst. Stecke das SMA-Pigtail in das Loch oben und schraube es fest. Verwende einen Schraubenschlüssel, um sicherzustellen, dass es sich nicht löst, wenn du deine Antenne aufschraubst. Stecke das U.FL in das Modul und führe es unten hindurch und schlaufe es an der Seite herum hoch.  
+Bastle es einfach zusammen, wie unten zu sehen. Löte die Drähte in der Reihenfolge auf dem Bild an den Pin-Header, dann schiebe ihn von außen hinein. Der Header sollte sich mit etwas Kraft eindrücken lassen. Füge etwas Kleber an der Innenseite hinzu, damit er nicht herausrutscht, wenn du ihn aus deinem Handset nimmst. Stecke das SMA-Pigtail in das Loch oben und schraube es fest. Verwende einen Schraubenschlüssel, um sicherzustellen, dass es sich nicht löst, wenn du deine Antenne aufschraubst. Stecke das U.FL in das Modul und führe es unten hindurch und schlaufe es an der Seite herum hoch.  
 
 <figure markdown>
 ![NuclearTX-Zusammenbau](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/PCB/2400MHz/TX_SX1280_Super_Slim/img/exploded.jpg){ width=50% }

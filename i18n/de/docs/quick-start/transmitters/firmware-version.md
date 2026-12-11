@@ -162,7 +162,7 @@ Für die neueste ExpressLRS-Firmware-Version prüfe die [Releases-Seite auf GitH
 
 === "I have an old version"
 
-    Siehe die [nächste Seite](../transmitters/updating.md) für die typische Aktualisierungsprozedur oder erweitere den Abschnitt `Updating Transmitters` des Menüs auf der linken Seite, wie unten gezeigt.
+    Siehe die [nächste Seite](../transmitters/updating.md) für die typische Aktualisierungsprozedur oder erweitere den Abschnitt `Updating Transmitters` des Menüs auf der linken Seite, wie unten zu sehen.
 
     <figure markdown>
     ![Menü Updating Transmitters](../../assets/images/menusectionUpdatingTransmitters.png)

@@ -5,13 +5,13 @@ description: Eine kurze Anleitung, wie man einen Lüfter an deinem mit ExpressLR
 
 ![Hardware-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/hardware.png)
 
-Anfangs wurde dieser Mod von [Niklas Voigt](https://discordapp.com/users/773143572354039828) und Seba112PL als Beta-Tester ins Leben gerufen und ist noch in Arbeit.. wenn du Vorschläge hast, zögere nicht, Kontakt aufzunehmen.
+Anfangs wurde dieser Mod von [Niklas Voigt](https://discordapp.com/users/773143572354039828) und Seba112PL als Beta-Tester ins Leben gerufen und ist noch in Arbeit. Wenn du Vorschläge hast, melde dich gern!
 
 !!! warning "HAFTUNGSAUSSCHLUSS"
     Nutzer haben [Temperaturprobleme](https://github.com/ExpressLRS/ExpressLRS/issues/429) auf dem R9M erlebt, die die Link-Qualität verschlechtern. Wir empfehlen, die niedrigste Leistungsstufe zu verwenden, die du für deinen Flug brauchst, und dynamische Leistung jederzeit einzuschalten (ELRS v2.0+)
 
 !!! hint "Heißer Tipp"
-    Es mag kontraintuitiv wirken, aber weniger Leistung zu verwenden könnte für längere Flugzeiten und mehr Reichweite helfen, indem es die Hitze reduziert. ELRS braucht nicht viel Energie, und sieh dir das [Long-Range-Leaderboard](https://github.com/ExpressLRS/ExpressLRS#current-leaderboard) an
+    Es mag kontraintuitiv wirken, aber weniger Leistung zu verwenden, könnte für längere Flugzeiten und mehr Reichweite helfen, weil weniger Hitze entsteht. ELRS braucht nicht viel Energie, und sieh dir das [Long-Range-Leaderboard](https://github.com/ExpressLRS/ExpressLRS#current-leaderboard) an
 
 ## 1W-Mod {#1w-mod}
 !!! warning WARNUNG 
@@ -23,7 +23,7 @@ Anfangs wurde dieser Mod von [Niklas Voigt](https://discordapp.com/users/7731435
 </figure>
 
 Du brauchst einen **20x20mm** oder **25x25mm** **Lüfter** in der **5V**-Version. 
-Beide Größen werden unterstützt. Um den Lüfter in der Abdeckung zu sichern, kannst du **2x M2-Schrauben** verwenden; ein Gewinde ist bereits im Druck vorhanden.
+Beide Größen werden unterstützt. Um den Lüfter in der Abdeckung zu sichern, kannst du **2x M2-Schrauben** verwenden; ein Gewinde ist im Druckteil bereits eingebracht.
 Du kannst die Pins des Lüfters direkt an den **5V-Port des R9M** löten oder den [**Steuerbaren Lüfter-Mod**](#controllable-fan-mod) verwenden, der den Lüfter per Software steuern kann (der Lüfter bläst nur bei >250mW). 
 
 Das R9M-Lüfter-Mod-Cover besteht aus vier Teilen und einem Aufkleber:
@@ -44,7 +44,7 @@ oder von [Thingiverse](https://www.thingiverse.com/thing:4829360)
 
 ## Steuerbarer Lüfter-Mod {#controllable-fan-mod}
 
-Zusätzlich zum Lüfter brauchst du einen NPN-Transistor (z. B. `2N4401`) oder einen N-Kanal-MOSFET (z. B. `BS170` hat eingebaute Schottky-Diode) und einen Widerstand (200-3k7)
+Zusätzlich zum Lüfter brauchst du einen NPN-Transistor (z. B. `2N4401`) oder einen N-Kanal-MOSFET (z. B. `BS170`, mit eingebauter Schottky-Diode) und einen Widerstand (200-3k7)
 
 <figure markdown>
 ![Lüfter-Mod Steuerbar](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/wiki-from-discord/n-channel-mosfet.png){ width=40% }'
@@ -53,7 +53,7 @@ Zusätzlich zum Lüfter brauchst du einen NPN-Transistor (z. B. `2N4401`) oder e
 
 ### R9M2019-Build-Hinweis {#r9m2019-build-notice}
 
-Die PB9-Pad-Position auf dem R9M2019-Modul ist etwas anders. Bitte siehe das Foto.
+Die PB9-Pad-Position auf dem R9M2019-Modul ist etwas anders. Siehe das Foto.
 
 <figure markdown>
 ![PB9-Pad-Position](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/wiki-from-discord/R9M2019.png){ width=40% }
@@ -63,7 +63,7 @@ Die PB9-Pad-Position auf dem R9M2019-Modul ist etwas anders. Bitte siehe das Fot
 ## 2W-Mod {#2w-mod}
 
 !!! warning WARNUNG
-    Mache dies nur, wenn du dich mit dem Modden von Hardware wohlfühlst
+    Mache dies nur, wenn du dich mit dem Umbauen von Hardware auskennst
 
 Zusätzlich zum [3D-gedruckten Cover](#download) & dem [**Steuerbaren Lüfter-Mod**](#controllable-fan-mod) brauchst du:
 
@@ -79,8 +79,8 @@ Die Schraubenköpfe werden abgeschnitten, um die Höhe zu reduzieren.
 ![Kühlkörper-Ansicht 4](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/wiki-from-discord/heatsink5.jpeg){ width=40% }
 </figure>
 
-Wie du auf Bild 3 sehen kannst, ist der 5V-Lüfter mit der Stromquelle des Moduls verbunden, also wird der Lüfter mit etwas Überspannung betrieben und dreht mit höherer rpm... lange getestet und sollte kein Problem für den Lüfter sein.
-Wenn du nicht weißt, wie du 2W in der Firmware erlaubst, mache diesen Mod nicht!🤦‍♂️
+Wie du auf Bild 3 sehen kannst, ist der 5V-Lüfter mit der Stromquelle des Moduls verbunden, also wird der Lüfter mit etwas Überspannung betrieben und dreht mit höherer Drehzahl... lange getestet und sollte für den Lüfter kein Problem sein.
+Wenn du nicht weißt, wie du 2W in der Firmware erlaubst, mach diesen Mod nicht!🤦‍♂️
 
 ## Hier sind ein paar Nachbauten {#here-are-some-makes}
 

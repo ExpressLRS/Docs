@@ -5,13 +5,13 @@ description: Was ist der Bench-Test? Wie man Aux1 für Arming einstellt? RSSI dB
 
 ![Setup-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/quick-start.png)
 
-Vor deinem ersten ExpressLRS-Flug möchtest du vielleicht ein paar Anpassungen an deinem Setup vornehmen, um eine lustfreie und problemfreie ExpressLRS-Erfahrung sicherzustellen!
+Vor deinem ersten ExpressLRS-Flug möchtest du vielleicht ein paar Anpassungen an deinem Setup vornehmen, um eine angenehme und problemfreie ExpressLRS-Erfahrung sicherzustellen!
 
 ## Modi {#modes}
 
 Standardmäßig verwendet ExpressLRS begrenzte Bits für AUX-Schalter (1 Bit für AUX1 und 3-4 Bits für andere AUX-Kanäle), was auf den AUX-Kanälen zu Betaflight/INAV sehr grobe Auflösungen von bis zu 8 oder 16 Positionen ergibt. In den meisten Fällen ist das genug (besonders bei einem Multirotor), aber wenn du eine feinere Auflösung brauchst, erweitert das Aktivieren der **Wide**-Schaltermodus-Option die Auflösung von AUX2-AUX8 auf bis zu 128 Positionen. Für mehr Informationen lies die [Schaltermodus-Seite](../software/switch-config.md).
 
-Eine wichtige Sache, die du im Kopf behalten solltest, ist, dass Aux1 als dein Arming-Schalter verwendet werden sollte, mit LOW (~1000us) als `disarmed` und HIGH (~2000us) als `armed`. AUX1 ist der niedriglatente Schalter, der mit jedem Paket gesendet wird, und unterstützt nur ein/aus-Betrieb (2-Stellung). ExpressLRS verwendet AUX1, um zu bestimmen, ob dein Modell scharfgeschaltet ist, und dies ist die zuverlässigste Möglichkeit, deinem Modell zu sagen, dass es disarmschen soll. Wenn dein Arms-Schalter in einem anderen Aux-Kanal liegt, können mehrere Pakete vergehen, bis dieser Schalter übertragen wird, und es gibt keine Garantie, dass der Empfänger dieses Paket erhält.
+Eine wichtige Sache, die du im Kopf behalten solltest, ist, dass Aux1 als dein Arming-Schalter verwendet werden sollte, mit LOW (~1000us) als `disarmed` und HIGH (~2000us) als `armed`. AUX1 ist der niedriglatente Schalter, der mit jedem Paket gesendet wird, und unterstützt nur ein/aus-Betrieb (2-Stellung). ExpressLRS verwendet AUX1, um zu bestimmen, ob dein Modell scharfgeschaltet ist, und dies ist die zuverlässigste Möglichkeit, deinem Modell zu sagen, dass es disarmschen soll. Wenn dein Arming-Schalter in einem anderen Aux-Kanal liegt, können mehrere Pakete vergehen, bis dieser Schalter übertragen wird, und es gibt keine Garantie, dass der Empfänger dieses Paket erhält.
 
 !!! warning WARNUNG 
     Stelle bitte sicher, dass sich dein **ARM-Modus auf dem AUX1-Kanal befindet und der armed-Zustand auf ~2000 gesetzt ist.**
@@ -52,7 +52,7 @@ Mehr Informationen über Signal-Metriken findest du in diesem großartigen [Arti
 
 <figure markdown>
 ![ExpressLRS Bench Test](../assets/images/BenchTest.jpg)
-<figcaption>ExpressLRS Bench Test</figcaption>
+<figcaption>ExpressLRS-Bench-Test</figcaption>
 </figure>
 
 Oben ist ein Bench-Test gezeigt, um zu bestimmen, ob du ein gutes Signal von deinem Radio erhältst. Dies soll dir Informationen darüber geben, ob du deine Antennen (insbesondere die Super 8 des R9) prüfen solltest oder ob du insgesamt gute Hardware hast. 
@@ -61,9 +61,9 @@ Oben ist ein Bench-Test gezeigt, um zu bestimmen, ob du ein gutes Signal von dei
 - Platziere dein Radio 1m (3ft) von deinem Empfänger entfernt und schalte ihn ein. Stelle sicher, dass die Antennen von Empfänger und TX-Modul gleich ausgerichtet sind. (Du möchtestvielleicht deine VTX/Air Unit vorübergehend trennen, die VTX in den Pit-Modus versetzen oder einen Lüfter darauf richten).
 - Notiere mit deinem OSD oder der Telemetrie-Seite deines Radios die RSSI-dBm- oder die 1RSS-Telemetriedaten.
 
-Auf der 900MHz-Hardware ist ein Wert von -20dBm oder dortabouts ein gutes Zeichen, dass deine Hardware in Ordnung ist. Auf der 2.4GHz-Hardware sollten etwa -40dBm bis -25dBm gut sein. Wenn du niedrigere Zahlen als diese erhältst (näher an 0 ist höher und besser), gibt es ein paar Dinge, die du prüfen könntest:
+Auf der 900MHz-Hardware ist ein Wert von -20dBm oder ähnliches ein gutes Zeichen, dass deine Hardware in Ordnung ist. Auf der 2.4GHz-Hardware sollten etwa -40dBm bis -25dBm gut sein. Wenn du niedrigere Zahlen als diese erhältst (näher an 0 ist höher und besser), gibt es ein paar Dinge, die du prüfen könntest:
 
-- Die Antenne des ExpressLRS-Moduls könnte locker sein. Bei einigen 3D-gedruckten Modulen-Gehäusen kann der Druck an der Stelle, wo das RP-SMA/SMA-Ende des Pigtails angebracht wird, zu dick sein; wenn ja, ziehe die Mutter am RP-SMA/SMA fester an, um der Antenne mehr Platz zum Festziehen zu geben.
+- Die Antenne des ExpressLRS-Moduls könnte locker sein. Bei einigen 3D-gedruckten Modulen-Gehäusen kann es an der Stelle, wo das RP-SMA/SMA-Ende des Pigtails angebracht wird, zu dick gedruckt sein; wenn ja, ziehe die Mutter am RP-SMA/SMA fester an, um der Antenne mehr Platz zum Festziehen zu geben.
 - Der Antennen-Pigtail könnte beschädigt sein oder nicht richtig mit der Hauptplatine des Moduls verbunden sein.
 - Erwarte bei Empfängern mit SMD-Antennen niedrigere Werte als bei solchen mit Drahtantennen. Wenn der Empfänger mit der SMD-Antenne Schrumpfschlauch hat, in einer Whoop-Kabine eingeschlossen, von Carbon-Teilen umgeben oder in einem Flugzeug/Fixed-Wing vergraben ist, erwarte etwas mehr Dämpfung des Signals.
 - Die Super-8-Antenne von FrSky, mit der die meisten R9M kamen, ist notorisch dafür bekannt, fehlerhaft zu sein oder schon nach ein paar Wochen Nutzung zu degradiern. Ersetze sie oder löte als vorübergehende Lösung rund um die Stelle, an der die Coax-Abschirmung und der RP-SMA zusammentreffen. Ein weiterer Ausfallpunkt ist die Verbindung der Coax zu den aktiven Elementen selbst. Sie würde in Ordnung aussehen, aber durch das Verdrehen der Antenne könnte die Verbindung unterbrochen sein.
@@ -73,18 +73,18 @@ Auf der 900MHz-Hardware ist ein Wert von -20dBm oder dortabouts ein gutes Zeiche
 </figure>
 
 <figure markdown>
-![NotSuper8 for sure](../assets/images/super8notsuper2.jpg)
-<figcaption>Super8 Antenna's common points of failure</figcaption>
+![Auf jeden Fall keine Super8](../assets/images/super8notsuper2.jpg)
+<figcaption>Häufige Fehlerquellen der Super8-Antenne</figcaption>
 </figure>
 
 - Prüfe, ob deine Empfänger keine fehlenden Komponenten haben, wie den RF-Filter (in der Nähe der Antenne oder UFL zu finden). Prüfe auch, ob die SMD-Antenne nicht gebrochen oder beschädigt ist und richtig angelötet ist.
 
 <figure markdown>
-![missing filter](../assets/images/missingfilter.png)
+![Fehlender Filter](../assets/images/missingfilter.png)
 </figure>
 
 - Die meisten DIY-Module erfordern, dass der 0-Ohm-Widerstand auf dem E28 von der PCB-Antennenseite zur UFL-Seite bewegt wird. Eine Lötzbrücke funktioniert ebenfalls gut, aber stelle sicher, dass sie auf den richtigen Pads ist.
-- Tausche die Antennen am Empfänger und/oder am TX-Modul aus; Die meisten ExpressLRS-Empfänger-Antennen verwenden IPEX-1/UFL-Stecker und solange die Frequenzabstimmung der Antenne für die Frequenz, in der du fliegst, passt, sollte sie funktionieren. Du kannst auch alte 2.4GHz-Wifi-Router-Antennen für deine 2.4GHz-Module verwenden, aber vermeide duale Antennen. Stelle außerdem sicher, dass der Stecker an der Antenne der passende ist (RP-SMA auf R9-Modulen; SMA auf den meisten handelsüblichen ExpressLRS-Modulen)
+- Tausche die Antennen am Empfänger und/oder am TX-Modul aus; die meisten ExpressLRS-Empfänger-Antennen verwenden IPEX-1/UFL-Stecker und solange die Frequenzabstimmung der Antenne für die Frequenz, in der du fliegst, passt, sollte sie funktionieren. Du kannst auch alte 2.4GHz-Wifi-Router-Antennen für deine 2.4GHz-Module verwenden, aber vermeide duale Antennen. Stelle außerdem sicher, dass der Stecker an der Antenne der passende ist (RP-SMA auf R9-Modulen; SMA auf den meisten handelsüblichen ExpressLRS-Modulen)
 
 ## RC-Link-Preset (NUR BETAFLIGHT) {#rc-link-preset-betaflight-only}
 Für Flugcontroller, die auf Betaflight basieren, gibt es "RC-Link-Presets", die Feedforward-Glättung und zugehörige Link-Einstellungen basierend auf deiner Paketrate und deinem Anwendungsfall konfigurieren.
@@ -153,19 +153,19 @@ Die ersten Werte (einschließlich RSSI und Link-Qualität) sollten immer aktuali
 Es sollte so aussehen (und wenn nicht, ist etwas mit deinem Setup falsch):
 
 <figure markdown>
-![Link data update speed](https://github.com/ExpressLRS/ExpressLRS-Hardware/raw/master/img/wiki-from-discord/link.gif)
+![Aktualisierungsgeschwindigkeit der Link-Daten](https://github.com/ExpressLRS/ExpressLRS-Hardware/raw/master/img/wiki-from-discord/link.gif)
 </figure>
 
 Die verbleibenden Werte werden mit einer anderen Rate aktualisiert (abhängig von Update-Rate und Telemetrie-Ratio). Wenn du also 50 Hz und 1:64 verwendest, geschieht dies langsam, und die Aktualisierung dauert mehrere Sekunden pro Sensor:
 
 <figure markdown>
-![Slow update rate](https://github.com/ExpressLRS/ExpressLRS-Hardware/raw/master/img/wiki-from-discord/slow.gif)
+![Langsame Aktualisierungsrate](https://github.com/ExpressLRS/ExpressLRS-Hardware/raw/master/img/wiki-from-discord/slow.gif)
 </figure>
 
 Wenn du 200Hz und 1:2 Tlm-Ratio verwendest, werden die Sterne nicht einmal blinken, weil die Aktualisierung so schnell geschieht:
 
 <figure markdown>
-![Fast update rate](https://github.com/ExpressLRS/ExpressLRS-Hardware/raw/master/img/wiki-from-discord/fast.gif)
+![Schnelle Aktualisierungsrate](https://github.com/ExpressLRS/ExpressLRS-Hardware/raw/master/img/wiki-from-discord/fast.gif)
 </figure>
 
 ## MSP {#msp}

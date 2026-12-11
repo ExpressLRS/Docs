@@ -407,13 +407,13 @@ description: Allgemeine Richtlinien für das Firmware-Update von ExpressLRS-TX-M
     1. Verbinde dein eingeschaltetes Radio über ein USB-Datenkabel mit deinem Computer.
 
         <figure markdown>
-        ![usb picture](../../assets/images/tx-internalUSBPlugged.jpg)
+        ![USB-Bild](../../assets/images/tx-internalUSBPlugged.jpg)
         </figure>
 
     2. Scrolle auf deinem Radio nach unten und wähle `USB Serial(VCP)`, dann drücke die ++enter++-Taste. Lege dein Radio in der Zwischenzeit beiseite.
 
         <figure markdown>
-        ![Debug option](../../assets/images/tx-internalSerialDebug.jpg)
+        ![Debug-Option](../../assets/images/tx-internalSerialDebug.jpg)
         </figure>
 
     3. Prüfe auf deinem Computer, ob dein Radio korrekt als {==STMicroelectronics Virtual COM Port==}-Gerät erkannt wird.

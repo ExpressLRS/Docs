@@ -12,27 +12,27 @@ description: Festgefahren bei deinem ExpressLRS-Setup? Lass uns dir dabei helfen
 ??? Note "Mein RX und TX sind gebunden, aber der FC reagiert nicht auf Eingaben, und ich sehe nur 10 Telemetrie-Sensoren"
     Prüfe, ob du den Empfänger richtig verdrahtet hast und dass die RX- und TX-Drähte nicht vertauscht sind.
     
-    Prüfe außerdem, dass du die richtige SerialRX-Konfiguration hast. Möglicherweise möchtest du die [FC-Preparation](receivers/configuring-fc.md#serial-rx-setup)-Seite für das Flugcontroller-Setup noch einmal durchgehen.
+    Prüfe außerdem, dass du die richtige SerialRX-Konfiguration hast. Möglicherweise möchtest du die [FC-Setup-Seite](receivers/configuring-fc.md#serial-rx-setup) für das Flugcontroller-Setup noch einmal durchgehen.
     
     Stelle außerdem sicher, dass der UART, an dem du den Empfänger angeschlossen hast, keine Inversion hat und sich im Full-Duplex-Modus befindet. Du kannst auch einen anderen UART versuchen.
 
 ### <span class="custom-heading" data-id="2">Mein RX und TX sind gebunden, und ich erhalte mehr als 10 Telemetrie-Sensoren auf meinem Radio, aber ich erhalte keine Stick-Eingaben</span> {#my-rx-and-tx-are-bound-and-im-getting-more-than-10-telemetry-sensors-on-my-radio-but-im-not-getting-stick-inputs}
 
 ??? Note "Mein RX und TX sind gebunden, und ich erhalte mehr als 10 Telemetrie-Sensoren auf meinem Radio, aber ich erhalte keine Stick-Eingaben"
-    Dies liegt an einer [Model-Abweichung](../software/model-config-match.md) zwischen dem Empfänger und dem TX-Modul. Die LED am Empfänger macht 3 kurze Blinke und dann eine 1s-Pause, was die Abweichung anzeigt.
+    Dies liegt an einer [Model-Abweichung](../software/model-config-match.md) zwischen dem Empfänger und dem TX-Modul. Die LED am Empfänger blitzt 3-mal kurz und macht dann eine 1s-Pause, was die Abweichung anzeigt.
     
-    Um dies zu "beheben", möchtest du vielleicht Model Matching einschalten. Siehe [Model Matching](../software/model-config-match.md) für weitere Hinweise.
+    Um dies zu "beheben", könntest du Model Matching aktivieren. Siehe [Model Matching](../software/model-config-match.md) für weitere Hinweise.
     
-    Eine andere Sache zum Prüfen ist, ob du die Option **RCVR_INVERT_TX** für deine Empfänger-Firmware aktiviert hast. Diese Option ist für FCs gedacht, die keine anderen UARTs verfügbar haben (z. B. AIOs) außer einem SBUS-Pad. Siehe diesen Abschnitt für mehr Details: [Output Inverting](firmware-options.md#output-inverting).
+    Eine andere Sache zum Prüfen ist, ob du die Option **RCVR_INVERT_TX** für deine Empfänger-Firmware aktiviert hast. Diese Option ist für FCs gedacht, die außer einem SBUS-Pad über keine anderen UARTs verfügen (z. B. AIOs). Siehe diesen Abschnitt für mehr Details: [Output Inverting](firmware-options.md#output-inverting).
     
-    Für die R9mm/mini-Empfänger stelle sicher, dass du **USE_R9MM_R9MINI_SBUS** nicht in deiner Firmware-Option aktiviert hast. Siehe [Output Inverting](firmware-options.md#output-inverting), was diese Option tut.
+    Für die R9mm/mini-Empfänger stelle sicher, dass du **USE_R9MM_R9MINI_SBUS** nicht in deiner Firmware-Option aktiviert hast. Siehe [Output Inverting](firmware-options.md#output-inverting), was diese Option bewirkt.
 
 ### <span class="custom-heading" data-id="3">Mein RX und TX sind gebunden, und ich erhalte Stick-Eingaben, aber ich bekomme nur 10 Telemetrie-Sensoren</span> {#my-rx-and-tx-are-bound-and-im-getting-stick-inputs-but-i-can-only-get-10-telemetry-sensors}
 
 ??? Note "Mein RX und TX sind gebunden, und ich erhalte Stick-Eingaben, aber ich bekomme nur 10 Telemetrie-Sensoren"
     Prüfe, ob du die Telemetrie-Funktion in deiner FC-Konfiguration aktiviert hast.
 
-    Verifiziere außerdem, dass der RX-Pad vom Empfänger richtig mit einem TX-Pad im FC im selben UART wie der TX-Draht vom Empfänger verbunden ist.
+    Überprüfe außerdem, dass der RX-Pad vom Empfänger richtig mit einem TX-Pad im FC im selben UART wie der TX-Draht vom Empfänger verbunden ist.
 
     Stelle außerdem sicher, dass du die Sensoren gelöscht und neu entdeckt hast. Es ist gut, die TLM-Ratio zu erhöhen, damit die Erfassung der Sensoren schneller geht.
 
@@ -45,7 +45,7 @@ description: Festgefahren bei deinem ExpressLRS-Setup? Lass uns dir dabei helfen
 
     * Stelle sicher, dass du die Boot-Pads wieder voneinander getrennt hast, wenn du ihn via Passthrough geflasht hast.
 
-    * Schalte dein Radio aus, und wenn die LED trotzdem fix ist, aber die Boot-Pads nicht überbrückt sind, versetzt der UART, an dem der Empfänger liegt, ihn versehentlich in den Bootloader-Modus. Dies wird hauptsächlich durch den Pull-down-Widerstand auf dem RX-Pad zur Unterstützung der SBUS-Leitungsinversion verursacht. Um zu überprüfen, ob dies am UART liegt, trenne die RX- und TX-Drähte vom FC-UART, und er sollte langsam zu blinken beginnen; nach dem eingestellten Intervall (standardmäßig 20s - 30s) blinkt er schnell und zeigt an, dass er im WiFi-Modus ist. Um das Problem zu "beheben", hast du zwei Optionen:
+    * Schalte dein Radio aus, und wenn die LED trotzdem fix ist, aber die Boot-Pads nicht überbrückt sind, versetzt der UART, an dem der Empfänger angeschlossen ist, ihn versehentlich in den Bootloader-Modus. Dies wird hauptsächlich durch den Pull-down-Widerstand auf dem RX-Pad zur Unterstützung der SBUS-Leitungsinversion verursacht. Um zu überprüfen, ob dies am UART liegt, trenne die RX- und TX-Drähte vom FC-UART, und er sollte langsam zu blinken anfangen; nach dem eingestellten Intervall (standardmäßig 20s - 30s) blinkt er schnell und zeigt an, dass er im WiFi-Modus ist. Um das Problem zu "beheben", hast du zwei Optionen:
 
         - Verschiebe den Empfänger in einen anderen freien UART.
         - Wenn es keinen anderen UART gibt, verdrahte einen Widerstand mit einem Wert zwischen 300 Ohm und 1k Ohm zwischen einem 3.3v-Pad und dem RX-Pad des FCs (wo der TX vom Empfänger angeschlossen ist).
@@ -71,7 +71,7 @@ description: Festgefahren bei deinem ExpressLRS-Setup? Lass uns dir dabei helfen
 
     - Du bist auf einem X9D(+) oder QX7 mit minderen Inverter-Chips. Siehe [diese Seite](../hardware/x9d-troubleshooting.md), wie du es behebst.
     - Du bist auf einer frühen Version des Happymodel Slim Pro. Siehe [diesen FB-Post](https://www.facebook.com/groups/636441730280366/permalink/835603713697499/) nach dem Fix vom Hersteller.
-    - Du verwendest einen 2018er ACCST R9M und gleichzeitig ein Radio mit 400k oder höherer Baudrate. Du musst entweder die Baudrate auf deinem Radio auf 115200 senken (QX7) oder den Resistor-Modifikations-am Modul wie [hier](../hardware/inverter-mod.md) beschrieben durchführen.
+    - Du verwendest einen 2018er ACCST R9M und gleichzeitig ein Radio mit 400k oder höherer Baudrate. Du musst entweder die Baudrate auf deinem Radio auf 115200 senken (QX7) oder den Resistor-Mod am Modul wie [hier](../hardware/inverter-mod.md) beschrieben durchführen.
     - Dein Modul lockert sich in seinem Gehäuse, am häufigsten bei den ersten Chargen des Happymodel ES24TX (weißes 3D-gedrucktes Gehäuse; obwohl das schwarze nur minimal besser ist, mit 4 Schraubpunkten statt 2). Du musst entweder dein Gehäuse drucken (suche auf Thingiverse nach "expresslrs") oder einen Weg finden, das Gehäuse mit der Modulplatine festzuziehen oder einzupassen.
     - Prüfe den S.Port-Pin und die Verbindung in deinem Modul und Modulfach und stelle sicher, dass sie eine feste physikalische Verbindung haben. Bei den DIY-Modulen, insbesondere dem Full-Size-Modul, hat das runde Loch/die Via für den Flachstift des Molex-Connectors möglicherweise keine gute Verbindung aufgrund einer kalten Lötverbindung oder unzureichendem Lötzinn.
 
@@ -81,9 +81,9 @@ description: Festgefahren bei deinem ExpressLRS-Setup? Lass uns dir dabei helfen
 ??? Note "Ich muss meinen FC ein zweites/drittes Mal einstecken, bevor ich ein Binding bekomme. Die LED am Empfänger ist schwach, wenn ich ihn einschalte"
     Aktualisiere so bald wie möglich auf die neueste Firmware. Eine Charge von HM-Empfängern ist mit Spannungsreglern (markiert SDG) auf den Markt gekommen, die unzureichend waren und den höheren Stromverbrauch beim Hochfahren nicht bewältigen konnten. Erfahre mehr über dieses Problem und den Fix in diesem [PR](https://github.com/ExpressLRS/ExpressLRS/pull/928).
 
-### <span class="custom-heading" data-id="9">Mein Blackbox-Log hat Steppe auf der RC-Spur</span> {#my-blackbox-log-has-stepping-on-the-rc-trace}
+### <span class="custom-heading" data-id="9">Mein Blackbox-Log hat Stufen auf der RC-Spur</span> {#my-blackbox-log-has-stepping-on-the-rc-trace}
 
-??? Note "Mein Blackbox-Log hat Steps auf der RC-Spur"
+??? Note "Mein Blackbox-Log hat Stufen auf der RC-Spur"
     Stelle sicher, dass du den ADC-Filter in deinen Radio-Hardware-Einstellungen deaktiviert hast.
 
 ## Troubleshooting des Lua Scripts {#troubleshooting-the-lua-script}
@@ -121,7 +121,7 @@ description: Festgefahren bei deinem ExpressLRS-Setup? Lass uns dir dabei helfen
 ### <span class="custom-heading" data-id="14">Ich kann nicht zu Full-Resolution-Raten wechseln!</span> {#i-cannot-change-to-full-resolution-rates}
 
 ??? Note "Ich kann nicht zu Full-Resolution-Raten wechseln!"
-    Da Full-Resolution-Raten einen völlig anderen Schaltermodus erfordern, musst du zuerst den Empfänger und das TX-Modul voneinander trennen, so wie du es tun würdest, um Schaltermodi zu ändern. Schalte den Empfänger aus, ändere die Paketrate in die Full-Resolution-Modi, wähle dein Schaltermodus-Schema und schalte dann den Empfänger oder das Flugzeug ein.
+    Da Full-Resolution-Raten einen völlig anderen Schaltermodus erfordern, musst du zuerst den Empfänger und das TX-Modul voneinander trennen, so wie du es tun würdest, um Schaltermodi zu ändern. Schalte den Empfänger aus, ändere die Paketrate auf die Full-Resolution-Modi, wähle dein Schaltermodus-Schema und schalte dann den Empfänger oder das Flugzeug ein.
 
 ### <span class="custom-heading" data-id="15">VTX Admin funktioniert nicht, aber ich kann VTX-Kanäle über das OSD-Menü ändern.</span> {#vtx-admin-is-not-working-but-i-can-change-vtx-channels-via-osd-menu}
 
@@ -142,7 +142,7 @@ description: Festgefahren bei deinem ExpressLRS-Setup? Lass uns dir dabei helfen
     Dies bedeutet, dass dein Modul nicht so hoch oder so niedrig gehen kann. Die Leistungsstufen, die du im neuen Lua-Script wählen kannst, basieren auf den Leistungsstufen, die dein Modul unterstützt.
     Dies gilt auch für andere Optionen wie `Enable Backpack WiFi` oder `BLE Joystick`. Wenn dein Modul keine dieser Funktionen unterstützt, wird sie im Lua-Script nicht angezeigt.
 
-## Flashing/Updating {#flashingupdating}
+## Flashen/Aktualisieren {#flashingupdating}
 
 !!! Attention
     Individuelle Hardware-Flash- und Aktualisierungsanleitungen findest du über das Menü in der linken Sidebar. Du kannst auch die Suchleiste oben auf der Seite verwenden, um schneller zur Flash-Anleitung deines Geräts zu gelangen.
@@ -150,12 +150,12 @@ description: Festgefahren bei deinem ExpressLRS-Setup? Lass uns dir dabei helfen
 ### <span class="custom-heading" data-id="18">Ungültige serielle RX-Konfiguration erkannt</span> {#invalid-serial-rx-configuration-detected}
 
 ??? Note "Ungültige serielle RX-Konfiguration erkannt"
-    Dies wird oft durch das falsche serielle RX-Protokoll (sollte CRSF sein) oder `serialrx_inverted = on` (sollte off sein) oder `serialrx_halfduplex=on` (sollte off sein) verursacht. Der Abschnitt **Passthrough Init** des Logs zeigt dir, welche Einstellung korrigiert werden sollte. Siehe die [FC-Preparation-Anleitung](receivers/configuring-fc.md) für die richtigen Einstellungen.
+    Dies wird oft durch das falsche serielle RX-Protokoll (sollte CRSF sein) oder `serialrx_inverted = on` (sollte off sein) oder `serialrx_halfduplex=on` (sollte off sein) verursacht. Der Abschnitt **Passthrough Init** des Logs zeigt dir, welche Einstellung korrigiert werden sollte. Siehe die [FC-Setup-Anleitung](receivers/configuring-fc.md) für die richtigen Einstellungen.
 
 ### <span class="custom-heading" data-id="19">RX-Seriell nicht gefunden !!</span> {#rx-serial-not-found}
 
 ??? Note "RX-Seriell nicht gefunden !!"
-    Stelle sicher, dass dein Serial RX im Ports-Tab deines FC-Firmware-Configurators auf den richtigen UART gesetzt ist. Siehe die [FC-Preparation-Anleitung](receivers/configuring-fc.md) für die richtigen Einstellungen.
+    Stelle sicher, dass dein Serial RX im Ports-Tab deines FC-Firmware-Configurators auf den richtigen UART gesetzt ist. Siehe die [FC-Setup-Anleitung](receivers/configuring-fc.md) für die richtigen Einstellungen.
 
 ### <span class="custom-heading" data-id="20">Keine CLI verfügbar</span> {#no-cli-available}
 
@@ -175,7 +175,7 @@ description: Festgefahren bei deinem ExpressLRS-Setup? Lass uns dir dabei helfen
 
     - Ein falscher Bootloader ist geflasht oder er wurde nicht richtig geflasht. Dies passiert hauptsächlich bei den R9-Empfängern. Siehe die [Bootloader-Flash-Anleitung](receivers/r9.md#bootloaders).
     - Falsche Verdrahtung. Stelle sicher, dass RX im Empfänger mit einem TX-Pad im FC verbunden ist und TX im Empfänger mit einem RX-Pad im FC verbunden ist. Stelle außerdem sicher, dass der Empfänger ausreichende Spannung (min 4v5) vom FC oder der Spannungsversorgung erhält. Die Verdrahtungsanleitung ist [hier](receivers/wiring-up.md)
-    - Der Empfänger ist AUS. Prüfe, ob die LED am Empfänger leuchtet, was anzeigt, dass er mit Strom versorgt und in einem Arbeitszustand ist.
+    - Der Empfänger ist AUS. Prüfe, ob die LED am Empfänger leuchtet, was anzeigt, dass er mit Strom versorgt und funktionsfähig ist.
     - Der UART hat Hardware-Inversion. Stelle sicher, dass der UART, an dem du den Empfänger angeschlossen hast, kein SBUS-UART ist, der normalerweise Hardware-Inversion hat (am häufigsten bei F4-Flugcontrollern). Es gibt Flugcontroller, die erfordern, dass du ein Pad-Paar überbrückst, um die Hardware-Inversion eines RX-Pads zu aktivieren oder zu deaktivieren. Du kannst einfach einen anderen UART versuchen.
     - Die LED am Empfänger ist FIX, während das Radio AUS ist, was nur bedeuten kann, dass der RX-Pad im FC auf LOW gezogen wird und den ESP-basierten Empfänger (EPs, ES900RX usw.) versehentlich in den Bootloader-Modus versetzt, was normale Passthrough-Operationen behindert. Versuche gerne einen anderen UART.
 
@@ -184,20 +184,20 @@ description: Festgefahren bei deinem ExpressLRS-Setup? Lass uns dir dabei helfen
 ??? Note "Verbindung zu ESP8266 fehlgeschlagen: Zeitüberschreitung beim Warten auf Paket-Header."
     Dies kann an mehreren Dingen liegen:
 
-    - Der Empfänger ist falsch verdrahtet. Bitte prüfe, ob die RX- und TX-Drähte nicht vertauscht sind und RX an RX und TX an TX am FC angeschlossen sind. Gehe die Receiver-Wiring-Anleitung [hier](receivers/wiring-up.md) noch einmal durch.
+    - Der Empfänger ist falsch verdrahtet. Bitte prüfe, ob die RX- und TX-Drähte nicht vertauscht sind und RX an RX und TX an TX am FC angeschlossen sind. Gehe die Anleitung zur [Empfänger-Verdrahtung](receivers/wiring-up.md) noch einmal durch.
     - Die "Boot"-Pads des Empfängers sind nicht überbrückt (oder der Knopf wurde beim Hochfahren nicht gedrückt und gehalten) für das Passthrough-Flashen. Dies ist für das Passthrough-Flashen erforderlich, wenn der Empfänger frisch aus der Packung kommt und eine Firmware-Version vor 1.0.0-RC6 hat.
     - Der Empfänger-UART versetzt ihn in den Bootloader-Modus und stört das Passthrough-Flashen. Verschiebe ihn in einen anderen UART.
 
     Du kannst auch versuchen, das Update via UART mit einem FTDI-Adapter (oder einer USB-zu-UART-Brücke) durchzuführen.
 
-    Bitte siehe die Flash-Anleitung für deinen speziellen Empfänger über die Sidebar links.
+    Die Flash-Anleitung für deinen speziellen Empfänger findest du in der Sidebar links.
 
 ### <span class="custom-heading" data-id="23">Ich habe über WiFi aktualisiert, aber jetzt funktioniert der Empfänger nicht und hat eine FIXE LED</span> {#i-updated-via-wifi-but-now-the-receiver-wont-work-and-has-solid-led}
 
 ??? Note "Ich habe über WiFi aktualisiert, aber jetzt funktioniert der Empfänger nicht und hat eine FIXE LED"
-    Dies ist ein Zeichen, dass das WiFi-Flashen aufgrund einem vorzeitigen Power-Cycle nicht ordnungsgemäß durchgelaufen ist. Um dies zu beheben, musst du die Boot-Pads überbrücken (siehe [hier](receivers/wiring-up.md)) und mit der Passthrough-Methode neu flashen (**Telemetrie**-Option auf Betaflight/iNav auf `OFF` setzen. Das ist wichtig!) oder einen FTDI-Adapter verwenden.
+    Dies ist ein Zeichen, dass das WiFi-Flashen wegen eines vorzeitigen Power-Cycles nicht ordnungsgemäß durchgelaufen ist. Um dies zu beheben, musst du die Boot-Pads überbrücken (siehe [hier](receivers/wiring-up.md)) und mit der Passthrough-Methode neu flashen (**Telemetrie**-Option auf Betaflight/iNav auf `OFF` setzen. Das ist wichtig!) oder einen FTDI-Adapter verwenden.
 
-    Dieses Video zeigt die Schritte, allerdings in einer VSCode-Entwicklungsumgebung, aber der ExpressLRS-Configurator funktioniert genauso gut. 
+    Dieses Video zeigt die Schritte, allerdings in einer VSCode-Entwicklungsumgebung; der ExpressLRS-Configurator funktioniert genauso gut. 
 
     <iframe width="560" height="315" src="https://www.youtube.com/embed/SShMaLnqZr8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 

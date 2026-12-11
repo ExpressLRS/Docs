@@ -5,7 +5,7 @@ description: ExpressLRS rühmt sich einer großartigen Reichweite bei jeder gege
 
 ![FAQ-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/community.png)
 
-Eine der am häufigsten gestellten Fragen, die von Menschen gestellt werden, die sich für ELRS interessieren, es aber noch nicht ausprobiert haben, ist: "Wie weit kommt es, und auf welcher Leistungsstufe?"
+Eine der am häufigsten gestellten Fragen von Menschen, die sich für ELRS interessieren, es aber noch nicht ausprobiert haben, ist: "Wie weit kommt es, und auf welcher Leistungsstufe?"
 
 Die folgende Tabelle ist ein Leaderboard des aktuellen Rekordhalters für jede Paketrate und die längste Entfernung von zu Hause. Beachte, dass nicht jeder Flug bei max. Reichweite in einen Failsafe mündete, daher könnte der Link in einigen Fällen weiter gehen. Das Leaderboard ist in zwei verschiedene Tabellen getrennt: 2,4GHz und 900MHz. Ein Leaderboard-Eintrag bleibt nur, wenn er der "beste" für eine bestimmte Paketrate ist, sei es via Leistung, Reichweite oder Modelltyp.
 

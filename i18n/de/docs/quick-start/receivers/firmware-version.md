@@ -109,7 +109,7 @@ Es wird weiterhin empfohlen, deine Ausrüstung auf die neueste Firmware-Version 
 
         <figure markdown>
         ![Web UI Banner](../../assets/images/web-banner-rx.png)
-        <figcaption>The ExpressLRS Web UI Banner </figcaption>
+        <figcaption>Das ExpressLRS-Web-UI-Banner </figcaption>
         </figure>
 
 === "via Lua Script"
@@ -145,7 +145,7 @@ Es wird weiterhin empfohlen, deine Ausrüstung auf die neueste Firmware-Version 
 
         <figure markdown>
         ![ExpressLRS RX Version Info Color](../../assets/images/LuaColor-RXversion_info.jpg)
-        <figcaption>Receiver Version Line on Colored Screen Radio</figcaption>
+        <figcaption>Versionszeile des Empfängers auf Radio mit Farbdisplay</figcaption>
         </figure>
 
 <hr />
@@ -174,7 +174,7 @@ Für die neueste ExpressLRS-Firmware-Version prüfe die [Releases-Seite auf GitH
 
 === "I have an old version"
 
-    Siehe die [nächste Seite](../receivers/updating.md) für die typische Aktualisierungsprozedur oder erweitere den Abschnitt `Updating Receivers` des Menüs auf der linken Seite, wie unten gezeigt.
+    Siehe die [nächste Seite](../receivers/updating.md) für die typische Aktualisierungsprozedur oder erweitere den Abschnitt `Updating Receivers` des Menüs auf der linken Seite, wie unten zu sehen.
 
     <figure markdown>
     ![Menu Updating Receivers](../../assets/images/menusectionUpdatingReceivers.png)

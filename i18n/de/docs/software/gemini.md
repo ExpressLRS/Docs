@@ -9,15 +9,15 @@ description: ExpressLRS Gemini ist ein Dual-Kanal-System für 2,4GHz und/oder 90
 
 Gemini ist ein Dual-Kanal-Übertragungsmodus für 2,4GHz und/oder 900MHz (und möglicherweise andere Low-Band-Frequenzen), der echtes Diversity-Hardware nutzt, um die LQ zu maximieren.
 
-Es gibt Single-Band-Gemini, was Diversity-Hardware nutzt, um in mehreren Kanälen innerhalb desselben Bands (2,4GHz oder 900MHz) zu senden, und es gibt auch Gemini Xrossband (Crossband; d. h. Dual-Band), das gleichzeitig in den 2,4GHz- und 900MHz-Bändern senden kann, wofür zwei LR1121-Transceiver verwendet werden.
+Es gibt Single-Band-Gemini, das Diversity-Hardware nutzt, um in mehreren Kanälen innerhalb desselben Bands (2,4GHz oder 900MHz) zu senden, und es gibt auch Gemini Xrossband (Crossband; d. h. Dual-Band), das gleichzeitig in den 2,4GHz- und 900MHz-Bändern senden kann, wofür zwei LR1121-Transceiver verwendet werden.
 
-Im Single-Band-Gemini-Modus sendet ein TX-Modul gleichzeitig ein Paket auf zwei Frequenzen, die bei 2,4GHz 40MHz und bei 900MHz-Nutzern ~10MHz auseinanderliegen. Die verwendete Paket-Trennung ist die Hälfte des gewählten Frequenzbereichs und variiert etwas.
+Im Single-Band-Gemini-Modus sendet ein TX-Modul gleichzeitig ein Paket auf zwei Frequenzen, die bei 2,4GHz um 40MHz und bei 900MHz um etwa 10MHz auseinanderliegen. Die verwendete Paket-Trennung ist die Hälfte des gewählten Frequenzbereichs und variiert etwas.
 
-Im Dual-Band-GemX-Modus (z. B. X150 oder X100 Full Res) sendet ein TX-Modul ein Paket in SubGHz (900MHz) über Antenne 1 und in 2,4GHz über Antenne 2. 
+Im Dual-Band-GemX-Modus (z. B. X150 oder X100 Full Res) sendet ein TX-Modul ein Paket auf SubGHz (900MHz) über Antenne 1 und auf 2,4GHz über Antenne 2. 
 
 Ein echtes-Diversity-Empfänger wird verwendet, um beide Pakete gleichzeitig zu empfangen.
 
-Das Senden auf 2 getrennten Frequenzen bietet bessere Interferenz-Vermeidung und/oder -Minderung, in ähnlicher Weise wie DVDA, indem es Wiederholungspakete sequenziell auf verschiedenen Frequenzen sendet. Das bedeutet, dass der Empfänger eine erhöhte Chance hat, das Paket zu empfangen. Dies resultiert in einer viel höheren und stabilen LQ.
+Das Senden auf 2 getrennten Frequenzen bietet bessere Interferenz-Vermeidung und/oder -Minderung, ähnlich wie DVDA, indem es Wiederholungspakete der Reihe nach auf verschiedenen Frequenzen sendet. Das bedeutet, dass der Empfänger eine erhöhte Chance hat, das Paket zu empfangen. Dies führt zu einer viel höheren und stabileren LQ.
 
 ## Setup {#setup}
 
@@ -36,7 +36,7 @@ z. B. verwende Modell 5 für Ein-Antennen-Empfänger, Modell 6 für Gemini-fähi
 
 Gemini verdoppelt die Redundanz der DVDA-Modi. Zum Beispiel sendet D500 2 Wiederholungspakete auf 2 verschiedenen Frequenzen. Wenn du D500 mit einem Gemini-TX verwendest, hast du jetzt 4 Pakete, die über 4 verschiedene Frequenzen gesendet werden.
 
-Wenn du D250 verwendest, das 4 Wiederholungspakete über 3 Frequenzen sendet. Mit Gemini hast du jetzt 8 Wiederholungspakete über 6 verschiedene Frequenzen.
+D250 sendet 4 Wiederholungspakete über 3 Frequenzen. Mit Gemini hast du jetzt 8 Wiederholungspakete über 6 verschiedene Frequenzen.
 
 ## Was sind die Vorteile? {#what-are-the-benefits}
 
@@ -46,15 +46,15 @@ Fliegst du in städtischen Umgebungen mit viel RF-Rauschen? Gemini hilft, der In
 
 ### Rennfahrer {#racers}
 
-Das Fliegen bei Events mit 6 bis 8 fliegenden Rennfahrern, plus weiß der Geier wie viele Handsets in den Boxen eingeschaltet gelassen wurden, kann deinen wertvollen Link treffen. Gemini ist die offensichtliche Wahl für diese Umgebungen, wenn jedes Paket zählt.
+Das Fliegen bei Events mit 6 bis 8 fliegenden Rennfahrern, plus weiß der Geier wie viele Handsets in den Boxen eingeschaltet gelassen wurden, kann deinem wertvollen Link empfindlich zusetzen. Gemini ist die offensichtliche Wahl für diese Umgebungen, wenn jedes Paket zählt.
 
-### Telemetrie-Liebhaber {#lovers-of-telemetry}
+### Telemetrie-Fans {#lovers-of-telemetry}
 
-Ein Gemini-TX hat den Vorteil, nicht nur gleichzeitige Pakete zu senden, sondern auch gleichzeitige Pakete zu empfangen. Oder wenn er im Ein-Antennen-Modus (oder Schaltermodus) verwendet wird, lauschen beide Antennen auf das selbe TLM-Paket, in der gleichen Weise wie ein Diversity-RX auf RC-Pakete lauscht. So wird dein TLM-Link stärker mit weniger verpassten Paketen, auch wenn er nicht im Gemini-Modus und mit Ein-Antennen-Empfängern verwendet wird.
+Ein Gemini-TX hat den Vorteil, nicht nur gleichzeitige Pakete zu senden, sondern auch gleichzeitige Pakete zu empfangen. Oder wenn er im Ein-Antennen-Modus (oder Schaltermodus) verwendet wird, lauschen beide Antennen auf das selbe TLM-Paket, in der gleichen Weise wie ein Diversity-RX auf RC-Pakete lauscht. So wird dein TLM-Link stabiler und verpasst weniger Pakete, selbst wenn er nicht im Gemini-Modus läuft und du Ein-Antennen-Empfänger verwendest.
 
 ### AirPort- und MAVLink-Nutzer {#airport-and-mavlink-users}
 
-Bei Datenverbindungen kann ein einzelnes verpasstes Paket mehr als 1 verpasstes Paket bedeuten. Wenn ein einzelnes Paket verpasst wird, bedeutet das, dass der Rest der Daten, die für dieses MAVLink-Paket empfangen wurden, nun verschwendet sind. Da das MAVLink-Paket über mehrere OTA-Pakete verteilt sein kann und nicht vollständig sein wird. Das einzelne verpasste Paket kann zu 10 verpassten Paketen werden. Gemini hilft dabei, sicherzustellen, dass du die höchste mögliche MAVLink-Paketraten bekommst!
+Bei Datenverbindungen kann ein einzelnes verpasstes Paket mehr als 1 verpasstes Paket bedeuten. Wenn ein einzelnes Paket verpasst wird, bedeutet das, dass der Rest der Daten, die für dieses MAVLink-Paket empfangen wurden, nun verschwendet sind. Denn das MAVLink-Paket kann über mehrere OTA-Pakete verteilt sein und ist dann nicht vollständig. Das einzelne verpasste Paket kann zu 10 verpassten Paketen werden. Gemini hilft dabei, sicherzustellen, dass du die höchste mögliche MAVLink-Paketraten bekommst!
 
 ## Erhöht Gemini meine Reichweite? {#will-gemini-increase-my-range}
 
@@ -68,7 +68,7 @@ Nein. Die Paket-Empfindlichkeit bleibt die gleiche für den verwendeten RF-Modus
 
 ## Gemini Xrossband {#gemini-xrossband}
 
-Gemini Xrossband oder GemX kann gleichzeitig in den 2,4GHz- und 900MHz-Bändern senden. Es ist für ExpressLRS-Geräte mit 2 LR1121-RF-Chipsätzen verfügbar. In X-Modi (X100 Full Res oder X150) arbeitet ein RF-Kreis (typischerweise als Antenne 1 bezeichnet) in SubGHz (hauptsächlich 900MHz) und der andere (typischerweise als Antenne 2 bezeichnet) in 2,4GHz. In X-Modi wird die Antenna-Mode-Option auf `Gemini` gesperrt, da beide RF-Pfade gleichzeitig arbeiten müssen. 
+Gemini Xrossband oder GemX kann gleichzeitig in den 2,4GHz- und 900MHz-Bändern senden. Es ist für ExpressLRS-Geräte mit 2 LR1121-RF-Chipsätzen verfügbar. In X-Modi (X100 Full Res oder X150) arbeitet ein RF-Kreis (typischerweise als Antenne 1 bezeichnet) im SubGHz-Bereich (hauptsächlich 900MHz) und der andere (typischerweise als Antenne 2 bezeichnet) im 2,4GHz-Bereich. In X-Modi wird die Antenna-Mode-Option auf `Gemini` gesperrt, da beide RF-Pfade gleichzeitig arbeiten müssen. 
 
 Für diesen Modus ist ein GemX-fähiger Empfänger erforderlich, und jeder Single-Band-Empfänger bekommt keinen Sync.
 
@@ -78,7 +78,7 @@ Ja, es gibt Antennen-Umschaltung.
 
 ## Was passiert, wenn ich einen Gemini-TX im Gemini-Modus mit einem Ein-Antennen-Empfänger verwende? {#what-happens-if-i-use-a-gemini-tx-in-gemini-mode-with-a-single-antenna-receiver}
 
-Der Gemini-TX funktioniert wie entworfen, im Gemini-Modus. Der Empfänger erhält nur das Signal vom TX, mit dem er synchronisiert ist. Der andere TX sendet weiterhin nutzlos in der anderen Frequenz.
+Der Gemini-TX funktioniert wie entworfen, im Gemini-Modus. Der Empfänger erhält nur das Signal vom TX, mit dem er synchronisiert ist. Der andere TX sendet weiterhin nutzlos auf der anderen Frequenz.
 
 In ExpressLRS 4.0 wird dies automatisch vom TX-Modul verwaltet, das den Modus ändert, abhängig von dem Empfänger, der in Sync ist.
 

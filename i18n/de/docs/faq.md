@@ -24,7 +24,7 @@ hide:
 
 ## <span class="custom-heading" data-id="4">Wie flashed/aktualisiere ich meinen Empfänger/mein Modul?</span> {#how-do-i-flashupdate-my-receivermodule}
 
-??? faq "Wie flashed/aktualisiere ich meinen Empfänger/my Module?"
+??? faq "Wie flashen/aktualisiere ich meinen Empfänger/mein Modul?"
     Siehe [Erste Schritte](quick-start/getting-started.md) für einen Quick-Setup-Guide und detaillierte Anweisungen zu Flashen, Funktionen, Hardware und Troubleshooting.
 
 ## <span class="custom-heading" data-id="5">Funktioniert x Empfänger mit y TX-Modul von z Hersteller?</span> {#will-x-receiver-work-with-y-tx-module-from-z-manufacturer}
@@ -35,7 +35,7 @@ hide:
 ## <span class="custom-heading" data-id="6">Worin besteht der Unterschied zwischen den verschiedenen 2,4-GHz-Empfängern (PP, EP1/RP1, EP2/RP2, EP1 Dual, RP3, RP4TD, TCXO)?</span> {#whats-the-difference-between-the-different-24-ghz-receivers-pp-ep1rp1-ep2rp2-ep1-dual-rp3-rp4td-tcxo}
 
 ??? faq "Worin besteht der Unterschied zwischen den verschiedenen 2,4-GHz-Empfängern (PP, EP1/RP1, EP2/RP2, EP1 Dual, RP3, RP4TD, TCXO)?"
-    Frühe ELRS-Empfänger wie der HappyModel PP verwendeten einen STM32-MCU, während spätere Designs EP1/EP2/usw. ESP-MCUs verwenden. Alle bieten Firmware-Updates via UART oder Betaflight-Passthrough, aber die ESP-basierte Hardware unterstützt auch Firmware-Update und Konfiguration über WiFi. Die EP1/RP1-Empfänger verwenden u.fl-(externe-)Antennen, während die EP2/RP2-Empfänger an Bord-Keramikantennen verwenden. Empfänger wie der RP3 und R24D haben zwei Antennen für Antennen-Diversity, während Empfänger wie der EP1 Dual, RP4TD und SuperD einen zweiten parallelen RF-Pfad hinzufügen, um vollständige Empfänger-Diversity bereitzustellen. 
+    Frühe ELRS-Empfänger wie der HappyModel PP verwendeten einen STM32-MCU, während spätere Designs EP1/EP2/usw. ESP-MCUs verwenden. Alle bieten Firmware-Updates via UART oder Betaflight-Passthrough, aber die ESP-basierte Hardware unterstützt auch Firmware-Update und Konfiguration über WiFi. Die EP1/RP1-Empfänger verwenden u.fl-(externe-)Antennen, während die EP2/RP2-Empfänger eingebaute Keramikantennen haben. Empfänger wie der RP3 und R24D haben zwei Antennen für Antennen-Diversity, während Empfänger wie der EP1 Dual, RP4TD und SuperD einen zweiten parallelen RF-Pfad hinzufügen, um vollständige Empfänger-Diversity bereitzustellen. 
 	
 	  Siehe [hier](software/gemini.md#comparison-with-other-antenna-modes) für mehr über verschiedene Antennenkonfigurationen. 
 

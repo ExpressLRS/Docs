@@ -5,12 +5,12 @@ description: Starte hier dein ExpressLRS-Erlebnis! Dies ist die umfassendste Anl
 
 ![Setup-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/quick-start.png)
 
-!!! warning "Lass dich informieren!"
-    Das ExpressLRS-Team arbeitet eng mit Herstellern zusammen, um Hardware zu prüfen und zu testen.  Erst nach dem Testing wird ein spezifisches ExpressLRS-Configurator-Target hinzugefügt.
+!!! warning "Wichtig zu wissen"
+    Das ExpressLRS-Team arbeitet eng mit Herstellern zusammen, um Hardware zu prüfen und zu testen.  Erst nach dem Test wird ein spezifisches ExpressLRS-Configurator-Target hinzugefügt.
 
-    Hardware, die nicht im ExpressLRS-Configurator zu finden ist, bedeutet, dass die Hardware die Anforderungen nicht bestanden hat oder der Hersteller sich entschieden hat, nicht mitzuarbeiten.  In diesem Fall sollte der Hersteller für Technischen Support kontaktiert werden.
+    Hardware, die nicht im ExpressLRS-Configurator zu finden ist, bedeutet, dass die Hardware die Anforderungen nicht bestanden hat oder der Hersteller sich entschieden hat, nicht mitzuarbeiten.  Wende dich in diesem Fall für technischen Support an den Hersteller.
 
-    Generische Targets sind für Pre-Production- oder DIY-Hardware gedacht. Off-the-shelf-Hardware sollte Hardware-spezifische Targets verwenden.
+    Generische Targets sind für Pre-Production- oder DIY-Hardware gedacht. Handelsübliche Hardware sollte Hardware-spezifische Targets verwenden.
 
     TL;DR: Prüfe den Configurator vor dem Kauf, und unterstütze Hersteller, die Open Source und das ExpressLRS-Projekt unterstützen. 
 

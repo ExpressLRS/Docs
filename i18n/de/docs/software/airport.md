@@ -6,7 +6,7 @@ description: ExpressLRS kann als bidirektionale transparente serielle Datenverbi
 ![Software Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 !!! note HINWEIS
-    Mit der Hinzunahme von [MAVLink](mavlink.md)-Unterstützung in ELRS 3.5 wird nicht mehr empfohlen, Airport für MAVLink-Telemetrie zu verwenden. Bitte siehe die [MAVLink](mavlink.md)-Seite für mehr Infos.
+    Mit der Hinzunahme von [MAVLink](mavlink.md)-Unterstützung in ELRS 3.5 wird nicht mehr empfohlen, Airport für MAVLink-Telemetrie zu verwenden. Siehe die [MAVLink](mavlink.md)-Seite für mehr Infos.
 	
 ## Beschreibung {#description}
 
@@ -96,7 +96,7 @@ Eine gute Basis ist:
 
       7. Klicke auf `SAVE & REBOOT`.
 
-### (Optional) Betriebsprüfungen vor der Installation {#optional-pre-installation-operation-checks}
+### (Optional) Funktionschecks vor der Installation {#optional-pre-installation-operation-checks}
 
 Sobald du die AirPort-Einstellung auf beiden, TX und RX, aktiviert hast, sollten sie bereit sein, bidirektionale serielle Daten zu senden. Wenn du eine FTDI (USB-zu-seriell-Adapter) zur Hand hast, kannst du bestätigen, dass der Link wie erwartet funktioniert, bevor du ihn in einem Modell installierst.
 

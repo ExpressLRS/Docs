@@ -1,6 +1,6 @@
 ---
 template: main.html
-description: Das Binden von ExpressLRS ist einfach! Mit der Binding Phrase sind keine Knopfdrücke nötig! Manuelles Binding ist ebenfalls verfügbar, wenn du auf Knopfdruck stehst.
+description: Das Binden von ExpressLRS ist einfach! Mit der Binding Phrase ist kein Knopfdruck nötig! Manuelles Binding ist ebenfalls verfügbar, wenn du gern Knöpfe drückst.
 ---
 
 ![Setup-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/quick-start.png)
@@ -23,20 +23,20 @@ Wenn deine Firmware-Versionen nicht kompatibel sind, wird KEINE der folgenden Me
 Siehe diese Seiten, um die Firmware-Version auf deinen ExpressLRS-Geräten zu prüfen:
 
 - [TX-Module](../quick-start/transmitters/firmware-version.md)
-- [Receivers](../quick-start/receivers/firmware-version.md)
+- [Empfänger](../quick-start/receivers/firmware-version.md)
 - [SPI-Empfänger](../hardware/spi-receivers.md)
 
 
-## Wie du ExpressLRS-Geräte Together bindest {#how-to-bind-expresslrs-devices-together}
+## Wie du ExpressLRS-Geräte miteinander bindest {#how-to-bind-expresslrs-devices-together}
 
 Es gibt **ZWEI** Methoden, ein ExpressLRS-TX-Modul und einen Empfänger zu binden/synchronisieren:
 
 1. [Verwenden einer einzigartigen Binding Phrase](#unique-phrase)
 2. [Die traditionelle Binding-Methode](#traditional-binding)
 
-Wenn du ohnehin deine ExpressLRS-Firmware aktualisieren oder neu flashen wirst, ist die Verwendung einer Binding Phrase eine no-brainer. 
+Wenn du ohnehin deine ExpressLRS-Firmware aktualisieren oder neu flashen wirst, ist die Verwendung einer Binding Phrase ein No-Brainer. 
 
-Mit der Veröffentlichung von ExpressLRS v3.0 ist das Aktualisieren deiner Binding Phrase über die WebUI ein noch zwingenderer Grund, eine Binding Phrase zu verwenden.
+Mit der Veröffentlichung von ExpressLRS v3.0 ist das Aktualisieren deiner Binding Phrase über die WebUI ein noch besserer Grund, eine Binding Phrase zu verwenden.
 
 Unten sind die verschiedenen Binding-Prozeduren für ExpressLRS.
 
@@ -45,14 +45,14 @@ Du kannst eine kurze und einfache Binding Phrase für deine Geräte auswählen, 
 
 <figure markdown>
 ![Binding Phrase Field](../assets/images/bindingphrase-textfield.png)
-<figcaption>Binding Phrase Field</figcaption>
+<figcaption>Feld "Binding Phrase"</figcaption>
 </figure>
 
 Alternativ kannst du die Binding Phrase auch über die WebUI ändern, wenn dein Gerät WiFi-Fähigkeiten hat und bereits auf ExpressLRS 3.0 oder neuer aktualisiert ist. Siehe diese [Seite](webui.md) für das WebUI-Benutzerhandbuch.
 
 <figure markdown>
 ![Binding Phrase Field WebUI](../assets/images/bindingphrase-webui.png)
-<figcaption>Binding Phrase Field in the WebUI</figcaption>
+<figcaption>Feld "Binding Phrase" in der Web-UI</figcaption>
 </figure>
 
 Wir empfehlen, eine **einzigartige** Phrase mit mindestens 8 alphanumerischen Zeichen zu verwenden. Der beste Kandidat ist dein Pilot-Handle. Diese Phrase muss nicht kompliziert oder streng geheim sein, da sie kein Passwort oder Verschlüsselungsschlüssel ist. 
@@ -89,7 +89,7 @@ Die Empfänger-LED sollte ebenfalls blinken, wenn er eingeschaltet ist.
     3. Trenne die RX- und TX-Drähte des Empfängers vom Flugcontroller. Verbinde die Stromversorgung der Drohne oder des Flugzeugs erneut an. Beobachte die LED am Empfänger noch einmal.
         - Wenn sie langsam zu blinken beginnt (500ms-Blink-Muster), musst du die Empfänger-Verdrahtung auf einen anderen UART verlegen.
         - Wenn der andere UART von einem anderen Peripheriegerät belegt ist, trenne es und tausche die Plätze mit dem Empfänger.
-        - Wenn es keinen anderen Full-UART gibt, kannst du versuchen, einen Pull-up-Widerstand zu verdrahten: Schließe einen Widerstand (300 Ohm bis 1k Ohm; ein niedrigerer Wert ist wirksamer) zwischen den RX-Pad dieses UARTs und einen 5v- oder 3.3v-Pad an, wie unten gezeigt:
+        - Wenn es keinen anderen Full-UART gibt, kannst du versuchen, einen Pull-up-Widerstand zu verdrahten: Schließe einen Widerstand (300 Ohm bis 1k Ohm; ein niedrigerer Wert ist wirksamer) zwischen den RX-Pad dieses UARTs und einen 5v- oder 3.3v-Pad an, wie unten zu sehen:
 
         <figure markdown>
         ![ExpressLRS Pull-up](../assets/images/pull-up.png)
@@ -146,7 +146,7 @@ Nachdem ein Empfänger mit einer der obigen Methoden gebunden wurde, können Nut
 
 Um den Bind-Modus abzubrechen, ist ein Neustart oder Power-Cycle nötig, oder das Binden des Empfängers mit einem Sender. Die alte Binding-Info wird verwendet, wenn der Empfänger ohne das neue Binding neu gestartet wird.
 
-Eine Lua-Script- oder WebUI-Option kann umgeschaltet werden, um das Bindung bei Power-Cycle oder Neustart flüchtig zu machen. Flüchtiges Binding bedeutet, dass das Binding nur gültig ist, solange der Empfänger mit Strom versorgt ist. Sobald der Empfänger einen Power-Cycle oder Neustart durchmacht, wird die Binding-Information gelöscht und der Empfänger bootet im Bind-Modus hoch. 
+Eine Lua-Script- oder WebUI-Option kann umgeschaltet werden, um das Binding bei Power-Cycle oder Neustart flüchtig zu machen. Flüchtiges Binding bedeutet, dass das Binding nur gültig ist, solange der Empfänger mit Strom versorgt ist. Sobald der Empfänger einen Power-Cycle oder Neustart durchmacht, wird die Binding-Information gelöscht und der Empfänger bootet im Bind-Modus hoch. 
 
 ## Verbindungsprüfung {#connection-check}
 
