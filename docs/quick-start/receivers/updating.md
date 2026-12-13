@@ -526,7 +526,7 @@ You usually can't tell which of the two applies, so follow these steps for every
         - The button is ignored while the receiver is connected to a transmitter.
         - On some receivers the button shares its pin with an output. Unplug whatever is connected to that output first. If the receiver doesn't restart, use one of the other methods.
     - In the Web UI, the `Reset to defaults` button on the Connections page resets the settings too. It is only shown once runtime options have been saved in the Web UI.
-    - A flash with a full chip erase clears everything.
+    - Flashing with a full chip erase clears everything. In the ExpressLRS Configurator, check `Erase before flash` and use the `UART` or `BetaflightPassthrough` flashing method. WiFi flashing can't erase. You can also do the erase while flashing the older version in step 2.
     - Step 1 only covers the outputs. Other settings can also have been added or changed meaning since the older version, and they don't show up as anything unusual in the Lua script or the Web UI. Resetting is the only way to be sure the older firmware doesn't misread any of them.
 4. **Set the receiver up again**: outputs, serial protocols and model match. If you flashed it without a binding phrase, bind it again.
 
