@@ -522,7 +522,9 @@ You usually can't tell which of the two applies, so follow these steps for every
     - The older firmware starts the outputs as soon as it boots, before you can reset anything, so this step protects the attached devices until then.
 2. **Flash** the older version with one of the methods above.
 3. **Reset the settings:**
-    - If your receiver has a button, hold it for about 12 seconds until the receiver restarts. This resets all settings, including the runtime options and any custom hardware configuration.
+    - If your receiver has a button, power it up with the transmitter off, then hold the button for about 12 seconds until the receiver restarts. This resets all settings, including the runtime options and any custom hardware configuration.
+        - The button is ignored while the receiver is connected to a transmitter.
+        - On some receivers the button shares its pin with an output. Unplug whatever is connected to that output first. If the receiver doesn't restart, use one of the other methods.
     - In the Web UI, the `Reset to defaults` button on the Connections page resets the settings too. It is only shown once runtime options have been saved in the Web UI.
     - A flash with a full chip erase clears everything.
     - Step 1 only covers the outputs. Other settings can also have been added or changed meaning since the older version, and they don't show up as anything unusual in the Lua script or the Web UI. Resetting is the only way to be sure the older firmware doesn't misread any of them.
