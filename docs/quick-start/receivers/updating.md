@@ -534,7 +534,7 @@ You usually can't tell which of the two applies, so follow these steps for every
 
 When the older firmware keeps settings it doesn't fully understand, the receiver can look normal on the bench and still behave differently from what you set:
 
-- **Outputs:** an output mode the older version doesn't have can be read as a PWM or another output mode. The receiver then drives a pin that a serial device, GPS or I2C device is connected to. The device receives servo pulses instead of data. If the device also drives that wire, for example a GPS's TX connected to an output that is now a PWM output, both sides drive the same wire, which can damage the receiver or the device.
+- **Outputs:** an output mode the older version doesn't have can be read as a PWM or another output mode. The receiver then drives a pin that a serial device, GPS or I2C device is connected to. The device receives servo pulses instead of data. If the device also drives that wire, for example the TX wire of a GPS connected to an output that is now a PWM output, both sides drive the same wire, which can damage the receiver or the device.
 - **Serial protocols:** a protocol the older version doesn't have can start no protocol, or a different one. The flight controller then receives nothing, or data in a format it doesn't expect, and doesn't see the control link.
 - **Failsafe and other settings:** values the older version reads differently can give wrong failsafe positions or other behaviour that only shows when it's needed, such as on a lost link in the air.
 - **Upgrading again later:** settings the older version ignores can stay stored and come back when you upgrade again, even though you never set them up on the older version.
