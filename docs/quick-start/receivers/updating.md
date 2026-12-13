@@ -509,6 +509,26 @@ description: General Guidelines for ExpressLRS Receiver firmware updating.
             ![LEDSEQ_DISCONNECTED](../../assets/images/LEDSEQ_DISCONNECTED_50_50.gif)
             </figure>
 
+## Downgrading
+
+Flashing an older firmware version uses the same methods as updating, but the receiver's settings need extra care. The settings are stored separately from the firmware and stay on the receiver when you flash.
+
+- If the older firmware uses an older settings format, the receiver notices this when it starts and resets all settings to defaults.
+- If the older firmware uses the same settings format, it keeps the settings as they are. Any setting the older version doesn't have, such as an output mode added later, is read as something else. For example, an output set to a newer serial mode can come back as a PWM output and send servo pulses to the device connected to it.
+
+You usually can't tell which of the two applies, so follow these steps for every downgrade:
+
+1. **Before flashing:** set every output that uses a mode the older version doesn't have back to a plain PWM mode, on the Connections page of the Web UI or with the ExpressLRS Lua script. If you are not sure, set all serial and I2C outputs to PWM and disconnect the devices attached to them.
+2. **Flash** the older version with one of the methods above.
+3. **Reset the settings:**
+    - If your receiver has a button, hold it for about 12 seconds until the receiver restarts. This resets all settings, including the runtime options and any custom hardware configuration.
+    - In the Web UI, the `Reset to defaults` button on the Connections page resets the settings too. It is only shown once runtime options have been saved in the Web UI.
+    - A flash with a full chip erase clears everything.
+4. **Set the receiver up again**: outputs, serial protocols and model match. If you flashed it without a binding phrase, bind it again.
+
+!!! Warning "Before you fly"
+    Check every output and serial device after a downgrade, the same as on a new receiver.
+
 [Lua Running]: ../../assets/images/lua/config-bw.png
 [Lua WiFi]: ../../assets/images/lua/wifi-bw-rx.png
 [Configurator Release]: ../../assets/images/ConfiguratorRelease.png
