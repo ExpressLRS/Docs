@@ -1,213 +1,361 @@
 ---
 template: main.html
-description: Stuck on your ExpressLRS setup? Let us help you with that! Here's some troubleshooting tips to get you unstuck.
+description: Stuck on your ExpressLRS setup? Find your symptom and its fix - connection, telemetry, the Lua script, flashing, and updating to ExpressLRS 4.x.
 ---
 
 ![Setup-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/quick-start.png)
 
 This page lists symptoms and their fixes. For general questions about hardware, updating, binding and link quality, see the [FAQ](../faq.md).
 
-## General Troubleshooting
-    
-### <span class="custom-heading" data-id="1">My RX and TX are bound, but FC is not responding to inputs, and I can only see 10 Telemetry sensors</span>
+**Jump to:** [Connection and stick inputs](#general-troubleshooting) · [Telemetry and OSD](#telemetry-and-osd) · [Lua script](#troubleshooting-the-lua-script) · [Flashing and updating](#flashingupdating) · [After updating to ExpressLRS 4.x](#after-updating-to-expresslrs-4x)
 
-??? Note "My RX and TX are bound, but FC is not responding to inputs, and I can only see 10 Telemetry sensors"
-    Check whether you have wired the receiver correctly and that RX and TX wires aren't swapped.
-    
-    Also, check that you have the correct SerialRX configuration. You might want to revisit the [FC Preparation](receivers/configuring-fc.md#serial-rx-setup) page for the Flight Controller setup.
-    
-    Also, make sure that the UART where you connected the receiver doesn't have inversion and it's in full duplex mode. You can also try a different UART.
+!!! tip "Count your telemetry sensors first"
+    Several fixes below depend on how many telemetry sensors your radio finds (Model → Telemetry → Discover new sensors). The ten link sensors, such as `RQly` and `1RSS`, come from the ExpressLRS link itself. Sensors beyond those ten normally come from the flight controller.
 
-### <span class="custom-heading" data-id="2">My RX and TX are bound, and I'm getting more than 10 Telemetry sensors on my Radio, but I'm not getting stick inputs</span>
+## Connection and stick inputs { #general-troubleshooting }
 
-??? Note "My RX and TX are bound, and I'm getting more than 10 Telemetry sensors on my Radio, but I'm not getting stick inputs"
-    This is due to a [model mismatch](../software/model-config-match.md) between the receiver and the TX module. The LED on the receiver will have 3 short blinks and then a 1s pause indicating the mismatch.
-    
-    To "fix" this, you might want to turn On Model Matching. Please see [Model Matching](../software/model-config-match.md) for more notes.
-    
-    Another thing to check is whether you have enabled **RCVR_INVERT_TX** option for your receiver firmware. This option is intended for FCs that don't have any other UARTs available (e.g. AIOs) other than an SBUS pad. See this section for more details: [Output Inverting](firmware-options.md#output-inverting).
-    
-    For the R9mm/mini receivers, make sure you didn't enable **USE_R9MM_R9MINI_SBUS** in your firmware option. See [Output Inverting](firmware-options.md#output-inverting) for what this option do.
+<div class="faq-item" markdown>
 
-### <span class="custom-heading" data-id="3">My RX and TX are bound, and I'm getting stick inputs, but I can only get 10 Telemetry sensors</span>
+### The receiver LED is solid, but I have no stick inputs or RSSI on the radio { #i-think-my-receiver-and-transmitter-are-bound-as-the-led-on-the-receiver-is-solid-but-i-do-not-have-stick-inputs-or-rssi-on-the-radio }
 
-??? Note "My RX and TX are bound, and I'm getting stick inputs, but I can only get 10 Telemetry sensors"
-    Check if you have Telemetry Feature enabled in your FC Configuration.
+You are not bound. Your receiver is probably in bootloader mode. Receivers with an RGB LED show no light at all in bootloader mode.
 
-    Also, verify the RX pad from the receiver is connected properly to a TX pad in the FC in the same UART as the TX wire from the receiver.
+- Make sure the boot pads are no longer bridged if you flashed it via passthrough, and that nothing presses the boot button. Heat shrink can press it.
+- Turn off your radio. If the LED is still solid and the boot pads are not bridged, the UART the receiver is wired to is putting it into bootloader mode. This is mostly caused by a pull-down resistor on the flight controller's RX pad, which is there to help with SBUS inversion. To verify, disconnect the receiver's RX and TX wires from the flight controller. The LED should now blink slowly, and after about 60 seconds blink fast to show that it is in WiFi mode. You then have two options:
+    - Move the receiver to another free UART.
+    - If there is no other UART, wire a resistor of 300 Ohm to 1k Ohm between a 3.3v pad and the flight controller's RX pad (the one the receiver's TX wire connects to).
+- If the LED is still solid with the TX and RX wires removed, the receiver is probably soft-bricked by a WiFi update that did not finish. Follow the [Unbricking](unbricking.md) procedure.
 
-    Also, make sure you have deleted and rediscovered the sensors. It's good to increase the TLM Ratio so the acquisition of the sensors will be faster.
+More: [Receiver Wiring](receivers/wiring-up.md#connecting-a-receiver) · [LED Status](led-status.md)
 
-    This could also mean you'll have to update your FC Firmware to a more recent version that supports at least the CRSFv2 protocol.
+</div>
 
-### <span class="custom-heading" data-id="4">I think my Receiver and Transmitter are bound, as the LED on the Receiver is solid. But I do not have stick inputs or RSSI on the radio.</span>
+<div class="faq-item" markdown>
 
-??? Note "I think my Receiver and Transmitter are bound, as the LED on the Receiver is solid. But I do not have stick inputs or RSSI on the radio."
-    You are not bound. Your Receiver is probably in bootloader mode.
+### I'm bound, but the flight controller does not respond, and I only see 10 telemetry sensors { #my-rx-and-tx-are-bound-but-fc-is-not-responding-to-inputs-and-i-can-only-see-10-telemetry-sensors }
 
-    * Make sure you have unbridged the boot pads if you flashed it via passthrough.
+The receiver is not talking to the flight controller.
 
-    * Turn off your Radio and if the LED is still solid, but boot pads aren't bridged, the UART where the receiver is on is putting it into bootloader mode unintentionally. This is primarily caused by pull-down resistor on the RX pad to aid with SBUS line inversion. To verify it is the case with the UART, disconnect the RX and TX wires from the FC UART, and it should start blinking slowly then after the set interval (20s - 30s by default), it will blink fast indicating it's on WiFi Mode. To "fix" the issue, you have two options:
+- Check that the receiver is wired correctly and that the RX and TX wires are not swapped.
+- Check the Serial RX configuration of the flight controller.
+- Make sure the UART is not inverted and is in full-duplex mode. You can also try a different UART.
 
-        - Move the receiver into another free UART.
-        - If there's no other UART, wire up a resistor with a value between 300 Ohm to 1k Ohm between a 3.3v pad and the FC's RX pad (where the TX from the receiver connects to).
+More: [Configuring the FC](receivers/configuring-fc.md#serial-rx-setup)
 
-    * If, however, despite unsoldering the TX and RX wires, the LED is still solid, you probably have a soft-bricked receiver due to a failed WiFi flash as a result of not letting the receiver reboot normally. Follow the [unbricking procedure](../quick-start/unbricking.md) to recover the receiver.
+</div>
 
-### <span class="custom-heading" data-id="5">My OSD is showing LQ 0:0 and RSSI dBm at -130 dBm, but I have stick inputs and more than 10 Telemetry sensors</span>
+<div class="faq-item" markdown>
 
-??? Note "My OSD is showing LQ 0:0 and RSSI dBm at -130 dBm, but I have stick inputs and more than 10 Telemetry sensors"
-    Check whether you have RSSI Channel set to either Aux11 or Aux12. If you do, set it to disabled.
+### I'm bound and see more than 10 telemetry sensors, but I get no stick inputs { #my-rx-and-tx-are-bound-and-im-getting-more-than-10-telemetry-sensors-on-my-radio-but-im-not-getting-stick-inputs }
 
-    If it's still not fixed with that, check if you have RSSI ADC enabled. If so, set it to disabled.
+- **Model Mismatch:** the receiver LED blinks three times, then pauses. With the receiver connected, open the Lua script and do one of these:
+    - To use Model Matching with this model, set `Model Match` to `Off`, then back to `On`.
+    - To not use it, set `Model Match` to `Off`. If it already is `Off`, set it to `On`, wait a second, then set it back to `Off`.
+- **`RCVR_INVERT_TX` is enabled:** this firmware option is only for flight controllers that have no free UART except an SBUS pad. See [Output Inverting](firmware-options.md#output-inverting).
+- **R9MM and R9 Mini receivers:** make sure `USE_R9MM_R9MINI_SBUS` is not enabled.
 
-### <span class="custom-heading" data-id="6">My OSD is showing LQ 3:1 sometimes LQ 3:9</span>
+More: [Model Matching](../software/model-config-match.md)
 
-??? Note "My OSD is showing LQ 3:1 sometimes LQ 3:9"
-    Move your LQ OSD element around as it could be being obstructed by another element or it's too far to the right of the preview.
+</div>
 
-### <span class="custom-heading" data-id="7">I am getting Telemetry Lost/Recovered and is getting annoying</span>
+<div class="faq-item" markdown>
 
-??? Note "I am getting Telemetry Lost/Recovered and is getting annoying"
-    There's a handful of reasons why this is occurring, and if you have newer handset/radio, it shouldn't happen at all unless you're flying very far away using a receiver without an amplifier for its Telemetry signal (e.g. the EP receivers).
+### I need to plug in two or three times before I get a link, and the receiver LED is dim { #i-need-to-plug-my-fc-a-secondthird-time-before-i-get-a-bind-the-led-on-the-receiver-is-dim-when-i-power-it-up }
 
-    - You're on an X9D(+) or a QX7 with subpar inverter chips. Check [this page](../hardware/x9d-troubleshooting.md) on how to remedy it.
-    - You're on an early version of the Happymodel Slim Pro. Check [this FB post](https://www.facebook.com/groups/636441730280366/permalink/835603713697499/) for the fix from manufacturer.
-    - You're using a 2018 ACCST R9M, while also using a Radio with 400k or higher Baud rate. You will either have to lower the Baud rate on your radio to 115200 (QX7) or do the Resistor mod on the module as described [here](../hardware/inverter-mod.md).
-    - Your module is getting loose inside its enclosure, most common on the first batches of the Happymodel ES24TX (white 3D-Printed enclosure; although the black one is only marginally better having 4 screw points instead of 2). You either have to print your enclosure (search Thingiverse for "expresslrs") or find a way to tighten or snug the enclosure with the module board.
-    - Check the S.Port pin and connection in your module and module bay, and make sure they have a solid physical connection. On the DIY modules, particularly the full size module, the round hole/via for the Molex connector's flat pin might not be getting a good connection due to cold solder joint, or insufficient solder.
+Update the receiver to the latest firmware. A batch of Happymodel receivers shipped with voltage regulators (marked SDG) that could not handle the current draw during boot. The firmware works around this; see this [PR](https://github.com/ExpressLRS/ExpressLRS/pull/928).
 
+</div>
 
-### <span class="custom-heading" data-id="8">I need to plug my FC a second/third time before I get a bind. The LED on the receiver is dim when I power it up</span>
+<div class="faq-item" markdown>
 
-??? Note "I need to plug my FC a second/third time before I get a bind. The LED on the receiver is dim when I power it up"
-    Update to the latest firmware as soon as you can. A batch of HM receivers have reached the market with Voltage regulators (marked SDG) that were insufficient and weren't able to handle the higher current draw during boot up. To learn more about this issue and the fix, please check out this [PR](https://github.com/ExpressLRS/ExpressLRS/pull/928).
+### My Blackbox log has stepping on the RC trace
 
-### <span class="custom-heading" data-id="9">My Blackbox Log has stepping on the RC trace</span>
+Disable the ADC Filter in the Hardware settings of your radio.
 
-??? Note "My Blackbox Log has stepping on the RC trace"
-    Make sure you have disabled ADC Filter in your Radio Hardware settings.
+More: [Radio Preparation: ADC Filter](transmitters/tx-prep.md#adc-filter)
 
-## Troubleshooting the Lua Script
+</div>
 
-### <span class="custom-heading" data-id="10">ExpressLRS Lua Script is stuck at `Loading...`</span>
+## Telemetry and OSD
 
-??? Note "ExpressLRS Lua Script is stuck at `Loading...`"
-    Go back to the [Radio Setup Guide](transmitters/tx-prep.md) and make sure your radio is prepped up for ExpressLRS.
+<div class="faq-item" markdown>
 
-    Also, make sure your module has been flashed with v3.0 firmware. V3 Lua for V3.0-flashed modules, V2 Lua for v2.x-flashed modules (including some modules fresh from the factory).
+### I have stick inputs, but only 10 telemetry sensors { #my-rx-and-tx-are-bound-and-im-getting-stick-inputs-but-i-can-only-get-10-telemetry-sensors }
 
-    For newly-acquired ExpressLRS modules, flashing via USB is the recommended update method.
+The flight controller is not sending telemetry to the receiver.
 
-### <span class="custom-heading" data-id="11">Betaflight Lua is stuck at `Initializing`</span>
+- Enable the Telemetry feature in the flight controller configuration.
+- Check that the receiver's RX pad is connected to the TX pad of the same UART as the receiver's TX wire.
+- Delete the sensors on the radio and discover them again. A higher `Telem Ratio` makes this faster.
+- If none of this helps, update the flight controller firmware to a version that supports at least CRSFv2.
 
-??? Note "Betaflight Lua is stuck at `Initializing`"
-    Increase the TLM Ratio via the ExpressLRS Lua script to values like 1:4 or even 1:2 and retry the Betaflight Lua script.
+More: [Before First Flight: Telemetry](pre-1stflight.md#telemetry)
 
-    Also, you have to make sure you're getting more than ten (10) Telemetry sensors prior to launching the script.
+</div>
 
-    See [MSP Section](pre-1stflight.md#msp) for more info.
+<div class="faq-item" markdown>
 
-### <span class="custom-heading" data-id="12">I cannot change the Switch Mode!</span>
+### There is no C in the top right corner of the Lua script, and I get no telemetry { #there-is-no-c-on-the-top-right-corner-and-im-not-getting-telemetry-in-my-radio }
 
-??? Note "I cannot change the Switch Mode!"
-    Changing switch modes requires that the TX module and Receiver aren't connected to each other (no C in the top right corner of the Lua Script). Power off the receiver first, change the Switch Mode from the Lua script, then power up the receiver. The Switch Mode should then apply.
+Make sure `Telem Ratio` is not set to `Off`. Set it to `Std`, or to any other value.
 
-### <span class="custom-heading" data-id="13">I cannot change my Packet Rate to F1000!</span>
+</div>
 
-??? Note "I cannot change my Packet Rate to F1000!"
-    F1000 requires higher than 400K baud rates. First update your baud rate setting either in the Model Setup menu or in the System Menu -> Hardware, reboot your radio to ensure that the baud rate setting got applied and then change the Packet Rate.
+<div class="faq-item" markdown>
 
-    Do note that not every handset is capable of higher than 400K baud rates. See the [Radio Setup Guide](transmitters/tx-prep.md) for the details.
+### "Telemetry Lost" and "Telemetry Recovered" keep repeating { #i-am-getting-telemetry-lostrecovered-and-is-getting-annoying }
 
-### <span class="custom-heading" data-id="14">I cannot change to Full Resolution Rates!</span>
+With a current radio this should only happen when you fly very far with a receiver that has no amplifier for its telemetry signal, such as the EP receivers. Otherwise, check these:
 
-??? Note "I cannot change to Full Resolution Rates!"
-    As Full Resolution Rates call for an entirely different Switch Modes, you need to first disconnect the Receiver and the TX module from each other, like how you would change Switch Modes. Power down the receiver, change the Packet Rate to the Full Resolution modes, select your Switch Mode scheme and then power up the receiver or the aircraft.
+- **X9D(+) or QX7:** these radios have slow inverter chips. See [Troubleshooting the X9D(+)](../hardware/x9d-troubleshooting.md).
+- **Early Happymodel Slim Pro:** see the manufacturer's fix in [this Facebook post](https://www.facebook.com/groups/636441730280366/permalink/835603713697499/).
+- **2018 ACCST R9M with a baud rate of 400K or higher:** lower the baud rate on the radio to 115200, or do the [resistor mod](../hardware/inverter-mod.md).
+- **A loose module:** the module moves inside its enclosure. This is most common on the first batches of the Happymodel ES24TX. Tighten or replace the enclosure.
+- **A poor S.Port connection:** check the S.Port pin in the module and the module bay. On DIY modules, look for a cold solder joint on the module connector.
 
-### <span class="custom-heading" data-id="15">VTX Admin is not working but I can change VTX channels via OSD Menu.</span>
+</div>
 
-??? Note "VTX Admin is not working but I can change VTX channels via OSD Menu."
-    As VTX Admin depends on MSP which then depends on Telemetry, ensure that you have Telemetry enabled on your FC Configuration and that you are getting more than 10 Telemetry Sensors on your Radio (Model Setup -> Telemetry page; Delete and Discover New sensors to refresh the sensor list.)
-    Also, make sure Telem Ratio is not Off.
+<div class="faq-item" markdown>
 
-### <span class="custom-heading" data-id="16">There is no C on the top right corner, and I'm not getting Telemetry in my radio!</span>
+### My OSD shows LQ 0:0 and RSSI dBm at -130 dBm, but everything else works { #my-osd-is-showing-lq-00-and-rssi-dbm-at-130-dbm-but-i-have-stick-inputs-and-more-than-10-telemetry-sensors }
 
-??? Note "There is no C on the top right corner, and I'm not getting Telemetry in my radio!"
+Set `RSSI Channel` to Disabled in the flight controller if it is set to AUX11 or AUX12. If that does not fix it, disable `RSSI ADC` as well.
 
-    Make sure Telem Ratio is not set to `Off`.
-    Set it to `Std`, or to any other value other than `Off`.
+More: [Before First Flight: RSSI and Link Quality](pre-1stflight.md#rssi-and-link-quality)
 
-### <span class="custom-heading" data-id="17">On v1.x, I can choose 2W on the Lua, but I cannot do that anymore. What gives?</span>
+</div>
 
-??? Note "On v1.x, I can choose 2W on the Lua, but I cannot do that anymore. What gives?"
-    This means your module cannot go that high or that low. The power levels you can select on the new Lua script are based on the power levels your module supports.
-    This also applies to other options like `Enable Backpack WiFi` or `BLE Joystick`. If your module doesn't support any of these features, it won't show up on the Lua Script.
+<div class="faq-item" markdown>
 
-## Flashing/Updating
+### My OSD shows LQ 3:1, sometimes LQ 3:9 { #my-osd-is-showing-lq-31-sometimes-lq-39 }
 
-!!! Attention
-    Individual hardware Flashing and Updating guide can be found by using the menu on the left sidebar. You can also use the Search Bar on the top of the page to get to your device's Flashing Guide faster.
+The Link Quality element is cut off. Move it away from other OSD elements and from the right edge of the screen.
 
-### <span class="custom-heading" data-id="18">Invalid serial RX configuration detected</span>
+</div>
 
-??? Note "Invalid serial RX configuration detected"
-    This is often caused by incorrect Serial RX protocol (should be CRSF), or `serialrx_inverted = on` (should be off) or `serialrx_halfduplex=on` (should be off). The **Passthrough Init** section of the log will show you which setting should be corrected. See the [FC Preparation Guide](receivers/configuring-fc.md) for the correct settings.
+## Lua script { #troubleshooting-the-lua-script }
 
-### <span class="custom-heading" data-id="19">RX Serial not found !!</span>
+<div class="faq-item" markdown>
 
-??? Note "RX Serial not found !!"
-    Make sure your Serial RX on the Ports Tab of your FC Firmware configurator is set to the correct UART. See the [FC Preparation Guide](receivers/configuring-fc.md) for the correct settings.
+### The ExpressLRS Lua script is stuck at `Loading...` { #expresslrs-lua-script-is-stuck-at-loading }
 
-### <span class="custom-heading" data-id="20">No CLI Available</span>
+The radio is not talking to the TX module. Check these in order:
 
-??? Note "No CLI Available"
-    This message can be seen on the ExpressLRS Configurator Log while using the Passthrough method and can be caused by a busy Com Port. Make sure any other Configurator Apps were closed and unplug-replug your FC to USB. You might also want to use a different USB port or cable.
+1. **Model setup:** the module you use (Internal RF or External RF) must be enabled and set to `CRSF`, and the other one must be `Off`.
+2. **Baud rate:** raise the baud rate. With an external module, 250Hz is the fastest packet rate that works at 400K.
+3. **Script version:** the current Lua scripts need EdgeTX 2.12.1 or newer and ExpressLRS 3.5.4 or newer. With older EdgeTX, OpenTX, a low-RAM radio or older ExpressLRS firmware, use the legacy script.
+4. **Module firmware:** update a newly bought module first. Flashing via USB is the recommended method.
+5. **X9D(+) or QX7:** see [Troubleshooting the X9D(+)](../hardware/x9d-troubleshooting.md).
 
-    This could also mean that the FC cannot be detected by the script. This could also due to the FC being in DFU mode, which for passthrough flashing, is not needed.
+More: [Radio Preparation](transmitters/tx-prep.md#model-setup) · [Meet the New ExpressLRS Lua Scripts](../blog/posts/2026-11-08-meet-the-new-expresslrs-lua-scripts.md)
 
-    Some apps are running in the background that could cause this. One of which is Cura Slicer. If there are such apps, close them first before attempting another Build and Flash. 
+</div>
 
-    Unplug-replug the FC's USB before another attempt.
+<div class="faq-item" markdown>
 
-### <span class="custom-heading" data-id="21">10 Retries but no Success</span>
+### The Betaflight Lua is stuck at `Initializing` { #betaflight-lua-is-stuck-at-initializing }
 
-??? Note "10 Retries but no Success"
-    This can be due to several things:
+Increase the `Telem Ratio` in the ExpressLRS Lua script to 1:4 or even 1:2, then try the Betaflight Lua script again. You also need more than 10 telemetry sensors on the radio before you start the script.
 
-    - Incorrect bootloader is flashed or it's not flashed properly. This mainly happens on the R9 receivers. Go checkout [Bootloader Flashing Guide](receivers/r9.md#bootloaders).
-    - Incorrect wiring. Make sure that RX in the Receiver is connected to a TX pad in the FC and the TX in the Receiver is connected to an RX pad in the FC. Also, make sure the receiver is getting enough voltage (min 4v5) from the FC or voltage supply. Wiring guide is [here](receivers/wiring-up.md)
-    - Receiver is OFF. Check whether the LED on the receiver is lit, indicating it's powered and in a working state.
-    - The UART has hardware inversion. Make sure that the UART you've connected the receiver to is not an SBUS UART that usually has hardware inversion (most common among F4 Flight Controllers). There are Flight controllers that require you to bridge a pair of pads to enable or disable the Hardware inversion of an RX pad. You can simply try a different UART.
-    - The LED on the receiver is SOLID, while the radio is off, which could only mean that the RX pad in the FC is being pulled LOW, putting the ESP-based receiver (EPs, ES900RX, etc.) into Bootloader mode unintentionally, which will hinder normal passthrough operations. Feel free to try a different UART.
+More: [Before First Flight: MSP](pre-1stflight.md#msp)
 
-### <span class="custom-heading" data-id="22">Failed to connect to ESP8266: Timed out waiting for packet header.</span>
+</div>
 
-??? Note "Failed to connect to ESP8266: Timed out waiting for packet header."
-    This can be due to several things:
+<div class="faq-item" markdown>
 
-    - Receiver is wired incorrectly. Please check if the RX and TX wires aren't swapped and connected RX to RX and TX to TX on the FC. Revisit the Receiver Wiring Guide [here](receivers/wiring-up.md).
-    - The receiver's "boot" pads aren't bridged (or the button wasn't pressed and held during power up) for passthrough flashing. This is required for Passthrough flashing if the receiver is fresh from the packet and has a firmware version before 1.0.0-RC6.
-    - The receiver UART is putting it in Bootloader mode and is interfering with passthrough flashing. Move it into another UART.
+### I cannot change the Switch Mode
 
-    You can also attempt the update via UART using an FTDI Adapter (or a USB to UART Bridge).
+The Switch Mode can only be changed while the TX module and the receiver are **not** connected (no `C` in the top right corner of the Lua script). Power off the receiver, change the Switch Mode, then power the receiver on again.
 
-    Please see the Flashing guide for your particular receiver using the Sidebar on the Left.
+More: [Switch Configs](../software/switch-config.md#detailed-description-of-switch-configuration-modes)
 
-### <span class="custom-heading" data-id="23">I updated via WiFi but now the receiver won't work and has SOLID LED</span>
+</div>
 
-??? Note "I updated via WiFi but now the receiver won't work and has SOLID LED"
-    This is a sign that the WiFi flashing didn't go through properly due to a premature power cycle. To fix this, you will have to bridge the boot pads (see [here](receivers/wiring-up.md)) and reflash using the Passthrough method (**Telemetry** option on Betaflight/iNav set to `OFF`. This is important!) or using an FTDI adapter.
+<div class="faq-item" markdown>
 
-    This video shows the steps albeit using a VSCode development environment but the ExpressLRS Configurator will work just fine. 
+### I cannot change my Packet Rate to F1000
 
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/SShMaLnqZr8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+F1000 needs a baud rate of 1.87M. Change the baud rate in the Model Setup menu or under System Menu → Hardware, reboot the radio so the setting is applied, then change the packet rate. Not every handset can go above 400K.
 
-    To ensure that the WiFi flashing is finished properly, **wait until the LED on the receiver blinks slowly** (indicating it's looking for a TX bind) before pulling off power.
+More: [Radio Preparation: Serial Baud Rate](transmitters/tx-prep.md#serial-baud-rate)
 
-If you have other questions or concerns, or maybe you need further help that is not covered by this Guide, head over to our Discord Channel or Facebook Group!
+</div>
 
-<span style="padding-left:10%; display:inline; text-align:center">[ExpressLRS Discord :fontawesome-brands-discord:](https://discord.gg/dS6ReFY){ .md-button }</span>
-<span style="padding-left:10%; display:inline; text-align:center">[ExpressLRS Facebook :fontawesome-brands-facebook:](https://www.facebook.com/groups/636441730280366){ .md-button }</span>
+<div class="faq-item" markdown>
 
-<script src="../../assets/javascripts/admonition-enhancement.js"></script>
+### I cannot change to Full Resolution rates
+
+The Full Resolution rates use different Switch Modes, so the same rule applies as for changing the Switch Mode. Power down the receiver, change the packet rate to a Full Resolution rate, select your Switch Mode, then power the receiver up again.
+
+</div>
+
+<div class="faq-item" markdown>
+
+### VTX Admin is not working, but I can change VTX channels in the OSD menu { #vtx-admin-is-not-working-but-i-can-change-vtx-channels-via-osd-menu }
+
+VTX Admin depends on MSP, which depends on telemetry.
+
+- Enable Telemetry in the flight controller configuration.
+- Make sure the radio shows more than 10 telemetry sensors. Delete the sensors and discover them again to refresh the list.
+- Make sure `Telem Ratio` is not `Off`.
+
+</div>
+
+<div class="faq-item" markdown>
+
+### An option is missing from the Lua script { #on-v1x-i-can-choose-2w-on-the-lua-but-i-cannot-do-that-anymore-what-gives }
+
+The script only shows what your hardware and firmware support.
+
+- **Power levels:** only the levels your module can produce are listed.
+- **`Enable Backpack WiFi`, `BLE Joystick`:** only on modules that have that hardware.
+- **`Rx Mode` and the receiver's Gemini setting:** removed in ExpressLRS 4.0. The antenna mode is now negotiated between transmitter and receiver.
+- **`Init Rate` and `Loan Model`:** removed in ExpressLRS 3.4.
+
+More: [Using the Lua Script](transmitters/lua-howto.md#understanding-and-using-the-lua-script)
+
+</div>
+
+## Flashing and updating { #flashingupdating }
+
+The flashing guide for your device is in the menu on the left, under Updating Transmitters and Updating Receivers. The Search Bar at the top of the page gets you there faster.
+
+<div class="faq-item" markdown>
+
+### Invalid serial RX configuration detected
+
+The Serial RX protocol is wrong (it should be CRSF), or `serialrx_inverted` or `serialrx_halfduplex` is `on` (both should be `off`). The **Passthrough Init** section of the log shows which setting to correct.
+
+More: [Configuring the FC](receivers/configuring-fc.md)
+
+</div>
+
+<div class="faq-item" markdown>
+
+### RX Serial not found !! { #rx-serial-not-found }
+
+Set Serial RX to the correct UART on the Ports tab of your flight controller configurator.
+
+More: [Configuring the FC](receivers/configuring-fc.md#serial-rx-setup)
+
+</div>
+
+<div class="faq-item" markdown>
+
+### No CLI Available
+
+This message appears in the ExpressLRS Configurator log during passthrough flashing.
+
+- **The COM port is busy.** Close every other configurator app and anything else that uses COM ports. Cura Slicer is a known one, and some of these apps keep running in the background.
+- **The flight controller is in DFU mode.** Passthrough flashing does not need DFU mode.
+- Unplug and replug the flight controller before the next attempt. You can also try a different USB port or cable.
+
+</div>
+
+<div class="faq-item" markdown>
+
+### 10 Retries but no Success
+
+- **Wrong wiring.** The receiver's RX must go to a TX pad of the flight controller and the receiver's TX to an RX pad. The receiver also needs enough voltage (4.5v minimum). See [Receiver Wiring](receivers/wiring-up.md).
+- **The receiver is off.** Check that its LED is lit.
+- **The UART has hardware inversion.** SBUS UARTs usually do, most often on F4 flight controllers. Some flight controllers have a pair of pads to switch the inversion. Otherwise use a different UART.
+- **The receiver LED is solid while the radio is off.** The flight controller's RX pad is pulled low, which puts an ESP-based receiver into bootloader mode. Use a different UART.
+- **R9 receivers:** the wrong bootloader is flashed, or it was not flashed properly. See the [Bootloader Flashing Guide](receivers/r9.md#bootloaders).
+
+</div>
+
+<div class="faq-item" markdown>
+
+### Failed to connect to ESP8266: Timed out waiting for packet header
+
+- **Wrong wiring.** The receiver's RX must go to a TX pad of the flight controller and the receiver's TX to an RX pad. See [Receiver Wiring](receivers/wiring-up.md).
+- **The receiver firmware is corrupted.** Temporarily turn off the Telemetry feature in the flight controller and try again. If that fails, bridge the boot pads, or press and hold the boot button, while you power up the receiver.
+- **The UART puts the receiver into bootloader mode.** Move the receiver to another UART.
+
+You can also update via UART with an FTDI adapter (a USB to UART bridge).
+
+More: [Betaflight Passthrough](../software/updating/betaflight-passthrough.md)
+
+</div>
+
+<div class="faq-item" markdown>
+
+### I updated via WiFi, and now the receiver has a solid LED and does not work { #i-updated-via-wifi-but-now-the-receiver-wont-work-and-has-solid-led }
+
+The WiFi update did not finish because power was removed too early. Bridge the boot pads and flash the receiver again via Betaflight Passthrough, with the **Telemetry** feature of the flight controller set to off, or use an FTDI adapter. The [Unbricking](unbricking.md) page has every step, and a video.
+
+!!! tip
+    After a WiFi update, wait until the receiver LED blinks slowly again before you remove power.
+
+</div>
+
+## After updating to ExpressLRS 4.x
+
+<div class="faq-item" markdown>
+
+### My transmitter and receiver no longer connect
+
+Transmitter and receiver need the same major version, which is the first number. A 4.x TX module does not connect to a 3.x receiver, or the other way round. Update both sides, and use the same binding phrase and Regulatory Domain on both.
+
+More: [Binding: Compatibility Check](binding.md#compatibility-check)
+
+</div>
+
+<div class="faq-item" markdown>
+
+### There is no 4.x firmware for my hardware
+
+ExpressLRS 4.x no longer supports STM32-based hardware. This includes the Happymodel PP, ES915 TX and RX, early NamimnoRC Flash and Voyager, FrSky R9, SIYI and ImmersionRC hardware. These devices stay on 3.x, so keep the other side of the link on 3.x too.
+
+</div>
+
+<div class="faq-item" markdown>
+
+### The receiver built into my flight controller (SPI) no longer binds
+
+An SPI receiver is part of the flight controller firmware, so the ExpressLRS Configurator cannot update it. Update the flight controller to Betaflight 2026.6 instead. SPI receivers are deprecated.
+
+Not every receiver built into a flight controller is SPI-based. If yours is a serial (UART) receiver, update it with the ExpressLRS Configurator like any other receiver.
+
+More: [FAQ: Are SPI receivers still supported?](../faq.md#are-spi-receivers-still-supported) · [FAQ: Are all AIO flight controllers SPI-based?](../faq.md#are-all-aio-flight-controllers-spi-based)
+
+</div>
+
+<div class="faq-item" markdown>
+
+### I cannot find the `Arm using` option
+
+`Arm using Switch` needs EdgeTX 2.11 or newer and ExpressLRS 4.0 or newer. The option is in the Internal RF or External RF section of the radio's Model Setup, not in the Lua script. For an external module it only appears while the radio detects the ExpressLRS module.
+
+Nothing changes if you do not use it. `Arm using CH5` is the default, and your arm switch stays on AUX1.
+
+More: [Radio Preparation: Arming Options](transmitters/tx-prep.md#version-40-arming-options)
+
+</div>
+
+<div class="faq-item" markdown>
+
+### Which Lua script do I use with 4.x?
+
+From ExpressLRS 4.0, the Lua script is no longer tied to a firmware version. Download the current package from [ExpressLRS/Lua](https://github.com/ExpressLRS/Lua/releases/latest), delete the old `elrs.lua`, `elrsV2.lua` and `elrsV3.lua` from `SCRIPTS/TOOLS/`, and extract the zip onto the root of your SD card. The package needs EdgeTX 2.12.1 or newer. For older EdgeTX, OpenTX or low-RAM radios, download the legacy zip from the same page.
+
+More: [Meet the New ExpressLRS Lua Scripts](../blog/posts/2026-11-08-meet-the-new-expresslrs-lua-scripts.md)
+
+</div>
+
+<div class="faq-item" markdown>
+
+### The Web UI looks different
+
+ExpressLRS 4.0 has a new Web UI layout with a vertical navigation menu. It also shows pages that were hidden before, such as Hardware Layout.
+
+More: [The Web UI](webui.md#the-expresslrs-web-ui-explained)
+
+</div>
+
+## Still stuck?
+
+Ask the community. Include your hardware, your ExpressLRS version and what the receiver LED is doing.
+
+[ExpressLRS Discord :fontawesome-brands-discord:](https://discord.gg/dS6ReFY){ .md-button }
+[ExpressLRS Facebook :fontawesome-brands-facebook:](https://www.facebook.com/groups/636441730280366){ .md-button }
