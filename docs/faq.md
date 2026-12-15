@@ -91,7 +91,7 @@ More: [Hardware Selection](hardware/hardware-selection.md#receiver-selection) ·
 
 ### Are SPI receivers still supported?
 
-Yes, but they are deprecated. SPI receivers are the ones built into some whoop and AIO flight controllers. They work with ExpressLRS 4.x when the flight controller runs Betaflight 2026.6, but they have been deprecated for some time and will probably not be available for ExpressLRS 5.
+Yes, but they are deprecated. SPI receivers are the ones built into some whoop and AIO flight controllers, but [not every AIO has one](#are-all-aio-flight-controllers-spi-based). They work with ExpressLRS 4.x when the flight controller runs Betaflight 2026.6, but they have been deprecated for some time and will probably not be available for ExpressLRS 5.
 
 For a new build, choose a flight controller or receiver with a serial (UART) ExpressLRS receiver. The [Product Finder](product-finder.md) only lists hardware that the ExpressLRS Configurator can flash, so it contains no SPI receivers.
 
@@ -108,9 +108,24 @@ More: [SPI Receivers](hardware/spi-receivers.md)
 
 <div class="faq-item" markdown>
 
+### Are all AIO flight controllers SPI-based?
+
+No. Many AIOs carry a regular serial (UART) ExpressLRS receiver, which you flash and update with the ExpressLRS Configurator like any external receiver.
+
+To tell them apart, look at the Receiver tab of Betaflight Configurator:
+
+- **SPI receiver:** the receiver mode is `SPI Rx` and the provider is `EXPRESSLRS`. The Betaflight target usually ends in `SX1280`, for example `CRAZYBEEF4SX1280` or `BETAFPVF4SX1280`.
+- **Serial receiver:** the receiver mode is `Serial (via UART)` and the provider is `CRSF`.
+
+More: [SPI Receivers](hardware/spi-receivers.md)
+
+</div>
+
+<div class="faq-item" markdown>
+
 ### Is my older STM32-based hardware still supported?
 
-Not by ExpressLRS 4.x. STM32-based hardware stays on 3.x firmware: the Happymodel PP, ES915 TX and RX, early NamimnoRC Flash and Voyager, FrSky R9, SIYI and ImmersionRC hardware. All newer devices are ESP-based. If your device has WiFi or Bluetooth, it is ESP-based.
+Not by ExpressLRS 4.x. Support for STM32-based hardware was removed in 4.0.0, so these devices stay on 3.x firmware. This affects the Happymodel PP, ES915 TX and RX, early NamimnoRC Flash and Voyager, FrSky R9, SIYI and ImmersionRC hardware. All newer devices are ESP-based. If your device has WiFi or Bluetooth, it is ESP-based.
 
 More: [Radio Preparation: Max Usable Baud Rates](quick-start/transmitters/tx-prep.md#max-usable-baud-rates) lists the affected TX modules.
 
