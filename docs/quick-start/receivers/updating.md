@@ -509,6 +509,39 @@ description: General Guidelines for ExpressLRS Receiver firmware updating.
             ![LEDSEQ_DISCONNECTED](../../assets/images/LEDSEQ_DISCONNECTED_50_50.gif)
             </figure>
 
+## Downgrading
+
+Flashing an older firmware version uses the same methods as updating, but the receiver's settings need extra care. The settings are stored separately from the firmware and stay on the receiver when you flash.
+
+- If the older firmware uses an older settings format, the receiver notices this when it starts and resets all settings to defaults.
+- If the older firmware uses the same settings format, it keeps the settings as they are. Any setting the older version doesn't have, such as an output mode added later, is read as something else. See [What can happen if the settings aren't reset](#what-can-happen-if-the-settings-arent-reset).
+
+You usually can't tell which of the two applies, so follow these steps for every downgrade:
+
+1. **Before flashing:** set every output that uses a mode the older version doesn't have back to a plain PWM mode, on the Connections page of the Web UI or with the ExpressLRS Lua script. If you are not sure, set all serial and I2C outputs to PWM and disconnect the devices attached to them.
+    - The older firmware starts the outputs as soon as it boots, before you can reset anything, so this step protects the attached devices until then.
+2. **Flash** the older version with one of the methods above.
+3. **Reset the settings:**
+    - If your receiver has a button, power it up with the transmitter off, then hold the button for about 12 seconds until the receiver restarts. This resets all settings, including the runtime options and any custom hardware configuration.
+        - The button is ignored while the receiver is connected to a transmitter.
+        - On some receivers the button shares its pin with an output. Unplug whatever is connected to that output first. If the receiver doesn't restart, use one of the other methods.
+    - In the Web UI, the `Reset to defaults` button on the Connections page resets the settings too. It is only shown once runtime options have been saved in the Web UI.
+    - Flashing with a full chip erase clears everything. In the ExpressLRS Configurator, select the `UART` or `BetaflightPassthrough` flashing method first. Then check `Erase before flash`, which only appears for these two methods. WiFi flashing can't erase. You can also do the erase while flashing the older version in step 2.
+    - Step 1 only covers the outputs. Other settings can also have been added or changed meaning since the older version, and they don't show up as anything unusual in the Lua script or the Web UI. Resetting is the only way to be sure the older firmware doesn't misread any of them.
+4. **Set the receiver up again**: outputs, serial protocols and model match. If you flashed it without a binding phrase, bind it again.
+
+### What can happen if the settings aren't reset
+
+When the older firmware keeps settings it doesn't fully understand, the receiver can look normal on the bench and still behave differently from what you set:
+
+- **Outputs:** an output mode the older version doesn't have can be read as a PWM or another output mode. The receiver then drives a pin that a serial device, GPS or I2C device is connected to. The device receives servo pulses instead of data. If the device also drives that wire, for example the TX wire of a GPS connected to an output that is now a PWM output, both sides drive the same wire, which can damage the receiver or the device.
+- **Serial protocols:** a protocol the older version doesn't have can start no protocol, or a different one. The flight controller then receives nothing, or data in a format it doesn't expect, and doesn't see the control link.
+- **Failsafe and other settings:** values the older version reads differently can give wrong failsafe positions or other behaviour that only shows when it's needed, such as on a lost link in the air.
+- **Upgrading again later:** settings the older version ignores can stay stored and come back when you upgrade again, even though you never set them up on the older version.
+
+!!! Warning "Before you fly"
+    Check every output and serial device after a downgrade, the same as on a new receiver.
+
 [Lua Running]: ../../assets/images/lua/config-bw.png
 [Lua WiFi]: ../../assets/images/lua/wifi-bw-rx.png
 [Configurator Release]: ../../assets/images/ConfiguratorRelease.png
