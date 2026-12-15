@@ -228,3 +228,26 @@ kbd {
 .md-typeset figure img {
   display: inline;
 }
+
+/* FAQ: one card per question, with the question as the card header */
+.md-typeset .faq-item {
+  margin: 1.2em 0;
+  padding: 0 0.8rem;
+  border: 0.05rem solid var(--md-default-fg-color--lighter);
+  border-radius: 0.3rem;
+}
+
+.md-typeset .faq-item > h3 {
+  margin: 0 -0.8rem 0.8rem;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 0.05rem solid var(--md-default-fg-color--lighter);
+  border-radius: 0.25rem 0.25rem 0 0;
+  background-color: color-mix(in srgb, var(--md-primary-fg-color) 10%, transparent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.md-typeset .faq-item > :last-child {
+  margin-bottom: 0.7rem;
+}

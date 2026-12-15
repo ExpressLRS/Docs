@@ -118,6 +118,7 @@ GSoD
 Graupner
 GX
 HD
+HDL
 HDZero
 HGLRC
 HackRF
@@ -290,7 +291,11 @@ TCXO
 TeamRace
 TeamRacing
 TLite
+TPWR
 TQLY
+TQly
+TRSS
+TSNR
 TTGo
 TX's
 TXes

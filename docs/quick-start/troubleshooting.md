@@ -5,6 +5,8 @@ description: Stuck on your ExpressLRS setup? Let us help you with that! Here's s
 
 ![Setup-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/quick-start.png)
 
+This page lists symptoms and their fixes. For general questions about hardware, updating, binding and link quality, see the [FAQ](../faq.md).
+
 ## General Troubleshooting
     
 ### <span class="custom-heading" data-id="1">My RX and TX are bound, but FC is not responding to inputs, and I can only see 10 Telemetry sensors</span>
