@@ -88,7 +88,7 @@ The flight controller is not sending telemetry to the receiver.
 - Enable the Telemetry feature in the flight controller configuration.
 - Check that the receiver's RX pad is connected to the TX pad of the same UART as the receiver's TX wire.
 - Delete the sensors on the radio and discover them again. A higher `Telem Ratio` makes this faster.
-- If none of this helps, update the flight controller firmware to a version that supports at least CRSFv2.
+- If none of this helps, update the flight controller firmware to a version that supports at least version 2 of the CRSF protocol.
 
 More: [Before First Flight: Telemetry](pre-1stflight.md#telemetry)
 
