@@ -24,6 +24,7 @@ You are not bound. Your receiver is probably in bootloader mode. Receivers with 
 - Turn off your radio. If the LED is still solid and the boot pads are not bridged, the UART the receiver is wired to is putting it into bootloader mode. This is mostly caused by a pull-down resistor on the flight controller's RX pad, which is there to help with SBUS inversion. To verify, disconnect the receiver's RX and TX wires from the flight controller. The LED should now blink slowly, and after about 60 seconds blink fast to show that it is in WiFi mode. You then have two options:
     - Move the receiver to another free UART.
     - If there is no other UART, wire a resistor of 300 Ohm to 1k Ohm between a 3.3v pad and the flight controller's RX pad (the one the receiver's TX wire connects to).
+- With DJI air units, remove the SBUS/DJI HDL wire.
 - If the LED is still solid with the TX and RX wires removed, the receiver is probably soft-bricked by a WiFi update that did not finish. Follow the [Unbricking](unbricking.md) procedure.
 
 More: [Receiver Wiring](receivers/wiring-up.md#connecting-a-receiver) · [LED Status](led-status.md)
@@ -119,9 +120,9 @@ With a current radio this should only happen when you fly very far with a receiv
 
 ### My OSD shows LQ 0:0 and RSSI dBm at -130 dBm, but everything else works { #my-osd-is-showing-lq-00-and-rssi-dbm-at-130-dbm-but-i-have-stick-inputs-and-more-than-10-telemetry-sensors }
 
-Set `RSSI Channel` to Disabled in the flight controller if it is set to AUX11 or AUX12. If that does not fix it, disable `RSSI ADC` as well.
+Set `RSSI Channel` to Disabled in the flight controller if it is set to AUX11 or AUX12. If that does not fix it, disable `RSSI ADC` as well. ExpressLRS already sends LQ and RSSI through the protocol.
 
-More: [Before First Flight: RSSI and Link Quality](pre-1stflight.md#rssi-and-link-quality)
+More: [Before First Flight: RSSI and Link Quality](pre-1stflight.md#rssi-and-link-quality) · [FAQ: How do I read LQ and RSSI in my OSD?](../faq.md#why-does-my-osd-show-strange-lq-or-rssi-values)
 
 </div>
 
@@ -165,7 +166,7 @@ More: [Before First Flight: MSP](pre-1stflight.md#msp)
 
 ### I cannot change the Switch Mode
 
-The Switch Mode can only be changed while the TX module and the receiver are **not** connected (no `C` in the top right corner of the Lua script). Power off the receiver, change the Switch Mode, then power the receiver on again.
+The Switch Mode can only be changed while the TX module and the receiver are **not** connected (a `-` instead of a `C` in the top right corner of the Lua script). Power off the receiver, change the Switch Mode, then power the receiver on again.
 
 More: [Switch Configs](../software/switch-config.md#detailed-description-of-switch-configuration-modes)
 
@@ -282,6 +283,8 @@ More: [Betaflight Passthrough](../software/updating/betaflight-passthrough.md)
 
 ### I updated via WiFi, and now the receiver has a solid LED and does not work { #i-updated-via-wifi-but-now-the-receiver-wont-work-and-has-solid-led }
 
+The receiver is not bricked. Every ESP-based receiver has a factory bootloader that cannot be damaged, so a failed update can always be repaired.
+
 The WiFi update did not finish because power was removed too early. Bridge the boot pads and flash the receiver again via Betaflight Passthrough, with the **Telemetry** feature of the flight controller set to off, or use an FTDI adapter. The [Unbricking](unbricking.md) page has every step, and a video.
 
 !!! tip
@@ -305,7 +308,9 @@ More: [Binding: Compatibility Check](binding.md#compatibility-check)
 
 ### There is no 4.x firmware for my hardware
 
-ExpressLRS 4.x no longer supports STM32-based hardware. This includes the Happymodel PP, ES915 TX and RX, early NamimnoRC Flash and Voyager, FrSky R9, SIYI and ImmersionRC hardware. These devices stay on 3.x, so keep the other side of the link on 3.x too.
+ExpressLRS 4.x no longer supports STM32-based hardware. These devices stay on 3.x, so keep the other side of the link on 3.x too.
+
+More: [FAQ: Is my older STM32-based hardware still supported?](../faq.md#is-my-older-stm32-based-hardware-still-supported)
 
 </div>
 
