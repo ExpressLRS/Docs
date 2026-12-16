@@ -1,24 +1,18 @@
 .mdx-container {
+  /* Height of the fade to green at the bottom. It equals the bottom
+     padding of the hero text, so the text stays on the blue, where white
+     is readable. */
+  --mdx-hero-fade: 6rem;
   overflow-x: hidden;
   padding-top: 1rem;
   background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1123 258'><path d='M1124,2c0,0 0,256 0,256l-1125,0l0,-48c0,0 16,5 55,5c116,0 197,-92 325,-92c121,0 114,46 254,46c140,0 214,-167 572,-166Z' style='fill: hsla(0, 0%, 100%, 1)' /></svg>")
       no-repeat bottom,
     linear-gradient(
       to bottom,
-      var(--md-primary-fg-color),
+      #496bb8,
+      #496bb8 calc(100% - var(--mdx-hero-fade)),
       #9ec670 99%,
       var(--md-default-bg-color) 100%
-    );
-}
-
-[data-md-color-scheme="default"] .mdx-container {
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1123 258'><path d='M1124,2c0,0 0,256 0,256l-1125,0l0,-48c0,0 16,5 55,5c116,0 197,-92 325,-92c121,0 114,46 254,46c140,0 214,-167 572,-166Z' style='fill: hsla(0,0%,15%,1)' /></svg>")
-      no-repeat bottom,
-    linear-gradient(
-      to bottom,
-      var(--md-primary-fg-color),
-      #9ec670 99%,
-      hsla(0,0%,15%,1) 100%
     );
 }
 
@@ -27,7 +21,8 @@
       no-repeat bottom,
     linear-gradient(
       to bottom,
-      var(--md-primary-fg-color),
+      #496bb8,
+      #496bb8 calc(100% - var(--mdx-hero-fade)),
       #9ec670 99%,
       var(--md-default-bg-color) 100%
     );
@@ -51,7 +46,7 @@
 }
 
 .mdx-hero__content {
-  padding-bottom: 6rem;
+  padding-bottom: var(--mdx-hero-fade);
 }
 
 /* Narrow screens show the row of craft icons (hero_crafts.svg) */
@@ -73,6 +68,10 @@
 }
 
 @media screen and (min-width: 60em) {
+  .mdx-container {
+    --mdx-hero-fade: 14vw;
+  }
+
   .mdx-hero {
     display: flex;
     align-items: stretch;
@@ -81,7 +80,6 @@
   .mdx-hero__content {
     max-width: 21.5rem;
     margin-top: 3rem;
-    padding-bottom: 14vw;
   }
 
   .mdx-hero__image {
@@ -111,7 +109,7 @@
 }
 
 .mdx-hero .md-button--primary {
-  color: #9fc76f;
+  color: #263159;
   background-color: var(--md-primary-bg-color);
   border-color: var(--md-primary-bg-color);
 }
@@ -262,4 +260,19 @@ kbd {
 
 .md-typeset .faq-item > :last-child {
   margin-bottom: 0.7rem;
+}
+
+/*
+  Announcement bar: the bar is dark in both colour schemes, and the
+  default link blue is too dark to read on it
+ */
+
+.md-banner a {
+  color: #9db8f5;
+  text-decoration: underline;
+}
+
+.md-banner a:focus,
+.md-banner a:hover {
+  color: #fff;
 }

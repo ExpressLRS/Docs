@@ -3,8 +3,8 @@
 
   <defs>
     <g id="bubble">
-      <circle r="78" fill="#fff" opacity=".13"/>
-      <circle r="78" stroke="#fff" stroke-width="2" opacity=".4"/>
+      <circle r="78" fill="#3f5ca6" opacity=".8"/>
+      <circle r="78" stroke="#fff" stroke-width="2" opacity=".5"/>
     </g>
   </defs>
 

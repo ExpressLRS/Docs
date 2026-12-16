@@ -255,6 +255,18 @@
   visibility: visible;
 }
 
+/* On narrow screens a tooltip centred on its word can leave the screen,
+   so centre it on the paragraph instead */
+@media screen and (max-width: 59.9375em) {
+  .mdx-features__item p {
+    position: relative;
+  }
+
+  .mdx-tip {
+    position: static;
+  }
+}
+
 /* ==========================================================================
    Section 2: Trusted by Leading Brands — Partner Logo Grid
    ========================================================================== */
@@ -336,7 +348,7 @@
 
 .mdx-partners__more {
   text-align: center;
-  opacity: 0.5;
+  opacity: 0.7;
   font-size: 0.9rem;
   font-style: italic;
   margin-top: 1.5rem;
@@ -690,45 +702,47 @@
    Light Theme Overrides
    ========================================================================== */
 
-/* --- Features section: dark background in light mode --- */
+/* --- Light sections: "Where do you want to start?", "Why ExpressLRS"
+   and the partner logos sit on the page background. The accent green is
+   too pale for text on white, so text links use the primary blue; icons
+   and borders stay green. --- */
 
-[data-md-color-scheme="default"] .mdx-features {
-  background-color: hsla(0, 0%, 15%, 1);
-  color: rgba(255, 255, 255, 0.87);
+[data-md-color-scheme="default"] .mdx-start__cta,
+[data-md-color-scheme="default"] .mdx-start__more a,
+[data-md-color-scheme="default"] .mdx-features__item a.mdx-features__link,
+[data-md-color-scheme="default"] .mdx-news__cta a,
+[data-md-color-scheme="default"] .mdx-community__cta,
+[data-md-color-scheme="default"] .mdx-partners__cta a {
+  color: var(--md-primary-fg-color) !important;
 }
 
-[data-md-color-scheme="default"] .mdx-features__heading {
-  color: #fff;
+[data-md-color-scheme="default"] .mdx-partners {
+  background-color: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
 }
 
-[data-md-color-scheme="default"] .mdx-features__item {
-  border-color: rgba(255, 255, 255, 0.12);
+[data-md-color-scheme="default"] .mdx-partners__heading {
+  color: var(--md-default-fg-color);
 }
 
-[data-md-color-scheme="default"] .mdx-features__item h3 {
-  color: #fff;
+/* Logos are drawn in one colour: black here, white on dark */
+[data-md-color-scheme="default"] .mdx-partners__logo {
+  filter: brightness(0);
+  mix-blend-mode: normal;
 }
 
-[data-md-color-scheme="default"] .mdx-start__heading,
-[data-md-color-scheme="default"] .mdx-start__card h3 {
-  color: #fff;
+[data-md-color-scheme="default"] .mdx-partners__btn {
+  border-color: var(--md-primary-fg-color);
 }
 
-[data-md-color-scheme="default"] .mdx-start__card p,
-[data-md-color-scheme="default"] .mdx-start__more {
-  color: rgba(255, 255, 255, 0.6);
-}
-
-[data-md-color-scheme="default"] .mdx-features__item p {
-  color: rgba(255, 255, 255, 0.6);
+[data-md-color-scheme="default"] .mdx-partners__btn:hover {
+  background-color: var(--md-primary-fg-color) !important;
+  color: #fff !important;
 }
 
 /* --- Tinted section backgrounds --- */
 
-[data-md-color-scheme="default"] .mdx-community {
-  background-color: #f8f8f6;
-}
-
+[data-md-color-scheme="default"] .mdx-community,
 [data-md-color-scheme="default"] .mdx-news {
   background-color: #f4f7fb;
 }
