@@ -47,19 +47,29 @@
     <div class="mdx-hero">
       <!-- Hero image -->
       <div class="mdx-hero__image">
-        <img
-          src="assets/images/hero_link.svg"
-          alt=""
-          width="1023"
-          height="762"
-          draggable="false"
-        />
+        <picture>
+          <!-- Narrow screens get the craft icons in one row -->
+          <source
+            media="(max-width: 59.9375em)"
+            srcset="assets/images/hero_crafts.svg"
+            width="1232"
+            height="164"
+          />
+          <img
+            src="assets/images/hero_link.svg"
+            alt=""
+            width="1023"
+            height="762"
+            draggable="false"
+          />
+        </picture>
       </div>
 
       <!-- Hero content -->
       <div class="mdx-hero__content">
         <h1>High Performance Open Source Radio Control Link</h1>
         <p>{{ config.site_description }}</p>
+        <p class="mdx-hero__crafts">One link for everything you fly, drive or sail.</p>
         <a
           href="quick-start/getting-started/"
           title="Getting Started guide"
@@ -130,7 +140,7 @@
           {% include ".icons/material/flash.svg" %}
         </div>
         <h3>Blazing Fast</h3>
-        <p>Up to 1000Hz packet rate. LoRa, FLRC, and FSK modes let you optimize for speed, range, or throughput for any mission.</p>
+        <p>Up to 1000Hz packet rate. LoRa, FLRC, and FSK modes let you optimize for speed, range, or throughput for any <span class="mdx-tip" tabindex="0">mission<span class="mdx-tip__text" role="tooltip">Peaceful missions only. ExpressLRS is made for hobby and civilian use.</span></span>. <a href="{{ 'quick-start/transmitters/lua-howto/#packet-rate-and-telemetry-ratio' | url }}" class="mdx-features__link">See all packet rates and modes</a>.</p>
       </div>
 
       <div class="mdx-features__item">
@@ -138,7 +148,7 @@
           {% include ".icons/material/map-marker-distance.svg" %}
         </div>
         <h3>Extreme Range</h3>
-        <p>Go as far as you dare. Rock-solid control on both 900MHz and 2.4GHz - you decide when to turn back, not your radio.</p>
+        <p>Go as far as you dare. Rock-solid control on both 900MHz and 2.4GHz - you decide when to turn back, not your radio. <a href="{{ 'info/long-range/' | url }}" class="mdx-features__link">See the long range leaderboard</a>.</p>
       </div>
 
       <div class="mdx-features__item">
@@ -146,7 +156,7 @@
           {% include ".icons/material/all-inclusive.svg" %}
         </div>
         <h3>Built for Everything</h3>
-        <p>From tiny whoops to long-range wings. Planes, helis, cars, boats - reliable control for any craft, any mission.</p>
+        <p>From tiny whoops to long-range wings. Quads, planes, helis, cars, robots, boats, submarines - reliable control for any craft, any <span class="mdx-tip" tabindex="0">mission<span class="mdx-tip__text" role="tooltip">Peaceful missions only. ExpressLRS is made for hobby and civilian use.</span></span>. <a href="{{ 'hardware/pwm-receivers/' | url }}" class="mdx-features__link">PWM receivers drive servos and ESCs directly</a>.</p>
       </div>
 
       <div class="mdx-features__item">
@@ -162,7 +172,7 @@
           {% include ".icons/material/satellite-uplink.svg" %}
         </div>
         <h3>Full Telemetry</h3>
-        <p>Bidirectional MAVLink over a single link. Mission planning, real-time telemetry, and ground station connectivity - everything you need for autonomous and long-range operations.</p>
+        <p>Bidirectional MAVLink over a single link. Mission planning, real-time telemetry, and ground station connectivity - everything you need for autonomous and long-range operations. <a href="{{ 'software/mavlink/' | url }}" class="mdx-features__link">Set up MAVLink</a>.</p>
       </div>
 
       <div class="mdx-features__item">
@@ -170,7 +180,7 @@
           {% include ".icons/material/open-source-initiative.svg" %}
         </div>
         <h3>Open Source</h3>
-        <p>Fully open source and built by a global community of pilots and developers. Anyone can contribute, audit, and improve the code that controls their craft.</p>
+        <p>Fully open source and built by a global community of pilots and developers. Anyone can contribute, audit, and improve the code that controls their craft. <a href="https://github.com/ExpressLRS/ExpressLRS" target="_blank" rel="noopener" class="mdx-features__link">View the source on GitHub</a>.</p>
       </div>
 
     </div>

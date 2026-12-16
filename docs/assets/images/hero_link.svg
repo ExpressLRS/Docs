@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1023 762" width="1023" height="762" fill="none">
-  <title>A radio transmitter linked to a helicopter, a plane, a quadcopter, a car, a boat and a submarine</title>
+  <title>A radio transmitter linked to a helicopter, a plane, a quadcopter, a car, a robot, a boat and a submarine</title>
 
   <defs>
     <g id="bubble">
@@ -11,21 +11,22 @@
   <!-- Clouds -->
   <g fill="#fff" opacity=".22">
     <path d="M110 190a22 22 0 0 1 42-7 17 17 0 0 1 29 12 15 15 0 0 1-3 30h-73a18 18 0 0 1 5-35Z"/>
-    <path d="M640 250a16 16 0 0 1 31-5 12 12 0 0 1 21 9 11 11 0 0 1-3 22h-53a13 13 0 0 1 4-26Z"/>
+    <path d="M560 268a16 16 0 0 1 31-5 12 12 0 0 1 21 9 11 11 0 0 1-3 22h-53a13 13 0 0 1 4-26Z"/>
   </g>
 
   <!-- Links from the transmitter to every craft -->
   <g stroke="#fff" stroke-linecap="round" stroke-width="4.5" stroke-dasharray="2 14">
-    <path d="M256 316Q270 250 314 212" opacity=".95"/>
-    <path d="M262 320Q340 190 498 166" opacity=".95"/>
-    <path d="M266 324Q450 150 686 168" opacity=".85"/>
-    <path d="M270 330Q540 260 822 316" opacity=".85"/>
-    <path d="M272 338Q560 330 786 500" opacity=".75"/>
-    <path d="M270 346Q470 380 598 586" opacity=".75"/>
+    <path d="M256 316Q268 250 312 200" opacity=".95"/>
+    <path d="M262 320Q330 190 450 146" opacity=".95"/>
+    <path d="M266 324Q430 150 632 148" opacity=".85"/>
+    <path d="M270 330Q540 210 799 243" opacity=".85"/>
+    <path d="M272 338Q560 330 844 410" opacity=".8"/>
+    <path d="M271 344Q560 380 765 558" opacity=".75"/>
+    <path d="M268 350Q470 400 577 607" opacity=".75"/>
   </g>
 
   <!-- Helicopter: pod-and-boom RC helicopter, side view -->
-  <g transform="translate(330 130)">
+  <g transform="translate(318 118)">
     <use href="#bubble"/>
     <g transform="translate(10 6) scale(.86)">
       <!-- main rotor, head and mast -->
@@ -50,7 +51,7 @@
   </g>
 
   <!-- Plane: straight-wing RC plane, seen from above -->
-  <g transform="translate(540 95)">
+  <g transform="translate(510 90)">
     <use href="#bubble"/>
     <g transform="rotate(-18) scale(1.12)" fill="#fff">
       <path d="M18 0 6-50H-7L-3 0-7 50H6Z"/>
@@ -64,7 +65,7 @@
   </g>
 
   <!-- Quadcopter: racing quad with an X frame, seen from above -->
-  <g transform="translate(760 130)">
+  <g transform="translate(706 112)">
     <use href="#bubble"/>
     <g transform="rotate(24) scale(.9)">
       <!-- X frame -->
@@ -87,7 +88,7 @@
   </g>
 
   <!-- Car: RC buggy, side view -->
-  <g transform="translate(900 310)">
+  <g transform="translate(880 230)">
     <use href="#bubble"/>
     <g transform="translate(0 2)">
       <!-- rear wing on its mount -->
@@ -107,8 +108,40 @@
     </g>
   </g>
 
+  <!-- Robot: tracked robot with a gripper arm, side view -->
+  <g transform="translate(925 420)">
+    <use href="#bubble"/>
+    <g transform="translate(-4 6)">
+      <!-- antenna, head and neck -->
+      <path d="M-16-42v-14" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="-16" cy="-58" r="4.5" fill="#9fc76f"/>
+      <rect x="-10" y="-20" width="12" height="12" fill="#263159"/>
+      <rect x="-26" y="-44" width="44" height="27" rx="7" fill="#fff"/>
+      <rect x="-19" y="-37" width="30" height="13" rx="6.5" fill="#263159"/>
+      <circle cx="-10" cy="-30.5" r="3.5" fill="#5f8bf3"/>
+      <circle cx="3" cy="-30.5" r="3.5" fill="#5f8bf3"/>
+      <!-- gripper arm -->
+      <g stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 4 40-16l12 8"/>
+        <path d="M52-8l10-5M52-8l5 10" stroke-width="4.5"/>
+      </g>
+      <circle cx="40" cy="-16" r="5" fill="#263159"/>
+      <!-- body -->
+      <rect x="-34" y="-10" width="60" height="32" rx="7" fill="#fff"/>
+      <rect x="-26" y="-2" width="26" height="6" rx="3" fill="#9fc76f"/>
+      <circle cx="14" cy="1" r="5" fill="#263159"/>
+      <!-- track -->
+      <rect x="-46" y="18" width="88" height="28" rx="14" fill="#263159" stroke="#fff" stroke-width="4"/>
+      <g fill="#fff">
+        <circle cx="-30" cy="32" r="6"/>
+        <circle cx="-2" cy="32" r="6"/>
+        <circle cx="26" cy="32" r="6"/>
+      </g>
+    </g>
+  </g>
+
   <!-- Boat -->
-  <g transform="translate(860 520)">
+  <g transform="translate(840 590)">
     <use href="#bubble"/>
     <g transform="translate(0 -2)">
       <path d="M-30-4-36-38" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
@@ -125,7 +158,7 @@
   </g>
 
   <!-- Submarine -->
-  <g transform="translate(650 640)">
+  <g transform="translate(640 660)">
     <use href="#bubble"/>
     <g transform="translate(2 10)">
       <path d="M-62-50q8-8 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/>
@@ -146,60 +179,109 @@
     </g>
   </g>
 
-  <!-- Transmitter -->
-  <g transform="translate(108 436) rotate(-8)">
-    <!-- signal arcs from the antenna tip -->
-    <g transform="translate(150 -78) rotate(-12)" stroke="#fff" stroke-width="6" stroke-linecap="round">
-      <path d="M0-30a30 30 0 0 1 30 30" opacity=".95"/>
-      <path d="M0-54a54 54 0 0 1 54 54" opacity=".7"/>
-      <path d="M0-78a78 78 0 0 1 78 78" opacity=".45"/>
-    </g>
+  <!-- Transmitter: square radio with round gimbals above a big screen -->
+  <!-- signal arcs from the antenna tip -->
+  <g transform="translate(246 338) rotate(-20)" stroke="#fff" stroke-width="6" stroke-linecap="round">
+    <path d="M0-30a30 30 0 0 1 30 30" opacity=".95"/>
+    <path d="M0-54a54 54 0 0 1 54 54" opacity=".7"/>
+    <path d="M0-78a78 78 0 0 1 78 78" opacity=".45"/>
+  </g>
+  <g transform="translate(128.5 422) rotate(-8) scale(.85)">
     <!-- antenna -->
-    <path d="M150 62V-66" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
-    <rect x="141" y="14" width="18" height="50" rx="5" fill="#263159"/>
-    <circle cx="150" cy="-74" r="10" fill="#9fc76f"/>
-    <!-- carry handle and switches -->
-    <path d="M64 64Q150 8 236 64" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+    <path d="M150 44V-66" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+    <path d="M150 44V16" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+    <circle cx="150" cy="-74" r="11.5" fill="#9fc76f"/>
+    <!-- carry handle -->
+    <path d="M66 74V58a11 11 0 0 1 11-11h146a11 11 0 0 1 11 11v16" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+    <rect x="139" y="36" width="22" height="22" rx="5" fill="#263159"/>
+    <!-- shoulder switches -->
+    <g stroke="#fff" stroke-linecap="round">
+      <path d="M30 76 16 44M286 44l-16 32" stroke-width="10"/>
+      <path d="M14 84 2 62M298 62l-12 22" stroke-width="8"/>
+    </g>
+    <!-- body -->
+    <path d="M30 72H86L97 57H203L214 72H270Q300 72 300 102L294 324Q293 354 263 354H37Q7 354 6 324L0 102Q0 72 30 72Z" fill="#c9d1e8" transform="translate(0 10)"/>
+    <path d="M30 72H86L97 57H203L214 72H270Q300 72 300 102L294 324Q293 354 263 354H37Q7 354 6 324L0 102Q0 72 30 72Z" fill="#fff"/>
+    <!-- knobs, front switches and mode buttons -->
+    <g fill="#263159">
+      <circle cx="116" cy="74" r="10"/>
+      <circle cx="184" cy="74" r="10"/>
+      <circle cx="34" cy="96" r="9"/>
+      <circle cx="62" cy="92" r="9"/>
+      <circle cx="238" cy="92" r="9"/>
+      <circle cx="266" cy="96" r="9"/>
+    </g>
     <g fill="#fff">
-      <rect x="24" y="36" width="13" height="30" rx="6" transform="rotate(-14 30 62)"/>
-      <rect x="50" y="34" width="13" height="30" rx="6" transform="rotate(-6 56 62)"/>
-      <rect x="237" y="34" width="13" height="30" rx="6" transform="rotate(6 244 62)"/>
-      <rect x="263" y="36" width="13" height="30" rx="6" transform="rotate(14 270 62)"/>
+      <circle cx="34" cy="96" r="3.5"/>
+      <circle cx="62" cy="92" r="3.5"/>
+      <circle cx="238" cy="92" r="3.5"/>
+      <circle cx="266" cy="96" r="3.5"/>
     </g>
-    <!-- body with grips -->
-    <path d="M20 60h260a30 30 0 0 1 30 30v70c0 60-40 110-90 110-25 0-35-30-70-30s-45 30-70 30c-50 0-90-50-90-110V90a30 30 0 0 1 30-30Z" fill="#fff"/>
-    <path d="M-10 150c0 62 40 120 90 120 25 0 35-30 70-30s45 30 70 30c50 0 90-58 90-120 0 44-36 92-84 92-26 0-38-26-76-26s-50 26-76 26c-48 0-84-48-84-92Z" fill="#263159" opacity=".12"/>
-    <!-- screen -->
-    <rect x="104" y="84" width="92" height="56" rx="9" fill="#263159"/>
-    <g fill="#9fc76f">
-      <rect x="118" y="118" width="8" height="10" rx="2"/>
-      <rect x="130" y="112" width="8" height="16" rx="2"/>
-      <rect x="142" y="105" width="8" height="23" rx="2"/>
-      <rect x="154" y="98" width="8" height="30" rx="2"/>
+    <path d="M116 74v-7M184 74v-7" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#b9c6ea">
+      <rect x="110" y="94" width="10" height="5" rx="2.5"/>
+      <rect x="124" y="94" width="10" height="5" rx="2.5"/>
+      <rect x="138" y="94" width="10" height="5" rx="2.5"/>
+      <rect x="152" y="94" width="10" height="5" rx="2.5"/>
+      <rect x="166" y="94" width="10" height="5" rx="2.5"/>
+      <rect x="180" y="94" width="10" height="5" rx="2.5"/>
     </g>
-    <rect x="168" y="98" width="16" height="6" rx="3" fill="#5f8bf3"/>
-    <rect x="168" y="110" width="16" height="6" rx="3" fill="#5f8bf3" opacity=".6"/>
-    <rect x="168" y="122" width="16" height="6" rx="3" fill="#5f8bf3" opacity=".35"/>
     <!-- gimbals -->
     <g>
-      <circle cx="58" cy="150" r="38" fill="#e7ecf9" stroke="#263159" stroke-width="5"/>
-      <circle cx="58" cy="150" r="22" stroke="#b9c6ea" stroke-width="4"/>
-      <circle cx="66" cy="141" r="13" fill="#9fc76f" stroke="#263159" stroke-width="4"/>
-      <circle cx="242" cy="150" r="38" fill="#e7ecf9" stroke="#263159" stroke-width="5"/>
-      <circle cx="242" cy="150" r="22" stroke="#b9c6ea" stroke-width="4"/>
-      <circle cx="236" cy="158" r="13" fill="#9fc76f" stroke="#263159" stroke-width="4"/>
+      <circle cx="66" cy="158" r="43" fill="#263159"/>
+      <path d="M66 119v10M66 187v10M27 158h10M95 158h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <rect x="41" y="139" width="50" height="38" rx="6" fill="#e7ecf9"/>
+      <rect x="50" y="147" width="32" height="22" rx="4" stroke="#b9c6ea" stroke-width="3"/>
+      <circle cx="72" cy="151" r="10" fill="#9fc76f" stroke="#263159" stroke-width="4"/>
+      <circle cx="234" cy="158" r="43" fill="#263159"/>
+      <path d="M234 119v10M234 187v10M195 158h10M263 158h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <rect x="209" y="139" width="50" height="38" rx="6" fill="#e7ecf9"/>
+      <rect x="218" y="147" width="32" height="22" rx="4" stroke="#b9c6ea" stroke-width="3"/>
+      <circle cx="229" cy="164" r="10" fill="#9fc76f" stroke="#263159" stroke-width="4"/>
     </g>
-    <!-- buttons -->
+    <!-- speaker, trims and power button -->
+    <rect x="131" y="112" width="38" height="20" rx="5" fill="#263159"/>
+    <g fill="#5f8bf3">
+      <circle cx="140" cy="122" r="2"/><circle cx="150" cy="122" r="2"/><circle cx="160" cy="122" r="2"/>
+    </g>
     <g fill="#263159">
-      <circle cx="128" cy="166" r="6"/>
-      <circle cx="150" cy="166" r="6"/>
-      <circle cx="172" cy="166" r="6"/>
+      <rect x="117" y="114" width="6" height="22" rx="3"/>
+      <rect x="177" y="114" width="6" height="22" rx="3"/>
+      <rect x="117" y="170" width="6" height="22" rx="3"/>
+      <rect x="177" y="170" width="6" height="22" rx="3"/>
+      <rect x="84" y="205" width="22" height="6" rx="3"/>
+      <rect x="194" y="205" width="22" height="6" rx="3"/>
     </g>
-    <circle cx="150" cy="198" r="9" fill="#9fc76f"/>
+    <path d="M132 140h36v60a6 6 0 0 1-6 6h-24a6 6 0 0 1-6-6Z" fill="#b9c6ea"/>
+    <circle cx="150" cy="186" r="10" fill="#263159"/>
+    <circle cx="150" cy="186" r="4.5" fill="#9fc76f"/>
+    <!-- system and model keys -->
+    <rect x="12" y="218" width="42" height="11" rx="3" fill="#b9c6ea"/>
+    <rect x="246" y="218" width="42" height="11" rx="3" fill="#b9c6ea"/>
+    <!-- screen -->
+    <rect x="64" y="222" width="172" height="112" rx="8" fill="#263159"/>
+    <rect x="76" y="233" width="148" height="7" rx="3.5" fill="#5f8bf3" opacity=".5"/>
+    <g fill="#9fc76f">
+      <rect x="82" y="302" width="13" height="18" rx="3"/>
+      <rect x="101" y="289" width="13" height="31" rx="3"/>
+      <rect x="120" y="275" width="13" height="45" rx="3"/>
+      <rect x="139" y="261" width="13" height="59" rx="3"/>
+    </g>
+    <rect x="170" y="261" width="48" height="10" rx="5" fill="#5f8bf3"/>
+    <rect x="170" y="284" width="48" height="10" rx="5" fill="#5f8bf3" opacity=".6"/>
+    <rect x="170" y="307" width="48" height="10" rx="5" fill="#5f8bf3" opacity=".35"/>
+    <!-- menu keys and scroll wheel -->
+    <g fill="#b9c6ea">
+      <rect x="20" y="244" width="30" height="10" rx="5"/>
+      <rect x="20" y="264" width="30" height="10" rx="5"/>
+      <rect x="20" y="284" width="30" height="10" rx="5"/>
+      <rect x="20" y="304" width="30" height="10" rx="5"/>
+    </g>
+    <rect x="256" y="246" width="20" height="64" rx="7" fill="#263159"/>
   </g>
 
   <!-- Sparkles -->
   <g stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7">
-    <path d="M430 262v18M421 271h18M660 420v14M653 427h14M190 96v14M183 103h14M500 520v14M493 527h14"/>
+    <path d="M400 262v18M391 271h18M700 330v14M693 337h14M170 96v14M163 103h14M500 540v14M493 547h14"/>
   </g>
 </svg>

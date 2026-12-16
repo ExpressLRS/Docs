@@ -218,6 +218,43 @@
   text-decoration: underline;
 }
 
+/* --- Tooltip on a word: shown on hover, keyboard focus or tap --- */
+
+.mdx-tip {
+  position: relative;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.15em;
+  cursor: help;
+}
+
+.mdx-tip__text {
+  position: absolute;
+  bottom: calc(100% + 0.4rem);
+  left: 50%;
+  z-index: 2;
+  width: max-content;
+  max-width: 11rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.2rem;
+  color: #fff;
+  background-color: #263159;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  text-align: center;
+  box-shadow: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%);
+  transition: opacity 0.15s, visibility 0.15s;
+  pointer-events: none;
+}
+
+.mdx-tip:hover .mdx-tip__text,
+.mdx-tip:focus .mdx-tip__text {
+  opacity: 1;
+  visibility: visible;
+}
+
 /* ==========================================================================
    Section 2: Trusted by Leading Brands — Partner Logo Grid
    ========================================================================== */

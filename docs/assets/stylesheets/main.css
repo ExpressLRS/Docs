@@ -54,10 +54,22 @@
   padding-bottom: 6rem;
 }
 
+/* Narrow screens show the row of craft icons (hero_crafts.svg) */
 @media screen and (max-width: 59.9375em) {
   .mdx-hero__image {
-    display: none;
+    max-width: 28rem;
+    margin-bottom: 1.2rem;
   }
+}
+
+.mdx-hero__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mdx-hero__crafts {
+  font-weight: 700;
 }
 
 @media screen and (min-width: 60em) {
