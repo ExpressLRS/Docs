@@ -7,14 +7,26 @@ description: Here is a simple ExpressLRS Lua Script guide explaining the differe
 
 ## Installing the Lua Script
 
-Download the [ExpressLRS Lua Script](https://github.com/ExpressLRS/ExpressLRS/blob/master/src/lua/elrs.lua?raw=true) (you can simply right-click, save-as) into your radio's SD Card under the `Scripts/Tools` folder.
+The ExpressLRS Lua scripts live in [ExpressLRS/Lua](https://github.com/ExpressLRS/Lua). One package works with every ExpressLRS version from 3.5.4 on, and every [release](https://github.com/ExpressLRS/Lua/releases) is a zip that you extract onto your radio's SD card.
 
-!!! note "ExpressLRS 4.0"
-    Starting with ExpressLRS 4.0, the ExpressLRS Lua Script will once again go back to just using `elrs.lua` and will no longer be tied to a specific firmware version.
+Pick the download that fits your radio:
 
-<figure markdown>
-![Lua Folder](../../assets/images/LuaFolder.jpg)
-</figure>
+| Radio | EdgeTX | ExpressLRS | Download |
+|-------|--------|------------|----------|
+| Color or B&W screen | 2.12.1+ or 3.0+ | 3.5.4+ | `expresslrs-lua-vX.Y.Z.zip` |
+| Older EdgeTX, OpenTX or low-RAM radios | any | any | `expresslrs-lua-legacy.zip` |
+
+Then install it:
+
+1. Download the zip from the [latest release](https://github.com/ExpressLRS/Lua/releases/latest).
+2. Delete any old ExpressLRS scripts from `SCRIPTS/TOOLS/` on your SD card: `elrs.lua`, `elrsV2.lua`, `elrsV3.lua` and their `.luac` counterparts.
+3. Extract the zip onto the **root** of your SD card, keeping the folder structure and overwriting existing files.
+4. Open the Tools menu on your radio. You will find `ExpressLRS` there.
+
+The legacy zip contains the original single-file `elrs.lua`. The current package also contains the `ExpressLRS Bind` tool and the VTX Admin and Telemetry widgets, see [Meet the New ExpressLRS Lua Scripts](../../blog/posts/2026-11-08-meet-the-new-expresslrs-lua-scripts.md).
+
+!!! note "The screenshots on this page"
+    Most screenshots on this page show the original script. On color radios the current script uses native EdgeTX controls, so it looks a little different, but the options are the same.
 
 ## Running the Lua Script
 

@@ -29,7 +29,10 @@ Regulatory_Domain_EU_CE_2400
 ```
 This is a relatively simple one - enable whatever regulatory domain you are in to select the frequency range to be used.
 
-EU Regulatory domains are now LBT compliant!
+`EU_CE_2400` uses LBT (Listen Before Talk). `EU_868` uses the EU frequencies but is not LBT compliant.
+
+!!! warning "Use the same domain on both sides"
+    Set the same Regulatory Domain on the TX module and the receiver. Do not mix them, for example an `ISM_2400` TX module with an `EU_CE_2400` receiver. With `EU_CE_2400`, both sides listen before they transmit and limit their power to 100 mW. In a mixed pair, the `ISM_2400` side does neither, so the link no longer follows the CE rules.
 
 ## Binding Phrase
 

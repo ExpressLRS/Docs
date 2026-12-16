@@ -85,7 +85,7 @@ description: Flashing guide for iFlight Commando 2.4GHz and 900MHz TX modules.
             ![Lua Script]
             </figure>
 
-            - If the script is nowhere to be found, download it from [this page](../transmitters/lua-howto.md) and save it into your Radio SD Card Scripts/Tools/ folder.
+            - If the script is nowhere to be found, install it as described in [Installing the Lua Script](../transmitters/lua-howto.md#installing-the-lua-script).
 
         9. Press ++enter++ to Load it.
 
@@ -200,7 +200,7 @@ description: Flashing guide for iFlight Commando 2.4GHz and 900MHz TX modules.
             ![Lua Script]
             </figure>
 
-            - If the script is nowhere to be found, download it from [this page](../transmitters/lua-howto.md) and save it into your Radio SD Card Scripts/Tools/ folder.
+            - If the script is nowhere to be found, install it as described in [Installing the Lua Script](../transmitters/lua-howto.md#installing-the-lua-script).
 
         9. Press ++enter++ to Load it.
 
@@ -276,7 +276,7 @@ description: Flashing guide for iFlight Commando 2.4GHz and 900MHz TX modules.
             ![Lua Script]
             </figure>
 
-            - If the script is nowhere to be found, download it from [this page](../transmitters/lua-howto.md) and save it into your Radio SD Card Scripts/Tools/ folder.
+            - If the script is nowhere to be found, install it as described in [Installing the Lua Script](../transmitters/lua-howto.md#installing-the-lua-script).
 
         3. Press ++enter++ to Load it.
 

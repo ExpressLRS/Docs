@@ -11,12 +11,14 @@ The first number in the Version string should match between a TX Module and a Re
     
 Examples:
 
-- a TX Module with version string of 3.1.2 will sync and work with a Receiver with firmware version 3.0.1
-- a TX Module with version string of 3.2.0 will NOT sync or bind with a Receiver with firmware version 2.4.0
-- a Receiver with version string of 3.1.2 will sync and work with a TX Module with firmware version 3.0.1
-- a Receiver with version string of 3.2.0 will NOT sync or bind with a TX Module with firmware version 2.4.0
-- SPI-based Receivers on (official) Betaflight 4.3.1 and older will only sync or bind with ExpressLRS 2.x firmware
-- SPI-based Receivers on Betaflight 4.4.0 and newer will only sync or bind with ExpressLRS 3.x firmware
+- a TX Module with version string of 4.1.0 will sync and work with a Receiver with firmware version 4.0.0
+- a TX Module with version string of 4.1.0 will NOT sync or bind with a Receiver with firmware version 3.5.4
+- a Receiver with version string of 4.1.0 will sync and work with a TX Module with firmware version 4.0.0
+- a Receiver with version string of 4.1.0 will NOT sync or bind with a TX Module with firmware version 3.5.4
+
+For SPI Receivers, which are deprecated, the Betaflight build decides which ExpressLRS version they bind with. See [SPI Receivers: Updating and Version Compatibility](../hardware/spi-receivers.md#updating-and-version-compatibility).
+
+The TX Module and the Receiver must also use the same Regulatory Domain.
 
 If your firmware versions are incompatible, NONE of the methods below will work. 
 
@@ -162,7 +164,7 @@ Using the [ExpressLRS Lua Script](transmitters/lua-howto.md), look for a `C` in 
     ![Lua Script]
     </figure>
 
-    - If the script is nowhere to be found, download it from [this page](transmitters/lua-howto.md) and save it into your Radio SD Card Scripts/Tools/ folder.
+    - If the script is nowhere to be found, install it as described in [Installing the Lua Script](transmitters/lua-howto.md#installing-the-lua-script).
 
 3. Press ++enter++ to Load it.
             

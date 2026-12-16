@@ -318,11 +318,11 @@ More: [FAQ: Is my older STM32-based hardware still supported?](../faq.md#is-my-o
 
 ### The receiver built into my flight controller (SPI) no longer binds
 
-An SPI receiver is part of the flight controller firmware, so the ExpressLRS Configurator cannot update it. Update the flight controller to Betaflight 2026.6 instead. SPI receivers are deprecated.
+An SPI receiver is part of the flight controller firmware, so the ExpressLRS Configurator cannot update it. To bind with an ExpressLRS 4.x TX module it needs a special Betaflight build; a standard build still binds with ExpressLRS 3.x only. See [SPI Receivers: Updating and Version Compatibility](../hardware/spi-receivers.md#updating-and-version-compatibility). SPI receivers are deprecated.
 
 Not every receiver built into a flight controller is SPI-based. If yours is a serial (UART) receiver, update it with the ExpressLRS Configurator like any other receiver.
 
-More: [FAQ: Are SPI receivers still supported?](../faq.md#are-spi-receivers-still-supported) · [FAQ: Are all AIO flight controllers SPI-based?](../faq.md#are-all-aio-flight-controllers-spi-based)
+More: [SPI Receivers](../hardware/spi-receivers.md) · [FAQ: Are SPI receivers still supported?](../faq.md#are-spi-receivers-still-supported) · [FAQ: Are all AIO flight controllers SPI-based?](../faq.md#are-all-aio-flight-controllers-spi-based)
 
 </div>
 
