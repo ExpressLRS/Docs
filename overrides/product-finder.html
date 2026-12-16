@@ -29,8 +29,8 @@
 
     <!-- Page heading -->
     <div class="pf-heading">
-      <h1>Product Finder</h1>
-      <p>Every device listed here is <strong>officially supported</strong> - tested and approved by the ExpressLRS development team.
+      <h1>{{ config.extra.strings.pf_title or "Product Finder" }}</h1>
+      <p>{{ config.extra.strings.pf_intro or "Every device listed here is <strong>officially supported</strong> - tested and approved by the ExpressLRS development team." }}
         <span class="pf-stats-wrap">
           <span id="pf-stats" class="pf-stats-trigger"></span>
           <span id="pf-stats-popover" class="pf-stats-popover"></span>
@@ -43,66 +43,66 @@
       <!-- Filters sidebar -->
       <div class="pf-filters">
         <div class="pf-filters__header">
-          <h2>Filters</h2>
-          <button type="button" class="pf-btn-reset" id="pf-reset">Reset</button>
+          <h2>{{ config.extra.strings.pf_filters or "Filters" }}</h2>
+          <button type="button" class="pf-btn-reset" id="pf-reset">{{ config.extra.strings.pf_reset or "Reset" }}</button>
         </div>
         <div class="pf-filters__grid">
           <div class="pf-field">
-            <label for="pf-search">Search</label>
-            <input type="text" id="pf-search" placeholder="Manufacturer, product name..." autocomplete="off" />
+            <label for="pf-search">{{ config.extra.strings.pf_search_label or "Search" }}</label>
+            <input type="text" id="pf-search" placeholder="{{ config.extra.strings.pf_search_placeholder or "Manufacturer, product name..." }}" autocomplete="off" />
           </div>
           <div class="pf-field">
-            <label for="pf-vendor">Manufacturer</label>
-            <select id="pf-vendor"><option value="">Any manufacturer</option></select>
+            <label for="pf-vendor">{{ config.extra.strings.pf_vendor_label or "Manufacturer" }}</label>
+            <select id="pf-vendor"><option value="">{{ config.extra.strings.pf_vendor_any or "Any manufacturer" }}</option></select>
           </div>
           <div class="pf-field">
-            <label for="pf-classification">Product Type</label>
+            <label for="pf-classification">{{ config.extra.strings.pf_classification_label or "Product Type" }}</label>
             <select id="pf-classification">
-              <option value="">Any type</option>
-              <option value="receiver">Receiver</option>
-              <option value="transmitter_module">TX Module</option>
-              <option value="radio_handset">Radio</option>
+              <option value="">{{ config.extra.strings.pf_classification_any or "Any type" }}</option>
+              <option value="receiver">{{ config.extra.strings.pf_classification_receiver or "Receiver" }}</option>
+              <option value="transmitter_module">{{ config.extra.strings.pf_classification_tx or "TX Module" }}</option>
+              <option value="radio_handset">{{ config.extra.strings.pf_classification_radio or "Radio" }}</option>
             </select>
           </div>
           <div class="pf-field">
-            <label for="pf-band">Frequency</label>
+            <label for="pf-band">{{ config.extra.strings.pf_band_label or "Frequency" }}</label>
             <select id="pf-band">
-              <option value="">Any frequency</option>
+              <option value="">{{ config.extra.strings.pf_band_any or "Any frequency" }}</option>
               <option value="2400">2.4GHz</option>
               <option value="900">900MHz</option>
-              <option value="dual">Dual-band</option>
+              <option value="dual">{{ config.extra.strings.pf_band_dual or "Dual-band" }}</option>
             </select>
           </div>
           <div class="pf-field">
-            <label for="pf-mcu">MCU</label>
+            <label for="pf-mcu">{{ config.extra.strings.pf_mcu_label or "MCU" }}</label>
             <select id="pf-mcu">
-              <option value="">Any MCU</option>
+              <option value="">{{ config.extra.strings.pf_mcu_any or "Any MCU" }}</option>
               <option value="esp32">ESP32 (incl. C3/S3)</option>
               <option value="esp8285">ESP8285</option>
             </select>
           </div>
           <div class="pf-field">
-            <label for="pf-min-power">Min TX Power</label>
-            <select id="pf-min-power"><option value="">Any power</option></select>
+            <label for="pf-min-power">{{ config.extra.strings.pf_power_label or "Min TX Power" }}</label>
+            <select id="pf-min-power"><option value="">{{ config.extra.strings.pf_power_any or "Any power" }}</option></select>
           </div>
           <div class="pf-field">
-            <label for="pf-diversity">Antenna</label>
+            <label for="pf-diversity">{{ config.extra.strings.pf_diversity_label or "Antenna" }}</label>
             <select id="pf-diversity">
-              <option value="">Any setup</option>
-              <option value="single">Single</option>
-              <option value="antenna">Antenna Diversity</option>
-              <option value="gemini">Gemini (True Diversity)</option>
+              <option value="">{{ config.extra.strings.pf_diversity_any or "Any setup" }}</option>
+              <option value="single">{{ config.extra.strings.pf_diversity_single or "Single" }}</option>
+              <option value="antenna">{{ config.extra.strings.pf_diversity_antenna or "Antenna Diversity" }}</option>
+              <option value="gemini">{{ config.extra.strings.pf_diversity_gemini or "Gemini (True Diversity)" }}</option>
             </select>
           </div>
           <div class="pf-field">
-            <label for="pf-min-pwm">Min PWM Outputs</label>
-            <select id="pf-min-pwm"><option value="">Any PWM</option></select>
+            <label for="pf-min-pwm">{{ config.extra.strings.pf_pwm_label or "Min PWM Outputs" }}</label>
+            <select id="pf-min-pwm"><option value="">{{ config.extra.strings.pf_pwm_any or "Any PWM" }}</option></select>
           </div>
           <div class="pf-field">
-            <label for="pf-screen">Display</label>
+            <label for="pf-screen">{{ config.extra.strings.pf_display_label or "Display" }}</label>
             <select id="pf-screen">
-              <option value="">Any display</option>
-              <option value="none">None</option>
+              <option value="">{{ config.extra.strings.pf_display_any or "Any display" }}</option>
+              <option value="none">{{ config.extra.strings.pf_display_none or "None" }}</option>
               <option value="oled">OLED</option>
               <option value="tft">TFT</option>
             </select>
@@ -112,7 +112,7 @@
 
       <!-- Results -->
       <div class="pf-results">
-        <p id="pf-summary" class="pf-summary">Loading catalog...</p>
+        <p id="pf-summary" class="pf-summary">{{ config.extra.strings.pf_summary or "Loading catalog..." }}</p>
         <div id="pf-active-filters" class="pf-active-filters"></div>
         <div id="pf-results-container"></div>
       </div>

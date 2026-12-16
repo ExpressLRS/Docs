@@ -1,0 +1,1 @@
+"exclude" = ["blog/**", "gsod.md", "info/privacy-policy.md", "info/terms-and-conditions.md", "info/licenses.md"]

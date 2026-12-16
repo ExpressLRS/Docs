@@ -664,3 +664,36 @@ name = "Send a Donation!"
 repository = "ExpressLRS/Docs"
 type = "timeago"
 committers = true
+
+# ---------------------------------------------------------------------------
+# Languages — single source of truth; scripts/i18n.py derives one build per
+# language from this list (English first, at "/").
+# ---------------------------------------------------------------------------
+[[project.extra.alternate]]
+name = "English"
+link = "/"
+lang = "en"
+
+[[project.extra.alternate]]
+name = "Español"
+link = "/es/"
+lang = "es"
+
+[[project.extra.alternate]]
+name = "Français"
+link = "/fr/"
+lang = "fr"
+
+[[project.extra.alternate]]
+name = "Deutsch"
+link = "/de/"
+lang = "de"
+
+[[project.extra.alternate]]
+name = "Português"
+link = "/pt/"
+lang = "pt-BR"
+
+# Translated template strings (keys: home_*, pf_*, announce_*); filled per
+# language by scripts/i18n.py — English defaults live inline in the templates.
+[project.extra.strings]
