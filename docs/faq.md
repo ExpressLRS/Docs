@@ -189,7 +189,7 @@ More: [The Web UI](quick-start/webui.md#how-to-get-to-the-web-ui) · [WiFi Updat
 
 Choose the domain for the place you fly; it selects the frequency range the hardware uses. For 2.4 GHz that is `ISM_2400` or `EU_CE_2400`. For 900 MHz it is `FCC_915`, `AU_915`, `EU_868` or `IN_866`. `EU_CE_2400` uses LBT (Listen Before Talk).
 
-Always use the same domain on the transmitter module and the receiver. Do not mix them, for example an `ISM_2400` transmitter with an `EU_CE_2400` receiver. The Lua script shows the domain of each device next to its firmware version.
+Always use the same domain on the transmitter module and the receiver. Do not mix them, for example an `ISM_2400` transmitter with an `EU_CE_2400` receiver. With `EU_CE_2400`, both sides listen before they transmit and limit their power to 100 mW. In a mixed pair, the `ISM_2400` side does neither, so the link no longer follows the CE rules. The Lua script shows the domain of each device next to its firmware version.
 
 More: [Firmware Options: Regulatory Domains](quick-start/firmware-options.md#regulatory-domains)
 
