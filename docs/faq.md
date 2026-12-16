@@ -313,6 +313,8 @@ More: [Binding: Unique Phrase](quick-start/binding.md#unique-phrase)
 
 No, and that is a deliberate design choice. ExpressLRS works as well as it does because packets are very short. Encryption or authentication would cost range and add ways for the link to fail. Encrypted transmissions are also not allowed under amateur radio rules in many countries. What matters in practice is that you set up sensible failsafe behavior and test it.
 
+If you need encryption, the community fork [MurmurLRS](https://github.com/PotatoSpudowski/MurmurLRS) adds Ascon-128 packet encryption and keyed frequency hopping. It needs MurmurLRS on both TX and RX and is not compatible over the air with stock ExpressLRS.
+
 More: [On Link Security and Vulnerability Reports](blog/posts/2026-10-29-on-link-security-and-vulnerability-reports.md)
 
 </div>

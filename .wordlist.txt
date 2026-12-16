@@ -11,6 +11,7 @@ AirPort
 AliExpress
 Analytics
 ArduPilot
+Ascon
 Atto
 Axisflying
 bando
@@ -597,3 +598,4 @@ heggy_fpv
 zomg
 wimalopaan
 CapnBry
+MurmurLRS
