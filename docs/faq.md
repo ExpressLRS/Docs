@@ -200,29 +200,7 @@ More: [Firmware Options: Regulatory Domains](quick-start/firmware-options.md#reg
 
 </div>
 
-<div class="faq-item" markdown>
-
-### Flashing via Betaflight Passthrough fails. What should I check?
-
-- **The serial port is busy.** Close Betaflight Configurator and any other app that uses COM ports (Cura Slicer is a known one), then unplug and replug the flight controller.
-- **Flight controller settings.** The Serial RX port must be the UART the receiver is wired to, the provider must be CRSF, and `serialrx_inverted` and `serialrx_halfduplex` must both be `off`.
-- **The flight controller is in DFU mode.** Passthrough does not need DFU.
-- **Wiring.** Receiver TX goes to a flight controller RX pad and receiver RX to the TX pad of the same UART. Avoid SBUS pads and other UARTs with hardware inversion.
-- **The receiver LED is solid while the radio is off.** The receiver is stuck in bootloader mode; see [the solid LED question](#the-receiver-led-is-solid-but-i-have-no-link-why).
-
-More: [Troubleshooting: Flashing/Updating](quick-start/troubleshooting.md#flashingupdating) · [Configuring the FC](quick-start/receivers/configuring-fc.md)
-
-</div>
-
-<div class="faq-item" markdown>
-
-### I updated and now my receiver does not work. Is it bricked?
-
-Almost certainly not. Every ESP-based receiver has a factory bootloader that cannot be damaged, so a failed update can always be repaired. A solid LED after a WiFi update usually means power was removed before the update had finished. Put the receiver into bootloader mode (bridge the boot pads or hold the button) and flash it again via Betaflight Passthrough, with Telemetry temporarily disabled in the flight controller.
-
-More: [Unbricking](quick-start/unbricking.md)
-
-</div>
+**Something not working?** Passthrough flashing errors, a receiver that stops working after an update and problems after moving to ExpressLRS 4.x are covered in [Troubleshooting: Flashing and updating](quick-start/troubleshooting.md#flashingupdating) and [After updating to ExpressLRS 4.x](quick-start/troubleshooting.md#after-updating-to-expresslrs-4x).
 
 ## Radio and Lua script
 
@@ -252,20 +230,6 @@ The Lua scripts live in the [ExpressLRS/Lua](https://github.com/ExpressLRS/Lua/r
 Delete the old `elrs.lua`, `elrsV2.lua` and `elrsV3.lua` files from `SCRIPTS/TOOLS/`, then extract the zip onto the root of your SD card.
 
 More: [Meet the New ExpressLRS Lua Scripts](blog/posts/2026-11-08-meet-the-new-expresslrs-lua-scripts.md) · [The ExpressLRS Lua Script](quick-start/transmitters/lua-howto.md)
-
-</div>
-
-<div class="faq-item" markdown>
-
-### The Lua script is stuck at `Loading...`. What is wrong?
-
-The radio is not talking to the TX module. Check these in order:
-
-1. **Model setup.** The module you use (Internal RF or External RF) must be set to `CRSF`, and the other one must be `Off`.
-2. **Baud rate.** Raise the baud rate if the script still does not load. With an external module, 250Hz is the fastest packet rate that works at 400K.
-3. **Older FrSky radios.** The X9D(+) and QX7 need One Bit Sample Mode, a lower baud rate or a hardware mod.
-
-More: [Radio Preparation](quick-start/transmitters/tx-prep.md#model-setup) · [Troubleshooting the X9D(+)](hardware/x9d-troubleshooting.md)
 
 </div>
 
@@ -318,34 +282,7 @@ More: [Lua Script: Recommendations](quick-start/transmitters/lua-howto.md#recomm
 
 </div>
 
-<div class="faq-item" markdown>
-
-### Why can't I change the Switch Mode or select a Full Res rate?
-
-The Switch Mode can only be changed while **no receiver is connected** (a `-` instead of a `C` in the top right corner of the Lua script). Power the receiver off, change the Switch Mode, then power the receiver on again. The same applies to switching to a Full Res packet rate, because it uses different switch modes.
-
-If you cannot select F1000, your [baud rate](#which-baud-rate-should-i-set-on-my-radio) is too low.
-
-More: [Switch Configs](software/switch-config.md#detailed-description-of-switch-configuration-modes)
-
-</div>
-
-<div class="faq-item" markdown>
-
-### Why are some options missing from my Lua script?
-
-The script only shows what your hardware and firmware support:
-
-- **Power levels:** only the levels your module can actually produce.
-- **`Enable Backpack WiFi`, `BLE Joystick`:** only on modules that have that hardware.
-- **`Rx Mode` and the receiver's Gemini setting:** removed in ExpressLRS 4.0. The antenna mode is now negotiated between transmitter and receiver.
-- **`Init Rate` and `Loan Model`:** removed in ExpressLRS 3.4.
-
-The `Arm using` option is not in the Lua script. It is in the radio's Model Setup, and it only appears with EdgeTX 2.11 and ExpressLRS 4.0 or newer.
-
-More: [Using the Lua Script](quick-start/transmitters/lua-howto.md#understanding-and-using-the-lua-script) · [Arming Options](quick-start/transmitters/tx-prep.md#version-40-arming-options)
-
-</div>
+**Something not working?** A Lua script stuck at `Loading...`, a Switch Mode or packet rate you cannot change and missing options are covered in [Troubleshooting: Lua script](quick-start/troubleshooting.md#troubleshooting-the-lua-script).
 
 ## Binding and setup
 
@@ -407,36 +344,6 @@ More: [LED Status](quick-start/led-status.md)
 
 <div class="faq-item" markdown>
 
-### The receiver LED is solid, but I have no link. Why?
-
-If the LED is solid while your radio is **off**, the receiver is not bound. It is in bootloader mode. Receivers with an RGB LED show no light at all in bootloader mode. Check these:
-
-1. The boot button is not being pressed. Heat shrink can press it.
-2. The boot pad is not connected to ground.
-3. The flight controller's RX pad is pulled low. UARTs intended for SBUS often do this. Disconnect the receiver's RX and TX wires and power it up: if the LED now blinks slowly, move the receiver to a different UART. If no other UART is free, wire a 300 Ohm to 1k Ohm resistor between that RX pad and a 3.3v or 5v pad.
-4. With DJI air units, remove the SBUS/DJI HDL wire.
-
-If the LED stays solid even with the wires disconnected, an update did not finish; see [the bricked receiver question](#i-updated-and-now-my-receiver-does-not-work-is-it-bricked).
-
-More: [Receiver Wiring](quick-start/receivers/wiring-up.md#connecting-a-receiver)
-
-</div>
-
-<div class="faq-item" markdown>
-
-### I'm bound, but the flight controller gets no stick inputs. Why?
-
-Count the telemetry sensors on your radio (Model → Telemetry → Discover new sensors):
-
-- **10 sensors or fewer:** the receiver is not talking to the flight controller. Check that the RX and TX wires are not swapped, that the Serial RX port and the CRSF provider are set, and that the UART is not inverted or half-duplex. Try another UART.
-- **More than 10 sensors:** the wiring is fine. You most likely have a [Model Mismatch](#what-is-model-match-and-what-does-model-mismatch-mean); the receiver LED blinks three times, then pauses.
-
-More: [Troubleshooting](quick-start/troubleshooting.md#general-troubleshooting) · [Configuring the FC](quick-start/receivers/configuring-fc.md)
-
-</div>
-
-<div class="faq-item" markdown>
-
 ### What is Model Match, and what does "Model Mismatch" mean?
 
 Model Match stops a receiver from passing controls to the flight controller unless the Receiver ID of the model selected on your radio matches the ID stored in the receiver. It prevents you from flying a craft with the wrong model selected.
@@ -478,6 +385,8 @@ Yes. ArduPilot needs firmware 4.1 or newer to use the CRSF protocol. From Expres
 More: [ArduPilot Setup](quick-start/ardupilot-setup.md) · [MAVLink](software/mavlink.md)
 
 </div>
+
+**Something not working?** A solid receiver LED without a link and a bound receiver without stick inputs are covered in [Troubleshooting: Connection and stick inputs](quick-start/troubleshooting.md#general-troubleshooting).
 
 ## Channels, switches and outputs
 
@@ -580,46 +489,15 @@ More: [Signal Health](info/signal-health.md) · [Before First Flight: RSSI and L
 
 <div class="faq-item" markdown>
 
-### Why does my OSD show strange LQ or RSSI values?
+### How do I read LQ and RSSI in my OSD? { #why-does-my-osd-show-strange-lq-or-rssi-values }
 
-- **`LQ 0:0` and RSSI at -130 dBm:** set `RSSI Channel` to Disabled and disable `RSSI_ADC` in the flight controller. ExpressLRS already sends LQ and RSSI through the protocol.
 - **`27:100`, `7:100` and similar:** this is normal. The first number is the RF mode (packet rate) index and the second is the LQ in percent. 250Hz on 2.4 GHz is index 27 on ExpressLRS 4.x and index 7 on 3.x.
-- **`LQ 3:1` or `3:9`:** the OSD element is cut off. Move it away from other elements and from the right edge.
 - **Use the right elements:** `Link Quality` and `RSSI dBm value`, not `RSSI Value`.
 - **DJI Goggles V1/V2:** only `RSSI Value` is available. Set `RSSI Channel` to AUX11 to show LQ, or to AUX12 to show RSSI.
 
+If the OSD shows `LQ 0:0`, `LQ 3:1` or an RSSI of -130 dBm, see [Troubleshooting: Telemetry and OSD](quick-start/troubleshooting.md#telemetry-and-osd).
+
 More: [Signal Health: RF Mode Indexes](info/signal-health.md#rf-mode-indexes-rfmd) · [Before First Flight: RSSI and Link Quality](quick-start/pre-1stflight.md#rssi-and-link-quality)
-
-</div>
-
-<div class="faq-item" markdown>
-
-### Why do I keep hearing "Telemetry Lost / Telemetry Recovered"?
-
-On a current radio this should only happen when you fly very far with a receiver that has no amplifier for its telemetry signal. Otherwise, check:
-
-- **Older FrSky radios:** the X9D(+) and QX7 have slow inverter chips and need a hardware mod, One Bit Sample Mode or a lower baud rate.
-- **2018 R9M modules:** lower the baud rate to 115200 or do the resistor mod.
-- **Module connection:** the module is loose in its bay, or the S.Port pin makes poor contact.
-
-More: [Troubleshooting](quick-start/troubleshooting.md#general-troubleshooting) · [Troubleshooting the X9D(+)](hardware/x9d-troubleshooting.md)
-
-</div>
-
-<div class="faq-item" markdown>
-
-### Why do I only get 10 telemetry sensors? Why are the Betaflight Lua and VTX Admin not working?
-
-All three need telemetry from the flight controller to reach the radio:
-
-1. Enable Telemetry in the flight controller.
-2. Check that the receiver's RX pad is wired to the TX pad of the same UART on the flight controller.
-3. Set `Telem Ratio` to anything but `Off`.
-4. Delete the sensors on the radio and discover them again.
-
-The Betaflight Lua script needs a fast telemetry link. Use a ratio of 1:4 or 1:2 while you work with it.
-
-More: [Before First Flight: Telemetry](quick-start/pre-1stflight.md#telemetry) · [MSP](quick-start/pre-1stflight.md#msp)
 
 </div>
 
@@ -671,6 +549,8 @@ A Backpack is an add-on that lets your ExpressLRS module talk wirelessly to othe
 More: [Backpack Info](hardware/backpack/esp-backpack.md)
 
 </div>
+
+**Something not working?** Only 10 telemetry sensors, "Telemetry Lost" warnings, the Betaflight Lua script, VTX Admin and wrong OSD values are covered in [Troubleshooting: Telemetry and OSD](quick-start/troubleshooting.md#telemetry-and-osd).
 
 ## Still stuck?
 
