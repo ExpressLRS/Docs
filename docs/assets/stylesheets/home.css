@@ -62,9 +62,102 @@
 
 .mdx-features__heading {
   text-align: center;
-  margin-top: 0 !important;
+  margin-top: 4rem !important;
   margin-bottom: 2.5rem;
   font-weight: 700;
+}
+
+/* --- "Where do you want to start?" cards at the top of the section --- */
+
+.mdx-start__heading {
+  text-align: center;
+  margin-top: 0 !important;
+  margin-bottom: 2rem;
+  font-weight: 700;
+}
+
+.mdx-start__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media screen and (min-width: 60em) {
+  .mdx-start__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.mdx-start__card {
+  display: block;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--md-accent-fg-color);
+  text-decoration: none;
+  color: var(--md-default-fg-color) !important;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.mdx-start__card:hover,
+.mdx-start__card:focus-visible {
+  transform: translateY(-2px);
+  background-color: color-mix(in srgb, var(--md-accent-fg-color) 12%, transparent);
+}
+
+.mdx-start__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--md-accent-fg-color);
+}
+
+.mdx-start__icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.mdx-start__card h3 {
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+
+.mdx-start__card p {
+  margin: 0 0 1rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.8rem;
+}
+
+.mdx-start__cta {
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--md-accent-fg-color);
+}
+
+.mdx-start__more {
+  text-align: center;
+  margin: 1.5rem 0 0;
+  font-size: 0.8rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.mdx-start__more a {
+  color: var(--md-accent-fg-color) !important;
+  font-weight: 600;
+}
+
+/* --- Flashing tools line under the hero buttons --- */
+
+.mdx-hero__flash {
+  margin: 1.2rem 0 0;
+  font-size: 0.7rem;
+  opacity: 0.9;
+}
+
+.mdx-hero__flash a {
+  color: currentColor !important;
+  font-weight: 700;
+  text-decoration: underline;
 }
 
 .mdx-features__grid {
@@ -173,6 +266,23 @@
 
 .mdx-partners__logo:hover {
   opacity: 0.9;
+}
+
+@media screen and (max-width: 29.9375em) {
+  .mdx-partners__grid {
+    gap: 1.1rem 1.2rem;
+  }
+
+  .mdx-partners__grid a {
+    flex: 0 0 calc((100% - 2.4rem) / 3);
+    display: flex;
+    justify-content: center;
+  }
+
+  .mdx-partners__logo {
+    width: 100%;
+    max-height: 1.5rem;
+  }
 }
 
 .mdx-partners__logo--md {
@@ -562,6 +672,16 @@
   color: #fff;
 }
 
+[data-md-color-scheme="default"] .mdx-start__heading,
+[data-md-color-scheme="default"] .mdx-start__card h3 {
+  color: #fff;
+}
+
+[data-md-color-scheme="default"] .mdx-start__card p,
+[data-md-color-scheme="default"] .mdx-start__more {
+  color: rgba(255, 255, 255, 0.6);
+}
+
 [data-md-color-scheme="default"] .mdx-features__item p {
   color: rgba(255, 255, 255, 0.6);
 }
@@ -574,8 +694,6 @@
 
 [data-md-color-scheme="default"] .mdx-news {
   background-color: #f4f7fb;
-  padding-bottom: 6rem;
-  margin-bottom: -2rem;
 }
 
 /* --- Better card styling for Community --- */

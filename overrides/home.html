@@ -15,6 +15,12 @@
     margin: 0;
   }
 
+  /* The empty main area leaves a strip above the footer; give it the
+     colour of the last section so no band shows */
+  .md-main {
+    background-color: var(--md-footer-bg-color, #1e1e1e);
+  }
+
   /* Hide main content for now */
   .md-content {
     display: none;
@@ -56,29 +62,25 @@
         <p>{{ config.site_description }}</p>
         <a
           href="quick-start/getting-started/"
-          title="{{ page.next_page.title | e }}"
+          title="Getting Started guide"
           class="md-button md-button--primary"
-          target="_self"
         >
           Quick Start
         </a>
-        <!-- db change: opens in same tab/window -->
         <a
-          href="https://github.com/ExpressLRS/ExpressLRS-Configurator/releases/latest"
-          title="Download ExpressLRS Configurator"
+          href="product-finder/"
+          title="Find supported transmitters and receivers"
           class="md-button"
-          target="_blank"
         >
-          Download Configurator
+          Find Hardware
         </a>
-        <a
-          href="https://expresslrs.github.io/web-flasher"
-          title="ExpressLRS Web-flasher"
-          class="md-button"
-          target="_blank"
-        >
-          Run Web Flasher
-        </a>
+        <p class="mdx-hero__flash">
+          Ready to flash? Use the
+          <a href="https://github.com/ExpressLRS/ExpressLRS-Configurator/releases/latest" target="_blank" rel="noopener">Configurator</a>
+          (desktop app) or the
+          <a href="https://expresslrs.github.io/web-flasher" target="_blank" rel="noopener">Web Flasher</a>
+          (runs in your browser).
+        </p>
       </div>
     </div>
   </div>
@@ -87,6 +89,39 @@
 <!-- Section: Why ExpressLRS -->
 <section class="mdx-features">
   <div class="md-grid md-typeset">
+    <h2 class="mdx-start__heading">Where do you want to start?</h2>
+    <div class="mdx-start__grid">
+
+      <a href="hardware/hardware-selection/" class="mdx-start__card">
+        <div class="mdx-start__icon">
+          {% include ".icons/material/cart-outline.svg" %}
+        </div>
+        <h3>I am choosing hardware</h3>
+        <p>What to look for in a transmitter module and a receiver, and which band fits your flying.</p>
+        <span class="mdx-start__cta">Hardware Selection →</span>
+      </a>
+
+      <a href="quick-start/getting-started/" class="mdx-start__card">
+        <div class="mdx-start__icon">
+          {% include ".icons/material/rocket-launch-outline.svg" %}
+        </div>
+        <h3>I am setting up</h3>
+        <p>Prepare your radio, flash the transmitter module and the receiver, then bind and fly.</p>
+        <span class="mdx-start__cta">Getting Started →</span>
+      </a>
+
+      <a href="quick-start/troubleshooting/" class="mdx-start__card">
+        <div class="mdx-start__icon">
+          {% include ".icons/material/lifebuoy.svg" %}
+        </div>
+        <h3>Something is not working</h3>
+        <p>Find your symptom and its fix: no connection, no stick inputs, telemetry lost, failed updates.</p>
+        <span class="mdx-start__cta">Troubleshooting →</span>
+      </a>
+
+    </div>
+    <p class="mdx-start__more">Just have a question? Read the <a href="faq/">FAQ</a>.</p>
+
     <h2 class="mdx-features__heading">Why ExpressLRS</h2>
     <div class="mdx-features__grid">
 
@@ -141,6 +176,31 @@
     </div>
   </div>
 </section>
+
+<!-- Section: Latest News. Under mkdocs, recent_posts comes from the
+     blog_posts.py hook; under Zensical (no hooks) the same script runs
+     standalone and pre-renders partials/recent-posts.html instead. -->
+{% if recent_posts %}
+<section class="mdx-news">
+  <div class="md-grid md-typeset">
+    <h2 class="mdx-news__heading">Latest News</h2>
+    <div class="mdx-news__list">
+      {% for post in recent_posts %}
+      <a href="{{ post.url }}" class="mdx-news__item">
+        <div class="mdx-news__date">{{ post.date_formatted }}</div>
+        <div class="mdx-news__title">{{ post.title }}</div>
+        {% if post.category %}<span class="mdx-news__category">{{ post.category }}</span>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+    <div class="mdx-news__cta">
+      <a href="blog/">View all posts →</a>
+    </div>
+  </div>
+</section>
+{% else %}
+{% include "partials/recent-posts.html" ignore missing %}
+{% endif %}
 
 <!-- Section: Trusted by Leading Brands -->
 <section class="mdx-partners">
@@ -242,31 +302,6 @@
     </div>
   </div>
 </section>
-
-<!-- Section: Latest News. Under mkdocs, recent_posts comes from the
-     blog_posts.py hook; under Zensical (no hooks) the same script runs
-     standalone and pre-renders partials/recent-posts.html instead. -->
-{% if recent_posts %}
-<section class="mdx-news">
-  <div class="md-grid md-typeset">
-    <h2 class="mdx-news__heading">Latest News</h2>
-    <div class="mdx-news__list">
-      {% for post in recent_posts %}
-      <a href="{{ post.url }}" class="mdx-news__item">
-        <div class="mdx-news__date">{{ post.date_formatted }}</div>
-        <div class="mdx-news__title">{{ post.title }}</div>
-        {% if post.category %}<span class="mdx-news__category">{{ post.category }}</span>{% endif %}
-      </a>
-      {% endfor %}
-    </div>
-    <div class="mdx-news__cta">
-      <a href="blog/">View all posts →</a>
-    </div>
-  </div>
-</section>
-{% else %}
-{% include "partials/recent-posts.html" ignore missing %}
-{% endif %}
 
 {% endblock %}
 
