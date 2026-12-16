@@ -279,7 +279,7 @@ Some of the following procedures will not go through, particularly the via Passt
                     - Older Radios or those with only one Menu Key will need to long-press the ++context-menu++ Key to access the System Menu.
                     - Consult your Radio User's Manual on how to access the System Menu.
                 2. You are now in the Tools Menu where Lua Scripts can be found. Scroll down and select `ExpressLRS` Lua Script.
-                    - If the script is nowhere to be found, download it from [this page](../transmitters/lua-howto.md) and save it into your Radio SD Card Scripts/Tools/ folder.
+                    - If the script is nowhere to be found, install it as described in [Installing the Lua Script](../transmitters/lua-howto.md#installing-the-lua-script).
                 3. Press ++enter++ to Load it.
             
                     <figure markdown >
@@ -426,7 +426,7 @@ Some of the following procedures will not go through, particularly the via Passt
                     - Older Radios or those with only one Menu Key will need to long-press the ++context-menu++ Key to access the System Menu.
                     - Consult your Radio User's Manual on how to access the System Menu.
                 2. You are now in the Tools Menu where Lua Scripts can be found. Scroll down and select `ExpressLRS` Lua Script.
-                    - If the script is nowhere to be found, download it from [this page](../transmitters/lua-howto.md) and save it into your Radio SD Card Scripts/Tools/ folder.
+                    - If the script is nowhere to be found, install it as described in [Installing the Lua Script](../transmitters/lua-howto.md#installing-the-lua-script).
                 3. Press ++enter++ to Load it.
             
                     <figure markdown >
@@ -532,7 +532,7 @@ Some of the following procedures will not go through, particularly the via Passt
                     - Older Radios or those with only one Menu Key will need to long-press the ++context-menu++ Key to access the System Menu.
                     - Consult your Radio User's Manual on how to access the System Menu.
                 2. You are now in the Tools Menu where Lua Scripts can be found. Scroll down and select `ExpressLRS` Lua Script.
-                    - If the script is nowhere to be found, download it from [this page](../transmitters/lua-howto.md) and save it into your Radio SD Card Scripts/Tools/ folder.
+                    - If the script is nowhere to be found, install it as described in [Installing the Lua Script](../transmitters/lua-howto.md#installing-the-lua-script).
                 3. Press ++enter++ to Load it.
             
                     <figure markdown >
