@@ -5,22 +5,45 @@ description: All-in-one Flight Controllers were released with ExpressLRS receive
 
 ![HW Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/hardware.png)
 
+!!! warning "SPI receivers are deprecated"
+    SPI receivers have been deprecated for some time. They work with ExpressLRS 4.x when the flight controller runs Betaflight 2026.6 or newer, built with the `ELRSV4` custom define, but they will probably not be available for ExpressLRS 5.
+
+    For a new build, choose a flight controller or receiver with a serial (UART) ExpressLRS receiver.
+
 !!! note "Supported RF Modes"
-    SPI receivers **DO NOT** support D(D250, D500), F(F500, F1000) and Full Res(100Hz Full Res, 333Hz Full Res) Modes (Packet Rates) and thus will not bind or sync with a TX module in any of these modes.
+    Use one of these packet rates with an SPI receiver: 50Hz, 150Hz, 250Hz, 500Hz.
 
-    You must use one of these packet rates with an SPI receiver: 50Hz, 150Hz, 250Hz, 500Hz.
-	
-	**Update** Betaflight 4.5.1 and newer now support FLRC modes (F500,F1000) for SPI receivers. F1000 is *not* recommended for FCs with F411 MCUs. 
+    F500 and F1000 work from Betaflight 2025.12. F1000 is *not* recommended for FCs with F411 MCUs.
 
-A few Flight Controllers and AIOs have been released with ExpressLRS receivers on-board using SPI instead of a regular UART. This means you can build a more compact and lightweight whoop or nano long range rig without the need for an external receiver. More of these flight controllers are coming into stores.
+    SPI receivers **DO NOT** support D (D250, D500) and Full Res (100Hz Full Res, 333Hz Full Res) Modes (Packet Rates) and thus will not bind or sync with a TX module in any of these modes.
+
+A few Flight Controllers and AIOs have been released with ExpressLRS receivers on-board using SPI instead of a regular UART. This allows a more compact and lightweight whoop or nano long range rig without the need for an external receiver.
 
 Because the ExpressLRS code is "baked-in" to the flight controller firmware instead of using a second microcontroller, these can not be updated the same way external UART-based receivers are updated. 
 
 !!! info "NOTE"
     You cannot use the ExpressLRS Configurator to update these FCs. You must update the flight controller software, e.g. Betaflight.
 
-SPI receiver compatibility with ExpressLRS v3.x *requires* your flight controller be flashed with [Betaflight 4.4.0](https://github.com/betaflight/betaflight/releases/tag/4.4.0) or newer. If you are running [Betaflight 4.3.0](https://github.com/betaflight/betaflight/releases/tag/4.3.0) or [Betaflight 4.3.1](https://github.com/betaflight/betaflight/releases/tag/4.3.1), your receiver will only work with ExpressLRS v2.x. Please update to Betaflight 4.4 or newer for ExpressLRS v3.x compatibility. 
+## Updating and Version Compatibility
 
+The Betaflight version decides which ExpressLRS version the receiver binds with:
+
+| Betaflight | Binds with ExpressLRS |
+|---|---|
+| [4.3.0](https://github.com/betaflight/betaflight/releases/tag/4.3.0) and [4.3.1](https://github.com/betaflight/betaflight/releases/tag/4.3.1) | 2.x |
+| [4.4.0](https://github.com/betaflight/betaflight/releases/tag/4.4.0) and newer | 3.x |
+| 2026.6 and newer, built with the `ELRSV4` custom define | 4.x |
+
+A standard Betaflight build still binds with ExpressLRS 3.x, also on 2026.6 and newer. To bind with ExpressLRS 4.x:
+
+1. Open the `Firmware Flasher` of the Betaflight app and enable Expert Mode, so the `Custom Defines` field is shown.
+2. Select your target and Betaflight 2026.6 or newer.
+3. Enter `ELRSV4` in the `Custom Defines` field (this sets `USE_ELRSV4` in the build).
+4. Flash the firmware.
+
+A build with this define no longer binds with ExpressLRS 3.x.
+
+The TX module must run the same major version, see the [Compatibility Check](../quick-start/binding.md#compatibility-check).
 
 In preparation for updating, you should save a copy of your `diff all` dump. Simply go into the CLI Tab of the Betaflight Configurator and execute the command `diff all` then press enter. A bunch of text will show up on the screen. At the bottom of the page, click the **Save to File** button and navigate to the folder you want the file to be saved. Finally click `Save` after taking note of the folder and filename of the text file. You will need to navigate to this file later on, moreover if you already have customized your settings on the flight controller, like rates, PID tune, OSD.
 
@@ -122,7 +145,7 @@ Go to Betaflight CLI and enter the following commands.
 As shown above, Betaflight Configurator 10.9.0 also supports entering the Binding Phrase directly in the Receiver Tab. It will generate the UID bytes for you. Clicking `Save and Reboot` will save the Binding Phrase into the flight controller configuration.
 
 !!! note "Supported RF Modes"
-    SPI receivers **DO NOT** support D(D250, D500), F(F500, F1000) and Full Res(100Hz Full Res, 333Hz Full Res) Modes (Packet Rates) and thus will not bind or sync with a TX module in any of these modes.
+    SPI receivers **DO NOT** support D (D250, D500) and Full Res (100Hz Full Res, 333Hz Full Res) Modes (Packet Rates) and thus will not bind or sync with a TX module in any of these modes. F500 and F1000 need Betaflight 2025.12 or newer.
 
 ## Acknowledgments
 

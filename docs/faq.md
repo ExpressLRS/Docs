@@ -91,16 +91,11 @@ More: [Hardware Selection](hardware/hardware-selection.md#receiver-selection) ·
 
 ### Are SPI receivers still supported?
 
-Yes, but they are deprecated. SPI receivers are the ones built into some whoop and AIO flight controllers, but [not every AIO has one](#are-all-aio-flight-controllers-spi-based). They work with ExpressLRS 4.x when the flight controller runs Betaflight 2026.6, but they have been deprecated for some time and will probably not be available for ExpressLRS 5.
+Yes, but they are deprecated. SPI receivers are the ones built into some whoop and AIO flight controllers, but [not every AIO has one](#are-all-aio-flight-controllers-spi-based). They still work with ExpressLRS 4.x, but only with a special Betaflight build, and they will probably not be available for ExpressLRS 5.
 
 For a new build, choose a flight controller or receiver with a serial (UART) ExpressLRS receiver. The [Product Finder](product-finder.md) only lists hardware that the ExpressLRS Configurator can flash, so it contains no SPI receivers.
 
-If you fly an SPI receiver:
-
-- **Updating:** the ExpressLRS code is part of the flight controller firmware, so the ExpressLRS Configurator cannot update it. You update Betaflight instead.
-- **Version matching:** the Betaflight version decides which ExpressLRS version the receiver binds with. Betaflight 4.4.0 was the first version to bind with ExpressLRS 3.x, and Betaflight 2026.6 binds with 4.x.
-- **Binding:** set the binding phrase on the Receiver tab of Betaflight Configurator.
-- **Packet rates:** use 50Hz, 150Hz, 250Hz or 500Hz. F500 and F1000 work from Betaflight 4.5.1, but F1000 is not recommended on F411 boards. The D and Full Res packet rates are not supported.
+If you fly an SPI receiver, the ExpressLRS code is part of the flight controller firmware. The ExpressLRS Configurator cannot update it; you update Betaflight instead, and the Betaflight build decides which ExpressLRS version the receiver binds with. The SPI Receivers page has the versions, the binding steps and the supported packet rates.
 
 More: [SPI Receivers](hardware/spi-receivers.md)
 
@@ -257,7 +252,7 @@ More: [Radio Preparation: Serial Baud Rate](quick-start/transmitters/tx-prep.md#
 
 - A radio and TX module that can run the [baud rate](quick-start/transmitters/tx-prep.md#recommended-baud-rates) recommended for F1000 (1.87M).
 - [ADC Filter](quick-start/transmitters/tx-prep.md#adc-filter) disabled on the radio.
-- A serial (UART) receiver. SPI receivers only support F1000 from Betaflight 4.5.1, and it is not recommended on F411 flight controllers.
+- A serial (UART) receiver. [SPI receivers](hardware/spi-receivers.md) support F1000 only on newer Betaflight versions.
 - On Betaflight, the [RC Link Preset](quick-start/pre-1stflight.md#rc-link-preset-betaflight-only) that matches your packet rate.
 
 The header of the Lua script shows the bad and good packets the module receives from the radio. It should show no bad packets, and a good-packet count that matches your packet rate (for example `0/500` at 500Hz).
