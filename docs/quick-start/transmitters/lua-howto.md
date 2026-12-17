@@ -311,7 +311,7 @@ VTX Administrator allows you to change your VTX settings directly from your radi
 
 This section contains all the WiFi-related functions.
 
-* `Enable WiFi` will activate the TX module WiFi mode for updating via WiFi (if the TX Module has WiFi Capabilities). Visit [this page](../../software/updating/wifi-updating.md) for instructions on how the updating process works.
+* `Enable WiFi` will activate the TX module WiFi mode for updating via WiFi (if the TX Module has WiFi Capabilities). See [Updating TX modules via WiFi](updating.md#via-wifi) for instructions on how the updating process works.
 
 * `Enable RX WiFi` will put the bound and connected receiver into WiFi mode to facilitate updating via WiFi (if the receiver has WiFi capabilities).
 

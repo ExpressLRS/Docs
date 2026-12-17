@@ -14,14 +14,14 @@ The Nuclear RX is designed to be as small as possible, using the same software t
  
 - 20x20 stack mounting with break-off tabs for compact applications  
 - [SMD Antenna](../smd-antenna.md)
-- [WiFi updating](../../software/updating/wifi-updating.md)
+- [WiFi updating](../../quick-start/receivers/updating.md#via-wifi)
 - Up to 500Hz packet rate  
 
 <figure markdown>
 ![nuke rx](../../assets/images/IMG_0665.jpg){ width=50% class="center-img" }
 </figure>
 
-When you get your Nuclear RX, it will likely be on the latest release firmware. You'll probably have to update it to work with your TX. To update, follow the steps in the [WiFi updating](../../software/updating/wifi-updating.md) page. Alternatively, you can use [betaflight passthrough](../../software/updating/betaflight-passthrough.md) should work, but the boot jumper must be bridged while applying power to the RX.
+When you get your Nuclear RX, it will likely be on the latest release firmware. You'll probably have to update it to work with your TX. To update, follow the steps in the [WiFi updating](../../quick-start/receivers/updating.md#via-wifi) page. Alternatively, you can use [betaflight passthrough](../../quick-start/receivers/updating.md#via-passthrough) should work, but the boot jumper must be bridged while applying power to the RX.
 
 When building, use one of the `DIY_2400_RX_ESP8285_SX1280_via_X` targets. To use `via_wifi`, put your RX in binding mode, connect your computer to the RX WiFi, and hit upload.
 
@@ -65,7 +65,7 @@ Slap it together as seen below. Solder the wires to the pin header in the order 
 
 #### Upload firmware
 
-When you get your Nuclear RX, it will likely be on the latest release firmware. You'll probably have to update it to work with the RX you have. To update, follow the steps in the [WiFi updating](../../software/updating/wifi-updating.md) page. If your transmitter module ever becomes bricked from a bad upload, connect it with a serial adapter as shown here. **MAKE SURE THE ADAPTER IS SET TO 3.3V; 5V WILL KILL THE MODULE!** Use tweezers or solder to bridge the boot jumper while you power on the module to put it in boot mode. Use the target `DIY_2400_TX_ESP32_SX1280_E28_via_UART`.  
+When you get your Nuclear RX, it will likely be on the latest release firmware. You'll probably have to update it to work with the RX you have. To update, follow the steps in the [WiFi updating](../../quick-start/receivers/updating.md#via-wifi) page. If your transmitter module ever becomes bricked from a bad upload, connect it with a serial adapter as shown here. **MAKE SURE THE ADAPTER IS SET TO 3.3V; 5V WILL KILL THE MODULE!** Use tweezers or solder to bridge the boot jumper while you power on the module to put it in boot mode. Use the target `DIY_2400_TX_ESP32_SX1280_E28_via_UART`.  
 
 <figure markdown>
 ![nuclearTX firmware upload](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/PCB/2400MHz/TX_SX1280_Super_Slim/img/ftdi.png){ width=50% }

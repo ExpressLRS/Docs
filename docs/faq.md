@@ -179,7 +179,7 @@ Connect to the `ExpressLRS RX` or `ExpressLRS TX` network with the password `exp
 !!! tip
     Receivers have tiny WiFi antennas, so keep your phone or computer close. If your phone complains that the network has no internet, choose to stay connected.
 
-More: [The Web UI](quick-start/webui.md#how-to-get-to-the-web-ui) · [WiFi Updating](software/updating/wifi-updating.md)
+More: [The Web UI](quick-start/webui.md#how-to-get-to-the-web-ui)
 
 </div>
 

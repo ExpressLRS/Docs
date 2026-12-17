@@ -214,3 +214,6 @@ When you select `--target upload` and provide an `--upload-port`, pio will flash
 pio run --target upload --environment Unified_ESP32_900_RX_via_BetaflightPassthrough --upload-port /dev/ttyUSB0
 ```
 
+To update over WiFi, use the `_via_WIFI` environment of your target. Without an `--upload-port`, pio uploads to `http://elrs_rx.local` or `http://elrs_tx.local`, so the device must be in WiFi mode and connected to your home network.
+
+If you only build, the firmware file is in `src/.pio/build/<environment>/`. You can upload it by hand on the Update tab of the [Web UI](../quick-start/webui.md).
