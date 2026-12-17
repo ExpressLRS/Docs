@@ -395,4 +395,4 @@ description: Flashing guide for the RadioMaster Ranger 900MHz TX module with pre
 [TX update tab]: ../../assets/images/web-update-tx.png
 [Success WiFi]: ../../assets/images/txmoduleWiFiUpdateSuccess.jpg
 [Old File Upload]: ../../assets/images/web-firmwareupdate.png
-[ExpressLRS Lua Script]: lua-howto.md#running-the-lua-script
+[ExpressLRS Lua Script]: firmware-version.md#via-lua-script

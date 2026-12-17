@@ -46,6 +46,7 @@ nav = [
         { "The Web UI" = "quick-start/webui.md" },
         { "Transmitters" = [
             { "Radio Preparation" = "quick-start/transmitters/tx-prep.md" },
+            { "Checking FW Version" = "quick-start/transmitters/firmware-version.md" },
             { "Typical Updating Steps" = "quick-start/transmitters/updating.md" },
             { "Updating Transmitters" = [
                 { "Axisflying Thor" = "quick-start/transmitters/axisflying-thor.md" },
@@ -80,6 +81,7 @@ nav = [
         { "Receivers" = [
             { "Receiver Wiring" = "quick-start/receivers/wiring-up.md" },
             { "Configuring FC" = "quick-start/receivers/configuring-fc.md" },
+            { "Checking FW Version" = "quick-start/receivers/firmware-version.md" },
             { "Typical Updating Steps" = "quick-start/receivers/updating.md" },
             { "Updating Receivers" = [
                 { "Axisflying Thor" = "quick-start/receivers/axisflying-thor.md" },
@@ -208,7 +210,7 @@ pymdownx.smartsymbols = {}
 pymdownx.superfences.custom_fences = [
     { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
 ]
-# Slugged tab ids keep links like updating.md#via-wifi working
+# Slugged tab ids keep links like firmware-version.md#via-lua-script working
 pymdownx.tabbed.alternate_style = true
 pymdownx.tabbed.slugify = { object = "pymdownx.slugs.slugify", kwds = { case = "lower" } }
 pymdownx.tasklist.custom_checkbox = true
@@ -248,8 +250,6 @@ minify_html = true
 
 [project.plugins.redirects.redirect_maps]
 # Pages removed or merged in the deduplication, 2026-12
-"quick-start/transmitters/firmware-version.md" = "faq.md#how-do-i-check-which-firmware-version-i-have"
-"quick-start/receivers/firmware-version.md" = "faq.md#how-do-i-check-which-firmware-version-i-have"
 "software/updating/wifi-updating.md" = "quick-start/receivers/updating.md#via-wifi"
 "software/updating/betaflight-passthrough.md" = "quick-start/receivers/updating.md#via-passthrough"
 "software/loan-model.md" = "quick-start/transmitters/lua-howto.md#loan-modelreturn-model"
