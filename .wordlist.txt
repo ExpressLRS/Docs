@@ -466,7 +466,6 @@ sourceforge
 spammy
 stl
 stlink
-subtrim
 table'd
 th
 toc
