@@ -62,9 +62,102 @@
 
 .mdx-features__heading {
   text-align: center;
-  margin-top: 0 !important;
+  margin-top: 4rem !important;
   margin-bottom: 2.5rem;
   font-weight: 700;
+}
+
+/* --- "Where do you want to start?" cards at the top of the section --- */
+
+.mdx-start__heading {
+  text-align: center;
+  margin-top: 0 !important;
+  margin-bottom: 2rem;
+  font-weight: 700;
+}
+
+.mdx-start__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media screen and (min-width: 60em) {
+  .mdx-start__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.mdx-start__card {
+  display: block;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--md-accent-fg-color);
+  text-decoration: none;
+  color: var(--md-default-fg-color) !important;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.mdx-start__card:hover,
+.mdx-start__card:focus-visible {
+  transform: translateY(-2px);
+  background-color: color-mix(in srgb, var(--md-accent-fg-color) 12%, transparent);
+}
+
+.mdx-start__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--md-accent-fg-color);
+}
+
+.mdx-start__icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.mdx-start__card h3 {
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+
+.mdx-start__card p {
+  margin: 0 0 1rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.8rem;
+}
+
+.mdx-start__cta {
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--md-accent-fg-color);
+}
+
+.mdx-start__more {
+  text-align: center;
+  margin: 1.5rem 0 0;
+  font-size: 0.8rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.mdx-start__more a {
+  color: var(--md-accent-fg-color) !important;
+  font-weight: 600;
+}
+
+/* --- Flashing tools line under the hero buttons --- */
+
+.mdx-hero__flash {
+  margin: 1.2rem 0 0;
+  font-size: 0.7rem;
+  opacity: 0.9;
+}
+
+.mdx-hero__flash a {
+  color: currentColor !important;
+  font-weight: 700;
+  text-decoration: underline;
 }
 
 .mdx-features__grid {
@@ -125,6 +218,55 @@
   text-decoration: underline;
 }
 
+/* --- Tooltip on a word: shown on hover, keyboard focus or tap --- */
+
+.mdx-tip {
+  position: relative;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.15em;
+  cursor: help;
+}
+
+.mdx-tip__text {
+  position: absolute;
+  bottom: calc(100% + 0.4rem);
+  left: 50%;
+  z-index: 2;
+  width: max-content;
+  max-width: 11rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.2rem;
+  color: #fff;
+  background-color: #263159;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  text-align: center;
+  box-shadow: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%);
+  transition: opacity 0.15s, visibility 0.15s;
+  pointer-events: none;
+}
+
+.mdx-tip:hover .mdx-tip__text,
+.mdx-tip:focus .mdx-tip__text {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* On narrow screens a tooltip centred on its word can leave the screen,
+   so centre it on the paragraph instead */
+@media screen and (max-width: 59.9375em) {
+  .mdx-features__item p {
+    position: relative;
+  }
+
+  .mdx-tip {
+    position: static;
+  }
+}
+
 /* ==========================================================================
    Section 2: Trusted by Leading Brands — Partner Logo Grid
    ========================================================================== */
@@ -175,6 +317,23 @@
   opacity: 0.9;
 }
 
+@media screen and (max-width: 29.9375em) {
+  .mdx-partners__grid {
+    gap: 1.1rem 1.2rem;
+  }
+
+  .mdx-partners__grid a {
+    flex: 0 0 calc((100% - 2.4rem) / 3);
+    display: flex;
+    justify-content: center;
+  }
+
+  .mdx-partners__logo {
+    width: 100%;
+    max-height: 1.5rem;
+  }
+}
+
 .mdx-partners__logo--md {
   height: 1.7rem !important;
 }
@@ -189,7 +348,7 @@
 
 .mdx-partners__more {
   text-align: center;
-  opacity: 0.5;
+  opacity: 0.7;
   font-size: 0.9rem;
   font-style: italic;
   margin-top: 1.5rem;
@@ -543,39 +702,49 @@
    Light Theme Overrides
    ========================================================================== */
 
-/* --- Features section: dark background in light mode --- */
+/* --- Light sections: "Where do you want to start?", "Why ExpressLRS"
+   and the partner logos sit on the page background. The accent green is
+   too pale for text on white, so text links use the primary blue; icons
+   and borders stay green. --- */
 
-[data-md-color-scheme="default"] .mdx-features {
-  background-color: hsla(0, 0%, 15%, 1);
-  color: rgba(255, 255, 255, 0.87);
+[data-md-color-scheme="default"] .mdx-start__cta,
+[data-md-color-scheme="default"] .mdx-start__more a,
+[data-md-color-scheme="default"] .mdx-features__item a.mdx-features__link,
+[data-md-color-scheme="default"] .mdx-news__cta a,
+[data-md-color-scheme="default"] .mdx-community__cta,
+[data-md-color-scheme="default"] .mdx-partners__cta a {
+  color: var(--md-primary-fg-color) !important;
 }
 
-[data-md-color-scheme="default"] .mdx-features__heading {
-  color: #fff;
+[data-md-color-scheme="default"] .mdx-partners {
+  background-color: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
 }
 
-[data-md-color-scheme="default"] .mdx-features__item {
-  border-color: rgba(255, 255, 255, 0.12);
+[data-md-color-scheme="default"] .mdx-partners__heading {
+  color: var(--md-default-fg-color);
 }
 
-[data-md-color-scheme="default"] .mdx-features__item h3 {
-  color: #fff;
+/* Logos are drawn in one colour: black here, white on dark */
+[data-md-color-scheme="default"] .mdx-partners__logo {
+  filter: brightness(0);
+  mix-blend-mode: normal;
 }
 
-[data-md-color-scheme="default"] .mdx-features__item p {
-  color: rgba(255, 255, 255, 0.6);
+[data-md-color-scheme="default"] .mdx-partners__btn {
+  border-color: var(--md-primary-fg-color);
+}
+
+[data-md-color-scheme="default"] .mdx-partners__btn:hover {
+  background-color: var(--md-primary-fg-color) !important;
+  color: #fff !important;
 }
 
 /* --- Tinted section backgrounds --- */
 
-[data-md-color-scheme="default"] .mdx-community {
-  background-color: #f8f8f6;
-}
-
+[data-md-color-scheme="default"] .mdx-community,
 [data-md-color-scheme="default"] .mdx-news {
   background-color: #f4f7fb;
-  padding-bottom: 6rem;
-  margin-bottom: -2rem;
 }
 
 /* --- Better card styling for Community --- */

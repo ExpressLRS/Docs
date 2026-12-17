@@ -28,3 +28,12 @@
   --md-accent-bg-color: #fff;
   --md-accent-bg-color--light: hsla(0, 0%, 100%, 0.7);
 }
+
+/* Dark scheme: the primary blue is light, so that links read on the dark
+   page. White text on it is hard to read, so the header, the tabs and the
+   title of the mobile drawer use the darker blue of the light scheme. */
+[data-md-color-scheme="slate"] .md-header,
+[data-md-color-scheme="slate"] .md-tabs,
+[data-md-color-scheme="slate"] .md-nav--primary .md-nav__title[for="__drawer"] {
+  background-color: #496bb8;
+}

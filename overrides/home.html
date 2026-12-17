@@ -15,6 +15,12 @@
     margin: 0;
   }
 
+  /* The empty main area leaves a strip above the footer; give it the
+     colour of the last section so no band shows */
+  .md-main {
+    background-color: var(--md-footer-bg-color, #1e1e1e);
+  }
+
   /* Hide main content for now */
   .md-content {
     display: none;
@@ -41,44 +47,50 @@
     <div class="mdx-hero">
       <!-- Hero image -->
       <div class="mdx-hero__image">
-        <img
-          src="assets/images/drone_race.svg"
-          alt=""
-          width="1659"
-          height="1200"
-          draggable="false"
-        />
+        <picture>
+          <!-- Narrow screens get the craft icons in one row -->
+          <source
+            media="(max-width: 59.9375em)"
+            srcset="assets/images/hero_crafts.svg"
+            width="1232"
+            height="164"
+          />
+          <img
+            src="assets/images/hero_link.svg"
+            alt=""
+            width="1023"
+            height="762"
+            draggable="false"
+          />
+        </picture>
       </div>
 
       <!-- Hero content -->
       <div class="mdx-hero__content">
         <h1>High Performance Open Source Radio Control Link</h1>
         <p>{{ config.site_description }}</p>
+        <p class="mdx-hero__crafts">One link for everything you fly, drive or sail.</p>
         <a
           href="quick-start/getting-started/"
-          title="{{ page.next_page.title | e }}"
+          title="Getting Started guide"
           class="md-button md-button--primary"
-          target="_self"
         >
           Quick Start
         </a>
-        <!-- db change: opens in same tab/window -->
         <a
-          href="https://github.com/ExpressLRS/ExpressLRS-Configurator/releases/latest"
-          title="Download ExpressLRS Configurator"
+          href="product-finder/"
+          title="Find supported transmitters and receivers"
           class="md-button"
-          target="_blank"
         >
-          Download Configurator
+          Find Hardware
         </a>
-        <a
-          href="https://expresslrs.github.io/web-flasher"
-          title="ExpressLRS Web-flasher"
-          class="md-button"
-          target="_blank"
-        >
-          Run Web Flasher
-        </a>
+        <p class="mdx-hero__flash">
+          Ready to flash? Use the
+          <a href="https://github.com/ExpressLRS/ExpressLRS-Configurator/releases/latest" target="_blank" rel="noopener">Configurator</a>
+          (desktop app) or the
+          <a href="https://expresslrs.github.io/web-flasher" target="_blank" rel="noopener">Web Flasher</a>
+          (runs in your browser).
+        </p>
       </div>
     </div>
   </div>
@@ -87,6 +99,39 @@
 <!-- Section: Why ExpressLRS -->
 <section class="mdx-features">
   <div class="md-grid md-typeset">
+    <h2 class="mdx-start__heading">Where do you want to start?</h2>
+    <div class="mdx-start__grid">
+
+      <a href="hardware/hardware-selection/" class="mdx-start__card">
+        <div class="mdx-start__icon">
+          {% include ".icons/material/cart-outline.svg" %}
+        </div>
+        <h3>I am choosing hardware</h3>
+        <p>What to look for in a transmitter module and a receiver, and which band fits your craft.</p>
+        <span class="mdx-start__cta">Hardware Selection →</span>
+      </a>
+
+      <a href="quick-start/getting-started/" class="mdx-start__card">
+        <div class="mdx-start__icon">
+          {% include ".icons/material/rocket-launch-outline.svg" %}
+        </div>
+        <h3>I am setting up</h3>
+        <p>Prepare your radio, flash the transmitter module and the receiver, then bind and go.</p>
+        <span class="mdx-start__cta">Getting Started →</span>
+      </a>
+
+      <a href="quick-start/troubleshooting/" class="mdx-start__card">
+        <div class="mdx-start__icon">
+          {% include ".icons/material/lifebuoy.svg" %}
+        </div>
+        <h3>Something is not working</h3>
+        <p>Find your symptom and its fix: no connection, no stick inputs, telemetry lost, failed updates.</p>
+        <span class="mdx-start__cta">Troubleshooting →</span>
+      </a>
+
+    </div>
+    <p class="mdx-start__more">Just have a question? Read the <a href="faq/">FAQ</a>.</p>
+
     <h2 class="mdx-features__heading">Why ExpressLRS</h2>
     <div class="mdx-features__grid">
 
@@ -95,7 +140,7 @@
           {% include ".icons/material/flash.svg" %}
         </div>
         <h3>Blazing Fast</h3>
-        <p>Up to 1000Hz packet rate. LoRa, FLRC, and FSK modes let you optimize for speed, range, or throughput for any mission.</p>
+        <p>Up to 1000Hz packet rate. LoRa, FLRC, and FSK modes let you optimize for speed, range, or throughput for any <span class="mdx-tip" tabindex="0">mission<span class="mdx-tip__text" role="tooltip">Peaceful missions only. ExpressLRS is made for hobby and civilian use.</span></span>. <a href="{{ 'quick-start/transmitters/lua-howto/#packet-rate-and-telemetry-ratio' | url }}" class="mdx-features__link">See all packet rates and modes</a>.</p>
       </div>
 
       <div class="mdx-features__item">
@@ -103,7 +148,7 @@
           {% include ".icons/material/map-marker-distance.svg" %}
         </div>
         <h3>Extreme Range</h3>
-        <p>Go as far as you dare. Rock-solid control on both 900MHz and 2.4GHz - you decide when to turn back, not your radio.</p>
+        <p>Go as far as you dare. Rock-solid control on both 900MHz and 2.4GHz - you decide when to turn back, not your radio. <a href="{{ 'info/long-range/' | url }}" class="mdx-features__link">See the long range leaderboard</a>.</p>
       </div>
 
       <div class="mdx-features__item">
@@ -111,7 +156,7 @@
           {% include ".icons/material/all-inclusive.svg" %}
         </div>
         <h3>Built for Everything</h3>
-        <p>From tiny whoops to long-range wings. Planes, helis, cars, boats - reliable control for any craft, any mission.</p>
+        <p>From tiny whoops to long-range wings. Quads, planes, helis, cars, robots, boats, submarines - reliable control for any craft, any <span class="mdx-tip" tabindex="0">mission<span class="mdx-tip__text" role="tooltip">Peaceful missions only. ExpressLRS is made for hobby and civilian use.</span></span>. <a href="{{ 'hardware/pwm-receivers/' | url }}" class="mdx-features__link">PWM receivers drive servos and ESCs directly</a>.</p>
       </div>
 
       <div class="mdx-features__item">
@@ -127,7 +172,7 @@
           {% include ".icons/material/satellite-uplink.svg" %}
         </div>
         <h3>Full Telemetry</h3>
-        <p>Bidirectional MAVLink over a single link. Mission planning, real-time telemetry, and ground station connectivity - everything you need for autonomous and long-range operations.</p>
+        <p>Bidirectional MAVLink over a single link. Mission planning, real-time telemetry, and ground station connectivity - everything you need for autonomous and long-range operations. <a href="{{ 'software/mavlink/' | url }}" class="mdx-features__link">Set up MAVLink</a>.</p>
       </div>
 
       <div class="mdx-features__item">
@@ -135,12 +180,37 @@
           {% include ".icons/material/open-source-initiative.svg" %}
         </div>
         <h3>Open Source</h3>
-        <p>Fully open source and built by a global community of pilots and developers. Anyone can contribute, audit, and improve the code that controls their craft.</p>
+        <p>Fully open source and built by a global community of users and developers. Anyone can contribute, audit, and improve the code that controls their craft. <a href="https://github.com/ExpressLRS/ExpressLRS" target="_blank" rel="noopener" class="mdx-features__link">View the source on GitHub</a>.</p>
       </div>
 
     </div>
   </div>
 </section>
+
+<!-- Section: Latest News. Under mkdocs, recent_posts comes from the
+     blog_posts.py hook; under Zensical (no hooks) the same script runs
+     standalone and pre-renders partials/recent-posts.html instead. -->
+{% if recent_posts %}
+<section class="mdx-news">
+  <div class="md-grid md-typeset">
+    <h2 class="mdx-news__heading">Latest News</h2>
+    <div class="mdx-news__list">
+      {% for post in recent_posts %}
+      <a href="{{ post.url }}" class="mdx-news__item">
+        <div class="mdx-news__date">{{ post.date_formatted }}</div>
+        <div class="mdx-news__title">{{ post.title }}</div>
+        {% if post.category %}<span class="mdx-news__category">{{ post.category }}</span>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+    <div class="mdx-news__cta">
+      <a href="blog/">View all posts →</a>
+    </div>
+  </div>
+</section>
+{% else %}
+{% include "partials/recent-posts.html" ignore missing %}
+{% endif %}
 
 <!-- Section: Trusted by Leading Brands -->
 <section class="mdx-partners">
@@ -185,7 +255,7 @@
 <section class="mdx-community">
   <div class="md-grid md-typeset">
     <h2 class="mdx-community__heading">Join the Community</h2>
-    <p class="mdx-community__subheading">Thousands of pilots and developers are already here.</p>
+    <p class="mdx-community__subheading">Thousands of hobbyists and developers are already here.</p>
     <div class="mdx-community__grid">
 
       <a href="https://discord.gg/dS6ReFY" target="_blank" rel="noopener" class="mdx-community__card mdx-community__card--discord">
@@ -193,7 +263,7 @@
           {% include ".icons/fontawesome/brands/discord.svg" %}
         </div>
         <h3>Discord</h3>
-        <p>Join the conversation. Get help, share builds, and connect with thousands of pilots and developers.</p>
+        <p>Join the conversation. Get help, share builds, and connect with thousands of hobbyists and developers.</p>
         <span class="mdx-community__cta">JOIN DISCORD →</span>
       </a>
 
@@ -242,31 +312,6 @@
     </div>
   </div>
 </section>
-
-<!-- Section: Latest News. Under mkdocs, recent_posts comes from the
-     blog_posts.py hook; under Zensical (no hooks) the same script runs
-     standalone and pre-renders partials/recent-posts.html instead. -->
-{% if recent_posts %}
-<section class="mdx-news">
-  <div class="md-grid md-typeset">
-    <h2 class="mdx-news__heading">Latest News</h2>
-    <div class="mdx-news__list">
-      {% for post in recent_posts %}
-      <a href="{{ post.url }}" class="mdx-news__item">
-        <div class="mdx-news__date">{{ post.date_formatted }}</div>
-        <div class="mdx-news__title">{{ post.title }}</div>
-        {% if post.category %}<span class="mdx-news__category">{{ post.category }}</span>{% endif %}
-      </a>
-      {% endfor %}
-    </div>
-    <div class="mdx-news__cta">
-      <a href="blog/">View all posts →</a>
-    </div>
-  </div>
-</section>
-{% else %}
-{% include "partials/recent-posts.html" ignore missing %}
-{% endif %}
 
 {% endblock %}
 
