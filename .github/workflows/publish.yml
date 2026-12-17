@@ -16,6 +16,7 @@ permissions:
   id-token: write
 jobs:
   deploy:
+    if: github.repository == 'ExpressLRS/Docs'  # forks have no Pages site to deploy to
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
