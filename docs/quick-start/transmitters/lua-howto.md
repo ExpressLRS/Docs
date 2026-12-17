@@ -104,6 +104,16 @@ If you do not meant to have your system Armed and ready for flying, make sure to
 !!! warning "WARNING"
 	Do not change parameters while ARMED. When a parameter is changed, the module goes into Parameter Commit mode, interrupting the normal loop. This could result in a desync on some hardware combination which would result in a FAILSAFE.
 
+The Lua script that came with ExpressLRS 3.0 to 3.2 also shows a number next to the message. It is the sum of the values of everything that currently applies. Since ExpressLRS 3.3.0 the script only shows the message.
+
+| Value | Meaning |
+|---|---|
+| 1 | Connected to a receiver |
+| 4 | Model Mismatch |
+| 8 | Armed |
+| 32 | The parameter cannot be changed while connected to a receiver |
+| 64 | The baud rate is too low for the selected Packet Rate |
+
 ### Version Line
 
 The Version Line, found near the bottom of the Lua Script, indicates the firmware version flashed into the Device. This is present on both TX Modules and Receivers.
