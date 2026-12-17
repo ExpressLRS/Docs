@@ -168,4 +168,4 @@ description: Flashing guide for FrSky R9M and R9M Lite Pro STM32-based 900MHz TX
 [Flash]: ../../assets/images/BuildFlash.png
 [Build]: ../../assets/images/Build.png
 [Radio Preparation]: tx-prep.md
-[ExpressLRS Lua Script]: firmware-version.md#via-lua-script
+[ExpressLRS Lua Script]: lua-howto.md#running-the-lua-script

@@ -30,13 +30,13 @@ Here's our recommendation:
 
 === "Transmitter Side"
     1. [Setup your Radio](transmitters/tx-prep.md)
-    2. [Check the TX Firmware Version](transmitters/firmware-version.md)
+    2. [Check the TX Firmware Version](../faq.md#how-do-i-check-which-firmware-version-i-have)
     3. [Update the TX Module](transmitters/updating.md)
 
 === "Receiver Side"
     1. [Wire your Receiver](receivers/wiring-up.md)
     2. [Configure your Flight Controller](receivers/configuring-fc.md)
-    3. [Check the Receiver Firmware Version](receivers/firmware-version.md)
+    3. [Check the Receiver Firmware Version](../faq.md#how-do-i-check-which-firmware-version-i-have)
     4. [Update the Receiver Firmware](receivers/updating.md)
 
 After both of these, you can then proceed with the following:

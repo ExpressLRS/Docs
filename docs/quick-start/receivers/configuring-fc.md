@@ -69,4 +69,4 @@ The CRSF Protocol requires a full UART pair, uninverted and in full-duplex mode.
 !!! important
     Close your Flight Controller Configurator once you've set it up for ExpressLRS. Keeping it open could prevent the next steps from completing properly, particularly flashing via Passthrough. You must also unplug the FC from USB before proceeding to the next steps to refresh the connection.
 
-With your Flight Controller configured, you can now proceed to the next step: [Checking RX Firmware Version](./firmware-version.md).
+With your Flight Controller configured, you can now proceed to the next step: [Updating the Receiver](./updating.md).

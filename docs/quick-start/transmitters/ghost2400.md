@@ -145,4 +145,4 @@ description: Flashing guide for the ImmersionRC Ghost 2.4GHz STM32-based TX modu
 [Flash]: ../../assets/images/BuildFlash.png
 [Build]: ../../assets/images/Build.png
 [Radio Preparation]: tx-prep.md
-[ExpressLRS Lua Script]: firmware-version.md#via-lua-script
+[ExpressLRS Lua Script]: lua-howto.md#running-the-lua-script

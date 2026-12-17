@@ -137,7 +137,7 @@ More: [Radio Preparation: Max Usable Baud Rates](quick-start/transmitters/tx-pre
 
 The version has the form `Major.Minor.Patch`. Only the first number has to match between transmitter and receiver, but we recommend running the latest release on both for the bug fixes.
 
-More: [TX firmware version](quick-start/transmitters/firmware-version.md) · [Receiver firmware version](quick-start/receivers/firmware-version.md)
+More: [Lua Script: Version Line](quick-start/transmitters/lua-howto.md#version-line) · [The Web UI](quick-start/webui.md#how-to-get-to-the-web-ui)
 
 </div>
 

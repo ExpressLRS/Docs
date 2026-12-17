@@ -22,11 +22,7 @@ The TX Module and the Receiver must also use the same Regulatory Domain.
 
 If your firmware versions are incompatible, NONE of the methods below will work. 
 
-See these pages on how to check the firmware version on your ExpressLRS devices:
-
-- [TX Modules](../quick-start/transmitters/firmware-version.md)
-- [Receivers](../quick-start/receivers/firmware-version.md)
-- [SPI Receivers](../hardware/spi-receivers.md)
+To find out which version you have, see [How do I check which firmware version I have?](../faq.md#how-do-i-check-which-firmware-version-i-have) or, for SPI receivers, [SPI Receivers](../hardware/spi-receivers.md).
 
 
 ## How to Bind ExpressLRS Devices Together

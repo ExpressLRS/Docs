@@ -460,4 +460,4 @@ description: Flashing guide for the BetaFPV LR3 Pro internal 2.4GHz transmitter.
 [TX update tab]: ../../assets/images/web-update-tx.png
 [Success WiFi]: ../../assets/images/txmoduleWiFiUpdateSuccess.jpg
 [Old File Upload]: ../../assets/images/web-firmwareupdate.png
-[ExpressLRS Lua Script]: firmware-version.md#via-lua-script
+[ExpressLRS Lua Script]: lua-howto.md#running-the-lua-script
