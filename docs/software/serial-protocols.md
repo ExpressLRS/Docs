@@ -23,7 +23,7 @@ ExpressLRS receivers can communicate using a variety of serial protocols:
     For R9MM and R9-Mini receivers `SBUS`, `DJI RS2 Pro` and `CRSF Inverted` protocols will be output on the SBUS (A2) pad.
     This is a hardware limitation of these receivers, as they do not have software controllable inverters.
 
-On a serial based receiver or a PWM receiver with output pins configured for serial communication (as shown below), the protocol used for serial communication can be selected from the receiver WebUI in the `Serial Protocol` section.
+On a serial based receiver or a PWM receiver with output pins configured for serial communication (as shown below), the protocol used for serial communication can be selected in the receiver WebUI. On ExpressLRS 4.x it is on the `Serial` page, on ExpressLRS 3.x in the `Serial Protocol` section of the `Model` tab.
 
 <figure markdown>
 ![pwm Serial Protocols](../assets/images/pwm-serial-protocol.png)
@@ -44,13 +44,13 @@ A PWM receiver may also be configured to communicate via serial on two of its pi
 
 ### WebUI
 
-Start the WebUI on the receiver and go to the `Model` tab. From there you will be able to select `Serial TX` or `Serial RX` on an output pin that supports serial communication.
+Start the WebUI on the receiver and open the `Connections` page on ExpressLRS 4.x, or the `Model` tab on ExpressLRS 3.x. From there you will be able to select `Serial TX` or `Serial RX` in the `Mode` of an output pin that supports serial communication.
 
 <figure markdown>
 ![webui protocol selection](../assets/images/receiver-serial.png)
 </figure>
 
-Once you've configured the output pins to allow Serial communications you will be presented with a new section, `Serial Protocol`, underneath the `PWM Output` section. In this section you can choose the serial protocol you wish to use.
+Once the output pins are configured for serial communication, choose the serial protocol you wish to use. On ExpressLRS 4.x, open the `Serial` page. On ExpressLRS 3.x, a new section, `Serial Protocol`, appears underneath the `PWM Output` section.
 
 ### Lua Script
 
