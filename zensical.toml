@@ -141,8 +141,6 @@ nav = [
         ] },
         { "Testing" = [
             { "CRC Testing" = "software/testing/crc-testing.md" },
-            { "RX Testing" = "software/testing/rx-scoreboard.md" },
-            { "Unit Testing" = "software/testing/unit-testing.md" },
         ] },
     ] },
     { "Hardware" = [
@@ -262,6 +260,8 @@ minify_html = true
 "hardware/special-targets/diy-rx.md" = "hardware/special-targets/diy.md#diy-receivers"
 "hardware/special-targets/diy-tx.md" = "hardware/special-targets/diy.md#diy-transmitters"
 "hardware/special-targets/nuclear-hardware.md" = "hardware/special-targets/diy.md#nuclear-rx"
+"software/testing/unit-testing.md" = "software/toolchain-install.md#running-the-unit-tests"
+"software/testing/rx-scoreboard.md" = "software/toolchain-install.md#rx-scoreboard"
 "github.md" = "https://github.com/ExpressLRS/ExpressLRS"
 "3.0/index.md" = "index.md"
 "quick-start/transmitters/betfpvlr3pro.md" = "quick-start/transmitters/betafpvlr3pro.md"
@@ -339,8 +339,8 @@ minify_html = true
 "3.0/software/dynamic-transmit-power.md" = "software/dynamic-transmit-power.md"
 "3.0/software/loan-model.md" = "quick-start/transmitters/lua-howto.md#loan-modelreturn-model"
 "3.0/software/testing/crc-testing.md" = "software/testing/crc-testing.md"
-"3.0/software/testing/unit-testing.md" = "software/testing/unit-testing.md"
-"3.0/software/testing/rx-scoreboard.md" = "software/testing/rx-scoreboard.md"
+"3.0/software/testing/unit-testing.md" = "software/toolchain-install.md#running-the-unit-tests"
+"3.0/software/testing/rx-scoreboard.md" = "software/toolchain-install.md#rx-scoreboard"
 "3.0/hardware/supported-hardware.md" = "hardware/hardware-selection.md"
 "3.0/hardware/receiver-selection.md" = "hardware/hardware-selection.md"
 "3.0/hardware/inverter-mod.md" = "hardware/inverter-mod.md"
@@ -433,8 +433,8 @@ minify_html = true
 "2.0/software/model-config-match.md" = "software/model-config-match.md"
 "2.0/software/dynamic-transmit-power.md" = "software/dynamic-transmit-power.md"
 "2.0/software/testing/crc-testing.md" = "software/testing/crc-testing.md"
-"2.0/software/testing/unit-testing.md" = "software/testing/unit-testing.md"
-"2.0/software/testing/rx-scoreboard.md" = "software/testing/rx-scoreboard.md"
+"2.0/software/testing/unit-testing.md" = "software/toolchain-install.md#running-the-unit-tests"
+"2.0/software/testing/rx-scoreboard.md" = "software/toolchain-install.md#rx-scoreboard"
 "2.0/hardware/supported-hardware.md" = "hardware/hardware-selection.md"
 "2.0/hardware/receiver-selection.md" = "hardware/hardware-selection.md"
 "2.0/hardware/inverter-mod.md" = "hardware/inverter-mod.md"
@@ -515,9 +515,9 @@ minify_html = true
 "1.0/info/glossary.md" = "info/glossary.md"
 "1.0/info/signal-health.md" = "info/signal-health.md"
 "1.0/info/telem-bandwidth.md" = "info/telem-bandwidth.md"
-"1.0/info/unit-testing.md" = "software/testing/unit-testing.md"
+"1.0/info/unit-testing.md" = "software/toolchain-install.md#running-the-unit-tests"
 "1.0/info/crc-testing.md" = "software/testing/crc-testing.md"
-"1.0/info/rx-scoreboard.md" = "software/testing/rx-scoreboard.md"
+"1.0/info/rx-scoreboard.md" = "software/toolchain-install.md#rx-scoreboard"
 "1.0/faq.md" = "faq.md"
 
 # ---------------------------------------------------------------------------
