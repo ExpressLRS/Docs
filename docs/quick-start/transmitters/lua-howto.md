@@ -357,7 +357,7 @@ For more information, see the [Backpack Guide](../../hardware/backpack/esp-backp
 ![Binding BW](./../../assets/images/lua/bind-bw.png)
 </figure>
 
-Pressing the `[Bind]` button activates the binding mode for traditional binding. This does nothing for users who have configured a bind phrase and is not needed. For more information check out this page on [binding](../binding.md).
+Pressing the `[Bind]` button binds your TX module to a receiver that is in Bind Mode. It also works if you have set a Binding Phrase, for example to borrow a friend's model. You don't need it for receivers that have the same Binding Phrase. For more information check out this page on [binding](../binding.md).
 
 ### BLE Joystick (ESP32 TXes Only)
 
@@ -477,7 +477,14 @@ The `MatchTX` setting will automatically change the telemetry output power to ma
 
 ### Init Rate
 
-Removed in ExpressLRS 3.4, see [Init Rate](../../info/init-rate.md). The `Initialization Rate` setting controls the packet rate that the receiver will start checking for the Sync Packet. On boot, the receiver will listen for the Sync Packet starting with the fastest RF Mode or Packet Rate, down to the slowest, then cycles, until it finally Syncs and Binds. Setting this parameter closer or equal to the Packet Rate you've set for the TX module will allow the receiver to Bind or Connect much faster.
+Removed in ExpressLRS 3.4. The receiver now remembers the last packet rate by itself and starts listening at that rate on the next boot, so it connects faster.
+
+Since ExpressLRS 3.5.6 the rate is stored when a connection is established, and nothing else is needed. On 3.4.0 to 3.5.5 it is only stored when a connection ends. To store it there, do one of these while the receiver is connected at any packet rate:
+
+- Select the packet rate you want on the transmitter. The rate must actually change, so if you are already on it, switch away and back.
+- Select the packet rate first, then power off the transmitter while the receiver is still connected. The receiver LED starts blinking again.
+
+On ExpressLRS 3.0 to 3.3, `Init Rate` is a receiver option. On boot, the receiver listens for the Sync Packet from the fastest packet rate down to the slowest; this option sets the rate it starts with.
 
 ### Team Race
 
@@ -488,9 +495,21 @@ Team Racing allows selection between multiple connected models, failsafing all u
 
 ### Loan Model/Return Model
 
-These commands allow the user to Loan/Return the model. For more information, see the [Loan Model](../../software/loan-model.md) guide.
+The `Loan Model` command was removed in ExpressLRS 3.4.0. To lend a model to a friend on ExpressLRS 3.5.0 or newer:
 
-This is deprecated and removed in ExpressLRS 3.4.0 in favor of the new Binding Procedures. See the [binding](../binding.md) page for details or the **Bind Storage** section below.
+1. Make sure the receiver was flashed with a Binding Phrase, and set [Bind Storage](#bind-storage) to `Returnable`.
+2. Put the receiver into Bind Mode with the [Enter Bind Mode command](#enter-bind-mode-command).
+3. Your friend presses [Bind](#bind) in the Lua script on their radio.
+
+While the model is on loan, the `Enter Bind Mode` command is called `Return Model`. Your friend selects it to give the model back; the receiver then returns to your Binding Phrase. After this the receiver is switched off, so power-cycle it.
+
+If your friend forgets to return it, you can end the loan yourself:
+
+1. Turn off your friend's radio, so that the receiver does not connect to it.
+2. Power-cycle the receiver three times, each time turning it off within 2 seconds. Leave it on after that; the LED shows the quick double-blink of Bind Mode.
+3. Power-cycle the receiver once more. It is bound to your Binding Phrase again.
+
+On ExpressLRS 3.0 to 3.3, the owner selects `Loan Model` in the receiver's options instead, and the receiver LED shows the double-blink of Bind Mode. The borrower then presses [Bind](#bind), and later gives the model back with `Return Model`. TX modules with an accelerometer, such as the Axisflying Thor, can also loan and return a model on these versions: hold both transmitters vertically and bump them together while the model is connected and disarmed.
 
 ### Output Mapping
 
