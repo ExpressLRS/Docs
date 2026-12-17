@@ -5,7 +5,20 @@ description: General Guidelines for ExpressLRS Receiver firmware updating.
 
 ![Setup-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/quick-start.png)
 
+For the pinout of your receiver and anything that is different for it, check [Notes per Receiver](devices.md). STM32-based receivers, which only run ExpressLRS 3.x, are covered [there](devices.md#stm32) as well.
+
 ## ESP-based Receiver Updating Methods
+
+!!! danger "Updating via WiFi from 2.x"
+    If this is the first time you're flashing/updating your receiver or you're updating it from a previous 2.x firmware via WiFi, first ensure that it has version 2.5.2. Once it has the 2.5.2 flashed, you can then update it to 3.x via WiFi.
+
+    If you're flashing it straight to 3.x and you're getting "Not Enough Space" popup during WiFi flashing, flash the receiver to 2.5.2 first, and then flash it to 3.x.
+
+    If receiver firmware is already 3.x, and you're still getting the "Not Enough Space" error when flashing via WiFi, make sure you are selecting the correct method in the Configurator (via WiFi, in this case).
+
+    You can update straight to 3.x via Passthrough or via UART.
+
+    The Repartitioner is for **TX only**.
 
 === "via Passthrough"
 
