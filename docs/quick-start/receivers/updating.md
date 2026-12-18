@@ -5,7 +5,7 @@ description: General Guidelines for ExpressLRS Receiver firmware updating.
 
 ![Setup-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/quick-start.png)
 
-For the pinout of your receiver and anything that is different for it, check [Notes per Receiver](devices.md). STM32-based receivers, which only run ExpressLRS 3.x, are covered [there](devices.md#stm32) as well.
+Some receivers come in hardware variants that need different firmware. Check [Notes per Receiver](devices.md) for yours before you start. STM32-based receivers only run ExpressLRS 3.x and are covered in [STM32 Receivers](stm32.md).
 
 ## ESP-based Receiver Updating Methods
 

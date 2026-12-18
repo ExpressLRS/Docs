@@ -5,7 +5,7 @@ description: General Guidelines for ExpressLRS TX Module firmware updating.
 
 ![Setup-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/quick-start.png)
 
-Some modules and radios need an extra step, such as a switch, a button or a driver. Check [Notes per TX Module](devices.md) for yours before you start. STM32-based modules, which only run ExpressLRS 3.x, are covered [there](devices.md#stm32) as well.
+Some modules and radios need an extra step, such as a switch, a button or a driver. Check [Notes per TX Module](devices.md) for yours before you start. STM32-based modules only run ExpressLRS 3.x and are covered in [STM32 TX Modules](stm32.md).
 
 ## ESP-based TX Module Updating Methods
 

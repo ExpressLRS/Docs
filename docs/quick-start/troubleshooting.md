@@ -262,7 +262,7 @@ This message appears in the ExpressLRS Configurator log during passthrough flash
 - **The receiver is off.** Check that its LED is lit.
 - **The UART has hardware inversion.** SBUS UARTs usually do, most often on F4 flight controllers. Some flight controllers have a pair of pads to switch the inversion. Otherwise use a different UART.
 - **The receiver LED is solid while the radio is off.** The flight controller's RX pad is pulled low, which puts an ESP-based receiver into bootloader mode. Use a different UART.
-- **R9 receivers:** the wrong bootloader is flashed, or it was not flashed properly. See the [Bootloader Flashing Guide](receivers/devices.md#bootloaders).
+- **R9 receivers:** the wrong bootloader is flashed, or it was not flashed properly. See the [Bootloader Flashing Guide](receivers/stm32.md#bootloaders).
 
 </div>
 

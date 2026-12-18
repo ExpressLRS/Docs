@@ -33,7 +33,7 @@ For older TX modules like the Happymodel TX Modules, you will need to move the j
 
 You need to activate the `Backpack Flashing` jumper or DIP switch (middle pair). Opening up the module enclosure will be needed as well to access the Buttons on the modules. Make sure your computer recognizes your TX module as a `USB to UART Bridge`. Windows drivers are linked in the Flashing Guides.
 
-For the NamimnoRC Flash and Voyager TX Modules without an OLED screen (Gen 1 STM-based), make sure you're able to access the Backpack Web Update page (see [Flashing Guide](../../quick-start/transmitters/devices.md#flash-non-oled)) via WiFi.
+For the NamimnoRC Flash and Voyager TX Modules without an OLED screen (Gen 1 STM-based), make sure you're able to access the Backpack Web Update page (see [Flashing Guide](../../quick-start/transmitters/stm32.md#flash-non-oled)) via WiFi.
 
 For the Happymodel TX modules, connect to your computer via USB. As stated above, the module should be detected as a `USB to UART Bridge` and the jumper/DIP switches are set in the correct position (middle pins/switches should be On).
 
