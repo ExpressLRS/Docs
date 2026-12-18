@@ -159,6 +159,11 @@ DEBUG_CRSF_NO_OUTPUT
 Don't send CRSF messages over the CRSF UART (receiver only). Used to only see logging and not logging mixed with CRSF.
 
 ```
+DEBUG_BF_LINK_STATS
+```
+Send extra debugging information to Betaflight in the LinkStatistics packet (receiver only).
+
+```
 DEBUG_RCVR_LINKSTATS
 ```
 Prints a log line for every channels packet received at the RX `ID,Antenna,RSSI,LQ,SNR,PWR,FHSS,TimingOffset`. The ID is generated on the TX side and overwrites CH1-CH4 and increments once for every channel packet. Writes directly to Serial, and does not require DEBUG_LOG. Flash both TX & RX with this enabled to use it if the ID is required.

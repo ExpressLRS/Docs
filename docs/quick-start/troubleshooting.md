@@ -248,6 +248,7 @@ More: [Configuring the FC](receivers/configuring-fc.md#serial-rx-setup)
 This message appears in the ExpressLRS Configurator log during passthrough flashing.
 
 - **The COM port is busy.** Close every other configurator app and anything else that uses COM ports. Cura Slicer is a known one, and some of these apps keep running in the background.
+- **The wrong COM port is used.** Another device, such as an ethernet adapter on your motherboard, can show up as a COM port. Disable it, or give it a higher port number.
 - **The flight controller is in DFU mode.** Passthrough flashing does not need DFU mode.
 - Unplug and replug the flight controller before the next attempt. You can also try a different USB port or cable.
 
@@ -261,7 +262,7 @@ This message appears in the ExpressLRS Configurator log during passthrough flash
 - **The receiver is off.** Check that its LED is lit.
 - **The UART has hardware inversion.** SBUS UARTs usually do, most often on F4 flight controllers. Some flight controllers have a pair of pads to switch the inversion. Otherwise use a different UART.
 - **The receiver LED is solid while the radio is off.** The flight controller's RX pad is pulled low, which puts an ESP-based receiver into bootloader mode. Use a different UART.
-- **R9 receivers:** the wrong bootloader is flashed, or it was not flashed properly. See the [Bootloader Flashing Guide](receivers/r9.md#bootloaders).
+- **R9 receivers:** the wrong bootloader is flashed, or it was not flashed properly. See the [Bootloader Flashing Guide](receivers/stm32.md#bootloaders).
 
 </div>
 
@@ -270,12 +271,12 @@ This message appears in the ExpressLRS Configurator log during passthrough flash
 ### Failed to connect to ESP8266: Timed out waiting for packet header
 
 - **Wrong wiring.** The receiver's RX must go to a TX pad of the flight controller and the receiver's TX to an RX pad. See [Receiver Wiring](receivers/wiring-up.md).
-- **The receiver firmware is corrupted.** Temporarily turn off the Telemetry feature in the flight controller and try again. If that fails, bridge the boot pads, or press and hold the boot button, while you power up the receiver.
+- **The receiver firmware is corrupted.** Temporarily turn off the Telemetry feature in the flight controller and try again. If that fails, the receiver has to be put into bootloader mode by hand: leave it unpowered, bridge the boot pads or press and hold the boot button, and start flashing. Power up the receiver when the log shows a row of dots while it tries to connect. If the receiver gets its power through USB, you need a way to power it separately, for example by disconnecting its power wire for the time being.
 - **The UART puts the receiver into bootloader mode.** Move the receiver to another UART.
 
 You can also update via UART with an FTDI adapter (a USB to UART bridge).
 
-More: [Betaflight Passthrough](../software/updating/betaflight-passthrough.md)
+More: [Updating receivers via Passthrough](receivers/updating.md#via-passthrough)
 
 </div>
 

@@ -5,7 +5,16 @@ description: General Guidelines for ExpressLRS TX Module firmware updating.
 
 ![Setup-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/quick-start.png)
 
+Some modules and radios need an extra step, such as a switch, a button or a driver. Check [Notes per TX Module](devices.md) for yours before you start. STM32-based modules only run ExpressLRS 3.x and are covered in [STM32 TX Modules](stm32.md).
+
 ## ESP-based TX Module Updating Methods
+
+!!! danger "Updating via WiFi from 2.x or from an older factory firmware"
+    If you are flashing/updating your TX module via WiFi for the first time from the factory firmware, or from an older firmware, to ExpressLRS 3.x firmware, you will first need to flash it to version 2.5.2, then flash it with the [Repartitioner](https://github.com/ExpressLRS/repartitioner) binary [file](https://github.com/ExpressLRS/repartitioner/releases/download/1.0/repartitioner.bin) (right click, save as/save file as). Should it complain about Target Mismatch, just click `Flash Anyway`. Only then you can flash to 3.x firmware via WiFi.
+
+    Joshua Bardwell has a video about it [here](https://www.youtube.com/watch?v=2kcRi1cHejM).
+
+    Updating to 3.x via UART or ETX Passthrough doesn't require 2.5.2 firmware or the Repartitioner.
 
 === "via WiFi"
 
@@ -113,7 +122,7 @@ description: General Guidelines for ExpressLRS TX Module firmware updating.
         16. Drag and drop the Firmware file from the Temp folder into the File Upload field.
             - You can also use the Browse or Choose File button and browse for the file yourself, especially if you've copied/moved it somewhere else on an earlier step.
         17. Click the ++"Update"++ button to start the Updating procedure.
-        18. Wait for the firmware file to get uploaded and flashed into your device. It only takes a minute or two, and you will see the Success Popup Message.
+        18. Wait for the firmware file to get uploaded and flashed into your device. It only takes a minute or two, and you will see the Success Popup Message. Do not unplug or power off the device yet: wait until the next step shows that it has rebooted.
 
             <figure markdown>
             ![Success WiFi]
@@ -220,7 +229,7 @@ description: General Guidelines for ExpressLRS TX Module firmware updating.
         15. Drag and drop the Firmware file from the Temp folder into the File Upload field.
             - You can also use the Browse or Choose File button and browse for the file yourself, especially if you've copied/moved it somewhere else on an earlier step.
         16. Click the ++"Update"++ button to start the Updating procedure.
-        17. Wait for the firmware file to get uploaded and flashed into your device. It only takes a minute or two, and you will see the Success Popup Message.
+        17. Wait for the firmware file to get uploaded and flashed into your device. It only takes a minute or two, and you will see the Success Popup Message. Do not unplug or power off the device yet: wait until the next step shows that it has rebooted.
 
             <figure markdown>
             ![Success WiFi]
@@ -289,7 +298,7 @@ description: General Guidelines for ExpressLRS TX Module firmware updating.
             ![Flash]
             </figure>
         
-        12. Wait for the upload to finish. A Green Success bar will show up in the ExpressLRS Configurator.
+        12. Wait for the upload to finish. A Green Success bar will show up in the ExpressLRS Configurator. Do not unplug or power off the device yet: wait until the next step shows that it has rebooted.
 
             <figure markdown>
             ![WiFi Update Log](../../assets/images/WifiUpdateLog.png)
@@ -368,6 +377,9 @@ description: General Guidelines for ExpressLRS TX Module firmware updating.
     - `BetaFPV Lite Radio 3 Pro`: Update it to at least EdgeTX 2.8.0 (f6d140e) for full EdgeTX support.
     - `Jumper T-Pro`: Update it to at least EdgeTX 2.7.1 (a55aff0) for full EdgeTX support.
     - `Jumper T-Lite V2`: Update it to at least EdgeTX 2.8.0 (f6d140e) for full EdgeTX support.
+    - `Pocket` and `MT12`: The factory EdgeTX firmware shouldn't need an update.
+    - `Jumper T14` and `Jumper T15`: The EdgeTX firmware that came with them (EdgeTX ~2.10.0) should work fine and there's no need to update it.
+    - `Jumper T20`: The EdgeTX firmware that came with it (pre EdgeTX 2.9.0) should work fine and there's no need to update it.
 
     ??? Tip "Simplest EdgeTX Updating Procedure (click/tap to expand)"
         1. Visit http://buddy.edgetx.org/.

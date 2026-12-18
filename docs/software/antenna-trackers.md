@@ -1,51 +1,87 @@
 ---
 template: main.html
-description: ExpressLRS Backpack integration with the MFD Crossbow AAT.
+description: Forward ExpressLRS telemetry to the Sentinel and MFD Crossbow antenna trackers via the Backpack.
 ---
 
 ![Software Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/software.png)
 
 ## Introduction
-ExpressLRS provides an integration with the MFD [Crossbow](https://myflydream.com/trackers-c-1/crossbow-tracker-p-1) and [mini Crossbow](https://myflydream.com/trackers-c-1/mini-crossbow-p-4) antenna trackers, which wirelessly forwards the telemetry from an ELRS TX module to the Crossbow in order to track the craft.
 
-![Crossbow Integration](../assets/images/crossbow-bokeh.jpg)
+An ExpressLRS transmitter with a Backpack can forward the telemetry it receives from the craft to nearby devices. It uses [ESP-NOW](https://www.espressif.com/en/solutions/low-power-solutions/esp-now), a peer to peer WiFi-based protocol. Antenna trackers use this to read the GPS position of the craft.
 
-### How does it work?
-In order to forward the telemetry data (that the TX is receiving from the craft) over to the MFD Crossbow, we have leveraged the "Backpack" functionality that is built-in to many ELRS transmitter modules. The Backpack allows an ELRS TX module to communicate with nearby devices using [ESP-NOW](https://www.espressif.com/en/solutions/low-power-solutions/esp-now), which is a peer to peer WiFi-based protocol.
+This page covers two trackers:
 
-By flashing the `MFD Crossbow Antenna Tracker Backpack` firmware to a receiver, it will now listen for ESP-NOW telemetry packets, and forward them as MAVLink (via UART) to the Crossbow.
+- [Sentinel](#sentinel), which has a Backpack receiver built in.
+- [MFD Crossbow](#mfd-crossbow) and mini Crossbow, which need a separate Backpack receiver.
 
-When the main ELRS firmware receives the telemetry from the craft, it sends it to the onboard TX-Backpack device, which then broadcasts it via ESP-NOW to any Backpack receivers that are flashed with your bind phrase. The receiver on the Crossbow receives these packets, and is able to track the craft.
+Start with the transmitter setup below, which is the same for both.
 
-### What do I need?
-- An ELRS transmitter module with internal TX-Backpack.
-- A Backpack-capable receiver - this can be an ESP-based ExpressLRS receiver, or for better WiFi performance, you can also use an ESP32 dev board, etc.
-- An MFD Crossbow (mini or full size) tracker
+## What do I need?
+
+- An ELRS transmitter module with internal TX-Backpack
 - ELRS LUA script installed on your handset
 - A GPS-equipped craft with an ELRS receiver
+- A supported tracker
 
-### What will I need to do to set this up?
+## Transmitter Setup
 
-To work through this guide, you will need to:
+### Update the Firmware
 
-- Update the firmware on your TX and TX-Backpack (depending on your current version)
-- Flash an ELRS receiver, or an ESP-based dev board as a Backpack receiver
-- Wire the receiver to the Crossbow
-- Setup the Crossbow for MAVLink protocol
-- Setup ELRS via LUA for telemetry forwarding on the Backpack
-
-## Step 1: Flash Firmware
-
-### Transmitter Firmware
 Ensure both your transmitter module, and the embedded Backpack are up to date with the latest release versions:
 
-- For the main ELRS firmware, follow the [Firmware Update Guide](https://www.expresslrs.org/quick-start/getting-started/) for detailed instructions.
-- For the TX-Backpack, follow the [Transmitter Backpack Firmware Guide](https://www.expresslrs.org/hardware/backpack/backpack-tx-setup/) for detailed instructions.
+- For the main ELRS firmware, follow the [Firmware Update Guide](../quick-start/getting-started.md) for detailed instructions.
+- For the TX-Backpack, follow the [Transmitter Backpack Firmware Guide](../hardware/backpack/backpack-tx-setup.md) for detailed instructions.
 
-The minimum versions to use this feature are:
+The minimum versions are:
 
-- Main TX firmware: `3.5.0`
-- TX Backpack firmware: `1.5.0`
+- For the Sentinel: main TX firmware `3.4.0`
+- For the MFD Crossbow: main TX firmware `3.5.0` and TX Backpack firmware `1.5.0`
+
+### Enable Backpack Telemetry
+
+1. Power on your transmitter, navigate to the System menu and execute the ELRS LUA script.
+2. Open the `Backpack` section and select the `Telemetry` option.
+3. Set it to `ESPNOW` and exit the script.
+
+To turn the feature off again, set `Telemetry` to `Off`.
+
+!!! note
+    Backpack telemetry is transmitted on the 2.4G WiFi band, via ESPNOW (this should have a very limited impact on any LoRa signals, as it is modulated via OFDM like a normal WiFi hotspot). Every telemetry message that your transmitter receives from the craft will be re-transmitted via ESPNOW. You may want to disable Backpack Telemetry to reduce your footprint on the RF noise floor when you aren't using it, especially if you are at something like a race day, where there is often contention on the RF spectrum. Disabling Backpack Telemetry will cause the Crossbow integration to stop working.
+
+### Set the Telemetry Ratio
+
+A tracker needs frequent GPS coordinate updates in order to track the craft. The Crossbow also needs them to maintain its link.
+
+The recommendation is to use a telemetry ratio of:
+
+- `1:2` or `1:4` if you are using a low packet rate such as 50Hz or 100Hz
+- `1:2` to `1:8` if you are using a higher packet rate such as 250Hz or above
+
+To change the telemetry ratio:
+
+- Execute the ELRS LUA script.
+- Scroll to find the `Telem Ratio` option.
+- Select the ratio as above.
+- Exit the script.
+
+## Sentinel
+
+<figure markdown>
+![Sentinel Integration](../assets/images/backpack-telemetry.png)
+<figcaption>Sentinel Integration</figcaption>
+</figure>
+
+The [Sentinel Antenna Tracker](https://www.virtualpilot.co.uk/) includes an ESP12 Backpack-capable receiver that can consume ESPNOW telemetry frames.
+
+1. Bind the Backpack receiver in the tracker with your bind phrase, and make sure the tracker is configured to subscribe to ESPNOW telemetry packets. See [the Sentinel ELRS setup guide](https://github.com/aat-sentinel/Documentation/blob/main/Sentinel%20AAT%20lite%20User%20Guide%20-%20ELRS%20setup.pdf).
+2. Power up your GPS-equipped craft and establish the link between your ELRS Transmitter and Receiver.
+3. Check that your handset receives GPS coordinates (go to the Model menu in EdgeTX, and inspect the Telemetry page). The tracker reads the same data.
+
+## MFD Crossbow
+
+ExpressLRS works with the MFD [Crossbow](https://myflydream.com/trackers-c-1/crossbow-tracker-p-1) and [mini Crossbow](https://myflydream.com/trackers-c-1/mini-crossbow-p-4). A receiver flashed with the `MFD Crossbow Antenna Tracker Backpack` firmware listens for the telemetry packets and forwards them as MAVLink (via UART) to the Crossbow.
+
+![Crossbow Integration](../assets/images/crossbow-bokeh.jpg)
 
 ### Select a Backpack Receiver
 Select a Backpack receiver to use on the Crossbow.
@@ -120,7 +156,8 @@ If you are flashing an ExpressLRS receiver, you may chose to use WiFi to flash t
 <figcaption>WiFi ESP</figcaption>
 </figure>
 
-## Step 2: Wire the receiver to the Crossbow
+### Wire the Receiver to the Crossbow
+
 The receiver communicates via UART with the Crossbow, using the MAVLink protocol at 115200 baud.
 We need to wire the `tx` pad on the receiver to one of the `rx` pins on the Crossbow:
 
@@ -143,7 +180,8 @@ If you use the L-Port on the mini, you also get a +5V and GND source for the rec
 <figcaption>Example Crossbow RX Wiring</figcaption>
 </figure>
 
-## Step 3: Configure the Crossbow for MAVLink
+### Configure the Crossbow for MAVLink
+
 Refer to the respective user manual for your model of Crossbow in order to change the UART to MAVLink protocol, at a baud rate of 115200.
 
 For example, on the Crossbow mini, assuming you are using the L-Port:
@@ -156,56 +194,23 @@ For example, on the Crossbow mini, assuming you are using the L-Port:
 - Short press the left button until `L:<protocol>` is highlighted, and short press the right button until it reads `L:MAVLink`
 - Short press the left button until `Exit` is highlighted, and short press the right button to exit. Do the same again to exit the main menu.
 
-## Step 4: Enable Backpack Telemetry in ELRS LUA Script
-1. **Access the LUA Script:**
-      - Power on your transmitter and navigate to the System menu.
-      - Execute the ELRS LUA script.
+### Confirming Operation
 
-2. **Navigate to the Backpack Section:**
-      - Scroll to find the "Backpack" section within the LUA script.
-      - Select the "Telemetry" option.
-
-3. **Enable Backpack Telemetry:**
-      - Set the "Telemetry" option to `ESPNOW`.
-      - Exit the script.
-      - Your TX module is now configured to broadcast telemetry to the Backpack receiver.
-
-      **NOTE:** Backpack telemetry is transmitted on the 2.4G WiFi band, via ESPNOW (this should have a very limited impact on any LoRa signals, as it is modulated via OFDM like a normal WiFi hotspot). Every telemetry message that your transmitter receives from the craft will be re-transmitted via ESPNOW. You may want to disable Backpack Telemetry to reduce your footprint on the RF noise floor when you aren't using it, especially if you are at something like a race day, where there is often contention on the RF spectrum. Disabling Backpack Telemetry will cause the Crossbow integration to stop working.
-      
-      To disable Backpack Telemetry (only do this if you are NOT using the Crossbow integration):
-
-      - Execute the ELRS LUA script.
-      - Scroll to find the `Backpack` section within the LUA script.
-      - Select the "Telemetry" option.
-      - Set the "Telemetry" option to `Off`.
-      - Exit the script.
-
-## Step 5: Set the Telemetry Ratio
-The Crossbow requires frequent GPS coordinate updates in order to track the craft, and to maintain the link.
-
-The recommendation is to use a telemetry ratio of:
-
-- `1:2` or `1:4` if you are using a low packet rate such as 50Hz or 100Hz
-- `1:2` to `1:8` if you are using a higher packet rate such as 250Hz or above
-
-To change the telemetry ratio:
-
-- Execute the ELRS LUA script.
-- Scroll to find the `Telem Ratio` option.
-- Select the ratio as above.
-- Exit the script.
-
-## Confirming Operation
 Once configured, power up your GPS-equipped craft and establish the link between your ELRS Transmitter and Receiver.
 Ensure that GPS telemetry is being received on your handset (go to the `Model` menu in EdgeTX, and inspect the Telemetry page to make sure you are getting GPS coordinates).
 
 The Crossbow status screen should now be showing `DLink:100%` and `GPS:` should reflect the number of sats acquired. Once `GPS:` is greater than 6, press the right button to set home, as per the user manual.
 
+## Other Devices
+
+Any Espressif ESP-based microcontroller, like the ESP32 or ESP8266 (and many variants) is capable of receiving ESPNOW frames. Custom firmware could be written to decode the CRSF telemetry and consume it in your own custom solution. See [this ESPNOW guide](https://randomnerdtutorials.com/esp-now-esp32-arduino-ide/) for an example of developing using ESPNOW.
+
 ## Troubleshooting
+
 If you encounter issues:
 
-- **No Telemetry Data / DLink:0%:** Ensure the "Telemetry" option is set to `ESPNOW` in the Backpack section of the LUA script and that the firmware is up to date. Also check that your Telemetry Ratio is set to a value that is able to provide frequent telemetry packets. As a rule of thumb, a ratio somewhere between 1:2 to about 1:16 (depending on your packet rate) will suffice. As a troubleshooting step, try 1:2 to guarantee that the tracker is getting regular updates. For more info, see [Packet Rate and Telemetry Ratio](https://www.expresslrs.org/quick-start/transmitters/lua-howto/#packet-rate-and-telemetry-ratio) and [Telemetry](https://www.expresslrs.org/quick-start/pre-1stflight/#telemetry)
+- **No Telemetry Data (DLink:0% on the Crossbow):** Ensure the "Telemetry" option is set to `ESPNOW` in the Backpack section of the LUA script and that the firmware is up to date. Also check that your Telemetry Ratio is set to a value that is able to provide frequent telemetry packets. As a rule of thumb, a ratio somewhere between 1:2 to about 1:16 (depending on your packet rate) will suffice. As a troubleshooting step, try 1:2 to guarantee that the tracker is getting regular updates. For more info, see [Packet Rate and Telemetry Ratio](../quick-start/transmitters/lua-howto.md#packet-rate-and-telemetry-ratio) and [Telemetry](../quick-start/pre-1stflight.md#telemetry)
 
 - **Binding Issues:** Verify that the bind phrase is correctly set and matches between the Backpack on your transmitter and the Backpack receiver. This should also match the bind phrase that you use for regular ELRS receivers.
 
-- **Interference / Poor Range:** The Backpack Telemetry feature uses a point to point WiFi-based link to forward telemetry. The Backpack receiver should be within 10m of the ELRS transmitter (ideally 5m or less if using an ELRS receiver) for good WiFi signal. Some ELRS transmitters and receivers have better Backpack WiFi antennas than others, so your mileage may vary depending on your hardware. If you are experiencing drops in the link between ELRS and the tracker, try moving the two closer, or consider using an ESP32 dev board as the receiver.
+- **Interference / Poor Range:** The Backpack Telemetry feature uses a point to point WiFi-based link to forward telemetry. The Backpack receiver should be within 10m of the ELRS transmitter (ideally 5m or less if using an ELRS receiver) for good WiFi signal. Some ELRS transmitters and receivers have better Backpack WiFi antennas than others, so your mileage may vary depending on your hardware. If you are experiencing drops in the link between ELRS and the tracker, try moving the two closer, move to an area with less WiFi noise, or on the Crossbow, consider using an ESP32 dev board as the receiver.

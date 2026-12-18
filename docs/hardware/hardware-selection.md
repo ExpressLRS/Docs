@@ -260,4 +260,4 @@ Everyone has different needs for a transmitter but the main needs come down to s
 
     Temperature sensors are useful for higher power transmitters, to turn on the fan only when needed instead of constantly running while transmitting which reduces noise. Currently the only transmitter with this feature is the Axisflying Thor.
 
-    G Sensors/Motion sensors use a 3 axis linear accelerometer to detect the orientation of the transmitter and also can use bump to handoff for [loan model](../software/loan-model.md). The transmitters that ship with this feature is the Axisflying Thor & RadioMaster Ranger
+    G Sensors/Motion sensors use a 3 axis linear accelerometer to detect the orientation of the transmitter and also can use bump to handoff for [loan model](../quick-start/transmitters/lua-howto.md#loan-modelreturn-model). The transmitters that ship with this feature is the Axisflying Thor & RadioMaster Ranger

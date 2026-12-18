@@ -5,7 +5,20 @@ description: General Guidelines for ExpressLRS Receiver firmware updating.
 
 ![Setup-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/quick-start.png)
 
+Some receivers come in hardware variants that need different firmware. Check [Notes per Receiver](devices.md) for yours before you start. STM32-based receivers only run ExpressLRS 3.x and are covered in [STM32 Receivers](stm32.md).
+
 ## ESP-based Receiver Updating Methods
+
+!!! danger "Updating via WiFi from 2.x"
+    If this is the first time you're flashing/updating your receiver or you're updating it from a previous 2.x firmware via WiFi, first ensure that it has version 2.5.2. Once it has the 2.5.2 flashed, you can then update it to 3.x via WiFi.
+
+    If you're flashing it straight to 3.x and you're getting "Not Enough Space" popup during WiFi flashing, flash the receiver to 2.5.2 first, and then flash it to 3.x.
+
+    If receiver firmware is already 3.x, and you're still getting the "Not Enough Space" error when flashing via WiFi, make sure you are selecting the correct method in the Configurator (via WiFi, in this case).
+
+    You can update straight to 3.x via Passthrough or via UART.
+
+    The Repartitioner is for **TX only**.
 
 === "via Passthrough"
 
@@ -169,7 +182,7 @@ description: General Guidelines for ExpressLRS Receiver firmware updating.
             - Do not close this Temp folder because this is where you will take your firmware from in the later steps. If you are planning on using your phone or tablet to upload the firmware file later, copy the firmware file into your device.
 
             !!! tip "NOTICE"
-                With the release of ExpressLRS 3.3.0 and ExpressLRS Configurator 1.6.0, only one file will show up. The file will be in a gzip format (`firmware.bin.gz`). Use this file as is, without extracting or unzipping.
+                With the release of ExpressLRS 3.3.0 and ExpressLRS Configurator 1.6.0, only one file will show up. For ESP8285-based receivers it is in a gzip format (`firmware.bin.gz`): use this file as is, without extracting or unzipping. For ESP32-based receivers it is `firmware.bin`.
 
             <br clear="right" />
             
@@ -259,7 +272,7 @@ description: General Guidelines for ExpressLRS Receiver firmware updating.
         11. Drag and drop the Firmware file from the Temp folder into the File Upload field.
             - You can also use the Browse or Choose File button and browse for the file yourself, especially if you've copied/moved it somewhere else on an earlier step.
         12. Click the ++"Update"++ button to start the Updating procedure.
-        13. Wait for the firmware file to get uploaded and flashed into your device. It only takes a minute or two, and you will see the Success Popup Message.
+        13. Wait for the firmware file to get uploaded and flashed into your device. It only takes a minute or two, and you will see the Success Popup Message. Do not unplug or power off the device yet: wait until the next step shows that it has rebooted.
 
             <figure markdown>
             ![Success WiFi]
@@ -306,7 +319,7 @@ description: General Guidelines for ExpressLRS Receiver firmware updating.
             - Do not close this Temp folder because this is where you will take your firmware from in the later steps. If you are planning on using your phone or tablet to upload the firmware file later, copy the firmware file into your device.
 
             !!! tip "NOTICE"
-                With the release of ExpressLRS 3.3.0 and ExpressLRS Configurator 1.6.0, only one file will show up. The file will be in a gzip format (`firmware.bin.gz`). Use this file as is, without extracting or unzipping.
+                With the release of ExpressLRS 3.3.0 and ExpressLRS Configurator 1.6.0, only one file will show up. For ESP8285-based receivers it is in a gzip format (`firmware.bin.gz`): use this file as is, without extracting or unzipping. For ESP32-based receivers it is `firmware.bin`.
 
             <br clear="right" />
 
@@ -397,7 +410,7 @@ description: General Guidelines for ExpressLRS Receiver firmware updating.
         10. Drag and drop the Firmware file from the Temp folder into the File Upload field.
             - You can also use the Browse or Choose File button and browse for the file yourself, especially if you've copied/moved it somewhere else on an earlier step.
         11. Click the ++"Update"++ button to start the Updating procedure.
-        12. Wait for the firmware file to get uploaded and flashed into your device. It only takes a minute or two, and you will see the Success Popup Message.
+        12. Wait for the firmware file to get uploaded and flashed into your device. It only takes a minute or two, and you will see the Success Popup Message. Do not unplug or power off the device yet: wait until the next step shows that it has rebooted.
 
             <figure markdown>
             ![Success WiFi]
@@ -497,7 +510,7 @@ description: General Guidelines for ExpressLRS Receiver firmware updating.
             ![Flash]
             </figure>
         
-        7. Wait for the upload to finish. A Green Success bar will show up in the ExpressLRS Configurator.
+        7. Wait for the upload to finish. A Green Success bar will show up in the ExpressLRS Configurator. Do not unplug or power off the device yet: wait until the next step shows that it has rebooted.
 
             <figure markdown>
             ![Wifi Update Log](../../assets/images/WifiUpdateLog.png)
