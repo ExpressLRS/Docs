@@ -415,6 +415,16 @@
   gap: 0.5rem;
 }
 
+.pf-card__category {
+  margin: 0;
+  font-size: 0.68rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.pf-card__category strong {
+  color: var(--md-default-fg-color);
+}
+
 .pf-card__vendor {
   margin: 0;
   font-size: 0.68rem;
