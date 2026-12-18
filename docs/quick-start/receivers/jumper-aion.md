@@ -318,7 +318,7 @@ Some of the following procedures will not go through, particularly the via Passt
         11. Drag and drop the Firmware file from the Temp folder into the File Upload field.
             - You can also use the Browse or Choose File button and browse for the file yourself, especially if you've copied/moved it somewhere else on an earlier step.
         12. Click the ++"Update"++ button to start the Updating procedure.
-        13. Wait for the firmware file to get uploaded and flashed into your device. It only takes a minute or two, and you will see the Success Popup Message.
+        13. Wait for the firmware file to get uploaded and flashed into your device. It only takes a minute or two, and you will see the Success Popup Message. Do not unplug or power off the device yet: wait until the next step shows that it has rebooted.
 
             <figure markdown>
             ![Success WiFi]
@@ -464,7 +464,7 @@ Some of the following procedures will not go through, particularly the via Passt
         10. Drag and drop the Firmware file from the Temp folder into the File Upload field.
             - You can also use the Browse or Choose File button and browse for the file yourself, especially if you've copied/moved it somewhere else on an earlier step.
         11. Click the ++"Update"++ button to start the Updating procedure.
-        12. Wait for the firmware file to get uploaded and flashed into your device. It only takes a minute or two, and you will see the Success Popup Message.
+        12. Wait for the firmware file to get uploaded and flashed into your device. It only takes a minute or two, and you will see the Success Popup Message. Do not unplug or power off the device yet: wait until the next step shows that it has rebooted.
 
             <figure markdown>
             ![Success WiFi]
@@ -571,7 +571,7 @@ Some of the following procedures will not go through, particularly the via Passt
             ![Flash]
             </figure>
         
-        7. Wait for the upload to finish. A Green Success bar will show up in the ExpressLRS Configurator.
+        7. Wait for the upload to finish. A Green Success bar will show up in the ExpressLRS Configurator. Do not unplug or power off the device yet: wait until the next step shows that it has rebooted.
 
             <figure markdown>
             ![Wifi Update Log](../../assets/images/WifiUpdateLog.png)

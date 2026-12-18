@@ -122,7 +122,7 @@ description: The ExpressLRS Web UI is an essential part of the ExpressLRS ecosys
                 We recommend disconnecting from the network first or trying a different device instead, e.g. smartphone or tablet.
 
             !!! Note
-                On some devices a network login prompt might pop up. Clicking this will often show an incomplete version of the webui that won't behave as expected. Please navigate to http://10.0.0.1/ manually in your browser instead.
+                On some devices a network login prompt might pop up. Clicking this will often show an incomplete version of the webui that won't behave as expected. Please navigate to http://10.0.0.1/ manually in your browser instead. If your phone warns that the network has no internet access, choose to stay connected, or it might disconnect again. On iOS, close the page that opens with `Cancel` on the top right and choose `Use without internet`. On Android, tap the notification, then the three dots on the top right, and choose `Use this network as is`.
 
         - http://elrs_rx.local - If you have previously set your Home WiFi SSID and Password into your Receiver when you flashed it.
 
@@ -198,7 +198,7 @@ description: The ExpressLRS Web UI is an essential part of the ExpressLRS ecosys
                 We recommend disconnecting from the network first or trying a different device instead, e.g. smartphone or tablet.
 
             !!! Note
-                On some devices a network login prompt might pop up. Clicking this will often show an incomplete version of the webui that won't behave as expected. Please navigate to http://10.0.0.1/ manually in your browser instead.
+                On some devices a network login prompt might pop up. Clicking this will often show an incomplete version of the webui that won't behave as expected. Please navigate to http://10.0.0.1/ manually in your browser instead. If your phone warns that the network has no internet access, choose to stay connected, or it might disconnect again. On iOS, close the page that opens with `Cancel` on the top right and choose `Use without internet`. On Android, tap the notification, then the three dots on the top right, and choose `Use this network as is`.
 
         - http://elrs_tx.local - If you have previously set your Home WiFi SSID and Password into your TX Module when you flashed it.
 
