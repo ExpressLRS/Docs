@@ -10,6 +10,8 @@ description: Flashing STM32-based ExpressLRS TX modules, which only run ExpressL
 
     The STM32 platform's limited compute resources and feature gaps (WiFi, Bluetooth, Backpacks) made for an inferior version of ExpressLRS that necessitated disproportionate maintenance burden for the Dev Team.
 
+In the ExpressLRS Configurator, these devices are only listed while a 3.x release is selected. With a 4.x release selected they do not appear.
+
 These modules have no WiFi and are not covered by the [Typical Updating Steps](updating.md). The two methods below are the same for all of them, except the SIYI FM30. Read the section of your module first: it says which method you can use, what to do before, and where to connect an STLink.
 
 === "via Stock_BL"

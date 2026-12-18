@@ -10,6 +10,8 @@ description: Flashing and wiring STM32-based ExpressLRS receivers, which only ru
 
     The STM32 platform's limited compute resources and feature gaps (WiFi, Bluetooth, Backpacks) made for an inferior version of ExpressLRS that necessitated disproportionate maintenance burden for the Dev Team.
 
+In the ExpressLRS Configurator, these devices are only listed while a 3.x release is selected. With a 4.x release selected they do not appear.
+
 These receivers have no WiFi and are not covered by the [Typical Updating Steps](updating.md). The two methods below are the same for all of them. Read the section of your receiver first: it says which method you can use, what to do before, and where to connect an STLink.
 
 Wire the receiver as described in [Receiver Wiring](wiring-up.md) and set up the Flight Controller as described in [Configuring FC](configuring-fc.md): Serial RX on the UART of the receiver, the protocol `CRSF`, `serialrx_inverted = off` and `serialrx_halfduplex = off`. Passthrough flashing will not go through if any of these are set differently.
