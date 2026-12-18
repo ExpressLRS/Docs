@@ -52,12 +52,6 @@ After flashing, return the dip switches to the "Normal Operation" position: swit
 <iframe width="688" height="387" src="https://www.youtube.com/embed/Pt5rMp7Zs8s" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </figure>
 
-## BetaFPV Lite Radio 3 Pro { #betafpvlr3pro }
-
-Not every Lite Radio 3 Pro has an internal ExpressLRS module. A sticker at the bottom of the box the radio came in shows the barcode, the stick mode and the type of the radio.
-
-The EdgeTX firmware that comes with this radio is a pre-release version. Update it before you use ETX Passthrough; the minimum version is listed in the [ETX Passthrough steps](updating.md#via-etx-passthrough).
-
 ## DIY TX Modules { #diy }
 
 For building these modules, see [DIY Hardware](../../hardware/special-targets/diy.md).
@@ -69,10 +63,6 @@ Plug the ESP32 or the TTGo of the DIY TX into the USB of your computer. Then sel
 | 2.4GHz, ESP32 | `DIY_2400_TX_ESP32_SX1280_E28_via_UART`<br />`DIY_2400_TX_ESP32_SX1280_LORA1280F27_via_UART`<br />`DIY_2400_TX_ESP32_SX1280_Mini_via_UART` |
 | 900MHz, ESP32 | `DIY_900_TX_ESP32_SX127x_E19_via_UART`<br />`DIY_900_TX_ESP32_SX127x_RFM95_via_UART` |
 | 900MHz, TTGo | `DIY_900_TX_TTGO_V1_SX127x_via_UART`<br />`DIY_900_TX_TTGO_V2_SX127x_via_UART` |
-
-## EMAX Nano and OLED TX { #emax }
-
-The 2.4GHz and the 900MHz modules come with a 3.x-ready firmware installed. You don't need to reflash them. You can use the [Web UI](../webui.md) to change the Binding Phrase or any of the firmware options.
 
 ## Happymodel ES24TX { #es24tx }
 
@@ -146,10 +136,6 @@ For flashing via UART, unscrew the two screws that hold the TX module to the bac
 ![Commando Back](../../assets/images/iFlight-cmndoUSB.jpg)
 <figcaption>TX Module and USB-C connection</figcaption>
 </figure>
-
-## Jumper Aion Nano { #jumper-aion }
-
-Jumper has switched to a different USB-to-UART chip on some of these modules. They are detected as "USB-Enhanced Serial CH9102" and need the [CH9102 driver](https://sparks.gogo.co.nz/ch340.html) instead of the `CP210x` driver.
 
 ## Jumper T-Lite V2 Internal { #jumper-internal }
 
@@ -278,32 +264,10 @@ The keys of this radio work as on the [Jumper T14 and T15](#jumper-t14-t15-inter
 
 The Flash without OLED screen is STM32-based: see [NamimnoRC Flash (Non-OLED)](stm32.md#flash-non-oled).
 
-For flashing via UART:
-
-- The module is detected as a "USB-SERIAL CH340" device. Windows users need the [CH340 Drivers](https://sparks.gogo.co.nz/assets/_site_/downloads/CH34x_Install_Windows_v3_4.zip): unzip the file and run the installer. For other operating systems, download the drivers from [this site](http://www.wch-ic.com/downloads/CH341SER_ZIP.html).
-- The switch inside the module must be in the right position, as shown. This is the default, so unless you have moved it before, there is no need to open the module.
+For flashing via UART, the switch inside the module must be in the right position, as shown. This is the default, so unless you have moved it before, there is no need to open the module.
 
 <figure markdown>
 ![Uart Select Switch](../../assets/images/flash_backpack.png)
 </figure>
 
 The left position of the switch is for flashing the [backpack](../../hardware/backpack/backpack-tx-setup.md). The right position is for flashing the TX itself.
-
-## RadioMaster Bandit and Ranger { #rm-bandit-ranger }
-
-The Bandit (900MHz) and Ranger (2.4GHz) modules, including the Micro and Nano versions, come with a 3.x-ready firmware installed. You don't need to reflash them. You can use the [Web UI](../webui.md) to change the Binding Phrase or any of the firmware options.
-
-## RadioMaster Internal Modules { #rm-internal }
-
-This applies to the Zorro, TX16S, TX12, Boxer, Pocket and MT12.
-
-These radios are also sold without an internal ExpressLRS module. The "ELRS" sticker on the packaging and on the JR module bay looks like this:
-
-<figure markdown>
-![Internal ELRS Marking](../../assets/images/ELRS-variant-Box.jpg)
-<figcaption>Example Sticker On RadioMaster Handset/Radios</figcaption>
-</figure>
-
-## Vantac Lite { #vantac-lite }
-
-For flashing via UART, the module needs the CH340 driver. Windows users download the [CH340 Windows Drivers](https://sparks.gogo.co.nz/assets/_site_/downloads/CH34x_Install_Windows_v3_4.zip). For other operating systems, download the drivers from [this site](http://www.wch-ic.com/downloads/CH341SER_ZIP.html).

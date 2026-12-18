@@ -1,11 +1,11 @@
 ---
 template: main.html
-description: How to tell hardware variants of specific ExpressLRS receivers apart, and which device and firmware file to choose for them.
+description: How to tell hardware variants of specific ExpressLRS receivers apart, and which device to choose for them in the Configurator.
 ---
 
 ![Setup-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/quick-start.png)
 
-Every receiver is set up with the same three pages: [Receiver Wiring](wiring-up.md), [Configuring FC](configuring-fc.md) and [Typical Updating Steps](updating.md). This page only adds what is different or extra for specific receivers: how to tell hardware variants apart, and which device or firmware file to choose. If your receiver is not listed here, nothing special is known about it and the three pages apply as they are.
+Every receiver is set up with the same three pages: [Receiver Wiring](wiring-up.md), [Configuring FC](configuring-fc.md) and [Typical Updating Steps](updating.md). This page only adds what is different or extra for specific receivers: how to tell hardware variants apart, and which device to choose in the Configurator. If your receiver is not listed here, nothing special is known about it and the three pages apply as they are.
 
 The [Product Finder](../../product-finder.md) shows the Device Category and the name of each device in the ExpressLRS Configurator.
 
@@ -20,13 +20,6 @@ Choose the device in the Configurator like this:
 | Nano | `BETAFPV 2.4GHz Nano RX` |
 | Lite, Tower and Flat | `BETAFPV 2.4GHz Lite RX` |
 | AIO boards with a UART-based receiver | `BETAFPV 2.4GHz AIO RX` |
-
-## BetaFPV SuperD { #betafpv-superd }
-
-This applies to the 2.4GHz and the 900MHz SuperD.
-
-- This receiver uses an RGB LED as indicator. In Bootloader Mode the firmware that drives the LED is not running, so the receiver looks as if it is off. This also happens when a Flight Controller pulls the RX pad `LOW` and puts the receiver into Bootloader Mode unintentionally: see [Receiver Wiring](wiring-up.md).
-- For a manual upload via WiFi, use the `firmware.bin` file. Since ExpressLRS 3.3.0 and ExpressLRS Configurator 1.6.0 it is the only file that shows up for this receiver.
 
 ## DIY Receivers { #diy }
 
@@ -52,23 +45,9 @@ For building these receivers, see [DIY Hardware](../../hardware/special-targets/
 <figcaption>How to identify the correct GEPRC 2.4GHz receiver target</figcaption>
 </figure>
 
-## Happymodel EP1, EP2 and EP Dual { #hmep2400 }
+## Happymodel ES900RX, ES915RX and ES868RX { #hmes900 }
 
-The EP1 and EP2 share the device `HappyModel EP1/EP2 2.4GHz RX`; the EP Dual is `HappyModel EP Dual 2.4GHz RX`.
-
-For a manual upload via WiFi, since ExpressLRS 3.3.0 and ExpressLRS Configurator 1.6.0 only one file shows up:
-
-- EP1 and EP2: `firmware.bin.gz`. Use this file as is, without extracting or unzipping.
-- EP Dual: `firmware.bin`.
-
-## Happymodel ES900RX and ES900 Dual { #hmes900 }
-
-The ES915RX and ES868RX are STM32-based: see [Happymodel ES915RX and ES868RX](stm32.md#es915rx).
-
-For a manual upload via WiFi, since ExpressLRS 3.3.0 and ExpressLRS Configurator 1.6.0 only one file shows up:
-
-- ES900RX: `firmware.bin.gz`. Use this file as is, without extracting or unzipping.
-- ES900 Dual: `firmware.bin`.
+The ES900RX and the ES900 Dual are ESP-based and are set up like every other receiver. The ES915RX and ES868RX are STM32-based and only run ExpressLRS 3.x: see [Happymodel ES915RX and ES868RX](stm32.md#es915rx).
 
 ## iFlight 2.4GHz { #iflight2400 }
 
@@ -96,7 +75,7 @@ The devices are `iFlight 900MHz RX`, `iFlight 900MHz Nano RX` (the smaller one),
 
 ## Jumper Aion Mini and Nano { #jumper-aion }
 
-To tell the two apart: the Aion Mini has its antenna near the center, beside the boot button. The Aion Nano has its antenna near the edge, with another chip beside it.
+The two are different devices in the Configurator: `Jumper AION Mini 2.4GHz RX` and `Jumper AION Nano 2.4GHz RX`. To tell them apart: the Aion Mini has its antenna near the center, beside the boot button. The Aion Nano has its antenna near the edge, with another chip beside it.
 
 ## NamimnoRC Flash and Voyager { #flash2400 }
 
