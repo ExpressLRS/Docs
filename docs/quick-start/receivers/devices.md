@@ -21,20 +21,6 @@ Choose the device in the Configurator like this:
 | Lite, Tower and Flat | `BETAFPV 2.4GHz Lite RX` |
 | AIO boards with a UART-based receiver | `BETAFPV 2.4GHz AIO RX` |
 
-## DIY Receivers { #diy }
-
-For building these receivers, see [DIY Hardware](../../hardware/special-targets/diy.md) and the [Hardware Repository](https://github.com/ExpressLRS/ExpressLRS-Hardware/tree/master/PCB).
-
-| Receiver | Method | Target |
-|---|---|---|
-| 2.4GHz, ESP8285 | Passthrough | `DIY_2400_RX_ESP8285_SX1280_via_BetaflightPassthrough` |
-| 2.4GHz, ESP8285 | WiFi | `DIY_2400_RX_ESP8285_SX1280_via_WIFI` |
-| 2.4GHz, ESP8285 | FTDI | `DIY_2400_RX_ESP8285_SX1280_via_UART` |
-| 2.4GHz, STM32 (ExpressLRS 3.x) | Passthrough | `DIY_2400_RX_STM32_CCG_Nano_v0_5_via_BetaflightPassthrough` |
-| 2.4GHz, STM32 (ExpressLRS 3.x) | STLink | `DIY_2400_RX_STM32_CCG_Nano_v0_5_via_STLINK` |
-| 900MHz, ESP8285 | Passthrough | `DIY_900_RX_ESP8285_SX127x_via_BetaflightPassthrough` |
-| 900MHz, ESP8285 | FTDI | `DIY_900_RX_ESP8285_SX127x_via_UART` |
-
 ## GEPRC Nano 2.4GHz { #geprc2400 }
 
 !!! warning "Identify your receiver and flash the correct target"

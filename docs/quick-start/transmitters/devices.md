@@ -52,18 +52,6 @@ After flashing, return the dip switches to the "Normal Operation" position: swit
 <iframe width="688" height="387" src="https://www.youtube.com/embed/Pt5rMp7Zs8s" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </figure>
 
-## DIY TX Modules { #diy }
-
-For building these modules, see [DIY Hardware](../../hardware/special-targets/diy.md).
-
-Plug the ESP32 or the TTGo of the DIY TX into the USB of your computer. Then select the target that matches your RF chip or board version and press **Build & Flash**. Further updates can be performed by building and flashing the `.bin` file to the external module using OpenTX.
-
-| Module | Targets |
-|---|---|
-| 2.4GHz, ESP32 | `DIY_2400_TX_ESP32_SX1280_E28_via_UART`<br />`DIY_2400_TX_ESP32_SX1280_LORA1280F27_via_UART`<br />`DIY_2400_TX_ESP32_SX1280_Mini_via_UART` |
-| 900MHz, ESP32 | `DIY_900_TX_ESP32_SX127x_E19_via_UART`<br />`DIY_900_TX_ESP32_SX127x_RFM95_via_UART` |
-| 900MHz, TTGo | `DIY_900_TX_TTGO_V1_SX127x_via_UART`<br />`DIY_900_TX_TTGO_V2_SX127x_via_UART` |
-
 ## Happymodel ES24TX { #es24tx }
 
 This applies to the ES24TX, ES24TX Lite, ES24TX Iron Man, ES24TX Slim Pro and ES24TX Pro Micro. Choose the device in the Configurator like this:

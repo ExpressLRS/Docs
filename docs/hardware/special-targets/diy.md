@@ -38,7 +38,6 @@ Possibly one of the biggest benefits of using `ExpressLRS` is custom hardware! T
 * Multiple RX PCB designs [are available](https://github.com/ExpressLRS/ExpressLRS-Hardware/tree/master/PCB) ✅
     * [`20x20 RX`](https://github.com/ExpressLRS/ExpressLRS-Hardware/tree/master/PCB/900MHz/RX_20x20_0603_SMD)
         * discrete SMD antenna for Wifi and RF directly soldered to PCB
-        * Target DIY_900_RX_ESP8285_SX127x_via_UART
     * [`20x20 RX 0805`](https://github.com/ExpressLRS/ExpressLRS-Hardware/tree/master/PCB/900MHz/RX_20x20_0805_SMD) - easier to build due to bigger SMD parts. PCB antenna for Wifi and `u.fl` connector for RF
     * [`Mini RX`](https://github.com/ExpressLRS/ExpressLRS-Hardware/tree/master/PCB/900MHz/RX_Mini_v1.1) - the smallest form factor, lightest weight and lowest cost per PCB
 * If you need help soldering, please check out [this video](https://www.youtube.com/watch?v=fqHleZjTaH8)
@@ -60,7 +59,7 @@ The Nuclear RX is designed to be as small as possible, using the same software t
 
 When you get your Nuclear RX, you'll probably have to update it to work with your TX. Update the receiver [via WiFi](../../quick-start/receivers/updating.md#via-wifi) or [via Passthrough](../../quick-start/receivers/updating.md#via-passthrough). For Passthrough, the boot jumper must be bridged while applying power to the receiver.
 
-When building, use one of the `DIY_2400_RX_ESP8285_SX1280_via_X` targets. To use `via_wifi`, put your RX in binding mode, connect your computer to the RX WiFi, and hit upload.
+For the device to select, see [Flashing Custom RX](#flashing-custom-rx). To use the `via_WIFI` target, put your RX in binding mode, connect your computer to the RX WiFi, and hit upload.
 
 For the meaning of the LED patterns, see [LED Status](../../quick-start/led-status.md).
 
@@ -71,6 +70,16 @@ If for some reason the RX needs to be in boot mode, bridge the jumpers as shown 
 </figure>
 
 ### Flashing Custom RX
+
+Since ExpressLRS 3.0.0 the DIY receivers have no build targets of their own. They are flashed with the unified targets, and the device selects the pinout:
+
+| Receiver | Device Category in the Configurator | Device | PlatformIO targets |
+|---|---|---|---|
+| 2.4GHz, ESP8285 (20x20, Nano, Nuclear RX) | `Generic targets used as a base 2.4 GHz` | `Generic ESP8285 2.4Ghz RX` | `Unified_ESP8285_2400_RX_via_UART`<br />`Unified_ESP8285_2400_RX_via_WIFI`<br />`Unified_ESP8285_2400_RX_via_BetaflightPassthrough` |
+| 900MHz, ESP8285 | `Generic targets used as a base 900 MHz` | `Generic ESP8285 SX127x 900MHz RX` | `Unified_ESP8285_900_RX_via_UART`<br />`Unified_ESP8285_900_RX_via_WIFI`<br />`Unified_ESP8285_900_RX_via_BetaflightPassthrough` |
+| 2.4GHz, STM32 (ExpressLRS 3.x only) | `Generic targets used as a base 2.4 GHz` | `Generic STM32 PP 2.4Ghz RX` | `DIY_2400_RX_STM32_CCG_Nano_v0_5_via_STLINK`<br />`DIY_2400_RX_STM32_CCG_Nano_v0_5_via_BetaflightPassthrough` |
+
+With the Configurator, the procedure is the same as in the [Typical Updating Steps](../../quick-start/receivers/updating.md). The steps below are for the first flash with PlatformIO.
 
 #### Before you start
 
@@ -106,6 +115,21 @@ The super slim is an evolution of the slim. It uses the same base hardware as th
 
 In the beginning, 900 MHz transmitters were sometimes built DIY. Today they're not. If you have one, the max output power defaults to 100mW, but with `UNLOCK_HIGHER_POWER`, that can be increased to 250mW.
 
+### Flashing Custom TX
+
+Since ExpressLRS 3.0.0 the DIY TX modules have no build targets of their own. They are flashed with the unified targets, and the device selects the pinout:
+
+| Module | Device Category in the Configurator | Device |
+|---|---|---|
+| 2.4GHz, ESP32 with `E28` (including the Nuclear TX) | `DIY devices 2.4 GHz` | `DIY ESP32 E28 2.4GHz TX` |
+| 2.4GHz, ESP32 with `LORA1280F27` | `DIY devices 2.4 GHz` | `DIY ESP32 F27 2.4GHz TX` |
+| 2.4GHz, ESP32 Mini | `DIY devices 2.4 GHz` | `DIY Mini ESP32 SX1280 2.4GHz TX` |
+| 900MHz, ESP32 with `E19` | `DIY devices 900 MHz` | `DIY ESP32 E19 900MHz TX` |
+| 900MHz, ESP32 with `RFM95` | `DIY devices 900 MHz` | `DIY ESP32 RFM95 900MHz TX` |
+| 900MHz, TTGo V1 and V2 | `DIY devices 900 MHz` | `DIY TTGO V1 900MHz TX`<br />`DIY TTGO V2 900MHz TX` |
+
+Plug the ESP32 or the TTGo of the DIY TX into the USB of your computer and flash it [via UART](../../quick-start/transmitters/updating.md#via-uart). Further updates can be done [via WiFi](../../quick-start/transmitters/updating.md#via-wifi). With PlatformIO, the targets are `Unified_ESP32_2400_TX_via_UART` and `Unified_ESP32_900_TX_via_UART`.
+
 ### Nuclear TX
 
 The Nuclear TX is designed to be the same size as a FrSky slim module and use the same software target as the DIY Slim TX. It uses the 2400MHz band and the ExpressLRS firmware. There is also a case that fits a full size JR module bay with the same PCB.
@@ -132,7 +156,7 @@ Slap it together as seen below. Solder the wires to the pin header in the order 
 
 ##### Upload firmware
 
-Update the module [via WiFi](../../quick-start/transmitters/updating.md#via-wifi). If your transmitter module ever becomes bricked from a bad upload, connect it with a serial adapter as shown here. **MAKE SURE THE ADAPTER IS SET TO 3.3V; 5V WILL KILL THE MODULE!** Use tweezers or solder to bridge the boot jumper while you power on the module to put it in boot mode. Use the target `DIY_2400_TX_ESP32_SX1280_E28_via_UART`.  
+Update the module [via WiFi](../../quick-start/transmitters/updating.md#via-wifi). If your transmitter module ever becomes bricked from a bad upload, connect it with a serial adapter as shown here. **MAKE SURE THE ADAPTER IS SET TO 3.3V; 5V WILL KILL THE MODULE!** Use tweezers or solder to bridge the boot jumper while you power on the module to put it in boot mode. Flash it via UART as the device `DIY ESP32 E28 2.4GHz TX`.
 
 <figure markdown>
 ![nuclearTX firmware upload](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/PCB/2400MHz/TX_SX1280_Super_Slim/img/ftdi.png){ width=50% }
