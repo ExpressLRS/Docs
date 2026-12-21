@@ -12,7 +12,22 @@ description: Flashing and wiring STM32-based ExpressLRS receivers, which only ru
 
 In the ExpressLRS Configurator, these devices are only listed while a 3.x release is selected. With a 4.x release selected they do not appear.
 
-These receivers have no WiFi and are not covered by the [Typical Updating Steps](updating.md). The two methods below are the same for all of them. Read the section of your receiver first: it says which method you can use, what to do before, and where to connect an STLink.
+These receivers have no WiFi and are not covered by the [Typical Updating Steps](updating.md). Read the section of your receiver first: it says which method you can use, what to do before, and where to connect an STLink.
+
+| Receiver | Flashing methods |
+|---|---|
+| [FrSky R9Mini/R9MM, R9MX and R9Slim+](#r9) | Passthrough, once the ExpressLRS bootloader is flashed; or STLink |
+| [FrSky R9Slim](#r9) | STLink for the first flash, Passthrough for updates |
+| [Happymodel ES915RX and ES868RX](#es915rx) | Passthrough or STLink |
+| [Happymodel PP](#hmpp2400) | Passthrough or STLink |
+| [ImmersionRC Ghost Atto and Zepto](#ghost2400) | STLink for the first flash, Passthrough for updates |
+| [Jumper R9 Mini](#jumper900) | STLink for the first flash, Passthrough for updates |
+| [NamimnoRC Flash and Voyager (STM32)](#namimno-stm) | Passthrough or STLink |
+| [SIYI FR Mini](#siyifrmini) | STLink for the first flash, Passthrough for updates |
+
+## Flashing Methods { #flashing-methods }
+
+The steps of the two methods are the same for all of these receivers.
 
 Wire the receiver as described in [Receiver Wiring](wiring-up.md) and set up the Flight Controller as described in [Configuring FC](configuring-fc.md): Serial RX on the UART of the receiver, the protocol `CRSF`, `serialrx_inverted = off` and `serialrx_halfduplex = off`. Passthrough flashing will not go through if any of these are set differently.
 
@@ -128,30 +143,36 @@ You only need to flash the Bootloader ONCE. After it's flashed into the receiver
 
 This will be the same wiring you'll use for flying and the subsequent firmware updates (via Passthrough). Forget the factory wiring guide! The R9Slim needs to be flashed via STLink first before you wire it up to your Flight Controller.
 
-**via Passthrough:** make sure the bootloader is already flashed to your R9 receiver. When you hold the boot button and plug in the USB, release the button once the green and red LEDs blink alternately.
+**[via Passthrough](#via-passthrough):** make sure the bootloader is already flashed to your R9 receiver. When you hold the boot button and plug in the USB, release the button once the green and red LEDs blink alternately.
 
-**via STLink:** the pads are shown below.
+**[via STLink](#via-stlink):** connect the dongle to the pads of your receiver:
 
-<figure markdown>
-![r9mm_mini pinout](../../assets/images/r9mm_mini_pinout.png)
-<figcaption>R9Mini/R9MM</figcaption>
-</figure>
+=== "R9Mini/R9MM"
 
-<figure markdown>
-![r9MX STLink connection](../../assets/images/r9mxstlink.png)
-<figcaption>R9MX</figcaption>
-</figure>
+    <figure markdown>
+    ![r9mm_mini pinout](../../assets/images/r9mm_mini_pinout.png)
+    <figcaption>R9Mini/R9MM</figcaption>
+    </figure>
 
-<figure markdown>
-![r9slim STLINK connection](../../assets/images/r9slim-stlink.jpg)
-<figcaption>R9Slim/R9Slim+</figcaption>
-</figure>
+=== "R9MX"
+
+    <figure markdown>
+    ![r9MX STLink connection](../../assets/images/r9mxstlink.png)
+    <figcaption>R9MX</figcaption>
+    </figure>
+
+=== "R9Slim/R9Slim+"
+
+    <figure markdown>
+    ![r9slim STLINK connection](../../assets/images/r9slim-stlink.jpg)
+    <figcaption>R9Slim/R9Slim+</figcaption>
+    </figure>
 
 ## Happymodel ES915RX and ES868RX { #es915rx }
 
 Devices in the Configurator: Device Category `Happymodel 900 MHz`; `HappyModel ES915 RX`.
 
-Both methods can be used.
+Both [flashing methods](#flashing-methods) can be used.
 
 <figure markdown>
 ![ES915RX connection](../../assets/images/es900rx-conn.png)
@@ -169,7 +190,7 @@ Devices in the Configurator: Device Category `Happymodel 2.4 GHz`; `HappyModel P
 
 The PP doesn't have a `Boot` pad, so there's no need to bridge any pads for Passthrough.
 
-**via STLink:** the pads are shown below.
+**[via STLink](#via-stlink):** the pads are shown below.
 
 <figure markdown>
 ![PP STLink](../../assets/images/ppSTLink.png)
@@ -179,20 +200,20 @@ The PP doesn't have a `Boot` pad, so there's no need to bridge any pads for Pass
 
 Devices in the Configurator: Device Category `ImmersionRC 2.4 GHz`; `Ghost Atto 2.4GHz RX`.
 
-**via STLink:** the only way to flash the Ghost Atto/Zepto to ExpressLRS for the first time is by using STLink. This is a one-way process. There is no returning to the factory firmware after flashing.
+**[via STLink](#via-stlink):** the only way to flash the Ghost Atto/Zepto to ExpressLRS for the first time is by using STLink. This is a one-way process. There is no returning to the factory firmware after flashing.
 
 <figure markdown>
 ![ghost atto](../../assets/images/GHST_ATTO_V1.1_PINOUT.png)
 <figcaption>ImmersionRC Ghost</figcaption>
 </figure>
 
-**via Passthrough:** this method can only be used to UPDATE the ExpressLRS firmware on a Ghost Atto/Zepto.
+**[via Passthrough](#via-passthrough):** this method can only be used to UPDATE the ExpressLRS firmware on a Ghost Atto/Zepto.
 
 ## Jumper R9 Mini { #jumper900 }
 
 Devices in the Configurator: Device Category `Jumper 900 MHz`; `Jumper 900 Mini RX`.
 
-**via STLink:** the only way to flash the Jumper R9 Mini to ExpressLRS for the first time is by using STLink. This is a one-way process. There is no returning to the factory firmware after flashing.
+**[via STLink](#via-stlink):** the only way to flash the Jumper R9 Mini to ExpressLRS for the first time is by using STLink. This is a one-way process. There is no returning to the factory firmware after flashing.
 
 Connect `+ to 3v3`, `- to GND`, `C to CLK` and `D to DIO`.
 
@@ -211,7 +232,7 @@ Before flashing, disable 'Readout Protection'. To do this download the [ST-LINK 
 
 After flashing, connect RX2 and TX2 to the flight controller. You will need to solder on the STM32 pins shown above.
 
-**via Passthrough:** this method can only be used to UPDATE the ExpressLRS firmware on a Jumper R9 Mini.
+**[via Passthrough](#via-passthrough):** this method can only be used to UPDATE the ExpressLRS firmware on a Jumper R9 Mini.
 
 ## NamimnoRC Flash and Voyager (STM32) { #namimno-stm }
 
@@ -219,7 +240,7 @@ To find out whether your receiver is STM32-based, see [NamimnoRC Flash and Voyag
 
 Devices in the Configurator: `NamimnoRC Flash STM 2.4GHz RX` in the Device Category `NamimnoRC 2.4 GHz`, and `NamimnoRC Voyager STM 900MHz RX` in the Device Category `NamimnoRC 900 MHz`.
 
-Both methods can be used.
+Both [flashing methods](#flashing-methods) can be used.
 
 ## SIYI FR Mini { #siyifrmini }
 
@@ -227,7 +248,7 @@ Devices in the Configurator: Device Category `SIYI 2.4 GHz`; `SIYI FM30 Mini 2.4
 
 This is only guaranteed to work on the v3.0 of the receiver.
 
-**via STLink:** the only way to flash the FR Mini to ExpressLRS for the first time is using STLink. This is a one-way process, there is no returning to the stock firmware after flashing.
+**[via STLink](#via-stlink):** the only way to flash the FR Mini to ExpressLRS for the first time is using STLink. This is a one-way process, there is no returning to the stock firmware after flashing.
 
 Find the `CLK`, `DIO`, `RST`, `3v3` (VDD) and `GND` pads and wire them to the corresponding pins of the dongle.
 
@@ -262,4 +283,4 @@ After flashing, wire the receiver to your Flight Controller like this:
 
 Thanks to `@JupaCreations` ([website](http://www.jupacreations.com/)) for contributing.
 
-**via Passthrough:** this method can only be used to UPDATE the ExpressLRS firmware on an FR Mini.
+**[via Passthrough](#via-passthrough):** this method can only be used to UPDATE the ExpressLRS firmware on an FR Mini.

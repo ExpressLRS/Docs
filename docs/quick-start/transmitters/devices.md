@@ -5,11 +5,24 @@ description: What is different or extra when updating a specific ExpressLRS TX m
 
 ![Setup-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/quick-start.png)
 
-Update your TX module with the [Typical Updating Steps](updating.md). This page only lists what is different or extra for a specific module or radio. If yours is not listed here, nothing special is known about it and the typical steps apply as they are.
+Update your TX module with the [Typical Updating Steps](updating.md). This page only lists what is different or extra for a specific module or radio. If yours is not in the table, nothing special is known about it and the typical steps apply as they are.
+
+| Module or radio | What its section covers |
+|---|---|
+| [Axisflying Thor](#axisflying-thor) | Switch for UART flashing, use on a DX9 |
+| [BetaFPV Micro and Nano TX](#betafpv-micro-nano) | Dip switches for UART flashing, fix for Nano modules that fail to flash |
+| [Happymodel ES24TX](#es24tx) | Device to choose, dip switches and jumpers for UART flashing |
+| [Happymodel ES900TX](#es900tx) | Dip switches for UART flashing |
+| [HGLRC Hermes](#hglrc-hermes) | Button for UART flashing |
+| [iFlight Commando 8](#iflight-commando) | Device to choose, access to the USB port |
+| [Jumper T-Lite V2 Internal](#jumper-internal) | Device to choose, EdgeTX version, keys |
+| [Jumper T-Pro Internal](#aion-internal) | Device to choose, recovery via ETX Passthrough or UART |
+| [Jumper T14 and T15 Internal](#jumper-t14-t15-internal) | Devices to choose, keys |
+| [Jumper T20 Internal](#jumper-t20-internal) | Devices to choose, keys |
+| [NamimnoRC Flash OLED](#flash2400) | Switch for UART flashing |
+| FrSky R9M, Happymodel ES915TX and ES868TX, ImmersionRC Ghost, NamimnoRC Flash (Non-OLED) and Voyager, SIYI FM30 | STM32-based, ExpressLRS 3.x only: see [STM32 TX Modules](stm32.md) |
 
 The [Product Finder](../../product-finder.md) shows the Device Category and the name of each device in the ExpressLRS Configurator.
-
-STM32-based modules only run ExpressLRS 3.x and have a page of their own: [STM32 TX Modules](stm32.md).
 
 ## Axisflying Thor { #axisflying-thor }
 
@@ -62,32 +75,42 @@ This applies to the ES24TX, ES24TX Lite, ES24TX Iron Man, ES24TX Slim Pro and ES
 | ES24TX Pro Micro | `HappyModel ES24 Pro 2.4GHz TX` |
 | ES24TX Slim Pro | `HappyModel ES24 Slim Pro 2.4GHz TX` |
 
-For flashing via UART, take off the front cover to get access to the USB port and the dip switches or jumper blocks. Set them to the position for "TX Module Flashing via UART":
+For flashing via UART, take off the front cover to get access to the USB port and the dip switches or jumper blocks. Set them to the position for "TX Module Flashing via UART". The tabs show it for the Full Size, Lite, Slim, Slim Pro and Pro 1W modules:
 
-<figure markdown>
-![JumperFS](../../assets/images/jumper-es24Micro.png)
-<figcaption>ES24TX Full Size, Non Pro</figcaption>
-</figure>
+=== "Full Size"
 
-<figure markdown>
-![JumperLite](../../assets/images/jumper-es24Lite.png)
-<figcaption>ES24TX Lite, for Jumper T-Lite</figcaption>
-</figure>
+    <figure markdown>
+    ![JumperFS](../../assets/images/jumper-es24Micro.png)
+    <figcaption>ES24TX Full Size, Non Pro</figcaption>
+    </figure>
 
-<figure markdown>
-![DipswitchSlim](../../assets/images/dipswitch-es24slim.png)
-<figcaption>ES24TX Slim, Iron Man</figcaption>
-</figure>
+=== "Lite"
 
-<figure markdown>
-![DipswitchSlimPro](../../assets/images/dipswitch-es24slimPro.png)
-<figcaption>ES24TX Slim Pro</figcaption>
-</figure>
+    <figure markdown>
+    ![JumperLite](../../assets/images/jumper-es24Lite.png)
+    <figcaption>ES24TX Lite, for Jumper T-Lite</figcaption>
+    </figure>
 
-<figure markdown>
-![DipswitchPro](../../assets/images/dipswitch-Pro.png)
-<figcaption>ES24TX Pro 1W</figcaption>
-</figure>
+=== "Slim"
+
+    <figure markdown>
+    ![DipswitchSlim](../../assets/images/dipswitch-es24slim.png)
+    <figcaption>ES24TX Slim, Iron Man</figcaption>
+    </figure>
+
+=== "Slim Pro"
+
+    <figure markdown>
+    ![DipswitchSlimPro](../../assets/images/dipswitch-es24slimPro.png)
+    <figcaption>ES24TX Slim Pro</figcaption>
+    </figure>
+
+=== "Pro 1W"
+
+    <figure markdown>
+    ![DipswitchPro](../../assets/images/dipswitch-Pro.png)
+    <figcaption>ES24TX Pro 1W</figcaption>
+    </figure>
 
 After flashing, return them to the "Normal Operation" position and reattach the cover. Make sure no wires are pinched and the antenna pigtail is connected properly.
 
@@ -159,70 +182,76 @@ You need a small Philips screwdriver. Ten small Philips screws keep both halves 
 
 ### Recovery via ETX Passthrough { #via-etx-passthrough-recovery }
 
-1. Open the radio and solder a piece of wire from the Boot pad to one of the momentary switches on the radio, as shown below.
+For this method, a wire has to be soldered from the Boot pad of the module to one of the momentary switches of the radio.
 
-    <figure markdown>
-    ![tPro janky boot](../../assets/images/tpro_bootOnSwitch.jpg)
-    </figure>
+??? info "Steps for the recovery via ETX Passthrough (click/tap to expand)"
+    1. Open the radio and solder a piece of wire from the Boot pad to one of the momentary switches on the radio, as shown below.
 
-2. Reassemble the radio and tighten the ten screws.
-3. Follow the [ETX Passthrough steps](updating.md#via-etx-passthrough) up to and including the click on the **Flash** button.
-4. Wait for the Passthrough Init or Passthrough Done section of the log, then press the switch you wired to the Boot pad and hold it until the script has connected. See the image below for the correct timing.
+        <figure markdown>
+        ![tPro janky boot](../../assets/images/tpro_bootOnSwitch.jpg)
+        </figure>
 
-    <figure markdown>
-    ![tPro press it](../../assets/images/tpro_viaETXPress.png)
-    </figure>
+    2. Reassemble the radio and tighten the ten screws.
+    3. Follow the [ETX Passthrough steps](updating.md#via-etx-passthrough) up to and including the click on the **Flash** button.
+    4. Wait for the Passthrough Init or Passthrough Done section of the log, then press the switch you wired to the Boot pad and hold it until the script has connected. See the image below for the correct timing.
 
-5. Wait for the process to finish. A Green Success bar will show up in the ExpressLRS Configurator. If you didn't get the timing right and it fails, just retry.
+        <figure markdown>
+        ![tPro press it](../../assets/images/tpro_viaETXPress.png)
+        </figure>
 
-    <figure markdown>
-    ![tPro flashed](../../assets/images/tpro_viaETXSuccess.png)
-    </figure>
+    5. Wait for the process to finish. A Green Success bar will show up in the ExpressLRS Configurator. If you didn't get the timing right and it fails, just retry.
 
-6. Unplug the radio from USB and check with the [ExpressLRS Lua Script](lua-howto.md#running-the-lua-script) that the firmware is updated or recovered.
+        <figure markdown>
+        ![tPro flashed](../../assets/images/tpro_viaETXSuccess.png)
+        </figure>
 
-If you plan to use the switch as an Aux channel, remove the wire afterward. Leaving it connected means the Aux channel will output a constant "High" signal.
+    6. Unplug the radio from USB and check with the [ExpressLRS Lua Script](lua-howto.md#running-the-lua-script) that the firmware is updated or recovered.
+
+    If you plan to use the switch as an Aux channel, remove the wire afterward. Leaving it connected means the Aux channel will output a constant "High" signal.
 
 ### Recovery via UART { #via-uart-recovery }
 
-<figure markdown>
-![via UART](../../assets/images/Method_intTX_UART.png)
-</figure>
+For this method, the internal module has to be disconnected from the mainboard of the radio and connected to an FTDI dongle or USB to Serial Adapter.
 
-1. Open the radio.
-2. Disconnect the internal module from the mainboard of the radio. Identify which version of the board you have, because the pin-out is different:
-
-    - T-PRO-ELRS-1W (older versions of the T-Pro): the white wire is RX, the yellow wire is TX, the red wire is 5V and the black wire is GND.
-
-        <figure markdown>
-        ![tPro duplex](../../assets/images/tproUART.jpg)
-        </figure>
-
-    - T-PRO-ELRS-1W-V2.0 (newer versions): the first pin is TX, the second pin is RX, the third pin is 5V and the fourth pin is GND.
-
-        <figure markdown>
-        ![tPro duplex v2.0](../../assets/images/tproUART-v2.0.jpg)
-        </figure>
-
-3. Connect these four wires to your FTDI dongle or USB to Serial Adapter: RX pin into the TX pin, TX pin into the RX pin, 5V to 5V and GND to GND.
-
+??? info "Steps for the recovery via UART (click/tap to expand)"
     <figure markdown>
-    ![tPro on Serial](../../assets/images/tproUART-USB.jpg)
+    ![via UART](../../assets/images/Method_intTX_UART.png)
     </figure>
 
-4. Hold down the Boot button on the module before you connect the Serial Adapter to the USB port of your computer. Keep it pressed until the adapter is connected.
-5. Flash with the Flashing Method `UART`, as in the [UART steps](updating.md#via-uart) from the launch of the Configurator on.
+    1. Open the radio.
+    2. Disconnect the internal module from the mainboard of the radio. Identify which version of the board you have, because the pin-out is different:
 
-    !!! info "Attention"
-        Incorrect or loose connections can cause this method to fail. If it does, disconnect the Serial Adapter from the USB, ensure you have the proper connection, and repeat the process. Press and hold the boot button before connecting the Serial Adapter to the USB.
+        - T-PRO-ELRS-1W (older versions of the T-Pro): the white wire is RX, the yellow wire is TX, the red wire is 5V and the black wire is GND.
 
-6. Disconnect the Serial Adapter and reconnect the module to the radio mainboard, as shown below.
+            <figure markdown>
+            ![tPro duplex](../../assets/images/tproUART.jpg)
+            </figure>
 
-    <figure markdown>
-    ![tPro Connection](../../assets/images/tproUART-AllSet.jpg)
-    </figure>
+        - T-PRO-ELRS-1W-V2.0 (newer versions): the first pin is TX, the second pin is RX, the third pin is 5V and the fourth pin is GND.
 
-7. Reassemble the radio, but do not put in the screws yet. Run the [ExpressLRS Lua Script](lua-howto.md#running-the-lua-script) to verify that the module works, then replace the screws and tighten them.
+            <figure markdown>
+            ![tPro duplex v2.0](../../assets/images/tproUART-v2.0.jpg)
+            </figure>
+
+    3. Connect these four wires to your FTDI dongle or USB to Serial Adapter: RX pin into the TX pin, TX pin into the RX pin, 5V to 5V and GND to GND.
+
+        <figure markdown>
+        ![tPro on Serial](../../assets/images/tproUART-USB.jpg)
+        </figure>
+
+    4. Hold down the Boot button on the module before you connect the Serial Adapter to the USB port of your computer. Keep it pressed until the adapter is connected.
+    5. Flash with the Flashing Method `UART`, as in the [UART steps](updating.md#via-uart) from the launch of the Configurator on.
+
+        !!! info "Attention"
+            Incorrect or loose connections can cause this method to fail. If it does, disconnect the Serial Adapter from the USB, ensure you have the proper connection, and repeat the process. Press and hold the boot button before connecting the Serial Adapter to the USB.
+
+    6. Disconnect the Serial Adapter and reconnect the module to the radio mainboard, as shown below.
+
+        <figure markdown>
+        ![tPro Connection](../../assets/images/tproUART-AllSet.jpg)
+        </figure>
+
+    7. Reassemble the radio, but do not put in the screws yet. Run the [ExpressLRS Lua Script](lua-howto.md#running-the-lua-script) to verify that the module works, then replace the screws and tighten them.
 
 ## Jumper T14 and T15 Internal { #jumper-t14-t15-internal }
 

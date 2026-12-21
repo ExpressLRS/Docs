@@ -12,7 +12,21 @@ description: Flashing STM32-based ExpressLRS TX modules, which only run ExpressL
 
 In the ExpressLRS Configurator, these devices are only listed while a 3.x release is selected. With a 4.x release selected they do not appear.
 
-These modules have no WiFi and are not covered by the [Typical Updating Steps](updating.md). The two methods below are the same for all of them, except the SIYI FM30. Read the section of your module first: it says which method you can use, what to do before, and where to connect an STLink.
+These modules have no WiFi and are not covered by the [Typical Updating Steps](updating.md). Read the section of your module first: it says which method you can use, what to do before, and where to connect an STLink.
+
+| Module | Flashing methods |
+|---|---|
+| [FrSky R9M and R9M Lite](#frsky-r9modules) | Stock_BL, once the ExpressLRS bootloader is flashed; or STLink |
+| [FrSky R9M Lite Pro](#frsky-r9modules) | STLink only |
+| [Happymodel ES915TX and ES868TX](#es915tx) | Stock_BL or STLink |
+| [ImmersionRC Ghost](#ghost2400) | STLink for the first flash, Stock_BL for updates |
+| [NamimnoRC Flash (Non-OLED)](#flash-non-oled) | Stock_BL; STLink only if the firmware has been corrupted |
+| [NamimnoRC Voyager](#voyager900) | Stock_BL; STLink only if the firmware has been corrupted |
+| [SIYI FM30](#siyifm30) | Steps of its own: STLink for the first flash, DFU for updates |
+
+## Flashing Methods { #flashing-methods }
+
+The steps of the two methods are the same for all of these modules, except the SIYI FM30.
 
 === "via Stock_BL"
 
@@ -76,7 +90,7 @@ Devices in the Configurator: Device Category `FrSky 900 MHz`; `FrSky R9M 900MHz 
 !!! warning
     The R9M Lite Pro **can not** be flashed via OpenTX or EdgeTX (Stock_BL method), and therefore requires an STLink V2 to flash.
 
-**via Stock_BL (R9M and R9M Lite):** before the first flash, the ExpressLRS bootloader has to be flashed to the module.
+**[via Stock_BL](#via-stock_bl) (R9M and R9M Lite):** before the first flash, the ExpressLRS bootloader has to be flashed to the module.
 
 1. Download and save [`r9m_elrs_bl.frk`](https://github.com/ExpressLRS/ExpressLRS/blob/3.x.x-maintenance/src/bootloader/r9m_elrs_bl.frk?raw=true) (14kB) onto the SD card of your radio, in the `/FIRMWARE` folder.
 2. Open the System Menu on your radio and navigate to the `SD-HC Card` page with the ++"Page"++ key/s.
@@ -91,28 +105,34 @@ Video Guide:
 <iframe width="560" height="315" src="https://www.youtube.com/embed/DG3f-lnNlms" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </figure>
 
-**via STLink:** this method is **irreversible**. You will not be able to go back to FrSky firmware with it. Disable 'Readout Protection' before flashing. Connect the STLink V2 dongle to these pads:
+**[via STLink](#via-stlink):** this method is **irreversible**. You will not be able to go back to FrSky firmware with it. Disable 'Readout Protection' before flashing. Connect the STLink V2 dongle to the pads of your module:
 
-<figure markdown>
-![R9M-stlink](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/FrSky%20R9M%20(2018%20model)%20st%20link%20connection.png)
-<figcaption>R9M STLink Connection</figcaption>
-</figure>
+=== "R9M"
 
-<figure markdown>
-![R9M Lite](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS/de61d9f59d5b606ccd5b92ceb5f666d33646c938/img/stlink_connection_r9m_lite.JPG)
-<figcaption>R9M Lite STLink Connection</figcaption>
-</figure>
+    <figure markdown>
+    ![R9M-stlink](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/FrSky%20R9M%20(2018%20model)%20st%20link%20connection.png)
+    <figcaption>R9M STLink Connection</figcaption>
+    </figure>
 
-<figure markdown>
-![R9M Lite Pro](../../assets/images/R9LitePro-STLINK.jpg)
-<figcaption>R9M Lite Pro STLink Connection</figcaption>
-</figure>
+=== "R9M Lite"
+
+    <figure markdown>
+    ![R9M Lite](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS/de61d9f59d5b606ccd5b92ceb5f666d33646c938/img/stlink_connection_r9m_lite.JPG)
+    <figcaption>R9M Lite STLink Connection</figcaption>
+    </figure>
+
+=== "R9M Lite Pro"
+
+    <figure markdown>
+    ![R9M Lite Pro](../../assets/images/R9LitePro-STLINK.jpg)
+    <figcaption>R9M Lite Pro STLink Connection</figcaption>
+    </figure>
 
 ## Happymodel ES915TX and ES868TX { #es915tx }
 
 Devices in the Configurator: Device Category `Happymodel 900 MHz`; `HappyModel ES915 TX`.
 
-Both methods can be used. For STLink, connect the dongle to these pads:
+Both [flashing methods](#flashing-methods) can be used. For STLink, connect the dongle to these pads:
 
 <figure markdown>
 ![ES915tx](../../assets/images/ES915tx.jpg)
@@ -122,7 +142,7 @@ Both methods can be used. For STLink, connect the dongle to these pads:
 
 Devices in the Configurator: Device Category `ImmersionRC 2.4 GHz`; `Ghost 2.4GHz TX` and `Ghost Lite 2.4GHz TX`.
 
-**via STLink:** the first flash has to be done with an STLink. This method is **irreversible**. You will not be able to go back to ImmersionRC Ghost firmware with it. Disable 'Readout Protection' before flashing.
+**[via STLink](#via-stlink):** the first flash has to be done with an STLink. This method is **irreversible**. You will not be able to go back to ImmersionRC Ghost firmware with it. Disable 'Readout Protection' before flashing.
 
 Video Guide (10 min):
 
@@ -137,19 +157,19 @@ Wire `3.3v`, `GND`, `CLK`, and `DIO` to their respective pins on the STLink. You
 ![STLink Radio-powered](https://i.imgur.com/vztruRj.png){ width=45% }
 </figure>
 
-**via Stock_BL:** this method can only be used to UPDATE the firmware on an already-converted Ghost module.
+**[via Stock_BL](#via-stock_bl):** this method can only be used to UPDATE the firmware on an already-converted Ghost module.
 
 ## NamimnoRC Flash (Non-OLED) { #flash-non-oled }
 
 Devices in the Configurator: Device Category `NamimnoRC 2.4 GHz`; `NamimnoRC Flash 2.4GHz TX`.
 
-Update via Stock_BL. Only use STLink if the firmware has been corrupted. The STLink connection is the same as on the [NamimnoRC Voyager](#voyager900).
+Update [via Stock_BL](#via-stock_bl). Only use [STLink](#via-stlink) if the firmware has been corrupted. The STLink connection is the same as on the [NamimnoRC Voyager](#voyager900).
 
 ## NamimnoRC Voyager { #voyager900 }
 
 Devices in the Configurator: Device Category `NamimnoRC 900 MHz`; `NamimnoRC Voyager 900MHz TX`.
 
-Update via Stock_BL. Only use STLink if the firmware has been corrupted. Disassemble the module to get access to the mainboard:
+Update [via Stock_BL](#via-stock_bl). Only use [STLink](#via-stlink) if the firmware has been corrupted. Disassemble the module to get access to the mainboard:
 
 <figure markdown>
 ![NamimnoRC Voyager Backside](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-Hardware/master/img/namimnoback.jpg){ style="width:40%;display: inline-block; margin:0 auto;" class="center-img" }
@@ -167,7 +187,7 @@ Connect the STLink V2 dongle to these pads:
 
 ## SIYI FM30 { #siyifm30 }
 
-The FM30 does not use the two methods above. Build and flash with the target named in each step.
+The FM30 does not use the two [flashing methods](#flashing-methods) above. Build and flash with the target named in each step.
 
 ### Flashing via STLink { #fm30-via-stlink }
 

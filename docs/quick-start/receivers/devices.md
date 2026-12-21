@@ -5,11 +5,20 @@ description: How to tell hardware variants of specific ExpressLRS receivers apar
 
 ![Setup-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/quick-start.png)
 
-Every receiver is set up with the same three pages: [Receiver Wiring](wiring-up.md), [Configuring FC](configuring-fc.md) and [Typical Updating Steps](updating.md). This page only adds what is different or extra for specific receivers: how to tell hardware variants apart, and which device to choose in the Configurator. If your receiver is not listed here, nothing special is known about it and the three pages apply as they are.
+Every receiver is set up with the same three pages: [Receiver Wiring](wiring-up.md), [Configuring FC](configuring-fc.md) and [Typical Updating Steps](updating.md). This page only adds what is different or extra for specific receivers: how to tell hardware variants apart, and which device to choose in the Configurator. If your receiver is not in the table, nothing special is known about it and the three pages apply as they are.
+
+| Receiver | What its section covers |
+|---|---|
+| [BetaFPV Nano, Lite and AIO 2.4GHz](#betafpv2400) | Device to choose |
+| [GEPRC Nano 2.4GHz](#geprc2400) | How to tell the variants apart |
+| [Happymodel ES900RX, ES915RX and ES868RX](#hmes900) | Which of them are ESP-based |
+| [iFlight 2.4GHz](#iflight2400) | How to tell the variants apart, device to choose |
+| [iFlight 900MHz](#iflight900) | How to tell the variants apart, device to choose |
+| [Jumper Aion Mini and Nano](#jumper-aion) | How to tell the two apart, device to choose |
+| [NamimnoRC Flash and Voyager](#flash2400) | How to tell the ESP-based and the STM32-based version apart |
+| FrSky R9, Happymodel PP, ES915RX and ES868RX, ImmersionRC Ghost Atto and Zepto, Jumper R9 Mini, NamimnoRC Flash and Voyager (STM32), SIYI FR Mini | STM32-based, ExpressLRS 3.x only: see [STM32 Receivers](stm32.md) |
 
 The [Product Finder](../../product-finder.md) shows the Device Category and the name of each device in the ExpressLRS Configurator.
-
-STM32-based receivers only run ExpressLRS 3.x and have a page of their own: [STM32 Receivers](stm32.md).
 
 ## BetaFPV Nano, Lite and AIO 2.4GHz { #betafpv2400 }
 
