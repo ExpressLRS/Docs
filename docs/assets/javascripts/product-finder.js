@@ -97,6 +97,13 @@
     return { "2400": "2.4GHz", "900": "900MHz", dual: "Dual-band" }[value] || value;
   }
 
+  // Device Category as the ExpressLRS Configurator names it: the vendor name
+  // followed by the band, e.g. "Happymodel 2.4 GHz" (TargetsJSONLoader there)
+  function configuratorCategory(product) {
+    var band = { "2400": "2.4 GHz", "900": "900 MHz", dual: "Dual Band" }[product.radio_band];
+    return band ? product.vendor_name + " " + band : product.vendor_name;
+  }
+
   // Exact chip name for display, e.g. "esp32-c3" -> "ESP32-C3"
   function mcuLabel(product) {
     return product.platform ? String(product.platform).toUpperCase() : null;
@@ -299,6 +306,8 @@
       '<p class="pf-card__vendor">' + escapeHtml(product.vendor_name) + "</p>" +
       '<h3 class="pf-card__name">' + escapeHtml(product.product_name) + "</h3>" +
       '</div><span class="pf-card__badge">' + escapeHtml(badgeLabel(product.device_class)) + "</span></div>" +
+      '<p class="pf-card__category">Device Category: <strong>' +
+      escapeHtml(configuratorCategory(product)) + "</strong></p>" +
       '<div class="pf-card__specs">' + pillsHtml + "</div>" +
       "</div>"
     );
