@@ -251,7 +251,7 @@ A PWM receiver can also output a [serial protocol](../software/serial-protocols.
 In both cases, choose the protocol as described in [Receiver Protocol Selection](../software/serial-protocols.md#receiver-protocol-selection).
 
 !!! warning "Advanced Output Mapping"
-	Advanced users can remap serial, I2C, and PWM outputs to any available pin using the hardware.html page in the receiver's WebUI. Please ask on the [ELRS Discord](https://discord.gg/dS6ReFY) if you need help configuring non-standard receiver output mapping.
+	Advanced users can remap serial, I2C, and PWM outputs to any available pin on the [Hardware Layout](../quick-start/webui.md#hardware-layout) page of the receiver's WebUI (the `hardware.html` page on ExpressLRS 3.x). Please ask on the [ELRS Discord](https://discord.gg/dS6ReFY) if you need help configuring non-standard receiver output mapping.
 
 ## DSHOT Output
 

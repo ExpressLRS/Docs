@@ -39,7 +39,7 @@ So far, we have established two ways of measuring the XO frequency error:
 !!! note "Note"
     This procedure requires a special instrument, which is not expected of a regular ELRS user.
 
-The current ELRS `master` branch (after PR #1785) equips a test-tone mode. After flashing a TX/RX unit with `master` branch, get into WiFi update mode, and access `http://10.0.0.1/cw.html` which should look like the figure below:
+Since ExpressLRS 3.1.0 the firmware has a test-tone mode. Put the TX/RX unit into WiFi mode and open the [Continuous Wave](../quick-start/webui.md#continuous-wave) page of the Web UI. On ExpressLRS 3.x the page is at `http://10.0.0.1/cw.html` and looks like the figure below:
 
 <figure markdown>
 ![A WebUI page for continuous wave test mode](https://user-images.githubusercontent.com/512740/185773219-9e2488d1-f889-4b93-b616-5060e1a14020.png){ width=90% }
@@ -51,7 +51,7 @@ Caution: don't use Continuous Wave mode for longer periods of time to avoid exce
 
 ### Measuring relative XO error between a TX-RX pair
 
-You'll need to use "Manual mode" in the configurator to enable a special debug mode. In addition to this debug mode flag, you should add any other user defines you need to get your TX/RX to connect (check the [user defines section](https://www.expresslrs.org/3.0/software/user-defines/)).
+You'll need to use "Manual mode" in the configurator to enable a special debug mode. In addition to this debug mode flag, you should add any other user defines you need to get your TX/RX to connect (check the [User Defines](../software/user-defines.md) page).
 
 For example, this might look like (which is safe to just copy-paste in general):
 

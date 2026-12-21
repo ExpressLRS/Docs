@@ -211,7 +211,7 @@ These are shown as `Packet Rate` and `Telem Ratio` in the Lua script, which allo
 
 ### Switch Mode
 
-The Switch Mode setting controls how channels AUX1-AUX8 are sent to the receiver (the 4 main channels are always 10-bit). The options are `Hybrid & Wide`. **Hybrid** mode is 6x 2, 3 or 6-position + 1x 16-position, and **Wide** is 7x 64 or 128-position. For detail about the differences, see the [Switch Configs](../../software/switch-config.md) documentation.
+The Switch Mode setting controls how channels AUX1-AUX8 are sent to the receiver (the 4 main channels are always 10-bit). The options are `Hybrid & Wide`. **Hybrid** mode is 6x 2, 3 or 6-position + 1x 16-position, and **Wide** is 7x 64-position (on ExpressLRS 3.x, 128-position with most telemetry ratios). For detail about the differences, see the [Switch Configs](../../software/switch-config.md) documentation.
 
 In full resolution modes, the Switch Mode parameter selects the number of channels to be used. [Full Resolution Switch Modes](../../software/switch-config.md#full-resolution-switch-configuration-modes) 
 
@@ -347,7 +347,10 @@ The parameters in this folder enables you to change the Backpack-related paramet
 * `DVR Stp Delay` - How soon should the DVR stop Recording upon deactivation of the Aux switch?
 * `HT Enable` - Turn Headtracking On or Off. Only available on some FPV Goggles with VRX Backpack integration.
 * `HT Start Channel` - Starting Channel to send Head Tracking positions to.
-* `Telemetry` - Allow the Backpack to Send the Telemetry frames via ESPNOW. See [Antenna Trackers](../../software/antenna-trackers.md)
+* `Telemetry` - Lets the Backpack pass on the telemetry frames that the TX module receives. ExpressLRS 3.4.x only has `Off` and `On`, where `On` is the same as `ESPNOW`. The options since 3.5.0 are:
+    - `Off` - Nothing is passed on.
+    - `ESPNOW` - The frames are sent to other Backpacks via ESPNOW. See [Antenna Trackers](../../software/antenna-trackers.md).
+    - `WiFi` - The Backpack starts its WiFi and sends the telemetry over it by UDP, while ESPNOW keeps running. See [WiFi Connectivity](../../software/mavlink.md#wifi-connectivity) on the MAVLink page. CRSF telemetry is sent by UDP since TX Backpack firmware 1.5.6; older versions only send MAVLink that way.
 * `Version` - The Backpack Firmware version flashed into the TX Backpack.
 
 For more information, see the [Backpack Guide](../../hardware/backpack/esp-backpack.md).
@@ -472,7 +475,7 @@ The `Antenna Mode` setting is only available for Receivers with Antenna Diversit
 
 ### Receiver Mode
 
-The `Receiver Mode` setting is only available for True Diversity receivers. These options are available:
+The `Receiver Mode` setting, shown as `Rx Mode` in the Lua script, is only available for True Diversity receivers. These options are available:
 
 * `Gemini` - Receive on two RX antennas simultaneously at different frequency 40MHz apart (for 2.4GHz) or ~10MHz apart (for 900MHz). Best used when you have a Gemini-capable TX Module.
 * `Diversity` - Both Antennas will be active. Receiver will switch to the antenna with better RSSI.
@@ -544,6 +547,8 @@ For more information, see [PWM Receivers](../../hardware/pwm-receivers.md) page.
 This option is available on ExpressLRS 3.4.0 and newer. See the details [here](https://github.com/ExpressLRS/ExpressLRS/pull/2542).
 
 * `Returnable` - Introduced in ExpressLRS 3.5.0. It is used to allow models to be safely loaned from a fleet if unbound OTA. A Binding Phrase must be set for this to work properly. see [PR 2744](https://github.com/ExpressLRS/ExpressLRS/pull/2744) for details.
+
+* `Administered` - Introduced in ExpressLRS 3.5.4. The receiver never enters Bind Mode, and its binding can only be changed in the Web UI.
 
 ### Enter Bind Mode command
 
