@@ -33,9 +33,11 @@ On module power up with Dynamic Power enabled, transmit power is set to the mini
 
 ### Lowering Power
 
-For non-FLRC modes, Dynamic Power uses the average signal to noise ratio (SNR) reported by the receiver. If the SNR is above a threshold, the power will be lowered by one level. SNR is used because it takes into account interference (the "noise" in signal-to-noise) and is not affected by receivers with LNAs, which boost RSSI dBm. The thresholds for lowering the power are specific to each packet rate. For example, 250Hz (LoRa) will lower the power if SNR is >= 9.5 but 150Hz (LoRa) will lower power if the SNR is >= 8.5.
+For LoRa modes, Dynamic Power uses the average signal to noise ratio (SNR) reported by the receiver. If the SNR is above a threshold, the power will be lowered by one level. SNR is used because it takes into account interference (the "noise" in signal-to-noise) and is not affected by receivers with LNAs, which boost RSSI dBm. The thresholds for lowering the power are specific to each packet rate. For example, 250Hz (LoRa) will lower the power if SNR is >= 9.5 but 150Hz (LoRa) will lower power if the SNR is >= 8.5. The full list is in [Signal Health](../info/signal-health.md#what-about-snr).
 
-For FLRC modes (packet rates beginning with `F` or `D`) Dynamic Power averages the last few RSSI dBm readings from the RX. If the RSSI is >= -83dBm, the transmit power is lowered by one level.
+Since ExpressLRS 4.0.0 these fixed thresholds are only the starting values. Once the TX module has collected 48 SNR readings at an LQ of 99% or higher, it calculates both thresholds from the average and the spread of these readings, so they follow the SNR that the link really reaches. A change of the packet rate starts the collection again.
+
+For FLRC modes (packet rates beginning with `F` or `D`) and for the FSK modes of LR1121 hardware (packet rates beginning with `K` or `DK`), Dynamic Power averages 5 RSSI dBm readings from the RX. If the average is more than 21dB above the [sensitivity limit](../info/signal-health.md#rf-mode-indexes-rfmd) of the packet rate, the transmit power is lowered by one level. For the FLRC modes this is an RSSI above -83dBm.
 
 For both algorithms, the power will only be lowered if the link quality (LQ) is 95% or higher.
 
@@ -45,9 +47,9 @@ The opposite of the "lowering power" algorithm is also in place, to raise power 
 
   * 250Hz (LoRa) raise power if SNR <= 3.0
   * 150Hz (LoRa) raise power if SNR <= 0.0
-  * F500 (FLRC) raise power if RSSI <= -89 dBm. Note that all FLRC modes use this same limit.
+  * F500 (FLRC) raise power if RSSI < -89 dBm, which is 15dB above the sensitivity limit. All FLRC modes use this same limit. The `K` and `DK` modes use the same 15dB margin above their own sensitivity limit.
 
-To be proactive when telemetry is not received, Dynamic Power will also increase power one level for each missed telemetry packet, starting when two are missed back to back.
+To be proactive when telemetry is not received, Dynamic Power will also increase power one level for each missed telemetry packet, starting when two are missed back to back. This only happens while armed.
 
   * TX misses first telemetry packet: no action, maintain power level
   * TX misses second telemetry packet: increase power 1 level

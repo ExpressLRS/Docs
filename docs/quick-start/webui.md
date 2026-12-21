@@ -339,6 +339,17 @@ ExpressLRS 4.0 improves upon this with a new layout allowing for more sections o
     ![HW Layout Tab](../assets/images/webui/hardware.png)
     </figure>
 
+    ### Voltage Calibration
+
+    This tab is for Advanced Users only. It is available since ExpressLRS 4.1.0, and only on hardware that has a voltage input defined, such as the `VBat` input of a PWM receiver. It calibrates the voltage reading against known voltages and saves the result to the hardware configuration.
+
+    1. If the tab shows `Set cal_min/cal_max in Hardware Layout first`, enter the voltage range of the input on the [Hardware Layout](#hardware-layout) page.
+    2. Press `Calibrate` on the voltage source.
+    3. Apply a known voltage near the upper end of the range, enter it in millivolts and press `Capture High`.
+    4. Apply a known voltage near the lower end of the range, enter it and press `Capture Low`.
+    5. Disconnect the source and press `Capture`, or press `Skip` if the source is always connected.
+    6. Reconnect the source, compare the live voltage with your measurement and press `Save Calibration`.
+
     ### Continuous Wave
 
     This tab is for Advanced Users only. This allows a user to put the RF chip into a mode where it transmits a continuous wave at the center frequency that the module is made for. It can help determine whether there's a frequency shift or deviation from the ideal frequency. See [Crystal Frequency Error](../hardware/crystal-frequency-error.md).

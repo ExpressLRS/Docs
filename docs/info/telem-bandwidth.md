@@ -10,6 +10,12 @@ Telemetry Burst describes the allocation of telemetry packets in ExpressLRS adde
 
 The LINK rate chosen was one every 512ms, roughly 2 per second but slightly higher to allow more rates to have an additional burst packet at lower ratios.
 
+The table lists the LoRa packet rates that send the standard 4-channel packet. It does not list the 1000Hz rate and the `D`, `K`, `X` and `Full` packet rates:
+
+- The `Full` packet rates send a larger packet, so they carry more telemetry than the table shows for the same rate.
+- For any combination of packet rate and telemetry ratio, the Lua script shows the bandwidth next to the `Telem Ratio` setting, for example `1:8 (1172bps)`.
+- The data capacity of every packet rate is listed in [MAVLink: Throughput per RF Mode](../software/mavlink.md#throughput-per-rf-mode).
+
 | Air Rate | Telem Ratio | Telem Interval (ms) | Packets/second | Burst Count | Bandwidth (no Burst) | Bandwidth (Burst)
 |---|---|---|---|--|---|---|
 500 | 1:128 | 256 | 3.9 | 1 | 78bps | 78bps

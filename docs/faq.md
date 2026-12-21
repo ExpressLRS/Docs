@@ -328,8 +328,8 @@ More: [On Link Security and Vulnerability Reports](blog/posts/2026-10-29-on-link
 | Slow blink (500ms) | Waiting for a connection from the transmitter |
 | Double blink, then pause | Binding mode |
 | Triple blink, then pause | Connected, but Model Match does not match |
-| Fast blink (25ms) or green heartbeat | WiFi mode |
-| Medium blink (100ms) or red flashing | Radio chip not detected |
+| Fast blink or green heartbeat | WiFi mode |
+| Short blink once a second, or fast red flashing (RGB LED) | Radio chip not detected |
 
 On receivers and modules with an RGB LED, the color of a solid LED shows the packet rate.
 
@@ -437,7 +437,7 @@ More: [PWM Receivers](hardware/pwm-receivers.md)
 
 ### Can a receiver output SBUS or another protocol instead of CRSF?
 
-Yes. Receivers can output CRSF, SBUS, SUMD, DJI RS2 Pro, HoTT Telemetry, Tramp and SmartAudio. Select the protocol in the `Serial Protocol` section of the receiver's Web UI, or under `Other Devices` → `Protocol` in the Lua script.
+Yes. Receivers can output CRSF, SBUS, SUMD, DJI RS Pro, HoTT Telemetry, MAVLink, Tramp and SmartAudio. Select the protocol in the `Serial Protocol` section of the receiver's Web UI, or under `Other Devices` → `Protocol` in the Lua script.
 
 Note that the `RCVR_INVERT_TX` firmware option does *not* output SBUS. It outputs inverted CRSF for flight controllers that only have an inverted pad, so the flight controller must still be set to CRSF.
 
