@@ -214,3 +214,47 @@ When you select `--target upload` and provide an `--upload-port`, pio will flash
 pio run --target upload --environment Unified_ESP32_900_RX_via_BetaflightPassthrough --upload-port /dev/ttyUSB0
 ```
 
+To update over WiFi, use the `_via_WIFI` environment of your target. Without an `--upload-port`, pio uploads to `http://elrs_rx.local` or `http://elrs_tx.local`, so the device must be in WiFi mode and connected to your home network.
+
+If you only build, the firmware file is in `src/.pio/build/<environment>/`. You can upload it by hand on the Update tab of the [Web UI](../quick-start/webui.md).
+
+## Running the Unit Tests
+
+### Windows Prerequisite
+
+* Install mingw-w64 from [sourceforge.net](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win32/Personal%20Builds/mingw-builds/installer/mingw-w64-install.exe/download)
+* In the windows search bar type `env` and select __Edit the system environment variables__
+* Click the `Environment Variables...` button and in the `System variables` section double-click `Path` and click `New` then paste `C:\Program Files (x86)\mingw-w64\i686-8.1.0-posix-dwarf-rt_v6-rev0\mingw32\bin`. This path may be different on your system, but it is the path that mingw-w64 was installed previously and where `g++.exe` is located.
+
+### Running the Tests
+
+* In VSCode with the ExpressLRS project open, click on the `New Terminal` button in the status bar
+* Ensure the native platform is installed by entering `pio platform install native` in the terminal window.
+* Now you can enter `pio test -e native` to run the tests.
+* It is also possible to use the PlatformIO module and select Native/Advanced/Test in the target selection list.
+
+## RX Scoreboard
+
+The RX Scoreboard is a developer/troubleshooting feature that shows the outcome of every receiver packet cycle with a single character. Enable it with `-DDEBUG_RX_SCOREBOARD` when compiling any RX environment and connect to the debug serial UART, usually the same as the CRSF output UART for most environments. 
+
+⚠️ Do not fly with it. While it is enabled, the receiver sends no RC data to the flight controller.
+
+Example at 500Hz with a 1:32 telemetry ratio:
+
+```
+RRRRRRRRRRRRRRRRRRRRRRRRRRRTRRRRRRRRRRRRRRRRRR_RRRRRRRRRRRRTRRRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRRTRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTRR
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRTRRRRRRRRRRR._RRRRRRRRRRRRRRRRRRTRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRTRRRRRRRRRRRRRRR_RRRRRRRRRRRRRRRTRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRT
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTRRRRRRRRRRRRRRRR_RRRRRRRRRRRRRRTRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRRTRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTRRRRRRRRRRRRRRR__.RRRRRRRRRRRR
+```
+
+| Character | Meaning | Description |
+|---|---|---|
+| R | Receive | ✔️ A valid RC sticks or MSP packet was received which passes all validation |
+| r | Receive, Model Mismatch | ❌ Same as `R`, but the Model Match ID is wrong |
+| T | Telemetry | ✔️ Telemetry was successfully transmitted |
+| s | SYNC | ✔️ A valid SYNC packet was received. Sync packets come about once every 4 seconds, or more frequently around a telemetry ratio or packet rate change |
+| _ | Missing | ❌ No packet was received at all yet one was expected 👻 |
+| . | CRC | ❌ A packet was received but failed CRC check |

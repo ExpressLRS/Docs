@@ -129,7 +129,7 @@ description: Flashing guide for the NamimnoRC Flash 2.4GHz OLED TX module.
         16. Drag and drop the Firmware file from the Temp folder into the File Upload field.
             - You can also use the Browse or Choose File button and browse for the file yourself, especially if you've copied/moved it somewhere else on an earlier step.
         17. Click the ++"Update"++ button to start the Updating procedure.
-        18. Wait for the firmware file to get uploaded and flashed into your device. It only takes a minute or two, and you will see the Success Popup Message.
+        18. Wait for the firmware file to get uploaded and flashed into your device. It only takes a minute or two, and you will see the Success Popup Message. Do not unplug or power off the device yet: wait until the next step shows that it has rebooted.
 
             <figure markdown>
             ![Success WiFi]
@@ -243,7 +243,7 @@ description: Flashing guide for the NamimnoRC Flash 2.4GHz OLED TX module.
         15. Drag and drop the Firmware file from the Temp folder into the File Upload field.
             - You can also use the Browse or Choose File button and browse for the file yourself, especially if you've copied/moved it somewhere else on an earlier step.
         16. Click the ++"Update"++ button to start the Updating procedure.
-        17. Wait for the firmware file to get uploaded and flashed into your device. It only takes a minute or two, and you will see the Success Popup Message.
+        17. Wait for the firmware file to get uploaded and flashed into your device. It only takes a minute or two, and you will see the Success Popup Message. Do not unplug or power off the device yet: wait until the next step shows that it has rebooted.
 
             <figure markdown>
             ![Success WiFi]
@@ -318,7 +318,7 @@ description: Flashing guide for the NamimnoRC Flash 2.4GHz OLED TX module.
             ![Flash]
             </figure>
         
-        12. Wait for the upload to finish. A Green Success bar will show up in the ExpressLRS Configurator.
+        12. Wait for the upload to finish. A Green Success bar will show up in the ExpressLRS Configurator. Do not unplug or power off the device yet: wait until the next step shows that it has rebooted.
 
             <figure markdown>
             ![WiFi Update Log](../../assets/images/WifiUpdateLog.png)

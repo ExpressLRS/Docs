@@ -50,3 +50,16 @@ If you feel any delay or lag in the control, check the RX connection to the Flig
 On some Flight Controllers you have to use full DMA supported input pin.
 
 Happy Flying! :airplane:
+
+## Updating the Receiver through ArduPilot
+
+This is a community contribution and has not been tested by the ExpressLRS team. If it does not work for you, update the receiver [via WiFi](receivers/updating.md#via-wifi) instead.
+
+1. Connect the flight controller to your computer via USB, and connect with your ground station (Mission Planner, QGroundControl, etc).
+2. Set `SERIAL_PASSTIMO` to the number of seconds you need to start the update. 30 to 60 is a good choice. Passthrough ends when no data arrives from the computer for this long.
+3. Make sure the baud rate of each port is set correctly with its `SERIALx_BAUD` parameter. The rates can differ between ports.
+4. Set `SERIAL_PASS2` to the number of the serial port the receiver is connected to, e.g. `2` for Telem2/Serial2. It returns to `-1` when passthrough ends.
+5. Disconnect the ground station, but leave the USB cable plugged in.
+6. Flash the receiver through the COM port of the flight controller.
+
+See the [ArduPilot documentation on serial passthrough](https://ardupilot.org/plane/docs/common-serial-passthrough.html) for details.
