@@ -83,6 +83,7 @@ nav = [
             { "Gemini" = "software/gemini.md" },
             { "MAVLink" = "software/mavlink.md" },
             { "Model Matching" = "software/model-config-match.md" },
+        { "Receiver Firmware from SD Card" = "software/rx-sd-update.md" },
             { "Receiver Serial Protocols" = "software/serial-protocols.md" },
             { "Serial VTX" = "software/serialvtx.md" },
             { "Team Racing" = "software/teamracing.md" },
