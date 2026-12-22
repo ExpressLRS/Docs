@@ -72,7 +72,9 @@ For traditional binding to work, a Binding Phrase must not be set, at least for 
 !!! warning "Notice"
     A Receiver flashed or set with a Binding Phrase WILL NOT initiate Manual Binding mode, however many times you try the procedure below. You must first reflash the receiver with the Binding Phrase field disabled and/or unset. Why would you not use a bind phrase though if you're already having to flash the RX anyway? :grin:
 
-The Receiver LED should also be blinking when powered up.
+A new Receiver that was never bound and has no Binding Phrase goes into Bind Mode by itself when it is powered up, and its LED does the double-blink shown in step 3 below. You do not need to power-cycle it: go straight to step 4.
+
+The LED of any other Receiver blinks slowly when powered up.
 
 <figure markdown>
 ![LEDSEQ_DISCONNECTED](../assets/images/LEDSEQ_DISCONNECTED_50_50.gif)
@@ -106,7 +108,8 @@ The procedure is as follows:
     - Supply power to the receiver.
     - The receiver LED lights up.
     - Turn it off within 2 seconds.
-    - Repeat 2 more times.
+    - Do this once more.
+    - Supply power a third time, and leave it on.
 
     !!! warning "Caution"
         This step is best done using a LiPo flight pack, so make sure you've wired your flight controller properly and checked for any shorts. You don't want to let out the blue smoke!

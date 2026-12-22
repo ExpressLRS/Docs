@@ -9,7 +9,12 @@ Some receivers come in hardware variants that need different firmware. Check [No
 
 ## ESP-based Receiver Updating Methods
 
-!!! danger "Updating via WiFi from 2.x"
+!!! note "Updating from 3.x to 4.x"
+    Update your TX module too: 4.x and 3.x do not connect to each other.
+
+    Only if you changed the hardware layout yourself (`hardware.html` in the Web UI): download `hardware.json` there before you update, and upload it on the `Hardware Layout` page afterwards. The update erases your changes.
+
+??? danger "Updating via WiFi from 2.x (click/tap to expand)"
     If this is the first time you're flashing/updating your receiver or you're updating it from a previous 2.x firmware via WiFi, first ensure that it has version 2.5.2. Once it has the 2.5.2 flashed, you can then update it to 3.x via WiFi.
 
     If you're flashing it straight to 3.x and you're getting "Not Enough Space" popup during WiFi flashing, flash the receiver to 2.5.2 first, and then flash it to 3.x.

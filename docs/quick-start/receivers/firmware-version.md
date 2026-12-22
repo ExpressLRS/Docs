@@ -174,13 +174,7 @@ For the latest ExpressLRS firmware version, check the [Releases page in Git Hub]
 
 === "I have an old version"
 
-    See the [next page](../receivers/updating.md) for the typical updating procedure or expand the `Updating Receivers` section of the Menu on the left shown below.
-
-    <figure markdown>
-    ![Menu Updating Receivers](../../assets/images/menusectionUpdatingReceivers.png)
-    </figure>
-
-    You can also use the Search Bar on top of this page to search for the specific Updating/Flashing Guide for your Receiver.
+    Follow the [Typical Updating Steps](updating.md). Check [Notes per Receiver](devices.md) first: some receivers come in hardware variants that need different firmware.
 
 === "I have a recent one"
 

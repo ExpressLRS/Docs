@@ -162,13 +162,7 @@ For the latest ExpressLRS firmware version, check the [Releases page in Git Hub]
 
 === "I have an old version"
 
-    See the [next page](../transmitters/updating.md) for the typical updating procedure or expand the `Updating Transmitters` section of the Menu on the left as shown below.
-
-    <figure markdown>
-    ![Menu Updating Transmitters](../../assets/images/menusectionUpdatingTransmitters.png)
-    </figure>
-
-    You can also use the Search Bar on top of this page to search for the specific Updating/Flashing Guide for your TX Module.
+    Follow the [Typical Updating Steps](updating.md). Check [Notes per TX Module](devices.md) first: some modules and radios need an extra step.
 
 === "I have a recent one"
 
