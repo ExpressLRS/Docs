@@ -5,15 +5,6 @@ description: Start your ExpressLRS experience here! This is the most comprehensi
 
 ![Setup-Banner](https://raw.githubusercontent.com/ExpressLRS/ExpressLRS-hardware/master/img/quick-start.png)
 
-!!! warning "Be informed!"
-    The ExpressLRS team works closely with manufacturers to review and test hardware.  It isn't until after testing that a specific ExpressLRS Configurator Target is added.
-
-    Hardware not found in the ExpressLRS Configurator means the hardware did not pass requirements, or the manufacturer has chosen not to collaborate.  In this case, the manufacturer should be contacted for tech support.
-
-    Generic targets are meant for pre-production or DIY hardware. Off-the-shelf Hardware should be using Hardware-specific targets.
-
-    TL;DR: Check the Configurator before purchasing, and support manufacturers that support open source and the ExpressLRS project. 
-
 ## Welcome to the Quick Start Guide
 
 ### Prerequisites
@@ -24,14 +15,20 @@ Likewise, you should also be comfortable with your Flight Controller firmware (B
 
 ### What should I do first?
 
-So you got your ExpressLRS Hardware, be it a new Radio Handset with an Internal ExpressLRS module, or an External ExpressLRS Module; and a set of ExpressLRS Receivers in a bundle or a Bind-and-Fly drone with the Receiver already wired up. Where do you start?
+Before you start:
 
-Here's our recommendation:
+1. Find your hardware in the [Product Finder](../product-finder.md). It shows the name to select when you flash.
+2. [Install the ExpressLRS Configurator](installing-configurator.md), and read which [Firmware Options](firmware-options.md) you can set.
+3. Choose a [Binding Phrase](binding.md#unique-phrase). Use the same one, and the same Regulatory Domain, for the TX module and all your receivers.
+4. Plan to run the same major version on both sides. A 4.x TX module does not connect to a 3.x receiver. See the [Compatibility Check](binding.md#compatibility-check).
+
+Then set up both sides:
 
 === "Transmitter Side"
     1. [Setup your Radio](transmitters/tx-prep.md)
     2. [Check the TX Firmware Version](transmitters/firmware-version.md)
     3. [Update the TX Module](transmitters/updating.md)
+    4. [Install the ExpressLRS Lua Script](transmitters/lua-howto.md#installing-the-lua-script)
 
 === "Receiver Side"
     1. [Wire your Receiver](receivers/wiring-up.md)
@@ -46,55 +43,19 @@ After both of these, you can then proceed with the following:
 - Other [Radio and Flight Controller Configuration](pre-1stflight.md)
 - Fly!
 
-### How to Use or Navigate through the Guide
-
-![Guide Structure](../assets/images/PageOrder.png){ align=right }
-
-<br />
-This User Guide is organized to cater to both new and seasoned users of the system. The navigation menu on the left is arranged to start with getting the ExpressLRS Configurator installed, an Explanation of the Options available, Steps concerning the Radio and TX module, FC and Receiver setup, a "Before you Fly" page and a Troubleshooting page.
-
-<br clear="right" />
-
-You can also use the Footer Navigation shown below to go through these steps:
-
-<figure markdown>
-![Footer Navigation](../assets/images/FooterNav.png)
-</figure>
-
-For a specific hardware flashing guide, the pages are either in the Updating Receivers or Updating Transmitters sections organized semi-alphabetically. 
-
-<figure markdown>
-![Menu Updating Receivers](../assets/images/menusectionUpdatingReceivers.png)
-</figure>
-
-<figure markdown>
-![Menu Updating Transmitters](../assets/images/menusectionUpdatingTransmitters.png)
-</figure>
-
-You can also use the Search Bar for any topic or info you are after:
-
-<figure markdown>
-![Search Bar](../assets/images/SearchBar.png)
-</figure>
-
-Longer pages have a **Table of Contents** menu found on the right-hand side of the page.
-
-![Search Bar](../assets/images/website-tabbed.png){ align=right }
-
-<br />
-
-Each Updating Method available for a device can be accessed by clicking on their respective Tab.
-
-<br clear="right">
-
-We hope these pages will help you get started with ExpressLRS and experience one of the best and most innovative RC links in the hobby.
+### Need Help?
 
 If you have other questions or concerns, or maybe you need further help that isn't covered by this Guide, head over to our Discord Channel!
 
 [ExpressLRS Discord :fontawesome-brands-discord:](https://discord.gg/dS6ReFY){ .md-button .md-button--primary .center-block }
 
-## Where are the Video Guides?
+For known problems and their fixes, see [Troubleshooting](troubleshooting.md). For general questions, see the [FAQ](../faq.md).
 
-Due to the current fast pace of development, video guides often end up outdated faster than intended. Specific hardware guides sometimes use pre-release firmware targets or targets intended for different hardware which can confuse when specific firmware targets are added. 
+!!! warning "Be informed!"
+    The ExpressLRS team works closely with manufacturers to review and test hardware.  It isn't until after testing that a specific ExpressLRS Configurator Target is added.
 
-We will be adding a separate videos section soon, but for now, until we find high-quality, relevant and applicable guides, you are on your own. Please take note of the publication date for these videos to make sure they are still relevant.
+    Hardware not found in the ExpressLRS Configurator means the hardware did not pass requirements, or the manufacturer has chosen not to collaborate.  In this case, the manufacturer should be contacted for tech support.
+
+    Generic targets are meant for pre-production or DIY hardware. Off-the-shelf Hardware should be using Hardware-specific targets.
+
+    TL;DR: Check the Configurator before purchasing, and support manufacturers that support open source and the ExpressLRS project.

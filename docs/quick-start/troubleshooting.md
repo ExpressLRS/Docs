@@ -7,12 +7,30 @@ description: Stuck on your ExpressLRS setup? Find your symptom and its fix - con
 
 This page lists symptoms and their fixes. For general questions about hardware, updating, binding and link quality, see the [FAQ](../faq.md).
 
-**Jump to:** [Connection and stick inputs](#general-troubleshooting) · [Telemetry and OSD](#telemetry-and-osd) · [Lua script](#troubleshooting-the-lua-script) · [Flashing and updating](#flashingupdating) · [After updating to ExpressLRS 4.x](#after-updating-to-expresslrs-4x)
+**Jump to:** [Connection and stick inputs](#general-troubleshooting) · [Telemetry and OSD](#telemetry-and-osd) · [Lua script](#troubleshooting-the-lua-script) · [Flashing and updating](#flashingupdating) · [After updating to ExpressLRS 4.x](#after-updating-to-expresslrs-4x) · [Known bugs fixed by an update](#known-bugs-fixed-by-an-update)
 
 !!! tip "Count your telemetry sensors first"
     Several fixes below depend on how many telemetry sensors your radio finds (Model → Telemetry → Discover new sensors). The ten link sensors, such as `RQly` and `1RSS`, come from the ExpressLRS link itself. Sensors beyond those ten normally come from the flight controller.
 
 ## Connection and stick inputs { #general-troubleshooting }
+
+<div class="faq-item" markdown>
+
+### My receiver does not bind or connect
+
+The receiver LED keeps blinking slowly while the radio is on. After about 60 seconds without a connection it blinks fast, because the receiver has switched to WiFi mode; power-cycle it before you try again. Check these in order:
+
+- **Version:** the TX module and the receiver need the same major version, which is the first number.
+- **Binding Phrase:** it must be exactly the same on both sides, including upper and lower case.
+- **Regulatory Domain:** it must be the same on both sides.
+- **No Binding Phrase on the receiver:** put the receiver into Bind Mode, where the LED blinks twice and then pauses. Then press `Bind` in the Lua script.
+- **The receiver forgets its binding after a power-cycle:** set `Bind Storage` to `Persistent`.
+
+If the LED blinks three times and then pauses, the receiver is connected but has a Model Mismatch. See [I'm bound and see more than 10 telemetry sensors, but I get no stick inputs](#my-rx-and-tx-are-bound-and-im-getting-more-than-10-telemetry-sensors-on-my-radio-but-im-not-getting-stick-inputs).
+
+More: [Binding: Compatibility Check](binding.md#compatibility-check) · [Traditional Binding](binding.md#traditional-binding) · [Bind Storage](transmitters/lua-howto.md#bind-storage) · [LED Status](led-status.md)
+
+</div>
 
 <div class="faq-item" markdown>
 
@@ -52,6 +70,7 @@ More: [Configuring the FC](receivers/configuring-fc.md#serial-rx-setup)
 - **Model Mismatch:** the receiver LED blinks three times, then pauses. With the receiver connected, open the Lua script and do one of these:
     - To use Model Matching with this model, set `Model Match` to `Off`, then back to `On`.
     - To not use it, set `Model Match` to `Off`. If it already is `Off`, set it to `On`, wait a second, then set it back to `Off`.
+- **The model arms, but ignores the sticks:** this can be a bug in the flight controller firmware. See [Known bugs fixed by an update](#known-bugs-fixed-by-an-update).
 - **`RCVR_INVERT_TX` is enabled:** this firmware option is only for flight controllers that have no free UART except an SBUS pad. See [Output Inverting](firmware-options.md#output-inverting).
 - **R9MM and R9 Mini receivers:** make sure `USE_R9MM_R9MINI_SBUS` is not enabled.
 
@@ -358,6 +377,16 @@ ExpressLRS 4.0 has a new Web UI layout with a vertical navigation menu. It also 
 More: [The Web UI](webui.md#the-expresslrs-web-ui-explained)
 
 </div>
+
+## Known bugs fixed by an update
+
+Some problems are bugs, not setup mistakes. Before you spend time on your setup, check the version of your ExpressLRS devices, your flight controller and your radio, and update what is old. This table lists bugs that are hard to recognize:
+
+| Symptom | Affected | Fix |
+|---|---|---|
+| The model arms, but ignores throttle and sticks. It may only happen after a power-cycle. | Betaflight 2025.12 to 2026.12.1, with `Telem Ratio` 1:4 | Set `Telem Ratio` to `1:2` or `1:8`, or update to Betaflight 2026.12.2 ([details](https://github.com/betaflight/betaflight/pull/16157)) |
+
+More: [Updating TX modules](transmitters/updating.md) · [Updating receivers](receivers/updating.md) · [ExpressLRS release notes](https://github.com/ExpressLRS/ExpressLRS/releases)
 
 ## Still stuck?
 

@@ -71,7 +71,9 @@ Since ExpressLRS 3.4.0 this also works on a Receiver that has a Binding Phrase o
 !!! warning "Receivers on a version before 3.4.0"
     A Receiver flashed or set with a Binding Phrase WILL NOT go into Bind Mode, however many times you try the procedure below. Update the Receiver to 3.4.0 or newer, or reflash it with the Binding Phrase field disabled and/or unset.
 
-The Receiver LED should also be blinking when powered up.
+A new Receiver that was never bound and has no Binding Phrase goes into Bind Mode by itself when it is powered up, and its LED does the double-blink shown in step 3 below. You do not need to power-cycle it: go straight to step 4.
+
+The LED of any other Receiver blinks slowly when powered up.
 
 <figure markdown>
 ![LEDSEQ_DISCONNECTED](../assets/images/LEDSEQ_DISCONNECTED_50_50.gif)
@@ -105,7 +107,8 @@ The procedure is as follows:
     - Supply power to the receiver.
     - The receiver LED lights up.
     - Turn it off within 2 seconds.
-    - Repeat 2 more times.
+    - Do this once more.
+    - Supply power a third time, and leave it on.
 
     !!! warning "Caution"
         This step is best done using a LiPo flight pack, so make sure you've wired your flight controller properly and checked for any shorts. You don't want to let out the blue smoke!

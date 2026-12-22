@@ -9,7 +9,12 @@ Some modules and radios need an extra step, such as a switch, a button or a driv
 
 ## ESP-based TX Module Updating Methods
 
-!!! danger "Updating via WiFi from 2.x or from an older factory firmware"
+!!! note "Updating from 3.x to 4.x"
+    Update your receivers too: 4.x and 3.x do not connect to each other.
+
+    Only if you changed the hardware layout yourself (`hardware.html` in the Web UI): download `hardware.json` there before you update, and upload it on the `Hardware Layout` page afterwards. The update erases your changes.
+
+??? danger "Updating via WiFi from 2.x or from an older factory firmware (click/tap to expand)"
     If you are flashing/updating your TX module via WiFi for the first time from the factory firmware, or from an older firmware, to ExpressLRS 3.x firmware, you will first need to flash it to version 2.5.2, then flash it with the [Repartitioner](https://github.com/ExpressLRS/repartitioner) binary [file](https://github.com/ExpressLRS/repartitioner/releases/download/1.0/repartitioner.bin) (right click, save as/save file as). Should it complain about Target Mismatch, just click `Flash Anyway`. Only then you can flash to 3.x firmware via WiFi.
 
     Joshua Bardwell has a video about it [here](https://www.youtube.com/watch?v=2kcRi1cHejM).
