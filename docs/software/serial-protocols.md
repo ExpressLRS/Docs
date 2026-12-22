@@ -12,15 +12,18 @@ ExpressLRS receivers can communicate using a variety of serial protocols:
 - CRSF (Crossfire) + Inverted
 - SBUS + Inverted
 - SUMD
-- DJI RS2 Pro (Modified SBUS with pre-configured limits)
+- DJI RS Pro (Modified SBUS with pre-configured limits)
 - HoTT Telemetry
-- Tramp
-- SmartAudio
+- [MAVLink](mavlink.md) (since ExpressLRS 3.5.0)
+- DisplayPort (since ExpressLRS 4.0.0)
+- GPS (since ExpressLRS 4.0.0)
+- Tramp (second serial interface only)
+- SmartAudio (second serial interface only)
 
 ## Receiver Protocol Selection
 
 !!! note "Note"
-    For R9MM and R9-Mini receivers `SBUS`, `DJI RS2 Pro` and `CRSF Inverted` protocols will be output on the SBUS (A2) pad.
+    For R9MM and R9-Mini receivers `SBUS`, `DJI RS Pro` and `CRSF Inverted` protocols will be output on the SBUS (A2) pad.
     This is a hardware limitation of these receivers, as they do not have software controllable inverters.
 
 On a serial based receiver or a PWM receiver with output pins configured for serial communication (as shown below), the protocol used for serial communication can be selected in the receiver WebUI. On ExpressLRS 4.x it is on the `Serial` page, on ExpressLRS 3.x in the `Serial Protocol` section of the `Model` tab.
@@ -138,7 +141,7 @@ Required OpenTX/EdgeTX mixer setup to satisfy the Microbeast expected channel or
 ![sumd mixer](../assets/images/sumd3.png)
 </figure>
 
-## DJI RS2 Pro Notes
+## DJI RS Pro Notes { #dji-rs2-pro-notes }
 
 Here's a few things to be aware of when using this Receiver Mode:
 
@@ -152,6 +155,13 @@ Here's a few things to be aware of when using this Receiver Mode:
 - ETX Outputs for the channels should be -100 to 100.
 
 For more information, please see [PR 2140](https://github.com/ExpressLRS/ExpressLRS/pull/2140)
+
+## GPS Notes
+
+Since ExpressLRS 4.0.0, a GPS module can be wired directly to the receiver, without a flight controller. The receiver reads the position from the module and sends it to the handset as GPS telemetry.
+
+- Connect the TX pad of the GPS module to the RX pad of the receiver.
+- The GPS module has to send NMEA sentences at 115200 baud. The receiver uses the `GGA`, `VTG` and `RMC` sentences.
 
 ## HoTT Telemetry Notes
 

@@ -103,6 +103,20 @@ See the tables below for a partial list of supported devices:
 | FENIX Module  | ✔️ Fully supported  |
 | HDZero VRX4  | ✔️ Fully supported  |
 | HDZero Goggles (built-in, no mods required)  | ✔️ Fully supported  |
+| HDZero BoxPro Goggles (built-in, no mods required)  | ✔️ Fully supported  |
+| SkyZone SteadyView ELRS Module (Backpack built in)  | ✔️ Fully supported  |
+| Orqa Goggles (FPV.Connect)  | ✔️ Fully supported  |
+
+### Race Timers and Antenna Trackers
+
+The Backpack firmware is not limited to TX modules and video receivers. The ExpressLRS Configurator also lists these device categories on its Backpack page:
+
+| Device category | Hardware |
+| ---------------------- | ---------------- |
+| `RotorHazard Timer Backpack` | An ESP32, ESP32-C3, ESP32-S3 or EP82 module wired to a RotorHazard race timer, or the NuclearHazard timer board |
+| `Generic backpack for any Race Timer` | An ESP32, ESP32-C3, ESP32-S3, ESP8285 or ESP12F module wired to another race timer |
+| `DIY Automatic Antenna Tracker Backpack` | A 5-channel PWM receiver or an ESP32 development board that drives the servos of a self-built tracker |
+| `MFD Crossbow Antenna Tracker Backpack` | An ESP-based receiver wired to the tracker: see [Antenna Trackers](../../software/antenna-trackers.md#mfd-crossbow) |
 
 ## I'm Ready to Proceed. What do I do next?
 

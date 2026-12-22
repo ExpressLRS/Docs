@@ -187,8 +187,8 @@ These are shown as `Packet Rate` and `Telem Ratio` in the Lua script, which allo
 	- `25Hz, 50Hz, 100Hz & 200Hz`: LoRa-based options. Higher means lower latency at the expense of sensitivity. Since v1.0.
 	- `100Hz Full`: Lora-based 10-bit Full Resolution with 8ch/12ch/16 Switch Mode options. [Details](https://github.com/ExpressLRS/ExpressLRS/pull/1572)
   - `D50Hz`: Lora-based Redundant transmit mode via DVDA. [Details](https://github.com/ExpressLRS/ExpressLRS/pull/2089)
-  - `250Hz`: Only Available for GemX Devices. [Details](https://github.com/ExpressLRS/ExpressLRS/pull/2540)
-  - `200Hz Full` :new: : Only Available for GemX Devices. [Details](https://github.com/ExpressLRS/ExpressLRS/pull/2540)
+  - `250Hz`: Only available on LR1121 hardware, since ExpressLRS 3.4.0. [Details](https://github.com/ExpressLRS/ExpressLRS/pull/2540)
+  - `200Hz Full`: Only available on LR1121 hardware, since ExpressLRS 3.4.0. [Details](https://github.com/ExpressLRS/ExpressLRS/pull/2540)
   - `K1000 Full` :new: : K modes for SubGHz are FSK and only available on LR1121 hardware. This mode is design for the highest data throughput when using protocols such as MAVLink. [Details](https://github.com/ExpressLRS/ExpressLRS/pull/2789)
 
     The following options are available for `GemX`:
@@ -440,10 +440,11 @@ The `Protocol` setting controls the output of the connected receiver. The follow
 * `SBUS` - Lets the receiver output SBUS signal for use with devices that don't support CRSF protocol, like Stabilizers, Heli Controllers etc.
 * `Inverted SBUS` - Like the above, but inverted.
 * `SUMD` - Lets the receiver output Graupner HoTT SUMD signal for use with devices that don't support CRSF protocol, like Stabilizers, Heli Controllers etc.
-* `DJI RS2 Pro` - Mainly used for the RS2 Pro Gimbals
+* `DJI RS Pro` - Mainly used for the DJI RS Pro gimbals. See the [DJI RS Pro Notes](../../software/serial-protocols.md#dji-rs2-pro-notes).
 * `DisplayPort` - For controlling (primarily) DJI Air units to take them out of Low Power mode. New in ExpressLRS 4.0.
 * `HoTT Telemetry` - Allows to use Graupner HoTT enabled telemetry sensors (Graupner and 3rd party)
-* `MAVLINK` - Introduced on ExpressLRS 3.5.0, it allows the receiver to output native MAVLink into a flight controller. See the [MAVLink](../../software/mavlink.md) page for more details.
+* `MAVLink` - Introduced on ExpressLRS 3.5.0, it allows the receiver to output native MAVLink into a flight controller. See the [MAVLink](../../software/mavlink.md) page for more details. While this protocol is selected, the script also shows `Target SysID` and `Source SysID`: see [MAVLink System IDs](../../software/mavlink.md#mavlink-system-ids-optional).
+* `GPS` - Since ExpressLRS 4.0.0. For a GPS module wired directly to the receiver. See the [GPS Notes](../../software/serial-protocols.md#gps-notes).
 
 For more information, see [Receiver Serial Protocols](../../software/serial-protocols.md)
 
@@ -451,7 +452,7 @@ For more information, see [Receiver Serial Protocols](../../software/serial-prot
 
 The `Protocol 2` setting is only available for ESP32-based receivers. This include the True Diversity ones like the RP4TD, Super D, Super P and EP Dual. These receivers have a second UART that can be used for the same purpose as the main UART. Note that not all of the ESP32-based receivers have the extra UART pads or pins exposed for easy use.
 
-It has the same options as the setting above with these additional ones:
+It has the same options as the setting above, except `MAVLink`, with these additional ones:
 
 * `Tramp` - If you want to control a VTX using Tramp protocol directly through the ExpressLRS Lua Script's VTX Admin.
 * `SmartAudio` - If you want to control a VTX using SmartAudio protocol directly through the ExpressLRS Lua Script's VTX Admin.
@@ -468,10 +469,17 @@ This setting is available on ExpressLRS 3.5.0 and onwards. See [PR 2605](https:/
 
 ### Antenna Mode
 
-The `Antenna Mode` setting is only available for Receivers with Antenna Diversity. These options are available:
+The `Antenna Mode` setting, shown as `Ant. Mode` in the Lua script, is only available for Receivers with Antenna Diversity. These options are available:
 
 * `Diversity` - Both Antennas will be active. Receiver will switch to the antenna with better RSSI.
-* `Ant1/Ant2` - Only one antenna will be enabled (for both RC command reception and Telemetry sending).
+* `Antenna A` or `Antenna B` - Only one antenna will be enabled (for both RC command reception and Telemetry sending).
+
+### Antenna Group
+
+The `Ant. Group` setting is available since ExpressLRS 4.1.0, and only on receivers that have a second set of antennas. It selects which set the receiver uses:
+
+* `External` - The external antennas.
+* `Builtin` - The antennas built into the receiver.
 
 ### Receiver Mode
 

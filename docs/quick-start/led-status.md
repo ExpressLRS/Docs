@@ -18,8 +18,8 @@ The conditions and status LED are as follows:
     | ![LEDSEQ_BINDING](../assets/images/LEDSEQ_BINDING_10_10_10_100.gif)                     | Double blink then pause         | Binding mode enabled                                              |
     | ![LEDSEQ_DISCONNECTED](../assets/images/LEDSEQ_DISCONNECTED_50_50.gif)                  | Slow blink 500ms on/off         | Waiting for connection from transmitter                           |
     | ![LEDSEQ_MODEL_MISMATCH](../assets/images/LEDSEQ_MODEL_MISMATCH_10_10_10_10_10_100.gif) | Triple blink then pause         | Connected to transmitter but mismatched model-match configuration |
-    | ![LEDSEQ_RADIO_FAILED](../assets/images/LEDSEQ_RADIO_FAILED_20_100.gif)                 | Medium speed blink 100ms on/off | Radio chip not detected                                           |
-    | ![LEDSEQ_WIFI_UPDATE](../assets/images/LEDSEQ_WIFI_UPDATE_2_3.gif)                      | Fast blinking 25ms on/off       | WiFi mode enabled                                                 |
+    | ![LEDSEQ_RADIO_FAILED](../assets/images/LEDSEQ_RADIO_FAILED_20_100.gif)                 | Blink 200ms on, 1s off          | Radio chip not detected                                           |
+    | ![LEDSEQ_WIFI_UPDATE](../assets/images/LEDSEQ_WIFI_UPDATE_2_3.gif)                      | Fast blinking 20ms on, 30ms off | WiFi mode enabled                                                 |
 
 === "Receiver RGB LED"
     |                                                                                     | LED Indication                 | Status                                                            |
@@ -33,19 +33,8 @@ The conditions and status LED are as follows:
     | ![LEDRGB_CONNECTED](../assets/images/LED_RGB_ON.png)                                | Solid single color             | Connected to a transmitter, color indicates packet rate           |
     | ![BOOTLOADER_OR_OFF](../assets/images/LED_RGB_OFF.png)                              | No Light                       | Off or in Bootloader Mode                                         |
 
-    | LED Color    | 2.4GHz Packet rate (Hz) | 915/868MHz Packet rate (Hz) |
-    |--------------|-------------------------|-----------------------------|
-    | Red          | F1000                   | 200                         |
-    | Yellow       | F500                    |                             |
-    | Yellow-Green | D500                    | 100 Full                    |
-    | Green        | D250                    | 100                         |
-    | Cyan         | 333 Full                |                             |
-    | Light Blue   | 500                     | 50                          |
-    | Blue         | 250                     | 25                          |
-    | Blue-Purple  | 150                     |                             |
-    | Purple       | 100 Full                | D50                         |
-    | Magenta      | 50                      |                             |
-    
+    The colors are listed in [Packet Rate Colors](#packet-rate-colors).
+
 === "Transmitter RGB LED"
     | LED Indication                | Status                                                 |
     |-------------------------------|--------------------------------------------------------|
@@ -57,15 +46,46 @@ The conditions and status LED are as follows:
     | Solid single color            | Connected to receiver, color indicates packet rate     |
     | Fading single color           | No connection to receiver, color indicates packet rate |
 
-    | LED Color    | 2.4GHz Packet rate (Hz) | 915/868MHz Packet rate (Hz) |
-    |--------------|-------------------------|-----------------------------|
-    | Red          | F1000                   | 200                         |
-    | Yellow       | F500                    |                             |
-    | Yellow-Green | D500                    | 100 Full                    |
-    | Green        | D250                    | 100                         |
-    | Cyan         | 333 Full                |                             |
-    | Light Blue   | 500                     | 50                          |
-    | Blue         | 250                     | 25                          |
-    | Blue-Purple  | 150                     |                             |
-    | Purple       | 100 Full                | D50                         |
-    | Magenta      | 50                      |                             |
+    The colors are listed in [Packet Rate Colors](#packet-rate-colors).
+
+## Packet Rate Colors
+
+On hardware with an RGB LED, the color of the LED shows the packet rate. The firmware spreads its list of packet rates over the color wheel, so the colors depend on the radio chip of the device. The brightness follows the transmit power.
+
+### 2.4GHz hardware (SX128x)
+
+| LED Color    | Packet rate |
+|--------------|-------------|
+| Red          | F1000       |
+| Orange       | F500        |
+| Yellow       | D500        |
+| Yellow-Green | D250        |
+| Green        | 500Hz       |
+| Cyan         | 333Hz Full  |
+| Light Blue   | 250Hz       |
+| Blue         | 150Hz       |
+| Purple       | 100Hz Full  |
+| Magenta      | 50Hz        |
+
+### 900MHz hardware (SX127x)
+
+| LED Color | Packet rate |
+|-----------|-------------|
+| Red       | 200Hz       |
+| Yellow    | 100Hz Full  |
+| Green     | 100Hz       |
+| Cyan      | 50Hz        |
+| Blue      | 25Hz        |
+| Magenta   | D50         |
+
+### LR1121 hardware
+
+An LR1121 device has 20 packet rates on ExpressLRS 4.x, so neighboring rates differ only slightly in color:
+
+| LED Color          | Packet rates, in this order                                             |
+|--------------------|-------------------------------------------------------------------------|
+| Red to green       | 900MHz: K1000 Full, 250Hz, 200Hz Full, 200Hz, 100Hz Full, 100Hz, 50Hz, 25Hz, D50 |
+| Cyan to magenta    | 2.4GHz: K1000, DK500, DK250, 500Hz, 333Hz Full, 250Hz, 150Hz, 100Hz Full, 50Hz |
+| Pink               | Dual band: X150, X100 Full                                              |
+
+On ExpressLRS 3.x the list of LR1121 packet rates is shorter and in a different order, so the colors do not match this table.
