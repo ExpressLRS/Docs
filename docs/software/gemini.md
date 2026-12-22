@@ -21,7 +21,10 @@ Transmitting on 2 separate frequencies provides better interference avoidance an
 
 ## Setup
 
-**Via Lua set your TX AND RX Antenna Modes to Gemini.**
+With the [ExpressLRS Lua script](../quick-start/transmitters/lua-howto.md#antenna-mode), set the `Antenna Mode` of the TX module to `Gemini`. What the receiver needs depends on the ExpressLRS version:
+
+- **ExpressLRS 4.x:** nothing has to be set on the receiver. A true diversity receiver changes between Diversity and Gemini by itself, following the `Antenna Mode` of the TX module.
+- **ExpressLRS 3.x:** also set `Rx Mode` to `Gemini` on the receiver, see [Receiver Mode](../quick-start/transmitters/lua-howto.md#receiver-mode). This setting was removed in 4.0.0.
 
 Use [Model Config Matching](model-config-match.md) to set the correct antenna mode based on the active Model on the radio.
 e.g. use Model 5 for single antenna receivers, Model 6 for Gemini-capable receivers.
@@ -51,6 +54,8 @@ Flying at events with 6 to 8 up racers, plus who knows how many handsets left po
 ### Lovers of Telemetry
 
 A Gemini TX has the advantage of not only sending simultaneous packets, but also receiving simultaneous packets.  Or when used in single antenna mode (or switch mode) both antennas will listen for the same TLM packet, in the same way a diversity RX listens for RC packets.  So your TLM link becomes stronger with fewer missed packets, even when not used in Gemini mode and with single antenna receivers.
+
+Since ExpressLRS 4.0.0, a receiver in Gemini mode sends a different half of the telemetry data on each of its two radios, instead of the same data twice. This doubles the telemetry rate: see the Gemini column in [Throughput per RF Mode](mavlink.md#throughput-per-rf-mode).
 
 ### AirPort and MAVLink users
 

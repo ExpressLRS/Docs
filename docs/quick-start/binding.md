@@ -64,13 +64,12 @@ We recommend using a **unique** phrase with at least 8 alpha-numeric characters.
 
 ## Traditional Binding
 
-For traditional binding to work, a Binding Phrase must not be set, at least for the Receiver.
+Traditional binding needs no Binding Phrase: the Receiver is put into Bind Mode, and the TX module then sends its bind.
 
-!!! info "Updated on 3.4.0"
-    Any Receiver flashed with 3.4.0 or newer can be put into Bind Mode, even with a set Binding UID.
+Since ExpressLRS 3.4.0 this also works on a Receiver that has a Binding Phrase or is already bound, and power cycling is only one of several ways to put a Receiver into Bind Mode. See [Updated Binding Procedure since ExpressLRS 3.4.0](#updated-binding-procedure-since-expresslrs-340).
 
-!!! warning "Notice"
-    A Receiver flashed or set with a Binding Phrase WILL NOT initiate Manual Binding mode, however many times you try the procedure below. You must first reflash the receiver with the Binding Phrase field disabled and/or unset. Why would you not use a bind phrase though if you're already having to flash the RX anyway? :grin:
+!!! warning "Receivers on a version before 3.4.0"
+    A Receiver flashed or set with a Binding Phrase WILL NOT go into Bind Mode, however many times you try the procedure below. Update the Receiver to 3.4.0 or newer, or reflash it with the Binding Phrase field disabled and/or unset.
 
 The Receiver LED should also be blinking when powered up.
 
@@ -137,14 +136,17 @@ With [PR#2542](https://github.com/ExpressLRS/ExpressLRS/pull/2542) being part of
 2. 3x Power Cycle.
 3. `Bind Receiver` button in Betaflight Configurator 10.10 (or newer) Receiver Tab (`bind_rx` CLI command also works). This will ONLY work if your flight controller is flashed with Betaflight 4.5.0 or newer. 
 4. 1.5s Button Press on the Receiver itself (or Boot pad shorting to Ground).
+5. The [Enter Bind Mode command](transmitters/lua-howto.md#enter-bind-mode-command) in the ExpressLRS Lua Script, if the Receiver is connected to a TX module.
 
-With the last 3 methods, the Receiver LED will blink twice, pause then repeats, until the Bind is established indicated by a solid LED light. Pressing `[Bind]` in the ExpressLRS Lua Script should establish the Bind, per the Traditional Binding Procedure above.
+With the last 4 methods, the Receiver LED will blink twice, pause then repeats, until the Bind is established indicated by a solid LED light. Pressing `[Bind]` in the ExpressLRS Lua Script should establish the Bind, per the Traditional Binding Procedure above.
 
 <figure markdown>
 ![LEDSEQ_BINDING](../assets/images/LEDSEQ_BINDING_10_10_10_100.gif)
 </figure>
 
-After a Receiver is bound using any of the methods above, users can put the Receiver back into Bind Mode anytime following any of the last 3 methods above. The Bind will persist or stay with the receiver until another Binding Procedure is initiated, with any of the methods above.
+After a Receiver is bound using any of the methods above, users can put the Receiver back into Bind Mode anytime following any of the last 4 methods above. The Bind will persist or stay with the receiver until another Binding Procedure is initiated, with any of the methods above.
+
+The exception is a Receiver with `Bind Storage` set to `Administered`, an option since ExpressLRS 3.5.4: it never goes into Bind Mode, with none of the methods above, and its binding can only be changed in the WebUI. See [Bind Storage](transmitters/lua-howto.md#bind-storage).
 
 To cancel Bind Mode, a reboot or power-cycle is needed, or Binding the receiver with a Transmitter. The old Binding Info will be used if the receiver is rebooted without the new Bind.
 

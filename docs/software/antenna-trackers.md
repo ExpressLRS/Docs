@@ -41,9 +41,11 @@ The minimum versions are:
 
 1. Power on your transmitter, navigate to the System menu and execute the ELRS LUA script.
 2. Open the `Backpack` section and select the `Telemetry` option.
-3. Set it to `ESPNOW` and exit the script.
+3. Set it to `ESPNOW` (`On` in ExpressLRS 3.4.x) and exit the script.
 
 To turn the feature off again, set `Telemetry` to `Off`.
+
+The third option, `WiFi` (since ExpressLRS 3.5.0), also works with a tracker: the Backpack keeps sending the telemetry via ESPNOW and additionally sends it over its own WiFi. See [WiFi Connectivity](mavlink.md#wifi-connectivity) on the MAVLink page.
 
 !!! note
     Backpack telemetry is transmitted on the 2.4G WiFi band, via ESPNOW (this should have a very limited impact on any LoRa signals, as it is modulated via OFDM like a normal WiFi hotspot). Every telemetry message that your transmitter receives from the craft will be re-transmitted via ESPNOW. You may want to disable Backpack Telemetry to reduce your footprint on the RF noise floor when you aren't using it, especially if you are at something like a race day, where there is often contention on the RF spectrum. Disabling Backpack Telemetry will cause the Crossbow integration to stop working.

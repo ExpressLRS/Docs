@@ -63,8 +63,8 @@ This table summarizes the switch configuration modes, available channel switch p
 | **Bolded** | This channel will be included in every packet at the selected packet rate (So a 150Hz Packet Rate = 150Hz Channel Update Rate) |
 | H <br/> Half Rate | Half of the channels are included in each packet - Rate/2 (So a 100Hz Packet Rate cut in half = 50Hz Channel Update Rate) |
 | RR <br/> Round Robin | These channels wait their turn to be sent in a packet (So a 150Hz Packet Rate sends a channel every 7th packet = 22Hz Channel Update Rate) |
-| 50 thru<br/>F1000 | The **Hybrid** and **Wide** switch modes are only available on packet rates of 50Hz, 150Hz, 250Hz, 500Hz, D250Hz, D500Hz, F500Hz, and F1000Hz |
-| 100&333<br/>Only | The **Full Resolution** switch modes (**8ch**, **16ch Rate/2**, **12ch Mixed**) are only available on packet rates of 100Hz Full and 333Hz Full |
+| 50 thru<br/>F1000 | The **Hybrid** and **Wide** switch modes are available on every packet rate that does not have `Full` in its name, such as 50Hz, 150Hz, 250Hz, 500Hz, D250, D500, F500 and F1000 |
+| Full Res<br/>Only | The **Full Resolution** switch modes (**8ch**, **16ch Rate/2**, **12ch Mixed**) are only available on the packet rates with `Full` in their name: 100Hz Full and 333Hz Full on 2.4GHz, 100Hz Full on 900MHz, and on LR1121 hardware also 200Hz Full, K1000 Full and X100 Full |
  
 ## Detailed Description of Switch Configuration Modes
 
@@ -75,7 +75,7 @@ ExpressLRS has a few options for how switches are transmitted; Hybrid, Wide, Ful
 
 ### Hybrid and Wide Switch Configuration Modes
 
-These two switch modes are only available when packet rates of 50Hz, 150Hz, 250Hz, 500Hz, D250Hz, D500Hz, F500Hz, and F1000Hz and selected.
+These two switch modes are available on every packet rate that does not have `Full` in its name, such as 50Hz, 150Hz, 250Hz, 500Hz, D250, D500, F500 and F1000.
 
 The stick inputs (Chan 1-4) are sent with every packet at the normal range resolution of 10-bit or 1024 positions mapped to a PWM of 988us to 2012us (1 bit = 1us) which corresponds to -100% and 100% in EdgeTX / OpenTX.
 
@@ -112,7 +112,7 @@ If using ArduPilot in **Wide** mode you will see that the channel outputs don't 
 
 ### Full Resolution Switch Configuration Modes :new:
 
-These switch modes come in three flavors based on the number of output channels you would like and are only available on packet rates of 100Hz Full and 333Hz Full.
+These switch modes come in three flavors based on the number of output channels you would like and are only available on the packet rates with `Full` in their name. The [Lua guide](../quick-start/transmitters/lua-howto.md#packet-rate-and-telemetry-ratio) lists them per RF band.
 
 === "Version 4.0 Changes"
     1. **8ch** - Channels 1 to 8 are sent 10-bit, at the selected Packet Rate.

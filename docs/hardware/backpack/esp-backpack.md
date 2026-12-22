@@ -51,15 +51,15 @@ See the tables below for a partial list of supported devices:
 | Axis Flying THOR  | ✔️ Fully supported |
 | HGLRC Hermes | ❌ Not compatible  |
 | BETAFPV 2.4 Micro TX 1W | ✔️ Fully supported  |
-| BETAFPV 2.4 Micro TX 500mW | ❌ Not compatible  |
-| BETAFPV 900 Micro TX | ❌ Not compatible  |
+| BETAFPV 2.4 Micro TX 500mW | ✔️ Fully supported  |
+| BETAFPV 900 Micro TX | ✔️ Fully supported  |
 | RadioMaster Zorro  | ✔️ Fully supported |
 | RadioMaster Pocket  | ✔️ Fully supported |
 | Jumper Aion T-Pro Internal | ❌ Not compatible  |
 | Jumper Aion Nano | ❌ Not compatible  |
 | Vantac Lite | ❌ Not compatible  |
 | ImmersionRC Ghost TX | ❌ Not compatible  |
-| QuadKopters 2.4 TX | ❌ Not compatible  |
+| QuadKopters JR and Slim 2.4 TX | ✔️ Fully supported  |
 | SIYI FM30 | ❌ Not compatible  |
 | DIY TX  | ✔️ Fully supported with the addition of an ESP8285  |
 
@@ -132,8 +132,8 @@ Just like any ExpressLRS device, you can set a **Binding Phrase** for both the T
 
 Should you choose to bind manually, the procedure is as follows:
 
-1. Make sure you didn't flash the VRX firmware with a Binding Phrase.
-2. Power Cycle the VRX Backpack 3 times every ~30s. This interval gives ample time for your goggles and VRX module to power up and down more gracefully. If your VRX Backpack has a button, it can also be used to power-cycle the device by cycling between WiFi Mode and Normal mode 3x (as WiFi mode reboots the device).
+1. Make sure you didn't flash the VRX firmware with a Binding Phrase. With a Binding Phrase, the third power-up in the next step starts WiFi Mode instead of Binding Mode.
+2. Power Cycle the VRX Backpack 3 times, each time powering it off again within 30 seconds of powering it up. The 30 seconds give your goggles and VRX module time to power up and down gracefully. If the Backpack stays on for longer than 30 seconds, the count starts over. If your VRX Backpack has a button, it can also be used to power-cycle the device by cycling between WiFi Mode and Normal mode 3x (as WiFi mode reboots the device).
 3. The LED on the Backpack should now blink twice followed by a brief pause, then repeats, indicating it is in Binding Mode.
 4. Using the ExpressLRS Lua script, navigate into the `Bind` option. Press it once, and the LED on both Backpacks should blink once and stay SOLID thereafter.
 5. Your Backpacks are now bound and connected, and you can now use **VTX Administrator** on the ExpressLRS Lua script to sync your VTX and VRX modules.
