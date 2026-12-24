@@ -56,7 +56,7 @@ Before we can do any building, you need to select a release build of ELRS. For e
 </figure>
 
 <figure markdown>
-![branch selecttion](../assets/images/selector.png)
+![branch selection](../assets/images/selector.png)
 </figure>
 
 Click the selector, and then type in the name of the tag, in this case `0.1.0-RC1`.
